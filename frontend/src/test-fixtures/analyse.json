@@ -3185,9 +3185,9 @@
   "seuil_anomalie_bfr": {
    "cle": "seuil_anomalie_bfr",
    "valeur": "0.25",
-   "source": "Hypothèse de l'outil (décision utilisateur du 30/11/2026 : exiger la saisie du BFR normatif si l'écart à l'historique est trop grand) ; seuil à confirmer",
+   "source": "Décision utilisateur du 30/11/2026 (saisie du BFR normatif exigée si l'écart à l'historique est trop grand ; seuil de 25 % validé)",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "tva_taux_normal": {
    "cle": "tva_taux_normal",

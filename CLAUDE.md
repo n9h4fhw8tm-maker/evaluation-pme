@@ -217,7 +217,8 @@ Pièges connus :
 Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - GitHub : https://github.com/n9h4fhw8tm-maker/evaluation-pme (branche `main`, poussée à chaque phase).
 - Balance PCMN : prise en charge (phase 3), à valider sur un export réel de logiciel comptable.
-- Seuil d'anomalie du BFR (25 %) : hypothèse à confirmer (`seuil_anomalie_bfr`).
+- Seuil d'anomalie du BFR : 25 % validé par l'utilisateur (`seuil_anomalie_bfr`).
+- Restauration d'une version en place (après instantané de l'état courant) : validée.
 - OLO 10 ans : aucune valeur par défaut, à saisir par dossier (M3, M4 indisponibles sans elle).
 - Hypothèses de la phase 4 (défauts M2, fourchette M3, Kd prérempli…) : docs/PHASE4_DECISIONS.md.
   Validé : poids égaux des exercices dans M3 ; scénarios DCF à ± 2 points ; secteur choisi à la main.

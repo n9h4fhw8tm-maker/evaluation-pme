@@ -51,6 +51,9 @@
 
 1. Version automatique à chaque téléchargement du rapport PDF (pas pour l'Excel ni le JSON).
 2. Restauration d'une version **en place** (et non dans un nouveau dossier), précédée d'un
-   instantané automatique de l'état courant.
+   instantané automatique de l'état courant — **validé par l'utilisateur**.
+
+Également validé à la livraison : seuil d'anomalie du BFR à 25 % (`seuil_anomalie_bfr`,
+`a_verifier: false`).
 3. Les dossiers et versions existants ne migrent pas : base de développement inchangée pour cette
    phase (pas de nouvelle colonne).
