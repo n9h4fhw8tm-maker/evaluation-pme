@@ -88,7 +88,7 @@ dans la docstring de son module (`backend/app/methodes/m5_*.py` … `m10_*.py`).
 - **Défauts** :
   - g = croissance terminale du dossier ;
   - k = taux de capitalisation de M3 ;
-  - dividende brut (option « net de précompte » à 30 %) ;
+  - dividende net de précompte mobilier (30 %) par défaut, signalé par « * » (décision phase 6) ; option « brut » ;
   - fourchette g ± 0,5 point.
 - **Indisponible** si aucun dividende n'a été distribué sur la fenêtre.
 
@@ -121,4 +121,4 @@ dans la docstring de son module (`backend/app/methodes/m5_*.py` … `m10_*.py`).
 3. M8 : r = OLO 10 ans, k = taux de M3, n = 5 ans.
 4. M9 : flux = FCF normatif moyen ; la dette nette existante est refinancée à la reprise ;
    fourchette taux ± 1 point.
-5. M10 : dividende brut par défaut ; D₀ = dernier exercice.
+5. M10 : dividende net de précompte par défaut (décision utilisateur, phase 6) ; D₀ = dernier exercice.

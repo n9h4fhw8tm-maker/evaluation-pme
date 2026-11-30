@@ -1,9 +1,11 @@
 """Synthèse de l'évaluation (SPEC §10), fonction pure.
 
 Formules :
-    Contexte : participation minoritaire si l'objet est « minoritaire » ou si la quote-part évaluée
-        est < 50 % ; sinon contrôle.
-    Facteur de contexte par méthode f_i :
+    Contexte : choisi par l'analyste (décision utilisateur, phase 6). À défaut, l'outil propose
+        « participation minoritaire » si l'objet est « minoritaire » ou si la quote-part évaluée
+        est < 50 %, sinon « contrôle », et signale que le choix est à confirmer.
+    Facteur de contexte par méthode f_i : l'analyste coche, méthode par méthode, l'application de
+        la prime / décote. À défaut, proposition (à confirmer) :
         contrôle    → 1 + prime de contrôle, sauf M6 (transactions : prime déjà incluse dans les
                       prix), M9 (prix d'un repreneur qui prend le contrôle) et M10 (dividendes,
                       vision minoritaire) : 1 ;
@@ -39,6 +41,7 @@ UN = Decimal(1)
 DEMI = Decimal("0.5")
 SANS_PRIME_CONTROLE = {"M6", "M9", "M10"}
 SANS_DECOTE_MINORITAIRE = {"M10"}
+LIBELLES_CONTEXTE = {"controle": "contrôle", "minoritaire": "participation minoritaire"}
 
 #: causes probables d'un écart entre deux familles de méthodes (clé : familles triées)
 CAUSES: dict[tuple[str, str], str] = {
@@ -78,6 +81,10 @@ class LigneSynthese(Modele):
     poids: Taux
     facteur_contexte: Decimal
     motif_facteur: str
+    facteur_applique: bool = True
+    facteur_propose: bool = True  # proposition de l'outil
+    facteur_saisi: bool = False  # choix de l'analyste enregistré
+    renvoi: str | None = None  # note signalée par un astérisque
 
 
 class Ecart(Modele):
@@ -96,6 +103,8 @@ class Fourchette(Modele):
 class ResultatSynthese(Modele):
     contexte: Literal["controle", "minoritaire"]
     motif_contexte: str
+    contexte_propose: Literal["controle", "minoritaire"] = "controle"
+    contexte_saisi: bool = False
     quote_part: Taux
     nombre_actions: int | None
     lignes: list[LigneSynthese] = Field(default_factory=list)
@@ -117,6 +126,65 @@ def _cause(f1: str, f2: str) -> str:
     return CAUSES.get((a, b), CAUSE_DEFAUT)
 
 
+Contexte_ = Literal["controle", "minoritaire"]
+
+
+def _contexte(contexte: Contexte, retenu: Contexte_ | None) -> tuple[Contexte_, Contexte_, str]:
+    """(contexte appliqué, contexte proposé, motif)."""
+    minoritaire = (
+        contexte.objet is ObjetEvaluation.MINORITAIRE or contexte.quote_part_evaluee < DEMI
+    )
+    propose: Contexte_ = "minoritaire" if minoritaire else "controle"
+    if retenu is not None:
+        return retenu, propose, "choisi par l'analyste"
+    if contexte.objet is ObjetEvaluation.MINORITAIRE:
+        return propose, propose, "proposé : objet « participation minoritaire »"
+    pct = texte_pourcentage(contexte.quote_part_evaluee)
+    return propose, propose, f"proposé : quote-part évaluée {pct}"
+
+
+def _ligne(
+    r: MethodResult,
+    *,
+    minoritaire: bool,
+    choix: dict[str, bool],
+    decote_minoritaire: Decimal,
+    prime_controle: Decimal,
+) -> LigneSynthese:
+    exclus = SANS_DECOTE_MINORITAIRE if minoritaire else SANS_PRIME_CONTROLE
+    propose = r.methode_id not in exclus
+    applique = choix.get(r.instance, propose)
+    if minoritaire:
+        facteur = UN - decote_minoritaire if applique else UN
+        libelle = f"décote minoritaire {texte_pourcentage(decote_minoritaire)}"
+        sans = "sans décote minoritaire"
+    else:
+        facteur = UN + prime_controle if applique else UN
+        libelle = f"prime de contrôle {texte_pourcentage(prime_controle)}"
+        sans = "sans prime de contrôle"
+    origine = "choisi par l'analyste" if r.instance in choix else "proposé"
+    return LigneSynthese(
+        instance=r.instance,
+        methode_id=r.methode_id,
+        nom=r.nom,
+        famille=r.famille,
+        basse=r.basse,
+        centrale=r.centrale,
+        haute=r.haute,
+        poids=r.poids_normalise or ZERO,
+        facteur_contexte=facteur,
+        motif_facteur=f"{libelle if applique else sans} ({origine})",
+        facteur_applique=applique,
+        facteur_propose=propose,
+        facteur_saisi=r.instance in choix,
+        renvoi=r.renvoi,
+    )
+
+
+def _alerte(code: str, niveau: NiveauAlerte, message: str) -> Alerte:
+    return Alerte(code=code, niveau=niveau, message=message)
+
+
 def synthetiser(
     resultats: list[MethodResult],
     contexte: Contexte,
@@ -124,18 +192,16 @@ def synthetiser(
     decote_minoritaire: Decimal,
     prime_controle: Decimal,
     seuil_ecart: Decimal,
+    contexte_retenu: Contexte_ | None = None,
+    facteurs_appliques: dict[str, bool] | None = None,
 ) -> ResultatSynthese:
-    minoritaire = (
-        contexte.objet is ObjetEvaluation.MINORITAIRE or contexte.quote_part_evaluee < DEMI
-    )
-    motif = (
-        "objet « participation minoritaire »"
-        if contexte.objet is ObjetEvaluation.MINORITAIRE
-        else f"quote-part évaluée {texte_pourcentage(contexte.quote_part_evaluee)}"
-    )
+    choisi, propose, motif = _contexte(contexte, contexte_retenu)
+    choix = facteurs_appliques or {}
     s = ResultatSynthese(
-        contexte="minoritaire" if minoritaire else "controle",
+        contexte=choisi,
         motif_contexte=motif,
+        contexte_propose=propose,
+        contexte_saisi=contexte_retenu is not None,
         quote_part=contexte.quote_part_evaluee,
         nombre_actions=contexte.nombre_actions,
         seuil_ecart=seuil_ecart,
@@ -147,51 +213,51 @@ def synthetiser(
     ]
     if not retenus:
         s.alertes.append(
-            Alerte(
-                code="synthese_vide",
-                niveau=NiveauAlerte.CRITIQUE,
-                message="Aucune méthode active chiffrée et pondérée : synthèse impossible.",
+            _alerte(
+                "synthese_vide",
+                NiveauAlerte.CRITIQUE,
+                "Aucune méthode active chiffrée et pondérée : synthèse impossible.",
             )
         )
         return s
-    for r in retenus:
-        if minoritaire:
-            exclu = r.methode_id in SANS_DECOTE_MINORITAIRE
-            facteur = UN if exclu else UN - decote_minoritaire
-            motif_f = (
-                "valeur déjà minoritaire (dividendes)"
-                if exclu
-                else f"décote minoritaire {texte_pourcentage(decote_minoritaire)}"
+    if contexte_retenu is None:
+        s.alertes.append(
+            _alerte(
+                "contexte_a_confirmer",
+                NiveauAlerte.ATTENTION,
+                f"Contexte proposé ({LIBELLES_CONTEXTE[propose]}) : à confirmer à l'écran "
+                "Synthèse.",
             )
-        else:
-            exclu = r.methode_id in SANS_PRIME_CONTROLE
-            facteur = UN if exclu else UN + prime_controle
-            motif_f = (
-                "prime de contrôle déjà incluse ou sans objet"
-                if exclu
-                else f"prime de contrôle {texte_pourcentage(prime_controle)}"
-            )
-        if r.basse is None or r.haute is None:
-            s.alertes.append(
-                Alerte(
-                    code="borne_absente",
-                    niveau=NiveauAlerte.INFO,
-                    message=f"{r.instance} : borne basse ou haute non calculée, valeur centrale "
-                    "retenue pour cette borne.",
-                )
-            )
-        s.lignes.append(
-            LigneSynthese(
-                instance=r.instance,
-                methode_id=r.methode_id,
-                nom=r.nom,
-                famille=r.famille,
-                basse=r.basse,
-                centrale=r.centrale,
-                haute=r.haute,
-                poids=r.poids_normalise or ZERO,
-                facteur_contexte=facteur,
-                motif_facteur=motif_f,
+        )
+    s.lignes = [
+        _ligne(
+            r,
+            minoritaire=choisi == "minoritaire",
+            choix=choix,
+            decote_minoritaire=decote_minoritaire,
+            prime_controle=prime_controle,
+        )
+        for r in retenus
+    ]
+    s.alertes += [
+        _alerte(
+            "borne_absente",
+            NiveauAlerte.INFO,
+            f"{r.instance} : borne basse ou haute non calculée, valeur centrale retenue pour "
+            "cette borne.",
+        )
+        for r in retenus
+        if r.basse is None or r.haute is None
+    ]
+    a_confirmer = [lg.instance for lg in s.lignes if not lg.facteur_saisi]
+    if a_confirmer:
+        s.alertes.append(
+            _alerte(
+                "facteurs_a_confirmer",
+                NiveauAlerte.ATTENTION,
+                "Application de la prime / décote proposée, à confirmer : "
+                + ", ".join(a_confirmer)
+                + ".",
             )
         )
 
@@ -213,7 +279,7 @@ def synthetiser(
                 f"{lg.instance} (poids {lg.poids:.4f}, facteur {lg.facteur_contexte})": lg.centrale
                 for lg in s.lignes
             },
-            notes=[f"contexte : {s.contexte} ({motif})"],
+            notes=[f"contexte : {LIBELLES_CONTEXTE[s.contexte]} ({motif})"],
         )
     )
     q = contexte.quote_part_evaluee

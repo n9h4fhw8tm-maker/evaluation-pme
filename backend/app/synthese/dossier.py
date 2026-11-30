@@ -35,6 +35,8 @@ def evaluer_dossier(dossier: Dossier, parametres: JeuParametres) -> EvaluationCo
         decote_minoritaire=valeur(hyp, "decote_minoritaire", Decimal("0.20")) or Decimal(0),
         prime_controle=valeur(hyp, "prime_controle", Decimal(0)) or Decimal(0),
         seuil_ecart=valeur(hyp, "seuil_ecart_methodes", Decimal("0.30")) or Decimal("0.30"),
+        contexte_retenu=dossier.synthese.contexte_retenu,
+        facteurs_appliques=dossier.synthese.facteurs_appliques,
     )
     return EvaluationComplete(
         analyse=analyse,

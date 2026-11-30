@@ -307,6 +307,10 @@ def lire(session: Session, dossier_id: int) -> Dossier:
         synthese=Synthese(
             commentaire=db.commentaire_synthese,
             justification_ponderation=db.justification_ponderation,
+            contexte_retenu=db.contexte_synthese
+            if db.contexte_synthese in ("controle", "minoritaire")
+            else None,
+            facteurs_appliques=dict(db.facteurs_contexte or {}),
         ),
         cree_le=db.cree_le,
         modifie_le=db.modifie_le,
@@ -326,9 +330,13 @@ def enregistrer_synthese(
     *,
     commentaire: str | None,
     justification_ponderation: str | None,
+    contexte_retenu: str | None = None,
+    facteurs_appliques: dict[str, bool] | None = None,
 ) -> None:
     db = _obtenir(session, dossier_id)
     db.commentaire_synthese = commentaire
     db.justification_ponderation = justification_ponderation
+    db.contexte_synthese = contexte_retenu
+    db.facteurs_contexte = dict(facteurs_appliques or {})
     db.modifie_le = datetime.now(UTC)
     session.commit()

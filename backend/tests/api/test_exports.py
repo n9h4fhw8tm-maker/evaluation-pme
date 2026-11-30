@@ -47,6 +47,13 @@ def _preparer(client: TestClient) -> int:
             "commentaire": "Commentaire test",
         },
     )
+    # choix manuels enregistrés à part : la justification et le commentaire sont conservés
+    r = client.put(
+        f"/api/dossiers/{did}/synthese",
+        json={"contexte_retenu": "minoritaire", "facteurs_appliques": {"M2-continuite": False}},
+    )
+    assert r.json()["commentaire"] == "Commentaire test"
+    assert r.json()["contexte_retenu"] == "minoritaire"
     return did
 
 
@@ -59,6 +66,7 @@ def _resume(client: TestClient, did: int) -> dict[str, Any]:
         "justification": s["justification_ponderation"],
         "methodes": [(r["instance"], r["centrale"]) for r in ev["resultats"]],
         "prereglage": ev["prereglage"],
+        "contexte": (s["contexte_retenu"], s["facteurs_appliques"], s["synthese"]["contexte"]),
     }
 
 

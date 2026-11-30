@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from decimal import Decimal
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import Field, field_validator, model_validator
 
@@ -205,6 +206,11 @@ class Synthese(Modele):
     fourchette: Fourchette = Field(default_factory=Fourchette)
     commentaire: str | None = None
     justification_ponderation: str | None = None
+    #: contexte choisi par l'analyste ; None : proposition de l'outil, à confirmer
+    contexte_retenu: Literal["controle", "minoritaire"] | None = None
+    #: par instance de méthode : appliquer (True) ou non la prime / décote de contexte ;
+    #: instance absente : proposition de l'outil, à confirmer
+    facteurs_appliques: dict[str, bool] = Field(default_factory=dict)
 
 
 class Dossier(Modele):

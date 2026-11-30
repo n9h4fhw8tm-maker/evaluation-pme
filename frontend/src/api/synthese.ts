@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
-import type { SyntheseSortie } from "./types";
+import type { ContexteSynthese, SyntheseSortie } from "./types";
 
 export const cleSynthese = (did: number) => ["synthese", did] as const;
 
@@ -15,8 +15,10 @@ export function useMutationsSynthese(did: number) {
   const qc = useQueryClient();
   const enregistrer = useMutation({
     mutationFn: (corps: {
-      justification_ponderation: string | null;
-      commentaire: string | null;
+      justification_ponderation?: string | null;
+      commentaire?: string | null;
+      contexte_retenu?: ContexteSynthese | null;
+      facteurs_appliques?: Record<string, boolean>;
     }) => api.put<SyntheseSortie>(`/dossiers/${did}/synthese`, corps),
     onSuccess: (s) => qc.setQueryData(cleSynthese(did), s),
   });

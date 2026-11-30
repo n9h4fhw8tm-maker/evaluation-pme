@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from fastapi import APIRouter, HTTPException, Request, status
 
 from app.api.deps import ParametresDep, SessionDep
@@ -21,13 +23,19 @@ class SyntheseSortie(Modele):
     synthese: ResultatSynthese
     justification_ponderation: str | None
     commentaire: str | None
+    contexte_retenu: Literal["controle", "minoritaire"] | None
+    facteurs_appliques: dict[str, bool]
     trame_commentaire: str
     llm_disponible: bool
 
 
 class SyntheseSaisie(Modele):
+    """Champs absents de la requête : valeur enregistrée conservée."""
+
     justification_ponderation: str | None = None
     commentaire: str | None = None
+    contexte_retenu: Literal["controle", "minoritaire"] | None = None
+    facteurs_appliques: dict[str, bool] | None = None
 
 
 class PropositionCommentaire(Modele):
@@ -53,6 +61,8 @@ def synthese(
         synthese=complete.synthese,
         justification_ponderation=dossier.synthese.justification_ponderation,
         commentaire=dossier.synthese.commentaire,
+        contexte_retenu=dossier.synthese.contexte_retenu,
+        facteurs_appliques=dossier.synthese.facteurs_appliques,
         trame_commentaire=complete.trame_commentaire,
         llm_disponible=settings.llm_disponible,
     )
@@ -66,12 +76,28 @@ def enregistrer(
     dossier_id: int,
     saisie: SyntheseSaisie,
 ) -> SyntheseSortie:
+    actuel = _lire(session, dossier_id).synthese
+    envoyes = saisie.model_fields_set
+
+    def texte(cle: str, valeur: str | None, defaut: str | None) -> str | None:
+        return ((valeur or "").strip() or None) if cle in envoyes else defaut
+
     try:
         depot_dossiers.enregistrer_synthese(
             session,
             dossier_id,
-            commentaire=(saisie.commentaire or "").strip() or None,
-            justification_ponderation=(saisie.justification_ponderation or "").strip() or None,
+            commentaire=texte("commentaire", saisie.commentaire, actuel.commentaire),
+            justification_ponderation=texte(
+                "justification_ponderation",
+                saisie.justification_ponderation,
+                actuel.justification_ponderation,
+            ),
+            contexte_retenu=saisie.contexte_retenu
+            if "contexte_retenu" in envoyes
+            else actuel.contexte_retenu,
+            facteurs_appliques=saisie.facteurs_appliques
+            if "facteurs_appliques" in envoyes
+            else actuel.facteurs_appliques,
         )
     except DossierIntrouvableError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None

@@ -335,7 +335,9 @@ class Classeur:
     def feuille_methode(self, r: MethodResult) -> None:
         f = _Feuille(self.wb.create_sheet(r.instance[:31]))
         f.titre(
-            f"{r.methode_id} — {r.nom}" + (" (calcul intermédiaire)" if r.intermediaire else "")
+            f"{r.methode_id} — {r.nom}"
+            + ("*" if r.renvoi else "")
+            + (" (calcul intermédiaire)" if r.intermediaire else "")
         )
         f.entete(["", "Basse", "Centrale", "Haute", "Poids renormalisé"])
         f.ecrire(
@@ -343,6 +345,8 @@ class Classeur:
             gras=True,
             fmt=FORMAT_MONTANT,
         )
+        if r.renvoi:
+            f.ecrire([f"* {r.renvoi}"])
         for a in r.alertes:
             f.ecrire([f"Alerte ({a.niveau}) : {a.message}"])
         f.ligne += 1
@@ -387,7 +391,7 @@ class Classeur:
             f.ecrire(
                 [
                     lg.instance,
-                    lg.nom,
+                    lg.nom + ("*" if lg.renvoi else ""),
                     lg.basse if lg.basse is not None else lg.centrale,
                     lg.centrale,
                     lg.haute if lg.haute is not None else lg.centrale,
@@ -423,6 +427,8 @@ class Classeur:
         for ligne in range(total, f.ligne):
             for col in "CDE":
                 f.ws[f"{col}{ligne}"].number_format = FORMAT_MONTANT
+        for renvoi in dict.fromkeys(lg.renvoi for lg in s.lignes if lg.renvoi):
+            f.ecrire([f"* {renvoi}"])
         f.ligne += 1
         libelle = "participation minoritaire" if s.contexte == "minoritaire" else "contrôle"
         f.ecrire([f"Contexte : {libelle} ({s.motif_contexte})"])

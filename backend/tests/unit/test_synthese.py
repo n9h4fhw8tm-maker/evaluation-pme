@@ -81,6 +81,52 @@ def test_minoritaire_decote_sauf_m10() -> None:
     assert s.valeur_par_action.centrale is None  # nombre d'actions non renseigné
 
 
+def test_contexte_et_facteurs_saisis_par_l_analyste() -> None:
+    """Décision utilisateur (phase 6) : contexte et application de la prime / décote saisis."""
+    base = synthetiser(
+        RESULTATS,
+        Contexte(quote_part_evaluee=D("0.6")),
+        decote_minoritaire=D("0.2"),
+        prime_controle=D("0.1"),
+        seuil_ecart=D("0.3"),
+    )
+    # sans choix : proposition de l'outil, signalée à confirmer
+    assert not base.contexte_saisi and base.contexte_propose == "controle"
+    assert base.motif_contexte.startswith("proposé")
+    codes = {a.code for a in base.alertes}
+    assert {"contexte_a_confirmer", "facteurs_a_confirmer"} <= codes
+    assert [lg.facteur_propose for lg in base.lignes] == [True, False, False]
+    s = synthetiser(
+        RESULTATS,
+        Contexte(quote_part_evaluee=D("0.6")),
+        decote_minoritaire=D("0.2"),
+        prime_controle=D("0.1"),
+        seuil_ecart=D("0.3"),
+        contexte_retenu="minoritaire",
+        facteurs_appliques={"M2-continuite": True, "M6": False, "M10": True},
+    )
+    assert s.contexte == "minoritaire" and s.contexte_saisi
+    assert s.motif_contexte == "choisi par l'analyste"
+    assert [lg.facteur_contexte for lg in s.lignes] == [D("0.8"), D(1), D("0.8")]
+    assert all(lg.facteur_saisi for lg in s.lignes)
+    # 0,5 × 0,8 × 1000 + 0,3 × 1200 + 0,2 × 0,8 × 600 = 400 + 360 + 96 = 856
+    assert s.valeur_100.centrale == D(856)
+    codes = {a.code for a in s.alertes}
+    assert not {"contexte_a_confirmer", "facteurs_a_confirmer"} & codes
+
+
+def test_renvoi_transmis_a_la_synthese() -> None:
+    m10 = RESULTATS[2].model_copy(update={"renvoi": "Dividendes nets de précompte."})
+    s = synthetiser(
+        [RESULTATS[0], m10],
+        Contexte(),
+        decote_minoritaire=D(0),
+        prime_controle=D(0),
+        seuil_ecart=D("0.3"),
+    )
+    assert [lg.renvoi for lg in s.lignes] == [None, "Dividendes nets de précompte."]
+
+
 def test_synthese_sans_methode_ponderee() -> None:
     inactive = resultat("M1", "patrimoniale", (1, 1, 1), "0")
     s = synthetiser(

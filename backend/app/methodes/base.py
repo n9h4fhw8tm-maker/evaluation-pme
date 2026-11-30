@@ -103,6 +103,7 @@ class MethodResult(Modele):
     active: bool = False
     poids: Taux | None = None  # poids saisi
     poids_normalise: Taux | None = None  # renormalisé sur les méthodes actives retenues
+    renvoi: str | None = None  # note de bas de page (nom suivi d'un astérisque dans les sorties)
 
     def alerter(self, code: str, niveau: NiveauAlerte, message: str) -> None:
         self.alertes.append(Alerte(code=code, niveau=niveau, message=message))

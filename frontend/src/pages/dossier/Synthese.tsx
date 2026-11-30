@@ -2,7 +2,12 @@ import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useMutationsSynthese, useSynthese } from "@/api/synthese";
-import type { FourchetteValeur, SyntheseSortie } from "@/api/types";
+import type {
+  ContexteSynthese,
+  FourchetteValeur,
+  LigneSynthese,
+  SyntheseSortie,
+} from "@/api/types";
 import { FootballField } from "@/components/FootballField";
 import { DetailCalcul, Infobulle } from "@/components/Infobulle";
 import { Badge } from "@/components/ui/badge";
@@ -45,6 +50,86 @@ function Valeur({
   );
 }
 
+const LIBELLES_CONTEXTE: Record<ContexteSynthese, string> = {
+  controle: "Contrôle",
+  minoritaire: "Participation minoritaire",
+};
+
+/** Contexte de la synthèse, choisi par l'analyste (la proposition de l'outil est à confirmer). */
+function ChoixContexte({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
+  const { enregistrer } = useMutationsSynthese(did);
+  const s = sortie.synthese;
+  return (
+    <div className="flex flex-col items-end gap-1">
+      <label
+        htmlFor="contexte-synthese"
+        className="text-xs font-medium text-attenue"
+      >
+        Contexte de l'évaluation
+      </label>
+      <select
+        id="contexte-synthese"
+        className="rounded-md border border-bordure bg-surface px-2 py-1"
+        value={sortie.contexte_retenu ?? ""}
+        disabled={enregistrer.isPending}
+        onChange={(e) =>
+          enregistrer.mutate({
+            contexte_retenu: (e.target.value || null) as ContexteSynthese | null,
+          })
+        }
+      >
+        <option value="">
+          À confirmer (proposé : {LIBELLES_CONTEXTE[s.contexte_propose]})
+        </option>
+        <option value="controle">{LIBELLES_CONTEXTE.controle}</option>
+        <option value="minoritaire">{LIBELLES_CONTEXTE.minoritaire}</option>
+      </select>
+      {!s.contexte_saisi && <Badge ton="attention">à confirmer</Badge>}
+    </div>
+  );
+}
+
+/** Application de la prime / décote de contexte à une méthode, cochée par l'analyste. */
+function CaseFacteur({
+  did,
+  sortie,
+  ligne: l,
+}: {
+  did: number;
+  sortie: SyntheseSortie;
+  ligne: LigneSynthese;
+}) {
+  const { enregistrer } = useMutationsSynthese(did);
+  const id = `facteur-${l.instance}`;
+  return (
+    <div className="flex items-start gap-2">
+      <input
+        id={id}
+        type="checkbox"
+        className="mt-0.5"
+        checked={l.facteur_applique}
+        disabled={enregistrer.isPending}
+        onChange={(e) =>
+          enregistrer.mutate({
+            facteurs_appliques: {
+              ...sortie.facteurs_appliques,
+              [l.instance]: e.target.checked,
+            },
+          })
+        }
+      />
+      <label htmlFor={id} className="text-attenue">
+        × {formatNombre(l.facteur_contexte, 2)} — {l.motif_facteur}
+        {!l.facteur_saisi && (
+          <Badge ton="attention" className="ml-1">
+            à confirmer
+          </Badge>
+        )}
+      </label>
+    </div>
+  );
+}
+
 function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
   const s = sortie.synthese;
   const { enregistrer, proposer } = useMutationsSynthese(did);
@@ -83,11 +168,7 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
             </p>
           )}
           <div className="ml-auto text-right text-sm">
-            <Badge ton={s.contexte === "minoritaire" ? "attention" : "neutre"}>
-              {s.contexte === "minoritaire"
-                ? "Participation minoritaire"
-                : "Contrôle"}
-            </Badge>
+            <ChoixContexte did={did} s={sortie} />
             <p className="mt-1 text-xs text-attenue">{s.motif_contexte}</p>
             {s.etapes[0] && (
               <Infobulle contenu={<DetailCalcul calcul={s.etapes[0]} />}>
@@ -134,7 +215,9 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
                   <th className="text-right font-medium">Haute</th>
                   <th className="text-right font-medium">Poids</th>
                   <th className="pl-4 text-left font-medium">
-                    Ajustement de contexte
+                    {s.contexte === "minoritaire"
+                      ? "Décote minoritaire"
+                      : "Prime de contrôle"}
                   </th>
                 </tr>
               </thead>
@@ -146,6 +229,7 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
                   >
                     <td className="py-1.5">
                       {l.methode_id} — {l.nom}
+                      {l.renvoi && <span title={l.renvoi}>*</span>}
                       <span className="block text-xs text-attenue">
                         {LIBELLES_FAMILLES[l.famille]}
                       </span>
@@ -162,9 +246,8 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
                     <td className="chiffres text-right">
                       {formatTaux(l.poids, 0)}
                     </td>
-                    <td className="pl-4 text-xs text-attenue">
-                      × {formatNombre(l.facteur_contexte, 2)} —{" "}
-                      {l.motif_facteur}
+                    <td className="pl-4 text-xs">
+                      <CaseFacteur did={did} sortie={sortie} ligne={l} />
                     </td>
                   </tr>
                 ))}
@@ -184,6 +267,13 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
                 </tr>
               </tbody>
             </table>
+            {[
+              ...new Set(s.lignes.flatMap((l) => (l.renvoi ? [l.renvoi] : []))),
+            ].map((r) => (
+              <p key={r} className="text-xs text-attenue">
+                * {r}
+              </p>
+            ))}
           </CardContent>
         </Card>
       )}

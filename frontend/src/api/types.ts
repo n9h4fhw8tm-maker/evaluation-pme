@@ -468,11 +468,19 @@ export interface LigneSynthese extends FourchetteValeur {
   poids: MontantStr;
   facteur_contexte: MontantStr;
   motif_facteur: string;
+  facteur_applique: boolean;
+  facteur_propose: boolean;
+  facteur_saisi: boolean;
+  renvoi: string | null;
 }
 
+export type ContexteSynthese = "controle" | "minoritaire";
+
 export interface ResultatSynthese {
-  contexte: "controle" | "minoritaire";
+  contexte: ContexteSynthese;
   motif_contexte: string;
+  contexte_propose: ContexteSynthese;
+  contexte_saisi: boolean;
   quote_part: MontantStr;
   nombre_actions: number | null;
   lignes: LigneSynthese[];
@@ -489,6 +497,8 @@ export interface SyntheseSortie {
   synthese: ResultatSynthese;
   justification_ponderation: string | null;
   commentaire: string | null;
+  contexte_retenu: ContexteSynthese | null;
+  facteurs_appliques: Record<string, boolean>;
   trame_commentaire: string;
   llm_disponible: boolean;
 }

@@ -4,11 +4,14 @@
 
 - **Point d'entrée unique** `evaluer_dossier()` (analyse → méthodes → synthèse). L'écran, le rapport
   PDF et l'export Excel donnent donc les mêmes chiffres.
-- **Contexte** :
+- **Contexte** : **choisi par l'analyste** à l'écran Synthèse (décision utilisateur). Tant qu'il
+  n'est pas choisi, l'outil propose (et signale « à confirmer ») :
   - « participation minoritaire » si l'objet est « minoritaire » ou si la quote-part évaluée est
     inférieure à 50 % ;
   - sinon « contrôle ».
-- **Facteur de contexte par méthode** (hypothèses, à confirmer) :
+- **Prime / décote par méthode** : **case à cocher par méthode** (décision utilisateur),
+  enregistrée avec le dossier. Tant qu'elle n'est pas cochée ou décochée, proposition signalée
+  « à confirmer » :
   - contrôle : × (1 + prime de contrôle), sauf M6 (prime déjà dans les prix), M9 (prix d'un
     repreneur qui prend le contrôle) et M10 (vision minoritaire) ;
   - minoritaire : × (1 − décote minoritaire), sauf M10 (déjà une valeur de minoritaire) ;
@@ -87,13 +90,27 @@
   justification, commentaire.
 - **Écran Rapport** : points à vérifier avant diffusion et les trois téléchargements.
 - **Liste des dossiers** : bouton « Importer une sauvegarde ».
-- **Base de développement** : colonne `justification_ponderation` ajoutée ; supprimer
+- **Base de développement** : colonnes `justification_ponderation`, `contexte_synthese` et
+  `facteurs_contexte` ajoutées ; supprimer
   `backend/data/` (pas de migrations).
+
+## Décisions de l'utilisateur (après livraison)
+
+1. Contexte et application de la prime / décote : **saisis manuellement** (les règles ci-dessus ne
+   sont plus que des propositions, signalées « à confirmer » à l'écran, dans les alertes du
+   rapport et dans les points à vérifier de l'écran Rapport).
+2. M9 : l'apport du repreneur reste **à saisir** (aucun défaut).
+3. M10 : dividendes **nets de précompte mobilier** par défaut (taux général 30 %,
+   `precompte_mobilier_dividendes`), signalés par un **astérisque** et une note sur l'écran,
+   dans le football field, le PDF et l'Excel (`MethodResult.renvoi`). Option « brut » conservée.
+4. M5 : décote de taille **saisie manuellement** (champ de l'éditeur M5, 0 % tant qu'elle n'est
+   pas saisie, avec sa justification).
 
 ## Hypothèses prises
 
-1. Facteurs de contexte : pas de prime de contrôle sur M6, M9, M10 ; pas de décote minoritaire sur
-   M10.
-2. Seuil « minoritaire » : quote-part évaluée < 50 % (ou objet « minoritaire »).
+1. Proposition par défaut des facteurs : pas de prime de contrôle sur M6, M9, M10 ; pas de décote
+   minoritaire sur M10.
+2. Proposition par défaut du contexte : « minoritaire » si quote-part évaluée < 50 % (ou objet
+   « minoritaire »).
 3. Borne absente d'une méthode : valeur centrale retenue pour cette borne.
 4. Valeur par action = valeur de 100 % ÷ nombre d'actions (après facteur de contexte).

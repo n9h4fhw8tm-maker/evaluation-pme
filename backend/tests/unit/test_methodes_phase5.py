@@ -180,11 +180,16 @@ def test_m9_pertinence_selon_objet() -> None:
 
 def test_m10_dividendes() -> None:
     ctx = ctx_de([COMPTES_2024, COMPTES_2025])
-    r = calculer(ctx, "M10", "M10")
-    # D₀ = 30 (694 de 2025) ; V = 30 × 1,02 ÷ (11,75 % − 2 %)
+    r = calculer(ctx, "M10", "M10", net_de_precompte=False)
+    # brut : D₀ = 30 (694 de 2025) ; V = 30 × 1,02 ÷ (11,75 % − 2 %)
     assert r.centrale == D(30) * D("1.02") / D("0.0975")
     assert r.basse == D(30) * D("1.015") / D("0.1025")
-    r = calculer(ctx, "M10", "M10", base_dividende="moyenne", net_de_precompte=True)
+    assert r.renvoi is None
+    # par défaut : net de précompte mobilier (30 %), signalé par un renvoi (décision utilisateur)
+    r = calculer(ctx, "M10", "M10")
+    assert r.centrale == D(30) * D("1.02") * D("0.7") / D("0.0975")
+    assert r.renvoi is not None and "nets de précompte" in r.renvoi
+    r = calculer(ctx, "M10", "M10", base_dividende="moyenne")
     assert r.centrale == D("22.5") * D("1.02") * D("0.7") / D("0.0975")  # (15 + 30) ÷ 2, net 30 %
     ratios = {k.id: k.valeur for k in r.ratios_cles}
     assert ratios["croissance_dividende"] == D(1)  # 15 → 30 en un an

@@ -1,7 +1,9 @@
 {
  "synthese": {
   "contexte": "controle",
-  "motif_contexte": "quote-part évaluée 100 %",
+  "motif_contexte": "proposé : quote-part évaluée 100 %",
+  "contexte_propose": "controle",
+  "contexte_saisi": false,
   "quote_part": "1",
   "nombre_actions": null,
   "lignes": [
@@ -15,7 +17,11 @@
     "haute": "1496.426626951992445081773246",
     "poids": "0.5714285714285714285714285714",
     "facteur_contexte": "1",
-    "motif_facteur": "prime de contrôle 0 %"
+    "motif_facteur": "prime de contrôle 0 % (proposé)",
+    "facteur_applique": true,
+    "facteur_propose": true,
+    "facteur_saisi": false,
+    "renvoi": null
    },
    {
     "instance": "M3",
@@ -27,7 +33,11 @@
     "haute": "819.1244239631336405529953917",
     "poids": "0.2142857142857142857142857143",
     "facteur_contexte": "1",
-    "motif_facteur": "prime de contrôle 0 %"
+    "motif_facteur": "prime de contrôle 0 % (proposé)",
+    "facteur_applique": true,
+    "facteur_propose": true,
+    "facteur_saisi": false,
+    "renvoi": null
    },
    {
     "instance": "M2-continuite",
@@ -39,7 +49,11 @@
     "haute": "400",
     "poids": "0.2142857142857142857142857143",
     "facteur_contexte": "1",
-    "motif_facteur": "prime de contrôle 0 %"
+    "motif_facteur": "prime de contrôle 0 % (proposé)",
+    "facteur_applique": true,
+    "facteur_propose": true,
+    "facteur_saisi": false,
+    "renvoi": null
    }
   ],
   "valeur_100": {
@@ -67,7 +81,7 @@
      "M2-continuite (poids 0.2143, facteur 1)": "400"
     },
     "notes": [
-     "contexte : controle (quote-part évaluée 100 %)"
+     "contexte : contrôle (proposé : quote-part évaluée 100 %)"
     ]
    }
   ],
@@ -93,6 +107,18 @@
   ],
   "seuil_ecart": "0.30",
   "alertes": [
+   {
+    "code": "contexte_a_confirmer",
+    "niveau": "attention",
+    "message": "Contexte proposé (contrôle) : à confirmer à l'écran Synthèse.",
+    "references": []
+   },
+   {
+    "code": "facteurs_a_confirmer",
+    "niveau": "attention",
+    "message": "Application de la prime / décote proposée, à confirmer : M4, M3, M2-continuite.",
+    "references": []
+   },
    {
     "code": "ecart_methodes",
     "niveau": "attention",

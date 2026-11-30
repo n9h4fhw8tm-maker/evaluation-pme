@@ -126,6 +126,8 @@ def importer(session: Session, brut: dict[str, Any], dossier_uploads: Path) -> D
         did,
         commentaire=source.synthese.commentaire,
         justification_ponderation=source.synthese.justification_ponderation,
+        contexte_retenu=source.synthese.contexte_retenu,
+        facteurs_appliques=source.synthese.facteurs_appliques,
     )
     db = session.get(DossierDB, did)
     if db is not None:

@@ -67,6 +67,26 @@ describe("Écran Synthèse", () => {
     ).toBeInTheDocument();
   });
 
+  it("enregistre le contexte et l'application de la prime par méthode", async () => {
+    rendre();
+    const choix = await screen.findByLabelText("Contexte de l'évaluation");
+    expect(screen.getAllByText("à confirmer").length).toBeGreaterThan(1);
+    await userEvent.selectOptions(choix, "minoritaire");
+    const instance = SYNTHESE.synthese.lignes[0]?.instance ?? "";
+    const caseM = screen.getAllByRole("checkbox")[0] as HTMLInputElement;
+    await userEvent.click(caseM);
+    await waitFor(() => {
+      const corps = vi
+        .mocked(fetch)
+        .mock.calls.filter(([, init]) => init?.method === "PUT")
+        .map(([, init]) => JSON.parse(String(init?.body)) as Record<string, unknown>);
+      expect(corps).toContainEqual({ contexte_retenu: "minoritaire" });
+      expect(corps).toContainEqual({
+        facteurs_appliques: { [instance]: !caseM.checked },
+      });
+    });
+  });
+
   it("propose la trame du commentaire puis enregistre justification et commentaire", async () => {
     rendre();
     await userEvent.click(

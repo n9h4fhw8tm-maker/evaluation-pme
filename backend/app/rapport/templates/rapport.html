@@ -124,7 +124,8 @@
   <h2>5. Méthodes retenues</h2>
   {% for r in retenues %}
   <div class="methode">
-    <h3>{{ r.methode_id }} — {{ r.nom }}{% if r.intermediaire %} (calcul intermédiaire){% endif %}</h3>
+    <h3>{{ r.methode_id }} — {{ r.nom }}{% if r.renvoi %}*{% endif %}{% if r.intermediaire %} (calcul intermédiaire){% endif %}</h3>
+    {% if r.renvoi %}<p class="petit attenue">* {{ r.renvoi }}</p>{% endif %}
     <p>Fourchette : {{ r.basse | montant }} · <b>{{ r.centrale | montant }}</b> · {{ r.haute | montant }}{% if r.poids_normalise %} — poids {{ r.poids_normalise | taux(0) }}{% endif %}</p>
     {% for al in r.alertes %}<p class="alerte {{ al.niveau }}"><b>{{ al.niveau }}</b> {{ al.message }}</p>{% endfor %}
     <table>
@@ -169,10 +170,11 @@
   <table>
     <thead><tr><th>Méthode</th><th class="n">Basse</th><th class="n">Centrale</th><th class="n">Haute</th><th class="n">Poids</th><th>Ajustement de contexte</th></tr></thead>
     <tbody>
-    {% for l in s.lignes %}<tr><td>{{ l.methode_id }} — {{ l.nom }}</td><td class="n">{{ l.basse | montant }}</td><td class="n">{{ l.centrale | montant }}</td><td class="n">{{ l.haute | montant }}</td><td class="n">{{ l.poids | taux(0) }}</td><td class="petit">× {{ l.facteur_contexte | nombre(2) }} — {{ l.motif_facteur }}</td></tr>{% endfor %}
+    {% for l in s.lignes %}<tr><td>{{ l.methode_id }} — {{ l.nom }}{% if l.renvoi %}*{% endif %}</td><td class="n">{{ l.basse | montant }}</td><td class="n">{{ l.centrale | montant }}</td><td class="n">{{ l.haute | montant }}</td><td class="n">{{ l.poids | taux(0) }}</td><td class="petit">× {{ l.facteur_contexte | nombre(2) }} — {{ l.motif_facteur }}</td></tr>{% endfor %}
     <tr class="total"><td>Valeur de 100 % des fonds propres</td><td class="n">{{ s.valeur_100.basse | montant }}</td><td class="n">{{ s.valeur_100.centrale | montant }}</td><td class="n">{{ s.valeur_100.haute | montant }}</td><td class="n">100 %</td><td></td></tr>
     </tbody>
   </table>
+  {% for renvoi in renvois %}<p class="petit attenue">* {{ renvoi }}</p>{% endfor %}
   <h3>Justification de la pondération</h3>
   <p>{{ d.synthese.justification_ponderation or "(à compléter par l'analyste)" }}</p>
   {% if s.alertes %}<h3>Écarts et alertes</h3>{% for al in s.alertes %}<p class="alerte {{ al.niveau }}"><b>{{ al.niveau }}</b> {{ al.message }}</p>{% endfor %}{% endif %}

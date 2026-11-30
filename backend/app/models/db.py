@@ -58,6 +58,10 @@ class DossierDB(SQLModel, table=True):
     secteur_reference: str | None = None
     commentaire_synthese: str | None = None
     justification_ponderation: str | None = None
+    contexte_synthese: str | None = None  # « controle » | « minoritaire » | None (proposé)
+    facteurs_contexte: dict[str, bool] = Field(
+        default_factory=dict, sa_column=Column(JSON, nullable=False)
+    )
     cree_le: datetime = Field(default_factory=_maintenant)
     modifie_le: datetime = Field(default_factory=_maintenant)
 

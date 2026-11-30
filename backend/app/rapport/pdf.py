@@ -182,6 +182,7 @@ def contexte_rapport(
         "retenues": retenues,
         "ecartees": ecartees,
         "graphique": football_field(c.synthese),
+        "renvois": list(dict.fromkeys(lg.renvoi for lg in c.synthese.lignes if lg.renvoi)),
         "hypotheses": hypotheses,
         "fichiers": fichiers,
         "limites": limites,

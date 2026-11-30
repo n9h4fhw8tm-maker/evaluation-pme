@@ -212,7 +212,7 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   Validé : poids égaux des exercices dans M3 ; scénarios DCF à ± 2 points ; secteur choisi à la main.
 - Hypothèses de la phase 5 (décote de taille 0 %, M8 r = OLO / k = taux M3, M9 flux moyen,
   M10 dividende brut) : docs/PHASE5_DECISIONS.md.
-- Hypothèses de la phase 6 (facteurs de contexte par méthode, seuil minoritaire < 50 %) :
-  docs/PHASE6_DECISIONS.md. Questions de la phase 5 sans réponse (apport M9, dividendes bruts ou
-  nets M10, décote de taille M5) : défauts conservés.
+- Phase 6, décidé : contexte et prime / décote par méthode saisis par l'analyste (proposition
+  « à confirmer » sinon) ; M9 apport à saisir ; M10 net de précompte par défaut, signalé par « * »
+  (`MethodResult.renvoi`) ; M5 décote de taille saisie. Détail : docs/PHASE6_DECISIONS.md.
 - Origine de l'export Excel multi-exercices (Q16).

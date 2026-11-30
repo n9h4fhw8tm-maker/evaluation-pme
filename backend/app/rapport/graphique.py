@@ -104,7 +104,7 @@ def football_field(s: ResultatSynthese) -> str:
         c = lg.centrale or Decimal(0)
         b = lg.basse if lg.basse is not None else c
         h = lg.haute if lg.haute is not None else c
-        nom = lg.nom if len(lg.nom) <= 28 else lg.nom[:27] + "…"
+        nom = (lg.nom if len(lg.nom) <= 28 else lg.nom[:27] + "…") + ("*" if lg.renvoi else "")
         morceaux.append(
             f'<text x="{_c(GAUCHE - 8)}" y="{_c(y - 2)}" text-anchor="end" font-size="11" '
             f'fill="{TEXTE}">{escape(lg.methode_id)} — {escape(nom)}</text>'

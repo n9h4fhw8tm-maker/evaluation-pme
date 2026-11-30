@@ -49,6 +49,14 @@ export function Rapport() {
           ? `Valeur de 100 % des fonds propres : ${formatMontant(synthese.synthese.valeur_100.centrale, 0)}`
           : "Aucune méthode pondérée chiffrée : la synthèse est vide",
     });
+    const aConfirmer = synthese.synthese.lignes.filter((l) => !l.facteur_saisi);
+    points.push({
+      ok: synthese.synthese.contexte_saisi && aConfirmer.length === 0,
+      texte:
+        synthese.synthese.contexte_saisi && aConfirmer.length === 0
+          ? "Contexte et prime / décote par méthode confirmés"
+          : "Contexte ou prime / décote par méthode à confirmer (écran Synthèse)",
+    });
     points.push({
       ok: !!synthese.justification_ponderation,
       texte: "Justification de la pondération",

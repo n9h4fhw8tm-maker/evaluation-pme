@@ -131,6 +131,7 @@ export function FootballField({
             >
               {l.methode_id} —{" "}
               {l.nom.length > 26 ? `${l.nom.slice(0, 25)}…` : l.nom}
+              {l.renvoi ? "*" : ""}
             </text>
             <text
               x={GAUCHE - 10}

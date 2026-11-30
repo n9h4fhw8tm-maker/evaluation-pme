@@ -6,6 +6,8 @@ Formule :
     D₁ = D₀ × (1 + g) [× (1 − précompte mobilier) si l'option « net » est cochée]
     V  = D₁ ÷ (k − g), k = taux de capitalisation de M3 (OLO + primes) par défaut, g = croissance
          terminale du dossier par défaut ; fourchette : g ∓ écart (0,5 point)
+    Par défaut, dividende net de précompte mobilier (taux général, paramètre
+    `precompte_mobilier_dividendes`), signalé par un astérisque dans la synthèse et les rapports.
 Codes BNB : 694 (rémunération de l'apport), 9904 (résultat de l'exercice).
 Interprétation : valeur pour un actionnaire minoritaire qui ne perçoit que les dividendes.
 Seuils : k > g obligatoire ; aucun dividende distribué → méthode inapplicable.
@@ -20,6 +22,7 @@ from typing import ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from app.core.decimal_utils import texte_pourcentage
 from app.core.types import NiveauAlerte, Taux
 from app.methodes.base import (
     ContexteMethode,
@@ -43,7 +46,7 @@ class ParametresM10(BaseModel):
     base_dividende: Literal["dernier", "moyenne"] = "dernier"
     croissance: Taux | None = None  # g ; None : croissance terminale du dossier
     taux: Taux | None = None  # k ; None : taux de capitalisation de M3
-    net_de_precompte: bool = False
+    net_de_precompte: bool = True  # décision utilisateur (phase 6) : net, signalé par « * »
     ecart_fourchette_g: Taux = Decimal("0.005")
 
 
@@ -168,6 +171,8 @@ class ActualisationDividendes:
             k=k,
             precompte=pm if prm.net_de_precompte else None,
         )
+        if prm.net_de_precompte:
+            resultat.renvoi = f"Dividendes nets de précompte mobilier ({texte_pourcentage(pm)})."
         resultat.basse = valeur(g - prm.ecart_fourchette_g)
         resultat.haute = valeur(g + prm.ecart_fourchette_g)
         connus = [(d, v) for d, v in serie if v]
