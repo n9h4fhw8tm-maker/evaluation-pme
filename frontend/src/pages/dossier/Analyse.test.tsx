@@ -118,6 +118,33 @@ describe("Écran Retraitements", () => {
     );
   });
 
+  it("BFR anormal : saisie exigée, bouton qui préremplit la catégorie « BFR normatif »", async () => {
+    const n = ANALYSE.normatif;
+    if (!n) throw new Error("fixture sans normatif");
+    const anormale: Analyse = {
+      ...ANALYSE,
+      normatif: {
+        ...n,
+        bfr_saisie_requise: true,
+        bfr_proposition: "12193253.4",
+        bfr_normatif: { valeur: null, formule: "saisie de l'analyste requise", entrees: {}, notes: [] },
+        ecart_bfr: null,
+        bfr_historique: n.bfr_historique.map((p, i) =>
+          i === n.bfr_historique.length - 1 ? { ...p, anomalie: true, ecart_relatif: "1.857" } : p,
+        ),
+      },
+    };
+    vi.mocked(fetch).mockImplementation((url) =>
+      repondre(String(url).endsWith("/analyse") ? anormale : RETRAITEMENTS),
+    );
+    rendre("retraitements", <Retraitements />);
+    expect(await screen.findByText(/BFR normatif : saisie requise/)).toBeInTheDocument();
+    expect(screen.getByText(/12\.193\.253 €/)).toBeInTheDocument();
+    expect(screen.getByLabelText("anomalie")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Saisir" }));
+    expect(screen.getByLabelText("Catégorie")).toHaveValue("bfr_normatif");
+  });
+
   it("le régime PME de l'ISOC passe par une surcharge d'hypothèse", async () => {
     rendre("retraitements", <Retraitements />);
     await userEvent.click(await screen.findByLabelText(/taux réduit PME/));

@@ -1,4 +1,4 @@
-import { Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useAnalyse, useMutationsAnalyse, useRetraitements } from "@/api/analyse";
@@ -7,6 +7,7 @@ import type {
   CategorieRetraitement,
   ElementBilan,
   NiveauRetraitement,
+  PointBfr,
   PontExercice,
   Retraitement,
   SyntheseNormative,
@@ -17,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { formatDate, formatMontant, lireSaisieMontant } from "@/lib/format";
+import { formatDate, formatMontant, formatNombre, formatTaux, lireSaisieMontant } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES: Record<CategorieRetraitement, string> = {
@@ -57,8 +58,20 @@ export function Retraitements() {
     <div className="space-y-4">
       <Pont ponts={n.ponts} />
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Bilan synthese={n} surPiste={(el) => setPrerempli({ categorie: "hors_exploitation", libelle: el.libelle, montant: el.montant ?? "", code_bnb: el.code_bnb })} />
-        <RegimeImpot did={did} pme={n.taux_impot.regime_pme} />
+        <Bilan
+          synthese={n}
+          surPiste={(el) =>
+            setPrerempli({ categorie: "hors_exploitation", libelle: el.libelle, montant: el.montant ?? "", code_bnb: el.code_bnb })
+          }
+          surSaisieBfr={() => {
+            setPrerempli({ categorie: "bfr_normatif", libelle: "BFR normatif retenu", montant: "" });
+            document.getElementById("rt-montant")?.scrollIntoView({ block: "center" });
+          }}
+        />
+        <div className="space-y-4">
+          <ControleBfr synthese={n} />
+          <RegimeImpot did={did} pme={n.taux_impot.regime_pme} />
+        </div>
       </div>
       <FormulaireRetraitement key={JSON.stringify(prerempli)} did={did} dates={dates} prerempli={prerempli} />
       <ListeRetraitements did={did} retraitements={retraitements ?? []} />
@@ -147,7 +160,15 @@ function Pont({ ponts }: { ponts: PontExercice[] }) {
   );
 }
 
-function Bilan({ synthese: s, surPiste }: { synthese: SyntheseNormative; surPiste: (el: ElementBilan) => void }) {
+function Bilan({
+  synthese: s,
+  surPiste,
+  surSaisieBfr,
+}: {
+  synthese: SyntheseNormative;
+  surPiste: (el: ElementBilan) => void;
+  surSaisieBfr: () => void;
+}) {
   const ligne = (libelle: string, c: Calcul | null, gras = false) => (
     <div className={cn("flex justify-between py-1", gras && "font-semibold text-primaire")}>
       <span>{libelle}</span>
@@ -198,9 +219,82 @@ function Bilan({ synthese: s, surPiste }: { synthese: SyntheseNormative; surPist
         )}
         <div className="mt-2 border-t border-bordure pt-2">
           {ligne("BFR d'exploitation", s.bfr)}
-          {ligne("BFR normatif", s.bfr_normatif)}
+          {s.bfr_saisie_requise ? (
+            <div className="my-1 rounded-md border border-critique/40 bg-critique/5 p-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center gap-1.5 font-medium text-critique">
+                  <AlertTriangle className="size-4" aria-hidden /> BFR normatif : saisie requise
+                </span>
+                <Button taille="petit" variant="secondaire" onClick={surSaisieBfr}>
+                  Saisir
+                </Button>
+              </div>
+              <p className="mt-1 text-xs text-attenue">
+                Le BFR du dernier exercice s'écarte trop de son historique, qui n'est donc pas représentatif.
+                Proposition mécanique, à titre indicatif : {formatMontant(s.bfr_proposition, 0)}.
+              </p>
+            </div>
+          ) : (
+            ligne("BFR normatif", s.bfr_normatif)
+          )}
           {ligne("Écart de BFR", s.ecart_bfr, true)}
         </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function ControleBfr({ synthese: s }: { synthese: SyntheseNormative }) {
+  if (s.bfr_historique.length === 0) return null;
+  const ref = s.bfr_reference_jours;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Contrôle du BFR</CardTitle>
+      </CardHeader>
+      <CardContent className="p-0 text-sm">
+        <table className="w-full">
+          <thead className="border-b border-bordure text-xs text-attenue">
+            <tr>
+              <th className="px-5 py-2 text-left font-medium">Exercice</th>
+              <th className="px-3 py-2 text-right font-medium">BFR</th>
+              <th className="px-3 py-2 text-right font-medium">Jours d'activité</th>
+              <th className="px-3 py-2 text-right font-medium">Écart</th>
+              <th className="w-10 px-3 py-2" aria-label="Statut" />
+            </tr>
+          </thead>
+          <tbody>
+            {s.bfr_historique.map((p: PointBfr) => (
+              <tr key={p.date_cloture} className={cn("border-b border-bordure", p.anomalie && "bg-attention/10")}>
+                <td className="chiffres px-5 py-1.5">{formatDate(p.date_cloture)}</td>
+                <td className="chiffres px-3 py-1.5 text-right">{formatMontant(p.bfr, 0)}</td>
+                <td className="chiffres px-3 py-1.5 text-right">{p.jours === null ? "—" : `${formatNombre(p.jours, 0)} j`}</td>
+                <td className="chiffres px-3 py-1.5 text-right">{p.ecart_relatif === null ? "—" : formatTaux(p.ecart_relatif, 0)}</td>
+                <td className="px-3 py-1.5">
+                  {p.ecart_relatif === null ? null : p.anomalie ? (
+                    <AlertTriangle className="size-4 text-attention" aria-label="anomalie" />
+                  ) : (
+                    <CheckCircle2 className="size-4 text-succes" aria-label="conforme à l'historique" />
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="px-5 py-2 text-xs text-attenue">
+          Référence :{" "}
+          {ref ? (
+            <Infobulle contenu={<DetailCalcul calcul={ref} />}>
+              <span className="chiffres border-b border-dotted border-attenue">
+                {ref.valeur === null ? "—" : `${formatNombre(ref.valeur, 0)} j`}
+              </span>
+            </Infobulle>
+          ) : (
+            "—"
+          )}{" "}
+          (médiane historique). Un exercice est signalé au-delà de {formatTaux(s.seuil_anomalie_bfr, 0)} d'écart ; si c'est le
+          dernier, le BFR normatif doit être saisi.
+        </p>
       </CardContent>
     </Card>
   );

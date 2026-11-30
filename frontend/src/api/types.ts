@@ -287,6 +287,22 @@ export interface SyntheseNormative {
   bfr: Calcul | null;
   bfr_normatif: Calcul | null;
   ecart_bfr: Calcul | null;
+  bfr_historique: PointBfr[];
+  bfr_reference_jours: Calcul | null;
+  seuil_anomalie_bfr: MontantStr | null;
+  bfr_saisie_requise: boolean;
+  bfr_proposition: MontantStr | null;
+  alertes: Alerte[];
+}
+
+/** BFR d'un exercice comparé à la référence historique (médiane en jours d'activité). */
+export interface PointBfr {
+  date_cloture: string;
+  bfr: MontantStr | null;
+  activite: MontantStr | null;
+  jours: MontantStr | null;
+  ecart_relatif: MontantStr | null;
+  anomalie: boolean;
 }
 
 export interface ControlesExercice {

@@ -55,6 +55,8 @@ non validée.
   ni de la base. Entrée = objets Pydantic, sortie = objets Pydantic. Déterministes.
 - Python 3.12 (compatibilité stricte ; le conteneur dispose de 3.13), typage complet, `mypy --strict`
   sur le backend, `ruff` (règles E, F, I, B, UP, N, S, PL, plus interdiction de `float`).
+- Charte Optivy : marque #3EB8EB (décor uniquement, contraste 2,3:1), primaire #14526C pour le
+  texte et les boutons ; jetons dans `frontend/src/index.css`, logo dans `frontend/public/`.
 - Frontend : TypeScript strict, composants shadcn/ui, appels API centralisés dans `src/api/` via
   TanStack Query, formulaires react-hook-form + zod.
 
@@ -161,6 +163,8 @@ Pièges connus :
 - Code 19 (avance aux associés) est **déduit** des capitaux propres : 10/15 = 10/11 + 12 + 13 + 14 + 15 − 19.
 - Rubrique non publiée : code du bilan / résultats absent = 0 ; 70, 60/61, 60, 61 en abrégé/micro
   absents = inconnus ; code d'annexe absent = 0 sauf exercice issu d'un comparatif.
+- BFR : référence = médiane des BFR en jours d'activité ; exercice anormal si écart relatif >
+  `seuil_anomalie_bfr` ; dernier exercice anormal → BFR normatif à saisir (pas de valeur calculée).
 - ΔCP = 9904 − 694/7 + 794 + Δ10/11 + Δ12 + Δ15 − Δ19 (à 1 € près) : vérifié sur tous les dépôts réels.
 - Défaillance : Ooghe-Verbaere 1982 (Vlerick WP 2005/22, annexe 6 ; seuils 0,1904 / 0,3939) ;
   Ooghe-Joos-De Vos inutilisable (coefficients sous licence Graydon). Altman Z'' : zones à vérifier.
@@ -173,5 +177,5 @@ Pièges connus :
 Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Pas de dépôt GitHub : le travail n'est pas sauvegardé hors du conteneur (Q2).
 - Balance PCMN : prise en charge (phase 3), à valider sur un export réel de logiciel comptable.
-- BFR normatif par défaut (moyenne BFR / activité) inadapté quand la structure change : saisie analyste.
+- Seuil d'anomalie du BFR (25 %) : hypothèse à confirmer (`seuil_anomalie_bfr`).
 - Origine de l'export Excel multi-exercices (Q16).

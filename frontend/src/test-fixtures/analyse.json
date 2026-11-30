@@ -1416,9 +1416,9 @@
   },
   "bfr_normatif": {
    "valeur": "111.1111111111111111111111111",
-   "formule": "moyenne(BFR / activité) × activité du dernier exercice",
+   "formule": "médiane(BFR / activité) × activité du dernier exercice",
    "entrees": {
-    "part_moyenne": "0.2222222222222222222222222222222222",
+    "reference_ratio": "0.2222222222222222222222222222222222",
     "activite": "500"
    },
    "notes": [
@@ -1435,7 +1435,40 @@
    "notes": [
     "écart positif : BFR excédentaire (à ajouter à la valeur des fonds propres) ; négatif : à déduire"
    ]
-  }
+  },
+  "bfr_historique": [
+   {
+    "date_cloture": "2024-12-31",
+    "bfr": "110",
+    "activite": "450",
+    "jours": "89.22222222222222222222222222",
+    "ecart_relatif": null,
+    "anomalie": false
+   },
+   {
+    "date_cloture": "2025-12-31",
+    "bfr": "100",
+    "activite": "500",
+    "jours": "73.0",
+    "ecart_relatif": null,
+    "anomalie": false
+   }
+  ],
+  "bfr_reference_jours": {
+   "valeur": "81.11111111111111111111111111",
+   "formule": "médiane des (BFR / activité × 365) des exercices analysés",
+   "entrees": {
+    "mediane_ratio": "0.2222222222222222222222222222222222"
+   },
+   "notes": [
+    "2 exercice(s) avec BFR et activité connus",
+    "anomalies non testées : moins de 3 exercices ou référence nulle"
+   ]
+  },
+  "seuil_anomalie_bfr": "0.25",
+  "bfr_saisie_requise": false,
+  "bfr_proposition": "111.1111111111111111111111111",
+  "alertes": []
  },
  "ratios": [
   {
@@ -3146,6 +3179,13 @@
    "cle": "isoc_regime_pme",
    "valeur": "0",
    "source": "Décision phase 3 — taux normal par défaut ; le taux réduit n'est appliqué que si l'analyste confirme les conditions de l'art. 215 CIR 92 pour la société évaluée",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_anomalie_bfr": {
+   "cle": "seuil_anomalie_bfr",
+   "valeur": "0.25",
+   "source": "Hypothèse de l'outil (décision utilisateur du 30/11/2026 : exiger la saisie du BFR normatif si l'écart à l'historique est trop grand) ; seuil à confirmer",
    "surchargee": false,
    "a_verifier": true
   },

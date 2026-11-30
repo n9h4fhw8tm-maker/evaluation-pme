@@ -88,7 +88,11 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         tranche=valeur(hyp, "isoc_tranche_taux_reduit", Decimal(100000)) or Decimal(100000),
         regime_pme=valeur(hyp, "isoc_regime_pme", Decimal(0)) == Decimal(1),
     )
-    resultat.normatif = synthese_normative(comptes, dossier.retraitements, taux)
+    seuil_bfr = valeur(hyp, "seuil_anomalie_bfr", Decimal("0.25")) or Decimal("0.25")
+    resultat.normatif = synthese_normative(
+        comptes, dossier.retraitements, taux, seuil_bfr=seuil_bfr
+    )
+    resultat.alertes.extend(resultat.normatif.alertes)
     tva = valeur(hyp, "tva_taux_normal", Decimal("0.21")) or Decimal("0.21")
     resultat.ratios = calculer_ratios(comptes, tva, taux.normal)
     non_verrouilles = [e.date_cloture for e in retenus if not e.verrouille]

@@ -75,12 +75,21 @@ Sources secondaires (IRE, CNC), texte officiel du CSA à confirmer au Moniteur b
 - **Actifs hors exploitation** :
   - rien n'est retenu automatiquement ;
   - pistes proposées à l'analyste (28, 41, 50/53, 9500) ; un clic préremplit le formulaire.
-- **BFR normatif** :
-  - par défaut : moyenne historique (BFR / activité) × activité du dernier exercice ;
-  - sinon : valeur saisie par l'analyste (catégorie « BFR normatif »).
-  - **Limite constatée** : quand la structure change (vente d'un stock immobilier), la moyenne
-    historique n'a plus de sens (BRAUNS : BFR 1,0 M€, BFR normatif 12,2 M€). L'analyste doit alors
-    saisir la valeur (question posée).
+- **BFR normatif et contrôle du BFR** (décision utilisateur du 30/11/2026) :
+  - BFR de chaque exercice exprimé en jours d'activité (BFR / activité × 365) ;
+  - **référence historique** = médiane de ces ratios sur la fenêtre analysée (médiane plutôt que
+    moyenne : une année atypique ne déplace pas la référence) ;
+  - **anomalie annuelle** si |ratio − référence| / |référence| > `seuil_anomalie_bfr` (paramètre
+    YAML, 25 % par défaut, `a_verifier`, modifiable par dossier) ; testé à partir de 3 exercices ;
+    chaque anomalie produit une alerte ;
+  - **dernier exercice anormal → saisie obligatoire** : le BFR normatif n'est pas calculé (valeur
+    inconnue, alerte critique) ; la valeur mécanique (référence × activité) n'est montrée qu'à titre
+    de proposition ; l'écran Retraitements propose un bouton « Saisir » ;
+  - dernier exercice normal : BFR normatif = référence × activité du dernier exercice, sauf
+    saisie de l'analyste (qui prime toujours) ;
+  - activité inconnue : médiane des montants, sans contrôle d'anomalie.
+  - Cas réel BRAUNS : 1.571, 1.602, 1.379, 1.078 puis 94 jours → référence 1.379 j ; 2025 s'écarte
+    de 93 % → saisie exigée.
 
 ## 5. Ratios (`ratios/definitions.py`) et couleurs
 
@@ -107,7 +116,17 @@ Sources secondaires (IRE, CNC), texte officiel du CSA à confirmer au Moniteur b
   - Les coefficients viennent de la source primaire.
   - Les zones 1,10 / 2,60 viennent de sources secondaires et sont à vérifier.
 
-## 7. Import de balance PCMN (`extraction/balance_pcmn.py`)
+## 7. Charte graphique (Optivy — Patrimoine & Finance)
+
+- Couleur de marque **#3EB8EB** (logo, bandeau sous l'en-tête). Contraste 2,3:1 sur blanc : jamais
+  utilisée pour du texte ni comme fond de texte blanc.
+- Couleur primaire (titres, boutons, onglet actif) : **#14526C**, même teinte assombrie (8,6:1 sur
+  blanc). Fond #F5F9FB, teinte claire #E3F5FC. Couleurs d'état (vert / orange / rouge) inchangées.
+- Graphique : #3EB8EB (activité), #F47230 (EBITDA), #7B5CD6 (résultat net), validés par le
+  contrôle de palette (lisibilité, daltonisme) ; légende en couleur de texte.
+- Logo : `frontend/public/logo-optivy.png` (recadré), icône `frontend/public/favicon.png`.
+
+## 8. Import de balance PCMN (`extraction/balance_pcmn.py`)
 
 - Référence : PCMN (AR 12/09/1983 adapté par l'AR 18/12/2015), copie de https://plancomptablebelge.be/
   dans `reference/pcmn/`.

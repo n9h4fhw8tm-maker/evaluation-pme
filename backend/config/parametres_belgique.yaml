@@ -93,6 +93,14 @@ parametres:
     a_verifier: true
     description: "1 = appliquer le taux réduit PME à l'impôt normatif (conditions à vérifier : petite société, rémunération du dirigeant, exclusions)."
 
+  seuil_anomalie_bfr:
+    valeur: "0.25"
+    unite: taux
+    source: "Hypothèse de l'outil (décision utilisateur du 30/11/2026 : exiger la saisie du BFR normatif si l'écart à l'historique est trop grand) ; seuil à confirmer"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Écart relatif maximal entre le BFR d'un exercice (en jours d'activité) et la médiane historique ; au-delà, l'exercice est signalé comme anormal et, s'il s'agit du dernier, le BFR normatif doit être saisi."
+
   tva_taux_normal:
     valeur: "0.21"
     unite: taux

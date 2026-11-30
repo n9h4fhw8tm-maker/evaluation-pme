@@ -77,6 +77,28 @@ def moyenne_ponderee(valeurs: Iterable[Decimal | None], poids: Iterable[Decimal]
         return sum((v * p for v, p in paires), ZERO) / total_poids
 
 
+def mediane(valeurs: Iterable[Decimal | None]) -> Decimal | None:
+    """Médiane des valeurs disponibles (`None` ignorés) ; `None` si aucune valeur."""
+    tri = sorted(v for v in valeurs if v is not None)
+    if not tri:
+        return None
+    milieu = len(tri) // 2
+    if len(tri) % 2:
+        return tri[milieu]
+    with localcontext(CONTEXTE):
+        return (tri[milieu - 1] + tri[milieu]) / 2
+
+
 def arrondir_affichage(valeur: Decimal, decimales: int = 2) -> Decimal:
     """Arrondi commercial (demi supérieur) **réservé à l'affichage et à l'export**."""
     return valeur.quantize(Decimal(1).scaleb(-decimales), rounding=ROUND_HALF_UP)
+
+
+def texte_entier(valeur: Decimal) -> str:
+    """Affichage dans un message : entier arrondi, séparateur de milliers belge (« 1.379 »)."""
+    return f"{arrondir_affichage(valeur, 0):,.0f}".replace(",", ".")
+
+
+def texte_pourcentage(valeur: Decimal) -> str:
+    """Affichage dans un message : taux en pourcentage entier, espace insécable (« 93 % »)."""
+    return f"{arrondir_affichage(valeur * 100, 0):.0f}\u00a0%"

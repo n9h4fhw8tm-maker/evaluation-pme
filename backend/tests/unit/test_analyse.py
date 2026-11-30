@@ -324,10 +324,11 @@ RETRAITEMENTS = [
     ),
 ]
 TAUX = TauxImpot(normal=D("0.25"), reduit=D("0.20"), tranche=D(100), regime_pme=False)
+SEUIL = D("0.25")
 
 
 def test_pont_normatif(comptes: list[ComptesExercice]) -> None:
-    s = synthese_normative(comptes, RETRAITEMENTS, TAUX)
+    s = synthese_normative(comptes, RETRAITEMENTS, TAUX, seuil_bfr=SEUIL)
     p = s.ponts[-1]
     # EBITDA 175 − 76A 20 + 66A 5 + 60 = 220 ; EBIT 220 − (50 + 0 + 10) = 160
     assert p.ebitda_normatif.valeur == 220 and p.ebit_normatif.valeur == 160
@@ -364,7 +365,7 @@ def test_impot_normatif_et_regime_pme(comptes: list[ComptesExercice]) -> None:
         impact_fiscal=False,
         justification="non déductible",
     )
-    p = synthese_normative(comptes, [non_fiscal], TAUX).ponts[-1]
+    p = synthese_normative(comptes, [non_fiscal], TAUX, seuil_bfr=SEUIL).ponts[-1]
     # RAI = EBIT 100 (175 − 20 + 5 − 60) + (−10 + 10) = 100 ; base imposable 100 − 10 = 90
     assert p.resultat_avant_impot_normatif.valeur == 100
     assert p.impot_normatif.valeur == D("22.5")
@@ -379,6 +380,57 @@ def test_bfr_normatif_saisi(comptes: list[ComptesExercice]) -> None:
         montant="120",
         justification="saisonnalité",
     )
-    s = synthese_normative(comptes, [saisi], TAUX)
+    s = synthese_normative(comptes, [saisi], TAUX, seuil_bfr=SEUIL)
     assert s.bfr_normatif is not None and s.bfr_normatif.valeur == 120
     assert s.ecart_bfr is not None and s.ecart_bfr.valeur == -20
+
+
+def _serie_bfr(stocks: list[int]) -> list[ComptesExercice]:
+    """Exercices fictifs : activité (9900) = 365, BFR = stocks (3) → BFR en jours = stocks."""
+    return [
+        ComptesExercice(exercice({"3": s, "9900": 365}, date(2022 + i, 12, 31)))
+        for i, s in enumerate(stocks)
+    ]
+
+
+def test_bfr_anomalie_du_dernier_exercice_exige_une_saisie() -> None:
+    # médiane(100, 110, 90, 300) = 105 ; écarts 4,8 %, 4,8 %, 14,3 %, 185,7 %
+    s = synthese_normative(_serie_bfr([100, 110, 90, 300]), [], TAUX, seuil_bfr=SEUIL)
+    assert s.bfr_reference_jours is not None and s.bfr_reference_jours.valeur == 105
+    assert [p.anomalie for p in s.bfr_historique] == [False, False, False, True]
+    assert s.bfr_historique[-1].ecart_relatif is not None
+    assert abs(s.bfr_historique[-1].ecart_relatif - D(195) / D(105)) < D("1e-20")
+    assert s.bfr_saisie_requise and s.bfr_normatif is not None and s.bfr_normatif.valeur is None
+    assert s.bfr_proposition == 105 and s.ecart_bfr is None
+    assert {a.code for a in s.alertes} == {"bfr_anomalie", "bfr_normatif_requis"}
+
+    saisi = Retraitement(
+        id="9",
+        exercice=date(2025, 12, 31),
+        categorie=CategorieRetraitement.BFR_NORMATIF,
+        libelle="BFR normatif",
+        montant="150",
+        justification="nouveau contrat client à 150 jours",
+    )
+    s = synthese_normative(_serie_bfr([100, 110, 90, 300]), [saisi], TAUX, seuil_bfr=SEUIL)
+    assert not s.bfr_saisie_requise and s.bfr_normatif is not None
+    assert s.bfr_normatif.valeur == 150 and s.ecart_bfr is not None and s.ecart_bfr.valeur == 150
+    assert s.bfr_historique[-1].anomalie  # l'anomalie reste signalée
+
+
+def test_bfr_annee_anormale_passee_et_dernier_exercice_normal() -> None:
+    # médiane(40, 110, 100, 120) = 105 ; 2022 : écart 61,9 % → signalé ; 2025 : 14,3 %
+    s = synthese_normative(_serie_bfr([40, 110, 100, 120]), [], TAUX, seuil_bfr=SEUIL)
+    assert [p.anomalie for p in s.bfr_historique] == [True, False, False, False]
+    assert not s.bfr_saisie_requise
+    assert s.bfr_normatif is not None and s.bfr_normatif.valeur == 105
+    assert s.ecart_bfr is not None and s.ecart_bfr.valeur == 15
+    assert [a.code for a in s.alertes] == ["bfr_anomalie"]
+
+
+def test_bfr_historique_trop_court_pas_de_test() -> None:
+    s = synthese_normative(_serie_bfr([100, 300]), [], TAUX, seuil_bfr=SEUIL)
+    assert not any(p.anomalie for p in s.bfr_historique) and not s.bfr_saisie_requise
+    assert s.bfr_normatif is not None and s.bfr_normatif.valeur == 200
+    assert s.bfr_reference_jours is not None
+    assert "anomalies non testées" in s.bfr_reference_jours.notes[-1]

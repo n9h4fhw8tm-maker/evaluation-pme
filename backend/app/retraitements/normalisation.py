@@ -23,8 +23,15 @@ Bilan (dernier exercice) :
     (160, 161, 163, 164/5) ; plus les retraitements « dette assimilée ».
     Actifs hors exploitation : retraitements « hors exploitation » (pistes affichées : 28, 41,
     50/53, 9500).
-    BFR normatif = moyenne historique du BFR en % de l'activité × activité du dernier exercice
-    (à défaut, moyenne des montants), sauf retraitement « BFR normatif » saisi.
+    BFR normatif = référence historique du BFR en % de l'activité × activité du dernier
+    exercice, sauf retraitement « BFR normatif » saisi.
+
+Contrôle du BFR (décision utilisateur du 30/11/2026) :
+    Référence = médiane des ratios BFR / activité de la fenêtre (robuste à une année atypique).
+    Anomalie annuelle : |ratio de l'exercice − référence| / |référence| > seuil (paramètre
+    `seuil_anomalie_bfr`), testée à partir de 3 exercices. Si le dernier exercice est anormal,
+    le BFR normatif n'est pas calculé : la saisie de l'analyste est exigée (la valeur
+    mécanique n'est donnée qu'à titre de proposition).
 """
 
 from __future__ import annotations
@@ -36,8 +43,8 @@ from decimal import Decimal
 from pydantic import Field
 
 from app.core.comptes import Calcul, ComptesExercice
-from app.core.decimal_utils import ZERO, diviser, moyenne_ponderee
-from app.core.types import Modele, MontantOpt
+from app.core.decimal_utils import ZERO, diviser, mediane, texte_entier, texte_pourcentage
+from app.core.types import Alerte, Modele, MontantOpt, NiveauAlerte
 from app.models.dossier import (
     CategorieRetraitement,
     NiveauRetraitement,
@@ -105,6 +112,21 @@ class ElementBilan(Modele):
     justification: str | None = None
 
 
+JOURS = Decimal(365)
+MIN_EXERCICES_ANOMALIE = 3
+
+
+class PointBfr(Modele):
+    """BFR d'un exercice comparé à la référence historique."""
+
+    date_cloture: date
+    bfr: MontantOpt = None
+    activite: MontantOpt = None
+    jours: MontantOpt = None  # BFR / activité × 365
+    ecart_relatif: MontantOpt = None  # |ratio − référence| / |référence|
+    anomalie: bool = False
+
+
 class SyntheseNormative(Modele):
     taux_impot: TauxImpot
     ponts: list[PontExercice]
@@ -118,6 +140,12 @@ class SyntheseNormative(Modele):
     bfr: Calcul | None = None
     bfr_normatif: Calcul | None = None
     ecart_bfr: Calcul | None = None
+    bfr_historique: list[PointBfr] = Field(default_factory=list)
+    bfr_reference_jours: Calcul | None = None
+    seuil_anomalie_bfr: MontantOpt = None
+    bfr_saisie_requise: bool = False
+    bfr_proposition: MontantOpt = None
+    alertes: list[Alerte] = Field(default_factory=list)
 
 
 def impot(base: Decimal | None, t: TauxImpot) -> Decimal | None:
@@ -309,8 +337,11 @@ def synthese_normative(
     exercices: Sequence[ComptesExercice],
     retraitements: Sequence[Retraitement],
     taux: TauxImpot,
+    *,
+    seuil_bfr: Decimal,
 ) -> SyntheseNormative:
-    """`exercices` triés du plus ancien au plus récent."""
+    """`exercices` triés du plus ancien au plus récent ; `seuil_bfr` : écart relatif au-delà
+    duquel le BFR d'un exercice est jugé anormal par rapport à l'historique."""
     ponts = [
         pont_exercice(ce, exercices[i - 1] if i else None, retraitements, taux)
         for i, ce in enumerate(exercices)
@@ -366,18 +397,77 @@ def synthese_normative(
             s.pistes_hors_exploitation.append(
                 ElementBilan(libelle=libelle, montant=v, code_bnb=code, automatique=True)
             )
-    _bfr_normatif(s, exercices, retraitements)
+    _bfr_normatif(s, exercices, retraitements, seuil_bfr)
     return s
+
+
+def _controle_bfr(
+    s: SyntheseNormative, agr: list[dict[str, Calcul]], dates: list[date], seuil: Decimal
+) -> Decimal | None:
+    """Historique du BFR en jours d'activité, référence (médiane) et anomalies annuelles.
+
+    Renvoie la référence (ratio BFR / activité) ou `None` si elle n'est pas calculable."""
+    s.seuil_anomalie_bfr = seuil
+    ratios: list[Decimal | None] = []
+    for a, d in zip(agr, dates, strict=True):
+        bfr, act = a["bfr_exploitation"].valeur, a["base_activite"].valeur
+        ratio = diviser(bfr, act) if act is not None and act > 0 else None
+        ratios.append(ratio)
+        s.bfr_historique.append(
+            PointBfr(
+                date_cloture=d,
+                bfr=bfr,
+                activite=act,
+                jours=None if ratio is None else ratio * JOURS,
+            )
+        )
+    reference = mediane(ratios)
+    disponibles = [r for r in ratios if r is not None]
+    if reference is None:
+        return None
+    s.bfr_reference_jours = _calc(
+        reference * JOURS,
+        "médiane des (BFR / activité × 365) des exercices analysés",
+        [f"{len(disponibles)} exercice(s) avec BFR et activité connus"],
+        mediane_ratio=reference,
+    )
+    if len(disponibles) < MIN_EXERCICES_ANOMALIE or reference == 0:
+        s.bfr_reference_jours.notes.append(
+            "anomalies non testées : moins de 3 exercices ou référence nulle"
+        )
+        return reference
+    for point, ratio in zip(s.bfr_historique, ratios, strict=True):
+        if ratio is None:
+            continue
+        point.ecart_relatif = abs(ratio - reference) / abs(reference)
+        point.anomalie = point.ecart_relatif > seuil
+        if point.anomalie:
+            s.alertes.append(
+                Alerte(
+                    code="bfr_anomalie",
+                    niveau=NiveauAlerte.ATTENTION,
+                    message=(
+                        f"BFR {point.date_cloture:%d/%m/%Y} : "
+                        f"{texte_entier(point.jours or ZERO)} jours d'activité pour une "
+                        f"référence historique de {texte_entier(reference * JOURS)} jours (écart "
+                        f"{texte_pourcentage(point.ecart_relatif)} > seuil "
+                        f"{texte_pourcentage(seuil)})."
+                    ),
+                )
+            )
+    return reference
 
 
 def _bfr_normatif(
     s: SyntheseNormative,
     exercices: Sequence[ComptesExercice],
     retraitements: Sequence[Retraitement],
+    seuil: Decimal,
 ) -> None:
     dernier = exercices[-1]
     agr = [calculer_agregats(ce) for ce in exercices]
     s.bfr = agr[-1]["bfr_exploitation"]
+    reference = _controle_bfr(s, agr, [ce.date for ce in exercices], seuil)
     saisi = next(
         (
             r
@@ -386,29 +476,54 @@ def _bfr_normatif(
         ),
         None,
     )
+    base_n = agr[-1]["base_activite"].valeur
+    if reference is not None and base_n is not None:
+        s.bfr_proposition = reference * base_n
     if saisi is not None:
         s.bfr_normatif = _calc(
             saisi.montant, "BFR normatif retenu par l'analyste", [saisi.justification]
         )
+    elif s.bfr_historique and s.bfr_historique[-1].anomalie:
+        point = s.bfr_historique[-1]
+        s.bfr_saisie_requise = True
+        s.bfr_normatif = _calc(
+            None,
+            "saisie de l'analyste requise",
+            [
+                f"BFR du dernier exercice anormal (écart "
+                f"{texte_pourcentage(point.ecart_relatif or ZERO)} à la référence historique, "
+                f"seuil {texte_pourcentage(seuil)}) : l'historique n'est pas représentatif",
+                "proposition mécanique, à titre indicatif : "
+                f"{texte_entier(s.bfr_proposition or ZERO)} €",
+            ],
+            reference_ratio=reference,
+            activite=base_n,
+        )
+        s.alertes.append(
+            Alerte(
+                code="bfr_normatif_requis",
+                niveau=NiveauAlerte.CRITIQUE,
+                message=(
+                    "BFR normatif à saisir (étape Retraitements, catégorie « BFR normatif ») : "
+                    "le BFR du dernier exercice s'écarte trop de son historique."
+                ),
+            )
+        )
+    elif s.bfr_proposition is not None:
+        s.bfr_normatif = _calc(
+            s.bfr_proposition,
+            "médiane(BFR / activité) × activité du dernier exercice",
+            agr[-1]["base_activite"].notes,
+            reference_ratio=reference,
+            activite=base_n,
+        )
     else:
-        parts = [diviser(a["bfr_exploitation"].valeur, a["base_activite"].valeur) for a in agr]
-        base_n = agr[-1]["base_activite"].valeur
-        part_moy = moyenne_ponderee(parts, [Decimal(1)] * len(parts))
-        if part_moy is not None and base_n is not None:
-            s.bfr_normatif = _calc(
-                part_moy * base_n,
-                "moyenne(BFR / activité) × activité du dernier exercice",
-                agr[-1]["base_activite"].notes,
-                part_moyenne=part_moy,
-                activite=base_n,
-            )
-        else:
-            montants = [a["bfr_exploitation"].valeur for a in agr]
-            s.bfr_normatif = _calc(
-                moyenne_ponderee(montants, [Decimal(1)] * len(montants)),
-                "moyenne des BFR historiques",
-                ["activité inconnue : moyenne des montants"],
-            )
+        montants = [a["bfr_exploitation"].valeur for a in agr]
+        s.bfr_normatif = _calc(
+            mediane(montants),
+            "médiane des BFR historiques",
+            ["activité inconnue : médiane des montants, sans contrôle d'anomalie"],
+        )
     if s.bfr is not None and s.bfr.valeur is not None and s.bfr_normatif.valeur is not None:
         s.ecart_bfr = _calc(
             s.bfr.valeur - s.bfr_normatif.valeur,
@@ -422,4 +537,11 @@ def _bfr_normatif(
         )
 
 
-__all__ = ["MontantOpt", "SyntheseNormative", "TauxImpot", "impot", "synthese_normative"]
+__all__ = [
+    "MontantOpt",
+    "PointBfr",
+    "SyntheseNormative",
+    "TauxImpot",
+    "impot",
+    "synthese_normative",
+]

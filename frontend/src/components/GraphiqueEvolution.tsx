@@ -2,11 +2,15 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 import type { Analyse } from "@/api/types";
 import { formatDate, formatMontant } from "@/lib/format";
 
-/** Palette catégorielle validée (validate_palette.js, mode clair) : bleu, orange, aqua. */
+/**
+ * Palette catégorielle de la charte Optivy (cyan de marque #3EB8EB, orange, violet), validée par
+ * validate_palette.js en mode clair sur toutes les paires. Contraste < 3:1 pour le cyan et
+ * l'orange : compensé par la légende, l'infobulle et le tableau des ratios (valeurs en clair).
+ */
 const SERIES = [
-  { cle: "base_activite", libelle: "Activité", couleur: "#257de0" },
+  { cle: "base_activite", libelle: "Activité", couleur: "#3eb8eb" },
   { cle: "ebitda", libelle: "EBITDA", couleur: "#f47230" },
-  { cle: "resultat_net", libelle: "Résultat net", couleur: "#00b894" },
+  { cle: "resultat_net", libelle: "Résultat net", couleur: "#7b5cd6" },
 ] as const;
 
 /** Conversion en nombre réservée au tracé (règle du projet : jamais pour un calcul). */
@@ -55,7 +59,11 @@ export function GraphiqueEvolution({ analyse }: { analyse: Analyse }) {
               }}
               contentStyle={{ borderRadius: 6, borderColor: "var(--color-bordure)", fontSize: 12 }}
             />
-            <Legend iconType="plainline" wrapperStyle={{ fontSize: 12, color: "var(--color-texte)" }} />
+            <Legend
+              iconType="plainline"
+              wrapperStyle={{ fontSize: 12 }}
+              formatter={(nom: string) => <span style={{ color: "var(--color-texte)" }}>{nom}</span>}
+            />
             {SERIES.map((s) => (
               <Line
                 key={s.cle}

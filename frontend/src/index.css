@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
-/* Thème sobre « banque d'affaires » : bleu marine, neutres ardoise, chiffres tabulaires. */
+/*
+ * Charte Optivy (Patrimoine & Finance) : couleur de marque #3EB8EB.
+ * #3EB8EB n'atteint que 2,3:1 de contraste sur blanc : réservée aux éléments décoratifs (logo,
+ * bandeau, filets). Texte, boutons et repères d'interface utilisent la même teinte assombrie
+ * (#14526C : 8,6:1 sur blanc, 8,1:1 sur le fond) ; couleurs d'état inchangées (validées).
+ */
 @theme {
-  --color-fond: #f6f7f9;
+  --color-fond: #f5f9fb;
   --color-surface: #ffffff;
-  --color-bordure: #dde1e7;
-  --color-texte: #1b2430;
-  --color-attenue: #5d6878;
-  --color-primaire: #13294b;
-  --color-primaire-clair: #e8edf5;
+  --color-bordure: #d8e2e8;
+  --color-texte: #16232c;
+  --color-attenue: #566673;
+  --color-marque: #3eb8eb;
+  --color-primaire: #14526c;
+  --color-primaire-clair: #e3f5fc;
   --color-accent: #9a7b3f;
   --color-succes: #2f6b45;
   --color-attention: #9a6b00;
