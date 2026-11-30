@@ -182,3 +182,21 @@ def test_pages_pdf_et_fichiers(client: TestClient) -> None:
     assert client.delete(f"/api/dossiers/{did}").status_code == 204
     assert client.get(f"/api/dossiers/{copie}/exercices").status_code == 200
     assert client.get("/api/dossiers/999/exercices").status_code == 404
+
+
+def test_balance_puis_depot_publie(client: TestClient) -> None:
+    """Une balance crée l'exercice ; le dépôt publié du même exercice la remplace (rang)."""
+    from tests.unit.test_balance_pcmn import BALANCE_SRL, classeur
+
+    did = _dossier(client, bce=None)
+    balance = classeur(BALANCE_SRL, ["Période du 01/01/2025 au 31/12/2025"])
+    rap = _importer(client, did, ("balance.xlsx", balance))["rapports"][0]
+    assert rap["format"] == "balance" and rap["exercices"][0]["action"] == "cree"
+    ex = _exercices(client, did)["2025-12-31"]
+    assert _ligne(ex, "9904")["valeur"] == "45500"
+    assert _ligne(ex, "9904")["source"]["type"] == "balance"
+
+    rap = _importer(client, did, ("depot.csv", CSV))["rapports"][0]
+    assert rap["exercices"][0]["action"] != "ignore_moins_fiable"
+    ex = _exercices(client, did)["2025-12-31"]
+    assert _ligne(ex, "9904")["valeur"] == "80" and _ligne(ex, "9904")["source"]["type"] == "csv"

@@ -1,0 +1,3258 @@
+{
+ "exercices": [
+  {
+   "date_cloture": "2024-12-31",
+   "duree_mois": 12,
+   "schema_comptes": "abrege",
+   "comparatif": false,
+   "verrouille": false
+  },
+  {
+   "date_cloture": "2025-12-31",
+   "duree_mois": 12,
+   "schema_comptes": "abrege",
+   "comparatif": false,
+   "verrouille": false
+  }
+ ],
+ "agregats": {
+  "2024-12-31": {
+   "chiffre_affaires": {
+    "valeur": null,
+    "formule": "70",
+    "entrees": {
+     "70": null
+    },
+    "notes": []
+   },
+   "marge_brute": {
+    "valeur": "450",
+    "formule": "9900",
+    "entrees": {
+     "9900": "450"
+    },
+    "notes": []
+   },
+   "marge_brute_recurrente": {
+    "valeur": "450",
+    "formule": "(9900) − 76A",
+    "entrees": {
+     "9900": "450",
+     "76A": "0"
+    },
+    "notes": [
+     "76A non publié : 0"
+    ]
+   },
+   "valeur_ajoutee": {
+    "valeur": "450",
+    "formule": "(9900) − 76A",
+    "entrees": {
+     "9900": "450",
+     "76A": "0"
+    },
+    "notes": [
+     "76A non publié : 0",
+     "valeur ajoutée assimilée à la marge brute hors non récurrent"
+    ]
+   },
+   "base_activite": {
+    "valeur": "450",
+    "formule": "9900",
+    "entrees": {
+     "9900": "450"
+    },
+    "notes": [
+     "chiffre d'affaires non publié : bascule sur la marge brute"
+    ]
+   },
+   "ebitda": {
+    "valeur": "145",
+    "formule": "9901 + 630 + 631/4 + 635/8",
+    "entrees": {
+     "9901": "100",
+     "630": "45",
+     "631/4": "0",
+     "635/8": "0"
+    },
+    "notes": [
+     "631/4 non publié : 0",
+     "635/8 non publié : 0"
+    ]
+   },
+   "ebitda_recurrent": {
+    "valeur": "145",
+    "formule": "9901 + 630 + 631/4 + 635/8 − 76A + 66A",
+    "entrees": {
+     "9901": "100",
+     "630": "45",
+     "631/4": "0",
+     "635/8": "0",
+     "76A": "0",
+     "66A": "0"
+    },
+    "notes": [
+     "631/4 non publié : 0",
+     "635/8 non publié : 0",
+     "76A non publié : 0",
+     "66A non publié : 0"
+    ]
+   },
+   "ebit": {
+    "valeur": "100",
+    "formule": "9901",
+    "entrees": {
+     "9901": "100"
+    },
+    "notes": []
+   },
+   "ebit_recurrent": {
+    "valeur": "100",
+    "formule": "9901 − 76A + 66A",
+    "entrees": {
+     "9901": "100",
+     "76A": "0",
+     "66A": "0"
+    },
+    "notes": [
+     "76A non publié : 0",
+     "66A non publié : 0"
+    ]
+   },
+   "amortissements": {
+    "valeur": "45",
+    "formule": "630",
+    "entrees": {
+     "630": "45"
+    },
+    "notes": []
+   },
+   "resultat_financier_recurrent": {
+    "valeur": "-13",
+    "formule": "75 − 65",
+    "entrees": {
+     "75": "3",
+     "65": "16"
+    },
+    "notes": []
+   },
+   "charges_interets": {
+    "valeur": "16",
+    "formule": "65",
+    "entrees": {
+     "65": "16"
+    },
+    "notes": [
+     "650 non publié en abrégé / micro : charges financières récurrentes (65)"
+    ]
+   },
+   "resultat_avant_impots": {
+    "valeur": "87",
+    "formule": "9903",
+    "entrees": {
+     "9903": "87"
+    },
+    "notes": []
+   },
+   "resultat_net": {
+    "valeur": "65",
+    "formule": "9904",
+    "entrees": {
+     "9904": "65"
+    },
+    "notes": []
+   },
+   "caf": {
+    "valeur": "110",
+    "formule": "9904 + 630 + 631/4 + 635/8 + 680 − 780",
+    "entrees": {
+     "9904": "65",
+     "630": "45",
+     "631/4": "0",
+     "635/8": "0",
+     "680": "0",
+     "780": "0"
+    },
+    "notes": [
+     "631/4 non publié : 0",
+     "635/8 non publié : 0",
+     "680 non publié : 0",
+     "780 non publié : 0",
+     "plus- et moins-values de cession non neutralisées"
+    ]
+   },
+   "dividendes": {
+    "valeur": "15",
+    "formule": "694",
+    "entrees": {
+     "694": "15"
+    },
+    "notes": []
+   },
+   "benefice_distribue": {
+    "valeur": "15",
+    "formule": "694/7",
+    "entrees": {
+     "694/7": "15"
+    },
+    "notes": []
+   },
+   "capitaux_propres": {
+    "valeur": "350",
+    "formule": "10/15",
+    "entrees": {
+     "10/15": "350"
+    },
+    "notes": []
+   },
+   "total_bilan": {
+    "valeur": "900",
+    "formule": "20/58",
+    "entrees": {
+     "20/58": "900"
+    },
+    "notes": []
+   },
+   "dettes_financieres": {
+    "valeur": "310",
+    "formule": "170/4 + 42 + 43",
+    "entrees": {
+     "170/4": "220",
+     "42": "50",
+     "43": "40"
+    },
+    "notes": [
+     "42 peut inclure des dettes à plus d'un an non financières"
+    ]
+   },
+   "tresorerie": {
+    "valeur": "150",
+    "formule": "50/53 + 54/58",
+    "entrees": {
+     "50/53": "0",
+     "54/58": "150"
+    },
+    "notes": [
+     "50/53 non publié : 0"
+    ]
+   },
+   "dette_financiere_nette": {
+    "valeur": "160",
+    "formule": "(170/4 + 42 + 43) − (50/53 + 54/58)",
+    "entrees": {
+     "170/4": "220",
+     "42": "50",
+     "43": "40",
+     "50/53": "0",
+     "54/58": "150"
+    },
+    "notes": [
+     "42 peut inclure des dettes à plus d'un an non financières",
+     "50/53 non publié : 0"
+    ]
+   },
+   "bfr_exploitation": {
+    "valeur": "110",
+    "formule": "3 + 40 − 44 − 46 − 45",
+    "entrees": {
+     "3": "90",
+     "40": "230",
+     "44": "130",
+     "46": "0",
+     "45": "80"
+    },
+    "notes": [
+     "46 non publié : 0"
+    ]
+   },
+   "capex": {
+    "valeur": "40",
+    "formule": "8029 + 8169",
+    "entrees": {
+     "8029": "0",
+     "8169": "40"
+    },
+    "notes": [
+     "8029 non publié : 0"
+    ]
+   },
+   "valeur_brute_corporelle": {
+    "valeur": "440",
+    "formule": "8199",
+    "entrees": {
+     "8199": "440"
+    },
+    "notes": []
+   },
+   "amortissements_cumules_corporels": {
+    "valeur": "250",
+    "formule": "8329",
+    "entrees": {
+     "8329": "250"
+    },
+    "notes": []
+   },
+   "etp": {
+    "valeur": "4",
+    "formule": "9087",
+    "entrees": {
+     "9087": "4"
+    },
+    "notes": []
+   }
+  },
+  "2025-12-31": {
+   "chiffre_affaires": {
+    "valeur": null,
+    "formule": "70",
+    "entrees": {
+     "70": null
+    },
+    "notes": []
+   },
+   "marge_brute": {
+    "valeur": "500",
+    "formule": "9900",
+    "entrees": {
+     "9900": "500"
+    },
+    "notes": []
+   },
+   "marge_brute_recurrente": {
+    "valeur": "480",
+    "formule": "(9900) − 76A",
+    "entrees": {
+     "9900": "500",
+     "76A": "20"
+    },
+    "notes": []
+   },
+   "valeur_ajoutee": {
+    "valeur": "480",
+    "formule": "(9900) − 76A",
+    "entrees": {
+     "9900": "500",
+     "76A": "20"
+    },
+    "notes": [
+     "valeur ajoutée assimilée à la marge brute hors non récurrent"
+    ]
+   },
+   "base_activite": {
+    "valeur": "500",
+    "formule": "9900",
+    "entrees": {
+     "9900": "500"
+    },
+    "notes": [
+     "chiffre d'affaires non publié : bascule sur la marge brute"
+    ]
+   },
+   "ebitda": {
+    "valeur": "175",
+    "formule": "9901 + 630 + 631/4 + 635/8",
+    "entrees": {
+     "9901": "115",
+     "630": "50",
+     "631/4": "0",
+     "635/8": "10"
+    },
+    "notes": [
+     "631/4 non publié : 0"
+    ]
+   },
+   "ebitda_recurrent": {
+    "valeur": "160",
+    "formule": "9901 + 630 + 631/4 + 635/8 − 76A + 66A",
+    "entrees": {
+     "9901": "115",
+     "630": "50",
+     "631/4": "0",
+     "635/8": "10",
+     "76A": "20",
+     "66A": "5"
+    },
+    "notes": [
+     "631/4 non publié : 0"
+    ]
+   },
+   "ebit": {
+    "valeur": "115",
+    "formule": "9901",
+    "entrees": {
+     "9901": "115"
+    },
+    "notes": []
+   },
+   "ebit_recurrent": {
+    "valeur": "100",
+    "formule": "9901 − 76A + 66A",
+    "entrees": {
+     "9901": "115",
+     "76A": "20",
+     "66A": "5"
+    },
+    "notes": []
+   },
+   "amortissements": {
+    "valeur": "50",
+    "formule": "630",
+    "entrees": {
+     "630": "50"
+    },
+    "notes": []
+   },
+   "resultat_financier_recurrent": {
+    "valeur": "-10",
+    "formule": "75 − 65",
+    "entrees": {
+     "75": "5",
+     "65": "15"
+    },
+    "notes": []
+   },
+   "charges_interets": {
+    "valeur": "15",
+    "formule": "65",
+    "entrees": {
+     "65": "15"
+    },
+    "notes": [
+     "650 non publié en abrégé / micro : charges financières récurrentes (65)"
+    ]
+   },
+   "resultat_avant_impots": {
+    "valeur": "105",
+    "formule": "9903",
+    "entrees": {
+     "9903": "105"
+    },
+    "notes": []
+   },
+   "resultat_net": {
+    "valeur": "80",
+    "formule": "9904",
+    "entrees": {
+     "9904": "80"
+    },
+    "notes": []
+   },
+   "caf": {
+    "valeur": "140",
+    "formule": "9904 + 630 + 631/4 + 635/8 + 680 − 780",
+    "entrees": {
+     "9904": "80",
+     "630": "50",
+     "631/4": "0",
+     "635/8": "10",
+     "680": "0",
+     "780": "0"
+    },
+    "notes": [
+     "631/4 non publié : 0",
+     "680 non publié : 0",
+     "780 non publié : 0",
+     "plus- et moins-values de cession non neutralisées"
+    ]
+   },
+   "dividendes": {
+    "valeur": "30",
+    "formule": "694",
+    "entrees": {
+     "694": "30"
+    },
+    "notes": []
+   },
+   "benefice_distribue": {
+    "valeur": "30",
+    "formule": "694/7",
+    "entrees": {
+     "694/7": "30"
+    },
+    "notes": []
+   },
+   "capitaux_propres": {
+    "valeur": "400",
+    "formule": "10/15",
+    "entrees": {
+     "10/15": "400"
+    },
+    "notes": []
+   },
+   "total_bilan": {
+    "valeur": "1000",
+    "formule": "20/58",
+    "entrees": {
+     "20/58": "1000"
+    },
+    "notes": []
+   },
+   "dettes_financieres": {
+    "valeur": "300",
+    "formule": "170/4 + 42 + 43",
+    "entrees": {
+     "170/4": "200",
+     "42": "50",
+     "43": "50"
+    },
+    "notes": [
+     "42 peut inclure des dettes à plus d'un an non financières"
+    ]
+   },
+   "tresorerie": {
+    "valeur": "200",
+    "formule": "50/53 + 54/58",
+    "entrees": {
+     "50/53": "0",
+     "54/58": "200"
+    },
+    "notes": [
+     "50/53 non publié : 0"
+    ]
+   },
+   "dette_financiere_nette": {
+    "valeur": "100",
+    "formule": "(170/4 + 42 + 43) − (50/53 + 54/58)",
+    "entrees": {
+     "170/4": "200",
+     "42": "50",
+     "43": "50",
+     "50/53": "0",
+     "54/58": "200"
+    },
+    "notes": [
+     "42 peut inclure des dettes à plus d'un an non financières",
+     "50/53 non publié : 0"
+    ]
+   },
+   "bfr_exploitation": {
+    "valeur": "100",
+    "formule": "3 + 40 − 44 − 46 − 45",
+    "entrees": {
+     "3": "100",
+     "40": "250",
+     "44": "150",
+     "46": "0",
+     "45": "100"
+    },
+    "notes": [
+     "46 non publié : 0"
+    ]
+   },
+   "capex": {
+    "valeur": "60",
+    "formule": "8029 + 8169",
+    "entrees": {
+     "8029": "0",
+     "8169": "60"
+    },
+    "notes": [
+     "8029 non publié : 0"
+    ]
+   },
+   "valeur_brute_corporelle": {
+    "valeur": "500",
+    "formule": "8199",
+    "entrees": {
+     "8199": "500"
+    },
+    "notes": []
+   },
+   "amortissements_cumules_corporels": {
+    "valeur": "300",
+    "formule": "8329",
+    "entrees": {
+     "8329": "300"
+    },
+    "notes": []
+   },
+   "etp": {
+    "valeur": "4",
+    "formule": "9087",
+    "entrees": {
+     "9087": "4"
+    },
+    "notes": []
+   }
+  }
+ },
+ "controles": [
+  {
+   "date_cloture": "2024-12-31",
+   "identites": [
+    {
+     "id": "total_actif",
+     "description": "Total de l'actif",
+     "total": "20/58",
+     "valeur_publiee": "900",
+     "valeur_calculee": "900",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "20/58",
+      "20",
+      "21/28",
+      "29/58"
+     ]
+    },
+    {
+     "id": "actifs_circulants",
+     "description": "Actifs circulants",
+     "total": "29/58",
+     "valeur_publiee": "520",
+     "valeur_calculee": "520",
+     "ecart": "0",
+     "tolerance": "3.5",
+     "conforme": true,
+     "codes": [
+      "29/58",
+      "29",
+      "3",
+      "40/41",
+      "50/53",
+      "54/58",
+      "490/1"
+     ]
+    },
+    {
+     "id": "creances_1an",
+     "description": "Créances à un an au plus",
+     "total": "40/41",
+     "valeur_publiee": "280",
+     "valeur_calculee": "280",
+     "ecart": "0",
+     "tolerance": "1.5",
+     "conforme": true,
+     "codes": [
+      "40/41",
+      "40",
+      "41"
+     ]
+    },
+    {
+     "id": "total_passif",
+     "description": "Total du passif",
+     "total": "10/49",
+     "valeur_publiee": "900",
+     "valeur_calculee": "900",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "10/49",
+      "10/15",
+      "16",
+      "17/49"
+     ]
+    },
+    {
+     "id": "capitaux_propres",
+     "description": "Capitaux propres",
+     "total": "10/15",
+     "valeur_publiee": "350",
+     "valeur_calculee": "350",
+     "ecart": "0",
+     "tolerance": "3.5",
+     "conforme": true,
+     "codes": [
+      "10/15",
+      "10/11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "19"
+     ]
+    },
+    {
+     "id": "dettes",
+     "description": "Dettes (comptes de régularisation inclus)",
+     "total": "17/49",
+     "valeur_publiee": "550",
+     "valeur_calculee": "550",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "17/49",
+      "17",
+      "42/48",
+      "492/3"
+     ]
+    },
+    {
+     "id": "dettes_1an",
+     "description": "Dettes à un an au plus",
+     "total": "42/48",
+     "valeur_publiee": "330",
+     "valeur_calculee": "330",
+     "ecart": "0",
+     "tolerance": "3.5",
+     "conforme": true,
+     "codes": [
+      "42/48",
+      "42",
+      "43",
+      "44",
+      "46",
+      "45",
+      "47/48"
+     ]
+    },
+    {
+     "id": "resultat_exploitation_am",
+     "description": "Bénéfice d'exploitation (schémas abrégé et micro, à partir de la marge brute)",
+     "total": "9901",
+     "valeur_publiee": "100",
+     "valeur_calculee": "100",
+     "ecart": "0",
+     "tolerance": "4.5",
+     "conforme": true,
+     "codes": [
+      "9901",
+      "9900",
+      "62",
+      "630",
+      "631/4",
+      "635/8",
+      "640/8",
+      "649",
+      "66A"
+     ]
+    },
+    {
+     "id": "resultat_avant_impots",
+     "description": "Bénéfice de l'exercice avant impôts",
+     "total": "9903",
+     "valeur_publiee": "87",
+     "valeur_calculee": "87",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "9903",
+      "9901",
+      "75/76B",
+      "65/66B"
+     ]
+    },
+    {
+     "id": "resultat_exercice",
+     "description": "Bénéfice de l'exercice",
+     "total": "9904",
+     "valeur_publiee": "65",
+     "valeur_calculee": "65",
+     "ecart": "0",
+     "tolerance": "2.5",
+     "conforme": true,
+     "codes": [
+      "9904",
+      "9903",
+      "780",
+      "680",
+      "67/77"
+     ]
+    }
+   ],
+   "actif_net": {
+    "valeur": "350",
+    "formule": "20/58 − 16 − 17/49 − 20",
+    "entrees": {
+     "20/58": "900",
+     "16": "0",
+     "17/49": "550",
+     "20": "0"
+    },
+    "notes": [
+     "16 non publié : 0",
+     "20 non publié : 0",
+     "frais de R&D non amortis non déduits (non identifiables)"
+    ]
+   },
+   "marge_distribuable": {
+    "valeur": "350",
+    "formule": "actif net − (111 + 130/1)",
+    "entrees": {
+     "actif_net": "350",
+     "111": "0",
+     "130/1": "0"
+    },
+    "notes": [
+     "estimation du test d'actif net (art. 5:142) ; le test de liquidité (art. 5:143) reste à établir par l'organe d'administration",
+     "111 non publié : 0",
+     "130/1 non publié : 0"
+    ]
+   },
+   "variation_capitaux_propres": null,
+   "alertes": [
+    {
+     "code": "ca_non_publie",
+     "niveau": "info",
+     "message": "Chiffre d'affaires non publié (mention facultative) : les ratios d'activité utilisent la marge brute (9900). Le CA peut être saisi à l'étape Validation (code 70).",
+     "references": []
+    }
+   ]
+  },
+  {
+   "date_cloture": "2025-12-31",
+   "identites": [
+    {
+     "id": "total_actif",
+     "description": "Total de l'actif",
+     "total": "20/58",
+     "valeur_publiee": "1000",
+     "valeur_calculee": "1000",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "20/58",
+      "20",
+      "21/28",
+      "29/58"
+     ]
+    },
+    {
+     "id": "actifs_circulants",
+     "description": "Actifs circulants",
+     "total": "29/58",
+     "valeur_publiee": "600",
+     "valeur_calculee": "600",
+     "ecart": "0",
+     "tolerance": "3.5",
+     "conforme": true,
+     "codes": [
+      "29/58",
+      "29",
+      "3",
+      "40/41",
+      "50/53",
+      "54/58",
+      "490/1"
+     ]
+    },
+    {
+     "id": "creances_1an",
+     "description": "Créances à un an au plus",
+     "total": "40/41",
+     "valeur_publiee": "300",
+     "valeur_calculee": "300",
+     "ecart": "0",
+     "tolerance": "1.5",
+     "conforme": true,
+     "codes": [
+      "40/41",
+      "40",
+      "41"
+     ]
+    },
+    {
+     "id": "total_passif",
+     "description": "Total du passif",
+     "total": "10/49",
+     "valeur_publiee": "1000",
+     "valeur_calculee": "1000",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "10/49",
+      "10/15",
+      "16",
+      "17/49"
+     ]
+    },
+    {
+     "id": "capitaux_propres",
+     "description": "Capitaux propres",
+     "total": "10/15",
+     "valeur_publiee": "400",
+     "valeur_calculee": "400",
+     "ecart": "0",
+     "tolerance": "3.5",
+     "conforme": true,
+     "codes": [
+      "10/15",
+      "10/11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "19"
+     ]
+    },
+    {
+     "id": "dettes",
+     "description": "Dettes (comptes de régularisation inclus)",
+     "total": "17/49",
+     "valeur_publiee": "600",
+     "valeur_calculee": "600",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "17/49",
+      "17",
+      "42/48",
+      "492/3"
+     ]
+    },
+    {
+     "id": "dettes_1an",
+     "description": "Dettes à un an au plus",
+     "total": "42/48",
+     "valeur_publiee": "400",
+     "valeur_calculee": "400",
+     "ecart": "0",
+     "tolerance": "3.5",
+     "conforme": true,
+     "codes": [
+      "42/48",
+      "42",
+      "43",
+      "44",
+      "46",
+      "45",
+      "47/48"
+     ]
+    },
+    {
+     "id": "resultat_exploitation_am",
+     "description": "Bénéfice d'exploitation (schémas abrégé et micro, à partir de la marge brute)",
+     "total": "9901",
+     "valeur_publiee": "115",
+     "valeur_calculee": "115",
+     "ecart": "0",
+     "tolerance": "4.5",
+     "conforme": true,
+     "codes": [
+      "9901",
+      "9900",
+      "62",
+      "630",
+      "631/4",
+      "635/8",
+      "640/8",
+      "649",
+      "66A"
+     ]
+    },
+    {
+     "id": "resultat_avant_impots",
+     "description": "Bénéfice de l'exercice avant impôts",
+     "total": "9903",
+     "valeur_publiee": "105",
+     "valeur_calculee": "105",
+     "ecart": "0",
+     "tolerance": "2.0",
+     "conforme": true,
+     "codes": [
+      "9903",
+      "9901",
+      "75/76B",
+      "65/66B"
+     ]
+    },
+    {
+     "id": "resultat_exercice",
+     "description": "Bénéfice de l'exercice",
+     "total": "9904",
+     "valeur_publiee": "80",
+     "valeur_calculee": "80",
+     "ecart": "0",
+     "tolerance": "2.5",
+     "conforme": true,
+     "codes": [
+      "9904",
+      "9903",
+      "780",
+      "680",
+      "67/77"
+     ]
+    }
+   ],
+   "actif_net": {
+    "valeur": "400",
+    "formule": "20/58 − 16 − 17/49 − 20",
+    "entrees": {
+     "20/58": "1000",
+     "16": "0",
+     "17/49": "600",
+     "20": "0"
+    },
+    "notes": [
+     "16 non publié : 0",
+     "20 non publié : 0",
+     "frais de R&D non amortis non déduits (non identifiables)"
+    ]
+   },
+   "marge_distribuable": {
+    "valeur": "400",
+    "formule": "actif net − (111 + 130/1)",
+    "entrees": {
+     "actif_net": "400",
+     "111": "0",
+     "130/1": "0"
+    },
+    "notes": [
+     "estimation du test d'actif net (art. 5:142) ; le test de liquidité (art. 5:143) reste à établir par l'organe d'administration",
+     "111 non publié : 0",
+     "130/1 non publié : 0"
+    ]
+   },
+   "variation_capitaux_propres": {
+    "valeur": "0",
+    "formule": "(10/15 N − 10/15 N-1) − (9904 − 694/7 + 794 + Δ10/11 + Δ12 + Δ15 − Δ19)",
+    "entrees": {
+     "ΔCP": "50",
+     "9904": "80",
+     "694/7": "30",
+     "794": "0",
+     "Δ10/11": "0",
+     "Δ12": "0",
+     "Δ15": "0",
+     "Δ19": "0"
+    },
+    "notes": [
+     "12 non publié : 0",
+     "12 non publié : 0",
+     "15 non publié : 0",
+     "15 non publié : 0",
+     "19 non publié : 0",
+     "19 non publié : 0",
+     "794 non publié : 0"
+    ]
+   },
+   "alertes": [
+    {
+     "code": "ca_non_publie",
+     "niveau": "info",
+     "message": "Chiffre d'affaires non publié (mention facultative) : les ratios d'activité utilisent la marge brute (9900). Le CA peut être saisi à l'étape Validation (code 70).",
+     "references": []
+    }
+   ]
+  }
+ ],
+ "normatif": {
+  "taux_impot": {
+   "normal": "0.25",
+   "reduit": "0.20",
+   "tranche": "100000",
+   "regime_pme": false
+  },
+  "ponts": [
+   {
+    "date_cloture": "2024-12-31",
+    "ebitda_comptable": {
+     "valeur": "145",
+     "formule": "9901 + 630 + 631/4 + 635/8",
+     "entrees": {
+      "9901": "100",
+      "630": "45",
+      "631/4": "0",
+      "635/8": "0"
+     },
+     "notes": [
+      "631/4 non publié : 0",
+      "635/8 non publié : 0"
+     ]
+    },
+    "lignes": [],
+    "ebitda_normatif": {
+     "valeur": "145",
+     "formule": "EBITDA comptable + ajustements d'exploitation",
+     "entrees": {
+      "ebitda_comptable": "145",
+      "ajustements": "0"
+     },
+     "notes": [
+      "631/4 non publié : 0",
+      "635/8 non publié : 0"
+     ]
+    },
+    "amortissements_et_provisions": {
+     "valeur": "45",
+     "formule": "630 + 631/4 + 635/8",
+     "entrees": {
+      "630": "45",
+      "631/4": "0",
+      "635/8": "0"
+     },
+     "notes": [
+      "631/4 non publié : 0",
+      "635/8 non publié : 0"
+     ]
+    },
+    "ebit_normatif": {
+     "valeur": "100",
+     "formule": "EBITDA normatif − (630 + 631/4 + 635/8) + ajustements d'amortissements",
+     "entrees": {
+      "ebitda_normatif": "145",
+      "amortissements": "45",
+      "ajustements": "0"
+     },
+     "notes": [
+      "631/4 non publié : 0",
+      "635/8 non publié : 0"
+     ]
+    },
+    "resultat_financier_normatif": {
+     "valeur": "-13",
+     "formule": "75 − 65 + ajustements financiers",
+     "entrees": {
+      "resultat_financier_recurrent": "-13",
+      "ajustements": "0"
+     },
+     "notes": []
+    },
+    "resultat_avant_impot_normatif": {
+     "valeur": "87",
+     "formule": "EBIT normatif + résultat financier normatif",
+     "entrees": {
+      "ebit_normatif": "100",
+      "resultat_financier": "-13"
+     },
+     "notes": []
+    },
+    "impot_normatif": {
+     "valeur": "21.75",
+     "formule": "ISOC au taux normal (25 %)",
+     "entrees": {
+      "base_imposable": "87"
+     },
+     "notes": []
+    },
+    "resultat_net_normatif": {
+     "valeur": "65.25",
+     "formule": "résultat avant impôt normatif − impôt normatif",
+     "entrees": {
+      "resultat_avant_impot": "87",
+      "impot": "21.75"
+     },
+     "notes": []
+    },
+    "capex": {
+     "valeur": "40",
+     "formule": "8029 + 8169",
+     "entrees": {
+      "8029": "0",
+      "8169": "40"
+     },
+     "notes": [
+      "8029 non publié : 0"
+     ]
+    },
+    "variation_bfr": {
+     "valeur": null,
+     "formule": "BFR N − BFR N-1",
+     "entrees": {
+      "bfr": "110",
+      "bfr_precedent": null
+     },
+     "notes": [
+      "exercice précédent absent : ΔBFR inconnue"
+     ]
+    },
+    "fcf_normatif": {
+     "valeur": null,
+     "formule": "EBITDA normatif − ISOC sur EBIT normatif − capex − ΔBFR",
+     "entrees": {
+      "ebitda_normatif": "145",
+      "impot_sur_ebit": "25.00",
+      "capex": "40",
+      "variation_bfr": null
+     },
+     "notes": [
+      "8029 non publié : 0"
+     ]
+    }
+   },
+   {
+    "date_cloture": "2025-12-31",
+    "ebitda_comptable": {
+     "valeur": "175",
+     "formule": "9901 + 630 + 631/4 + 635/8",
+     "entrees": {
+      "9901": "115",
+      "630": "50",
+      "631/4": "0",
+      "635/8": "10"
+     },
+     "notes": [
+      "631/4 non publié : 0"
+     ]
+    },
+    "lignes": [
+     {
+      "libelle": "Produits d'exploitation non récurrents",
+      "montant": "-20",
+      "niveau": "exploitation",
+      "automatique": true,
+      "code_bnb": "76A",
+      "retraitement_id": null,
+      "justification": "Élément non récurrent publié (exclu du normatif)",
+      "impact_fiscal": true
+     },
+     {
+      "libelle": "Charges d'exploitation non récurrentes",
+      "montant": "5",
+      "niveau": "exploitation",
+      "automatique": true,
+      "code_bnb": "66A",
+      "retraitement_id": null,
+      "justification": "Élément non récurrent publié (exclu du normatif)",
+      "impact_fiscal": true
+     },
+     {
+      "libelle": "Rémunération du gérant ramenée au marché",
+      "montant": "60",
+      "niveau": "exploitation",
+      "automatique": false,
+      "code_bnb": null,
+      "retraitement_id": "1",
+      "justification": "150 payés, marché 90",
+      "impact_fiscal": true
+     }
+    ],
+    "ebitda_normatif": {
+     "valeur": "220",
+     "formule": "EBITDA comptable + ajustements d'exploitation",
+     "entrees": {
+      "ebitda_comptable": "175",
+      "ajustements": "45"
+     },
+     "notes": [
+      "631/4 non publié : 0"
+     ]
+    },
+    "amortissements_et_provisions": {
+     "valeur": "60",
+     "formule": "630 + 631/4 + 635/8",
+     "entrees": {
+      "630": "50",
+      "631/4": "0",
+      "635/8": "10"
+     },
+     "notes": [
+      "631/4 non publié : 0"
+     ]
+    },
+    "ebit_normatif": {
+     "valeur": "160",
+     "formule": "EBITDA normatif − (630 + 631/4 + 635/8) + ajustements d'amortissements",
+     "entrees": {
+      "ebitda_normatif": "220",
+      "amortissements": "60",
+      "ajustements": "0"
+     },
+     "notes": [
+      "631/4 non publié : 0"
+     ]
+    },
+    "resultat_financier_normatif": {
+     "valeur": "-10",
+     "formule": "75 − 65 + ajustements financiers",
+     "entrees": {
+      "resultat_financier_recurrent": "-10",
+      "ajustements": "0"
+     },
+     "notes": []
+    },
+    "resultat_avant_impot_normatif": {
+     "valeur": "150",
+     "formule": "EBIT normatif + résultat financier normatif",
+     "entrees": {
+      "ebit_normatif": "160",
+      "resultat_financier": "-10"
+     },
+     "notes": []
+    },
+    "impot_normatif": {
+     "valeur": "37.50",
+     "formule": "ISOC au taux normal (25 %)",
+     "entrees": {
+      "base_imposable": "150"
+     },
+     "notes": []
+    },
+    "resultat_net_normatif": {
+     "valeur": "112.50",
+     "formule": "résultat avant impôt normatif − impôt normatif",
+     "entrees": {
+      "resultat_avant_impot": "150",
+      "impot": "37.50"
+     },
+     "notes": []
+    },
+    "capex": {
+     "valeur": "60",
+     "formule": "8029 + 8169",
+     "entrees": {
+      "8029": "0",
+      "8169": "60"
+     },
+     "notes": [
+      "8029 non publié : 0"
+     ]
+    },
+    "variation_bfr": {
+     "valeur": "-10",
+     "formule": "BFR N − BFR N-1",
+     "entrees": {
+      "bfr": "100",
+      "bfr_precedent": "110"
+     },
+     "notes": []
+    },
+    "fcf_normatif": {
+     "valeur": "130.00",
+     "formule": "EBITDA normatif − ISOC sur EBIT normatif − capex − ΔBFR",
+     "entrees": {
+      "ebitda_normatif": "220",
+      "impot_sur_ebit": "40.00",
+      "capex": "60",
+      "variation_bfr": "-10"
+     },
+     "notes": [
+      "8029 non publié : 0"
+     ]
+    }
+   }
+  ],
+  "date_reference": "2025-12-31",
+  "dette_financiere_nette": {
+   "valeur": "100",
+   "formule": "(170/4 + 42 + 43) − (50/53 + 54/58)",
+   "entrees": {
+    "170/4": "200",
+    "42": "50",
+    "43": "50",
+    "50/53": "0",
+    "54/58": "200"
+   },
+   "notes": [
+    "42 peut inclure des dettes à plus d'un an non financières",
+    "50/53 non publié : 0"
+   ]
+  },
+  "dettes_assimilees": [
+   {
+    "libelle": "Dettes fiscales échues",
+    "montant": "10",
+    "code_bnb": "9072",
+    "automatique": true,
+    "retraitement_id": null,
+    "justification": null
+   },
+   {
+    "libelle": "Dividendes de l'exercice à payer",
+    "montant": "30",
+    "code_bnb": "694",
+    "automatique": true,
+    "retraitement_id": null,
+    "justification": null
+   },
+   {
+    "libelle": "Litige en cours",
+    "montant": "5",
+    "code_bnb": null,
+    "automatique": false,
+    "retraitement_id": "2",
+    "justification": "avocat"
+   }
+  ],
+  "dette_nette_ajustee": {
+   "valeur": "145",
+   "formule": "dette financière nette + dettes assimilées",
+   "entrees": {
+    "dette_financiere_nette": "100",
+    "dettes_assimilees": "45"
+   },
+   "notes": [
+    "42 peut inclure des dettes à plus d'un an non financières",
+    "50/53 non publié : 0"
+   ]
+  },
+  "actifs_hors_exploitation": [
+   {
+    "libelle": "Terrain non exploité",
+    "montant": "70",
+    "code_bnb": null,
+    "automatique": false,
+    "retraitement_id": "3",
+    "justification": "expertise"
+   }
+  ],
+  "pistes_hors_exploitation": [
+   {
+    "libelle": "Autres créances (dont comptes courants d'associés débiteurs)",
+    "montant": "50",
+    "code_bnb": "41",
+    "automatique": true,
+    "retraitement_id": null,
+    "justification": null
+   }
+  ],
+  "total_hors_exploitation": {
+   "valeur": "70",
+   "formule": "Σ actifs hors exploitation retenus",
+   "entrees": {},
+   "notes": []
+  },
+  "bfr": {
+   "valeur": "100",
+   "formule": "3 + 40 − 44 − 46 − 45",
+   "entrees": {
+    "3": "100",
+    "40": "250",
+    "44": "150",
+    "46": "0",
+    "45": "100"
+   },
+   "notes": [
+    "46 non publié : 0"
+   ]
+  },
+  "bfr_normatif": {
+   "valeur": "111.1111111111111111111111111",
+   "formule": "moyenne(BFR / activité) × activité du dernier exercice",
+   "entrees": {
+    "part_moyenne": "0.2222222222222222222222222222222222",
+    "activite": "500"
+   },
+   "notes": [
+    "chiffre d'affaires non publié : bascule sur la marge brute"
+   ]
+  },
+  "ecart_bfr": {
+   "valeur": "-11.1111111111111111111111111",
+   "formule": "BFR du dernier exercice − BFR normatif",
+   "entrees": {
+    "bfr": "100",
+    "bfr_normatif": "111.1111111111111111111111111"
+   },
+   "notes": [
+    "écart positif : BFR excédentaire (à ajouter à la valeur des fonds propres) ; négatif : à déduire"
+   ]
+  }
+ },
+ "ratios": [
+  {
+   "id": "ooghe_verbaere",
+   "libelle": "Score de défaillance Ooghe-Verbaere (1982)",
+   "famille": "defaillance",
+   "formule": "0,2324 + 4,3178·X1 − 11,6782·X2 + 3,1676·X3 − 1,6200·X4 − 0,8353·X5",
+   "codes": [
+    "13",
+    "14",
+    "10/49",
+    "9072",
+    "9076",
+    "42/48",
+    "492/3",
+    "54/58",
+    "29/58",
+    "29",
+    "3",
+    "40/41",
+    "490/1",
+    "430/8"
+   ],
+   "interpretation": "Modèle belge de prédiction de faillite. Rouge < 0,1904 (profil proche des faillites à un an), orange jusqu'à 0,3939, vert au-delà.",
+   "seuil": "< 0,1904 risque élevé ; 0,1904–0,3939 vigilance ; ≥ 0,3939 sain",
+   "source": "Ooghe & Verbaere (1982), modèle général, coefficients et seuils : Ooghe, Spaenjers & Vandermoere, Vlerick WP 2005/22, annexe 6 et tables 12-13",
+   "unite": "score",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "1.850217119217119217119217119",
+      "formule": "0,2324 + 4,3178·X1 − 11,6782·X2 + 3,1676·X3 − 1,6200·X4 − 0,8353·X5",
+      "entrees": {
+       "X1": "0.2777777777777777777777777778",
+       "X2": "0",
+       "X3": "0.2884615384615384615384615385",
+       "X4": "0.2432432432432432432432432432",
+       "X5": "0.1212121212121212121212121212"
+      },
+      "notes": [
+       "9072 non publié : 0",
+       "9076 non publié : 0",
+       "492/3 non publié : 0",
+       "29 non publié : 0",
+       "490/1 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "1.782239166666666666666666667",
+      "formule": "0,2324 + 4,3178·X1 − 11,6782·X2 + 3,1676·X3 − 1,6200·X4 − 0,8353·X5",
+      "entrees": {
+       "X1": "0.3",
+       "X2": "0.025",
+       "X3": "0.3333333333333333333333333333",
+       "X4": "0.25",
+       "X5": "0.125"
+      },
+      "notes": [
+       "9076 non publié : 0",
+       "492/3 non publié : 0",
+       "29 non publié : 0",
+       "490/1 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "altman_z2",
+   "libelle": "Altman Z'' (non industriel)",
+   "famille": "defaillance",
+   "formule": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4",
+   "codes": [
+    "29/58",
+    "29",
+    "42/48",
+    "13",
+    "14",
+    "9901",
+    "10/15",
+    "16",
+    "17/49",
+    "20/58"
+   ],
+   "interpretation": "Complément international. Rouge < 1,10 ; orange 1,10–2,60 ; vert > 2,60.",
+   "seuil": null,
+   "source": "Altman (2000), Revisiting the Z-score and ZETA models (coefficients) ; zones 1,10 / 2,60 : sources secondaires, à vérifier",
+   "unite": "score",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "3.705292929292929292929292930",
+      "formule": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4",
+      "entrees": {
+       "X1": "0.2111111111111111111111111111",
+       "X2": "0.2777777777777777777777777778",
+       "X3": "0.1111111111111111111111111111",
+       "X4": "0.6363636363636363636363636364"
+      },
+      "notes": [
+       "29 non publié : 0",
+       "16 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "3.762800000000000000000000000",
+      "formule": "6,56·X1 + 3,26·X2 + 6,72·X3 + 1,05·X4",
+      "entrees": {
+       "X1": "0.2",
+       "X2": "0.3",
+       "X3": "0.115",
+       "X4": "0.6666666666666666666666666667"
+      },
+      "notes": [
+       "29 non publié : 0",
+       "16 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "stable"
+  },
+  {
+   "id": "marge_brute",
+   "libelle": "Marge brute",
+   "famille": "rentabilite",
+   "formule": "marge brute ÷ 70",
+   "codes": [
+    "70",
+    "9900",
+    "60",
+    "61"
+   ],
+   "interpretation": "Part du chiffre d'affaires restant après achats et services.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "marge brute ÷ 70",
+      "entrees": {},
+      "notes": [
+       "chiffre d'affaires non publié : ratio non calculable (saisissable à l'étape Validation, code 70)"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "marge brute ÷ 70",
+      "entrees": {},
+      "notes": [
+       "chiffre d'affaires non publié : ratio non calculable (saisissable à l'étape Validation, code 70)"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "marge_ebitda",
+   "libelle": "Marge d'EBITDA",
+   "famille": "rentabilite",
+   "formule": "(9901 + 630 + 631/4 + 635/8) ÷ activité",
+   "codes": [
+    "9901",
+    "630",
+    "631/4",
+    "635/8",
+    "70",
+    "9900"
+   ],
+   "interpretation": "Rentabilité opérationnelle avant amortissements.",
+   "seuil": "≥ 10 % sain, < 5 % faible",
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.3222222222222222222222222222",
+      "formule": "EBITDA ÷ activité",
+      "entrees": {
+       "9901": "100",
+       "630": "45",
+       "631/4": "0",
+       "635/8": "0",
+       "9900": "450"
+      },
+      "notes": [
+       "631/4 non publié : 0",
+       "635/8 non publié : 0",
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.35",
+      "formule": "EBITDA ÷ activité",
+      "entrees": {
+       "9901": "115",
+       "630": "50",
+       "631/4": "0",
+       "635/8": "10",
+       "9900": "500"
+      },
+      "notes": [
+       "631/4 non publié : 0",
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "marge_ebit",
+   "libelle": "Marge d'exploitation (EBIT)",
+   "famille": "rentabilite",
+   "formule": "9901 ÷ activité",
+   "codes": [
+    "9901",
+    "70",
+    "9900"
+   ],
+   "interpretation": "Résultat d'exploitation par euro d'activité.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.2222222222222222222222222222",
+      "formule": "9901 ÷ activité",
+      "entrees": {
+       "9901": "100",
+       "9900": "450"
+      },
+      "notes": [
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.23",
+      "formule": "9901 ÷ activité",
+      "entrees": {
+       "9901": "115",
+       "9900": "500"
+      },
+      "notes": [
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "marge_nette",
+   "libelle": "Marge nette",
+   "famille": "rentabilite",
+   "formule": "9904 ÷ activité",
+   "codes": [
+    "9904",
+    "70",
+    "9900"
+   ],
+   "interpretation": "Résultat de l'exercice par euro d'activité.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.1444444444444444444444444444",
+      "formule": "9904 ÷ activité",
+      "entrees": {
+       "9904": "65",
+       "9900": "450"
+      },
+      "notes": [
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.16",
+      "formule": "9904 ÷ activité",
+      "entrees": {
+       "9904": "80",
+       "9900": "500"
+      },
+      "notes": [
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "roe",
+   "libelle": "Rentabilité des fonds propres (ROE)",
+   "famille": "rentabilite",
+   "formule": "9904 ÷ moyenne(10/15)",
+   "codes": [
+    "9904",
+    "10/15"
+   ],
+   "interpretation": "Rendement comptable des capitaux propres, à comparer au coût des fonds propres.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.1857142857142857142857142857",
+      "formule": "9904 ÷ moyenne(10/15)",
+      "entrees": {
+       "9904": "65",
+       "10/15": "350"
+      },
+      "notes": [
+       "solde de fin d'exercice (pas de moyenne)"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.2133333333333333333333333333",
+      "formule": "9904 ÷ moyenne(10/15)",
+      "entrees": {
+       "9904": "80",
+       "10/15": "400"
+      },
+      "notes": [
+       "moyenne des soldes N et N-1"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "roa",
+   "libelle": "Rentabilité de l'actif (ROA)",
+   "famille": "rentabilite",
+   "formule": "9901 ÷ moyenne(20/58)",
+   "codes": [
+    "9901",
+    "20/58"
+   ],
+   "interpretation": "Résultat d'exploitation généré par euro d'actif.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.1111111111111111111111111111",
+      "formule": "9901 ÷ moyenne(20/58)",
+      "entrees": {
+       "9901": "100",
+       "20/58": "900"
+      },
+      "notes": [
+       "solde de fin d'exercice (pas de moyenne)"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.1210526315789473684210526316",
+      "formule": "9901 ÷ moyenne(20/58)",
+      "entrees": {
+       "9901": "115",
+       "20/58": "1000"
+      },
+      "notes": [
+       "moyenne des soldes N et N-1"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "roce",
+   "libelle": "Rentabilité des capitaux employés (ROCE)",
+   "famille": "rentabilite",
+   "formule": "9901 × (1 − ISOC) ÷ moyenne(10/15 + dette fin. nette)",
+   "codes": [
+    "9901",
+    "10/15",
+    "170/4",
+    "42",
+    "43",
+    "50/53",
+    "54/58"
+   ],
+   "interpretation": "Rendement après impôt des capitaux employés, à comparer au WACC.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.1470588235294117647058823529",
+      "formule": "9901 × (1 − ISOC) ÷ moyenne(capitaux employés)",
+      "entrees": {},
+      "notes": [
+       "solde de fin d'exercice (pas de moyenne)"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.1707920792079207920792079208",
+      "formule": "9901 × (1 − ISOC) ÷ moyenne(capitaux employés)",
+      "entrees": {},
+      "notes": [
+       "moyenne des soldes N et N-1"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "va_par_etp",
+   "libelle": "Valeur ajoutée par ETP",
+   "famille": "rentabilite",
+   "formule": "(marge brute − 76A) ÷ ETP (9087 ou 1003)",
+   "codes": [
+    "9900",
+    "76A",
+    "9087"
+   ],
+   "interpretation": "Productivité apparente du personnel.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "euros_etp",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "112.5",
+      "formule": "valeur ajoutée ÷ ETP",
+      "entrees": {
+       "9900": "450",
+       "76A": "0",
+       "9087": "4"
+      },
+      "notes": [
+       "76A non publié : 0",
+       "valeur ajoutée assimilée à la marge brute hors non récurrent"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "120",
+      "formule": "valeur ajoutée ÷ ETP",
+      "entrees": {
+       "9900": "500",
+       "76A": "20",
+       "9087": "4"
+      },
+      "notes": [
+       "valeur ajoutée assimilée à la marge brute hors non récurrent"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "frais_personnel_va",
+   "libelle": "Frais de personnel / valeur ajoutée",
+   "famille": "rentabilite",
+   "formule": "62 ÷ (marge brute − 76A)",
+   "codes": [
+    "62",
+    "9900",
+    "76A"
+   ],
+   "interpretation": "Part de la valeur ajoutée absorbée par le personnel.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "bas",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.6444444444444444444444444444",
+      "formule": "62 ÷ valeur ajoutée",
+      "entrees": {
+       "62": "290",
+       "9900": "450",
+       "76A": "0"
+      },
+      "notes": [
+       "76A non publié : 0",
+       "valeur ajoutée assimilée à la marge brute hors non récurrent"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.625",
+      "formule": "62 ÷ valeur ajoutée",
+      "entrees": {
+       "62": "300",
+       "9900": "500",
+       "76A": "20"
+      },
+      "notes": [
+       "valeur ajoutée assimilée à la marge brute hors non récurrent"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "tcam_activite",
+   "libelle": "Croissance annuelle moyenne de l'activité",
+   "famille": "croissance",
+   "formule": "(activité N ÷ activité initiale)^(1/n) − 1",
+   "codes": [
+    "70",
+    "9900"
+   ],
+   "interpretation": "Rythme de croissance du CA (ou de la marge brute en schéma abrégé sans CA).",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "(marge brute N ÷ marge brute initial)^(1/n) − 1",
+      "entrees": {},
+      "notes": [
+       "moins de deux exercices disponibles",
+       "CA non publié sur toute la période : croissance de la marge brute"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.111111111111111111111111111111111",
+      "formule": "(marge brute N ÷ marge brute initial)^(1/n) − 1",
+      "entrees": {
+       "initial": "450",
+       "final": "500"
+      },
+      "notes": [
+       "sur 1.0 an(s)",
+       "CA non publié sur toute la période : croissance de la marge brute"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "tcam_marge_brute",
+   "libelle": "Croissance annuelle moyenne de la marge brute",
+   "famille": "croissance",
+   "formule": "(marge brute N ÷ initiale)^(1/n) − 1",
+   "codes": [
+    "9900"
+   ],
+   "interpretation": "Évolution de la marge brute.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "(marge brute N ÷ marge brute initial)^(1/n) − 1",
+      "entrees": {},
+      "notes": [
+       "moins de deux exercices disponibles"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.111111111111111111111111111111111",
+      "formule": "(marge brute N ÷ marge brute initial)^(1/n) − 1",
+      "entrees": {
+       "initial": "450",
+       "final": "500"
+      },
+      "notes": [
+       "sur 1.0 an(s)"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "tcam_ebitda",
+   "libelle": "Croissance annuelle moyenne de l'EBITDA",
+   "famille": "croissance",
+   "formule": "(EBITDA N ÷ initial)^(1/n) − 1",
+   "codes": [
+    "9901",
+    "630",
+    "631/4",
+    "635/8"
+   ],
+   "interpretation": "Évolution de l'EBITDA.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "(EBITDA N ÷ EBITDA initial)^(1/n) − 1",
+      "entrees": {},
+      "notes": [
+       "moins de deux exercices disponibles"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.206896551724137931034482758620690",
+      "formule": "(EBITDA N ÷ EBITDA initial)^(1/n) − 1",
+      "entrees": {
+       "initial": "145",
+       "final": "175"
+      },
+      "notes": [
+       "sur 1.0 an(s)"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "cv_resultats",
+   "libelle": "Coefficient de variation du résultat",
+   "famille": "croissance",
+   "formule": "écart-type(9904) ÷ |moyenne(9904)|",
+   "codes": [
+    "9904"
+   ],
+   "interpretation": "Instabilité des résultats (plus il est élevé, moins le bénéfice historique est représentatif).",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": "bas",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "écart-type(9904) ÷ |moyenne(9904)|",
+      "entrees": {},
+      "notes": [
+       "au moins trois exercices nécessaires"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "écart-type(9904) ÷ |moyenne(9904)|",
+      "entrees": {},
+      "notes": [
+       "au moins trois exercices nécessaires"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "liquidite_generale",
+   "libelle": "Liquidité générale",
+   "famille": "liquidite",
+   "formule": "29/58 ÷ 42/48",
+   "codes": [
+    "29/58",
+    "42/48"
+   ],
+   "interpretation": "Couverture des dettes à un an par les actifs circulants.",
+   "seuil": "> 1,5 confortable ; < 1 tension",
+   "source": "SPEC §8 ; Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "1.575757575757575757575757576",
+      "formule": "29/58 ÷ 42/48",
+      "entrees": {
+       "29/58": "520",
+       "42/48": "330"
+      },
+      "notes": []
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "1.5",
+      "formule": "29/58 ÷ 42/48",
+      "entrees": {
+       "29/58": "600",
+       "42/48": "400"
+      },
+      "notes": []
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "liquidite_reduite",
+   "libelle": "Liquidité réduite",
+   "famille": "liquidite",
+   "formule": "(29/58 − 3) ÷ 42/48",
+   "codes": [
+    "29/58",
+    "3",
+    "42/48"
+   ],
+   "interpretation": "Liquidité hors stocks.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "1.303030303030303030303030303",
+      "formule": "(29/58 − 3) ÷ 42/48",
+      "entrees": {
+       "29/58": "520",
+       "3": "90",
+       "42/48": "330"
+      },
+      "notes": []
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "1.25",
+      "formule": "(29/58 − 3) ÷ 42/48",
+      "entrees": {
+       "29/58": "600",
+       "3": "100",
+       "42/48": "400"
+      },
+      "notes": []
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "tresorerie_nette",
+   "libelle": "Trésorerie nette",
+   "famille": "liquidite",
+   "formule": "50/53 + 54/58 − 43",
+   "codes": [
+    "50/53",
+    "54/58",
+    "43"
+   ],
+   "interpretation": "Disponibilités nettes des dettes financières à court terme.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "euros",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "110",
+      "formule": "50/53 + 54/58 − 43",
+      "entrees": {
+       "50/53": "0",
+       "54/58": "150",
+       "43": "40"
+      },
+      "notes": [
+       "50/53 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "150",
+      "formule": "50/53 + 54/58 − 43",
+      "entrees": {
+       "50/53": "0",
+       "54/58": "200",
+       "43": "50"
+      },
+      "notes": [
+       "50/53 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "bfr_jours",
+   "libelle": "BFR d'exploitation en jours d'activité",
+   "famille": "liquidite",
+   "formule": "(3 + 40 − 44 − 46 − 45) ÷ activité × 365",
+   "codes": [
+    "3",
+    "40",
+    "44",
+    "46",
+    "45"
+   ],
+   "interpretation": "Besoin de financement du cycle d'exploitation.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "jours",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "89.22222222222222222222222222",
+      "formule": "BFR ÷ activité × 365",
+      "entrees": {
+       "3": "90",
+       "40": "230",
+       "44": "130",
+       "46": "0",
+       "45": "80",
+       "9900": "450"
+      },
+      "notes": [
+       "46 non publié : 0",
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "73.0",
+      "formule": "BFR ÷ activité × 365",
+      "entrees": {
+       "3": "100",
+       "40": "250",
+       "44": "150",
+       "46": "0",
+       "45": "100",
+       "9900": "500"
+      },
+      "notes": [
+       "46 non publié : 0",
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "dso",
+   "libelle": "Délai de recouvrement clients (DSO)",
+   "famille": "activite",
+   "formule": "40 ÷ (70 × (1 + TVA)) × 365",
+   "codes": [
+    "40",
+    "70"
+   ],
+   "interpretation": "Nombre de jours de crédit accordé aux clients.",
+   "seuil": null,
+   "source": "SPEC §8 ; Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "jours",
+   "sens": "bas",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "40 ÷ (70 × (1 + TVA)) × 365",
+      "entrees": {},
+      "notes": [
+       "chiffre d'affaires non publié : ratio non calculable (saisissable à l'étape Validation, code 70)"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "40 ÷ (70 × (1 + TVA)) × 365",
+      "entrees": {},
+      "notes": [
+       "chiffre d'affaires non publié : ratio non calculable (saisissable à l'étape Validation, code 70)"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "dpo",
+   "libelle": "Délai de paiement fournisseurs (DPO)",
+   "famille": "activite",
+   "formule": "44 ÷ ((60 + 61) × (1 + TVA)) × 365",
+   "codes": [
+    "44",
+    "60",
+    "61",
+    "60/61"
+   ],
+   "interpretation": "Nombre de jours de crédit obtenu des fournisseurs.",
+   "seuil": null,
+   "source": "SPEC §8",
+   "unite": "jours",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "44 ÷ ((60 + 61) × (1 + TVA)) × 365",
+      "entrees": {},
+      "notes": [
+       "achats et services non publiés (mention facultative)"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "44 ÷ ((60 + 61) × (1 + TVA)) × 365",
+      "entrees": {},
+      "notes": [
+       "achats et services non publiés (mention facultative)"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "dio",
+   "libelle": "Rotation des stocks (DIO)",
+   "famille": "activite",
+   "formule": "3 ÷ 60 × 365",
+   "codes": [
+    "3",
+    "60"
+   ],
+   "interpretation": "Nombre de jours de stock.",
+   "seuil": null,
+   "source": "SPEC §8",
+   "unite": "jours",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "3 ÷ 60 × 365",
+      "entrees": {},
+      "notes": [
+       "60 non publié séparément en abrégé / micro"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": null,
+      "formule": "3 ÷ 60 × 365",
+      "entrees": {},
+      "notes": [
+       "60 non publié séparément en abrégé / micro"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": null
+  },
+  {
+   "id": "rotation_actif",
+   "libelle": "Rotation de l'actif",
+   "famille": "activite",
+   "formule": "activité ÷ moyenne(20/58)",
+   "codes": [
+    "70",
+    "9900",
+    "20/58"
+   ],
+   "interpretation": "Activité générée par euro d'actif.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.5",
+      "formule": "activité ÷ moyenne(20/58)",
+      "entrees": {
+       "9900": "450",
+       "20/58": "900"
+      },
+      "notes": [
+       "chiffre d'affaires non publié : bascule sur la marge brute",
+       "solde de fin d'exercice (pas de moyenne)"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.5263157894736842105263157895",
+      "formule": "activité ÷ moyenne(20/58)",
+      "entrees": {
+       "9900": "500",
+       "20/58": "1000"
+      },
+      "notes": [
+       "chiffre d'affaires non publié : bascule sur la marge brute",
+       "moyenne des soldes N et N-1"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "solvabilite",
+   "libelle": "Solvabilité (fonds propres / total)",
+   "famille": "solvabilite",
+   "formule": "10/15 ÷ 10/49",
+   "codes": [
+    "10/15",
+    "10/49"
+   ],
+   "interpretation": "Part du bilan financée par les capitaux propres.",
+   "seuil": "> 30 % solide ; < 15 % fragile",
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.3888888888888888888888888889",
+      "formule": "10/15 ÷ 10/49",
+      "entrees": {
+       "10/15": "350",
+       "10/49": "900"
+      },
+      "notes": []
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.4",
+      "formule": "10/15 ÷ 10/49",
+      "entrees": {
+       "10/15": "400",
+       "10/49": "1000"
+      },
+      "notes": []
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "gearing",
+   "libelle": "Endettement net / fonds propres (gearing)",
+   "famille": "solvabilite",
+   "formule": "(170/4 + 42 + 43 − 50/53 − 54/58) ÷ 10/15",
+   "codes": [
+    "170/4",
+    "42",
+    "43",
+    "50/53",
+    "54/58",
+    "10/15"
+   ],
+   "interpretation": "Levier financier ; négatif = trésorerie nette positive.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": "bas",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.4571428571428571428571428571",
+      "formule": "dette financière nette ÷ 10/15",
+      "entrees": {
+       "170/4": "220",
+       "42": "50",
+       "43": "40",
+       "50/53": "0",
+       "54/58": "150",
+       "10/15": "350"
+      },
+      "notes": [
+       "42 peut inclure des dettes à plus d'un an non financières",
+       "50/53 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.25",
+      "formule": "dette financière nette ÷ 10/15",
+      "entrees": {
+       "170/4": "200",
+       "42": "50",
+       "43": "50",
+       "50/53": "0",
+       "54/58": "200",
+       "10/15": "400"
+      },
+      "notes": [
+       "42 peut inclure des dettes à plus d'un an non financières",
+       "50/53 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "dette_nette_ebitda",
+   "libelle": "Dette financière nette / EBITDA",
+   "famille": "solvabilite",
+   "formule": "dette financière nette ÷ EBITDA",
+   "codes": [
+    "170/4",
+    "42",
+    "43",
+    "50/53",
+    "54/58",
+    "9901",
+    "630"
+   ],
+   "interpretation": "Années d'EBITDA nécessaires pour rembourser la dette nette.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": "bas",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "1.103448275862068965517241379",
+      "formule": "dette financière nette ÷ EBITDA",
+      "entrees": {
+       "170/4": "220",
+       "42": "50",
+       "43": "40",
+       "50/53": "0",
+       "54/58": "150",
+       "9901": "100",
+       "630": "45",
+       "631/4": "0",
+       "635/8": "0"
+      },
+      "notes": [
+       "42 peut inclure des dettes à plus d'un an non financières",
+       "50/53 non publié : 0",
+       "631/4 non publié : 0",
+       "635/8 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.5714285714285714285714285714",
+      "formule": "dette financière nette ÷ EBITDA",
+      "entrees": {
+       "170/4": "200",
+       "42": "50",
+       "43": "50",
+       "50/53": "0",
+       "54/58": "200",
+       "9901": "115",
+       "630": "50",
+       "631/4": "0",
+       "635/8": "10"
+      },
+      "notes": [
+       "42 peut inclure des dettes à plus d'un an non financières",
+       "50/53 non publié : 0",
+       "631/4 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "couverture_interets",
+   "libelle": "Couverture des charges d'intérêts",
+   "famille": "solvabilite",
+   "formule": "9901 ÷ 650 (65 en abrégé / micro)",
+   "codes": [
+    "9901",
+    "650",
+    "65"
+   ],
+   "interpretation": "Nombre de fois que le résultat d'exploitation couvre les intérêts.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "6.25",
+      "formule": "9901 ÷ charges d'intérêts",
+      "entrees": {
+       "9901": "100",
+       "65": "16"
+      },
+      "notes": [
+       "650 non publié en abrégé / micro : charges financières récurrentes (65)"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "7.666666666666666666666666667",
+      "formule": "9901 ÷ charges d'intérêts",
+      "entrees": {
+       "9901": "115",
+       "65": "15"
+      },
+      "notes": [
+       "650 non publié en abrégé / micro : charges financières récurrentes (65)"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "capacite_remboursement",
+   "libelle": "Capacité de remboursement",
+   "famille": "solvabilite",
+   "formule": "(170/4 + 42 + 43) ÷ CAF",
+   "codes": [
+    "170/4",
+    "42",
+    "43",
+    "9904",
+    "630"
+   ],
+   "interpretation": "Années de CAF nécessaires pour rembourser les dettes financières.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "annees",
+   "sens": "bas",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "2.818181818181818181818181818",
+      "formule": "dettes financières ÷ CAF",
+      "entrees": {
+       "170/4": "220",
+       "42": "50",
+       "43": "40",
+       "9904": "65",
+       "630": "45",
+       "631/4": "0",
+       "635/8": "0",
+       "680": "0",
+       "780": "0"
+      },
+      "notes": [
+       "42 peut inclure des dettes à plus d'un an non financières",
+       "631/4 non publié : 0",
+       "635/8 non publié : 0",
+       "680 non publié : 0",
+       "780 non publié : 0",
+       "plus- et moins-values de cession non neutralisées"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "2.142857142857142857142857143",
+      "formule": "dettes financières ÷ CAF",
+      "entrees": {
+       "170/4": "200",
+       "42": "50",
+       "43": "50",
+       "9904": "80",
+       "630": "50",
+       "631/4": "0",
+       "635/8": "10",
+       "680": "0",
+       "780": "0"
+      },
+      "notes": [
+       "42 peut inclure des dettes à plus d'un an non financières",
+       "631/4 non publié : 0",
+       "680 non publié : 0",
+       "780 non publié : 0",
+       "plus- et moins-values de cession non neutralisées"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "autofinancement",
+   "libelle": "Autofinancement des investissements",
+   "famille": "solvabilite",
+   "formule": "(CAF − 694/7) ÷ investissements",
+   "codes": [
+    "9904",
+    "630",
+    "694/7",
+    "8169",
+    "8029"
+   ],
+   "interpretation": "Part des investissements financée par la CAF après distributions.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "2.375",
+      "formule": "(CAF − 694/7) ÷ investissements",
+      "entrees": {
+       "8029": "0",
+       "8169": "40"
+      },
+      "notes": [
+       "8029 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "1.833333333333333333333333333",
+      "formule": "(CAF − 694/7) ÷ investissements",
+      "entrees": {
+       "8029": "0",
+       "8169": "60"
+      },
+      "notes": [
+       "8029 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "baisse"
+  },
+  {
+   "id": "capex_activite",
+   "libelle": "Investissements / activité",
+   "famille": "investissement",
+   "formule": "acquisitions d'immobilisations ÷ activité",
+   "codes": [
+    "8169",
+    "8029",
+    "70"
+   ],
+   "interpretation": "Intensité capitalistique.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": null,
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.08888888888888888888888888889",
+      "formule": "investissements ÷ activité",
+      "entrees": {
+       "8029": "0",
+       "8169": "40",
+       "9900": "450"
+      },
+      "notes": [
+       "8029 non publié : 0",
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": null
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.12",
+      "formule": "investissements ÷ activité",
+      "entrees": {
+       "8029": "0",
+       "8169": "60",
+       "9900": "500"
+      },
+      "notes": [
+       "8029 non publié : 0",
+       "chiffre d'affaires non publié : bascule sur la marge brute"
+      ]
+     },
+     "couleur": null
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "capex_amortissements",
+   "libelle": "Investissements / amortissements",
+   "famille": "investissement",
+   "formule": "acquisitions ÷ 630",
+   "codes": [
+    "8169",
+    "8029",
+    "630"
+   ],
+   "interpretation": "> 1 : l'outil se renouvelle ; < 1 durablement : désinvestissement.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "multiple",
+   "sens": "haut",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.8888888888888888888888888889",
+      "formule": "investissements ÷ 630",
+      "entrees": {
+       "8029": "0",
+       "8169": "40",
+       "630": "45"
+      },
+      "notes": [
+       "8029 non publié : 0"
+      ]
+     },
+     "couleur": "orange"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "1.2",
+      "formule": "investissements ÷ 630",
+      "entrees": {
+       "8029": "0",
+       "8169": "60",
+       "630": "50"
+      },
+      "notes": [
+       "8029 non publié : 0"
+      ]
+     },
+     "couleur": "vert"
+    }
+   ],
+   "tendance": "hausse"
+  },
+  {
+   "id": "vetuste",
+   "libelle": "Vétusté des immobilisations corporelles",
+   "famille": "investissement",
+   "formule": "amortissements cumulés ÷ valeur d'acquisition",
+   "codes": [
+    "8329",
+    "8199"
+   ],
+   "interpretation": "Degré d'usure de l'outil de production.",
+   "seuil": null,
+   "source": "Repère usuel d'analyse financière (à adapter au secteur)",
+   "unite": "pourcentage",
+   "sens": "bas",
+   "valeurs": [
+    {
+     "date_cloture": "2024-12-31",
+     "calcul": {
+      "valeur": "0.5681818181818181818181818182",
+      "formule": "amortissements cumulés ÷ valeur d'acquisition",
+      "entrees": {
+       "8329": "250",
+       "8199": "440"
+      },
+      "notes": []
+     },
+     "couleur": "orange"
+    },
+    {
+     "date_cloture": "2025-12-31",
+     "calcul": {
+      "valeur": "0.6",
+      "formule": "amortissements cumulés ÷ valeur d'acquisition",
+      "entrees": {
+       "8329": "300",
+       "8199": "500"
+      },
+      "notes": []
+     },
+     "couleur": "orange"
+    }
+   ],
+   "tendance": "hausse"
+  }
+ ],
+ "hypotheses": {
+  "rf_olo_10_ans": {
+   "cle": "rf_olo_10_ans",
+   "valeur": null,
+   "source": "Rendement de l'OLO 10 ans à la date d'évaluation (Agence fédérale de la Dette / BNB) — à saisir",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "prime_risque_marche": {
+   "cle": "prime_risque_marche",
+   "valeur": "0.0575",
+   "source": "SPEC §13 (fourchette 5,5 % à 6 %) — valeur centrale retenue par défaut ; à confronter à une source publiée (ex. Damodaran, enquêtes de praticiens)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "prime_taille": {
+   "cle": "prime_taille",
+   "valeur": "0.03",
+   "source": "SPEC §13 (fourchette 2 % à 5 %) — à justifier selon la taille de la cible",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "prime_specifique": {
+   "cle": "prime_specifique",
+   "valeur": "0",
+   "source": "SPEC §13 (fourchette 0 % à 5 %) — à justifier (dépendance au dirigeant, clients, etc.)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "isoc_taux_normal": {
+   "cle": "isoc_taux_normal",
+   "valeur": "0.25",
+   "source": "CIR 92, art. 215 (taux normal de l'impôt des sociétés)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "isoc_taux_reduit_pme": {
+   "cle": "isoc_taux_reduit_pme",
+   "valeur": "0.20",
+   "source": "CIR 92, art. 215 (taux réduit PME)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "isoc_tranche_taux_reduit": {
+   "cle": "isoc_tranche_taux_reduit",
+   "valeur": "100000",
+   "source": "CIR 92, art. 215",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "isoc_remuneration_minimale_dirigeant": {
+   "cle": "isoc_remuneration_minimale_dirigeant",
+   "valeur": "45000",
+   "source": "CIR 92, art. 215 (condition de rémunération minimale d'au moins un dirigeant, ou égale au résultat imposable si inférieur)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "isoc_regime_pme": {
+   "cle": "isoc_regime_pme",
+   "valeur": "0",
+   "source": "Décision phase 3 — taux normal par défaut ; le taux réduit n'est appliqué que si l'analyste confirme les conditions de l'art. 215 CIR 92 pour la société évaluée",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "tva_taux_normal": {
+   "cle": "tva_taux_normal",
+   "valeur": "0.21",
+   "source": "Code TVA, taux normal",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "precompte_mobilier_dividendes": {
+   "cle": "precompte_mobilier_dividendes",
+   "valeur": "0.30",
+   "source": "CIR 92, art. 269 (taux général du précompte mobilier) — régimes réduits (VVPRbis, réserve de liquidation) non appliqués par défaut",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "droits_enregistrement_bruxelles": {
+   "cle": "droits_enregistrement_bruxelles",
+   "valeur": "0.125",
+   "source": "Code des droits d'enregistrement (Région de Bruxelles-Capitale), taux de base vente d'immeuble",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "droits_enregistrement_wallonie": {
+   "cle": "droits_enregistrement_wallonie",
+   "valeur": "0.125",
+   "source": "Code des droits d'enregistrement (Région wallonne), taux de base vente d'immeuble",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "droits_enregistrement_flandre": {
+   "cle": "droits_enregistrement_flandre",
+   "valeur": "0.12",
+   "source": "Vlaamse Codex Fiscaliteit, taux général de l'impôt de vente sur immeubles",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "decote_illiquidite": {
+   "cle": "decote_illiquidite",
+   "valeur": "0.25",
+   "source": "SPEC §13 (fourchette 20 % à 30 %) — à justifier",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "decote_minoritaire": {
+   "cle": "decote_minoritaire",
+   "valeur": "0.20",
+   "source": "Décision phase 0 (Q6) — fourchette usuelle de praticiens, à justifier au cas par cas",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "prime_controle": {
+   "cle": "prime_controle",
+   "valeur": "0",
+   "source": "Décision phase 0 (Q6) — 0 % par défaut, à justifier ; jamais appliquée sur M6 (déjà incluse)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "croissance_terminale": {
+   "cle": "croissance_terminale",
+   "valeur": "0.02",
+   "source": "SPEC §13 — doit rester inférieure ou égale à la croissance nominale de long terme",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_alerte_valeur_terminale": {
+   "cle": "seuil_alerte_valeur_terminale",
+   "valeur": "0.75",
+   "source": "SPEC §9.3 M4",
+   "surchargee": false,
+   "a_verifier": false
+  },
+  "dscr_minimum": {
+   "cle": "dscr_minimum",
+   "valeur": "1.25",
+   "source": "SPEC §13 — pratique bancaire usuelle",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "duree_credit_acquisition": {
+   "cle": "duree_credit_acquisition",
+   "valeur": "7",
+   "source": "SPEC §13",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_ecart_methodes": {
+   "cle": "seuil_ecart_methodes",
+   "valeur": "0.30",
+   "source": "SPEC §10",
+   "surchargee": false,
+   "a_verifier": false
+  }
+ },
+ "alertes": [
+  {
+   "code": "exercices_insuffisants",
+   "niveau": "attention",
+   "message": "2 exercice(s) disponible(s) : au moins 3 sont recommandés (importez les dépôts antérieurs).",
+   "references": []
+  },
+  {
+   "code": "exercices_non_valides",
+   "niveau": "info",
+   "message": "2 exercice(s) non encore validé(s) et verrouillé(s) à l'étape Validation.",
+   "references": []
+  }
+ ]
+}

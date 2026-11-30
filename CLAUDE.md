@@ -9,13 +9,15 @@
 |---|---|
 | 0 — Spec, CLAUDE.md, plan, codes BNB, questions | Validée |
 | 1 — Squelette, modèle de données, YAML, Makefile | Validée |
-| 2 — Extraction XBRL/CSV/Excel/PDF/OCR/IA, import, écran de validation | **Livrée, en attente de validation** |
-| 3 → 7 | À faire |
+| 2 — Extraction XBRL/CSV/Excel/PDF/OCR/IA, import, écran de validation | Validée |
+| 3 — Contrôles, retraitements, ratios (infobulles), balance PCMN | **Livrée, en attente de validation** |
+| 4 → 7 | À faire |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
 - `docs/CODES_BNB_A_VERIFIER.md` — référentiel des codes BNB vérifié (modèles officiels + fixtures)
 - `docs/QUESTIONS_PHASE0.md` — questions métier et techniques bloquantes
+- `docs/PHASE3_DECISIONS.md` — agrégats, contrôles CSA, pont normatif, ratios, OV82, balance PCMN
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
 (fait / reste / hypothèses prises / questions), puis attente de validation. Ne rien coder d'une phase
@@ -80,7 +82,17 @@ jamais écrasées, rapprochement des comparatifs).
 
 Données de référence versionnées (`backend/app/extraction/data/`, générées par `make codes`) :
 `codes_bnb.csv` (codes des modèles), `xbrl_mapping.csv` (concept + dimensions → code, depuis les
-tables de rendu de la taxonomie), `formes_juridiques.csv`.
+tables de rendu de la taxonomie), `formes_juridiques.csv`. `pcmn_mapping.csv` (préfixe de compte
+PCMN → rubrique abrégée, sens, statut VERIFIE / A_VERIFIER) est maintenu à la main
+(`balance_pcmn.py`, référence `reference/pcmn/`).
+
+Analyse (phase 3, calculs purs) : `core/comptes.py` (`ComptesExercice` : règle « rubrique non
+publiée », annualisation, `Calcul` tracé) → `ratios/agregats.py` → `controles/legaux.py`,
+`retraitements/normalisation.py` (pont normatif), `ratios/definitions.py` (décorateur `@ratio`,
+docstring obligatoire, un test calculé à la main par ratio), `ratios/defaillance.py` ;
+`ratios/analyse.analyser()` assemble le tout pour `GET /api/dossiers/{id}/analyse`.
+Fixture d'interface : `frontend/src/test-fixtures/analyse.json`, régénérée par
+`backend/.venv/bin/python tools/generer_analyse_frontend.py` après un changement du modèle `Analyse`.
 
 Fixtures (hors Git) : `fixtures/raw/` (fichiers fournis), `fixtures/cbso/<bce>/<ref>.{pdf,xbrl,csv,json}`
 (dépôts publics téléchargés), `fixtures/attendus/` (JSON générés depuis les CSV officiels),
@@ -98,6 +110,8 @@ Pièges connus :
 - `Exercice.schema_comptes` (et non `schema`, qui masque un attribut Pydantic).
 - Vitest : `globals: true` requis pour le nettoyage automatique de Testing Library.
 - Les montants d'entrée API doivent être des chaînes : un nombre JSON renvoie 422 « float interdit ».
+- Infobulles : rendues dans un portail en position fixe (sinon rognées par les tableaux
+  `overflow-x-auto`). Recharts exige `ResizeObserver` : doublure dans `src/test-setup.ts`.
 
 ## Décisions d'architecture (détail dans docs/PLAN_ARCHITECTURE.md)
 
@@ -144,6 +158,12 @@ Pièges connus :
 - Comparatifs parfois republiés en euros entiers : tolérance d'arrondi par identité si tous ses
   montants sont entiers.
 - Exercices < 2020 : ancien schéma (76/66 exceptionnels hors de 9903) → hors périmètre V1.
+- Code 19 (avance aux associés) est **déduit** des capitaux propres : 10/15 = 10/11 + 12 + 13 + 14 + 15 − 19.
+- Rubrique non publiée : code du bilan / résultats absent = 0 ; 70, 60/61, 60, 61 en abrégé/micro
+  absents = inconnus ; code d'annexe absent = 0 sauf exercice issu d'un comparatif.
+- ΔCP = 9904 − 694/7 + 794 + Δ10/11 + Δ12 + Δ15 − Δ19 (à 1 € près) : vérifié sur tous les dépôts réels.
+- Défaillance : Ooghe-Verbaere 1982 (Vlerick WP 2005/22, annexe 6 ; seuils 0,1904 / 0,3939) ;
+  Ooghe-Joos-De Vos inutilisable (coefficients sous licence Graydon). Altman Z'' : zones à vérifier.
 - Export Excel multi-exercices : « Date de dépôt » 1970-01-01 = valeur inconnue (à traiter comme absente) ;
   lignes 76 et 66 = rubriques de l'annexe « Résultats » (non récurrents), présentes en abrégé ;
   ligne « Marge brute » sans code = 9900.
@@ -152,7 +172,6 @@ Pièges connus :
 
 Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Pas de dépôt GitHub : le travail n'est pas sauvegardé hors du conteneur (Q2).
-- Balance comptable Excel (PCMN) : non encore prise en charge (prévue en fin de phase 2, reportée,
-  question posée).
+- Balance PCMN : prise en charge (phase 3), à valider sur un export réel de logiciel comptable.
+- BFR normatif par défaut (moyenne BFR / activité) inadapté quand la structure change : saisie analyste.
 - Origine de l'export Excel multi-exercices (Q16).
-- Modèle de défaillance : choix en phase 3 selon le critère retenu (Q5).

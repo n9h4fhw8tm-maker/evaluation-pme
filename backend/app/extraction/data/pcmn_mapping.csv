@@ -1,0 +1,178 @@
+prefixe,code,sens,statut,reference
+20,20,D,VERIFIE,PCMN 20 Frais d'établissement
+21,21,D,VERIFIE,PCMN 21 Immobilisations incorporelles
+22,22,D,VERIFIE,PCMN 22 Terrains et constructions
+23,23,D,VERIFIE,"PCMN 23 Installations, machines et outillage"
+24,24,D,VERIFIE,PCMN 24 Mobilier et matériel roulant
+25,25,D,VERIFIE,PCMN 25 Location-financement et droits similaires
+26,26,D,VERIFIE,PCMN 26 Autres immobilisations corporelles
+27,27,D,VERIFIE,PCMN 27 Immobilisations en cours et acomptes versés
+28,28,D,VERIFIE,PCMN 28 Immobilisations financières
+290,290,D,VERIFIE,PCMN 290 Créances commerciales à plus d'un an
+291,291,D,VERIFIE,PCMN 291 Autres créances à plus d'un an
+30,30/36,D,VERIFIE,PCMN 30 Matières premières
+31,30/36,D,VERIFIE,PCMN 31 Fournitures
+32,30/36,D,VERIFIE,PCMN 32 En-cours de fabrication
+33,30/36,D,VERIFIE,PCMN 33 Produits finis
+34,30/36,D,VERIFIE,PCMN 34 Marchandises
+35,30/36,D,VERIFIE,PCMN 35 Immeubles destinés à la vente
+36,30/36,D,VERIFIE,PCMN 36 Acomptes versés sur achats pour stocks
+37,37,D,VERIFIE,PCMN 37 Commandes en cours d'exécution
+40,40,D,VERIFIE,PCMN 40 Créances commerciales
+41,41,D,VERIFIE,PCMN 41 Autres créances
+50,50/53,D,VERIFIE,PCMN 50 Actions propres
+51,50/53,D,VERIFIE,"PCMN 51 Actions, parts et placements de trésorerie"
+52,50/53,D,VERIFIE,PCMN 52 Titres à revenu fixe
+53,50/53,D,VERIFIE,PCMN 53 Dépôts à terme
+54,54/58,D,VERIFIE,PCMN 54 Valeurs échues à l'encaissement
+55,54/58,D,VERIFIE,PCMN 55 Établissements de crédit
+56,54/58,D,VERIFIE,PCMN 56 Office des chèques postaux
+57,54/58,D,VERIFIE,PCMN 57 Caisses
+58,54/58,D,VERIFIE,PCMN 58 Virements internes
+490,490/1,D,VERIFIE,PCMN 490 Charges à reporter
+491,490/1,D,VERIFIE,PCMN 491 Produits acquis
+100,100,C,VERIFIE,PCMN 100 Capital souscrit
+101,101,D,VERIFIE,PCMN 101 Capital non appelé (-)
+1100,1100/10,C,VERIFIE,PCMN 1100 Prime d'émission (apport disponible)
+1109,1109/19,C,VERIFIE,PCMN 1109 Autres (apport disponible)
+1110,1100/10,C,VERIFIE,PCMN 1110 Prime d'émission (apport indisponible)
+1119,1109/19,C,VERIFIE,PCMN 1119 Autres (apport indisponible)
+110,110,C,VERIFIE,PCMN 110 Apport disponible hors capital
+111,111,C,VERIFIE,PCMN 111 Apport indisponible hors capital
+12,12,C,VERIFIE,PCMN 12 Plus-values de réévaluation
+130,130,C,VERIFIE,PCMN 130 Réserve légale
+1311,1311,C,VERIFIE,PCMN 1311 Réserves statutairement indisponibles
+1312,1312,C,VERIFIE,PCMN 1312 Réserve pour actions propres
+1313,1313,C,VERIFIE,PCMN 1313 Soutien financier
+1319,1319,C,VERIFIE,PCMN 1319 Autres réserves indisponibles
+131,1319,C,A_VERIFIER,PCMN 131 Réserves indisponibles sans sous-compte (rattachées à « Autres »)
+132,132,C,VERIFIE,PCMN 132 Réserves immunisées
+133,133,C,VERIFIE,PCMN 133 Réserves disponibles
+14,14,C,VERIFIE,PCMN 14 Bénéfice reporté ou perte reportée (-)
+15,15,C,VERIFIE,PCMN 15 Subsides en capital
+19,19,D,VERIFIE,PCMN 19 Acompte aux associés sur le partage de l'actif net
+160,160,C,VERIFIE,PCMN 160 Provisions pour pensions et obligations similaires
+161,161,C,VERIFIE,PCMN 161 Provisions pour charges fiscales
+162,162,C,VERIFIE,PCMN 162 Provisions pour grosses réparations et gros entretien
+163,163,C,VERIFIE,PCMN 163 Provisions pour obligations environnementales
+164,164/5,C,VERIFIE,PCMN 164/5 Provisions pour autres risques et charges
+165,164/5,C,VERIFIE,PCMN 164/5 Provisions pour autres risques et charges
+168,168,C,VERIFIE,PCMN 168 Impôts différés
+170,174/0,C,VERIFIE,PCMN 170 Emprunts subordonnés (autres emprunts du schéma abrégé)
+171,174/0,C,VERIFIE,PCMN 171 Emprunts obligataires non subordonnés (autres emprunts)
+172,172/3,C,VERIFIE,PCMN 172 Dettes de location-financement et assimilées
+173,172/3,C,VERIFIE,PCMN 173 Établissements de crédit
+174,174/0,C,VERIFIE,PCMN 174 Autres emprunts
+175,175,C,VERIFIE,PCMN 175 Dettes commerciales à plus d'un an
+176,176,C,VERIFIE,PCMN 176 Acomptes reçus sur commandes à plus d'un an
+178,178/9,C,VERIFIE,PCMN 178 Cautionnements reçus en numéraire
+179,178/9,C,VERIFIE,PCMN 179 Dettes diverses à plus d'un an
+42,42,C,VERIFIE,PCMN 42 Dettes à plus d'un an échéant dans l'année
+430,430/8,C,VERIFIE,PCMN 430 Établissements de crédit - emprunts à terme fixe
+431,430/8,C,VERIFIE,PCMN 431 Établissements de crédit - promesses
+432,430/8,C,VERIFIE,PCMN 432 Établissements de crédit - crédits d'acceptation
+433,430/8,C,VERIFIE,PCMN 433 Établissements de crédit - dettes en compte courant
+434,430/8,C,A_VERIFIER,Sous-compte 434/8 non détaillé dans la référence
+435,430/8,C,A_VERIFIER,Sous-compte 434/8 non détaillé dans la référence
+436,430/8,C,A_VERIFIER,Sous-compte 434/8 non détaillé dans la référence
+437,430/8,C,A_VERIFIER,Sous-compte 434/8 non détaillé dans la référence
+438,430/8,C,A_VERIFIER,Sous-compte 434/8 non détaillé dans la référence
+439,439,C,VERIFIE,PCMN 439 Autres emprunts
+440,440/4,C,VERIFIE,PCMN 440 Fournisseurs
+441,441,C,VERIFIE,PCMN 441 Effets à payer
+442,440/4,C,A_VERIFIER,Sous-compte 442/3 non détaillé dans la référence
+443,440/4,C,A_VERIFIER,Sous-compte 442/3 non détaillé dans la référence
+444,440/4,C,VERIFIE,PCMN 444 Factures à recevoir
+445,440/4,C,A_VERIFIER,Sous-compte 445/9 non détaillé dans la référence
+446,440/4,C,A_VERIFIER,Sous-compte 445/9 non détaillé dans la référence
+447,440/4,C,A_VERIFIER,Sous-compte 445/9 non détaillé dans la référence
+448,440/4,C,A_VERIFIER,Sous-compte 445/9 non détaillé dans la référence
+449,440/4,C,A_VERIFIER,Sous-compte 445/9 non détaillé dans la référence
+450,450/3,C,VERIFIE,PCMN 450 Dettes fiscales estimées
+451,450/3,C,VERIFIE,PCMN 451 TVA à payer
+452,450/3,C,VERIFIE,PCMN 452 Impôts et taxes à payer
+453,450/3,C,VERIFIE,PCMN 453 Précomptes retenus
+454,454/9,C,VERIFIE,PCMN 454 Office national de sécurité sociale
+455,454/9,C,VERIFIE,PCMN 455 Rémunérations
+456,454/9,C,VERIFIE,PCMN 456 Pécules de vacances
+457,454/9,C,A_VERIFIER,Sous-compte 457/8 non détaillé dans la référence
+458,454/9,C,A_VERIFIER,Sous-compte 457/8 non détaillé dans la référence
+459,454/9,C,VERIFIE,PCMN 459 Autres dettes sociales
+46,46,C,VERIFIE,PCMN 46 Acomptes reçus sur commandes
+47,47/48,C,VERIFIE,PCMN 47 Dettes découlant de l'affectation du résultat
+48,47/48,C,VERIFIE,PCMN 48 Dettes diverses
+492,492/3,C,VERIFIE,PCMN 492 Charges à imputer
+493,492/3,C,VERIFIE,PCMN 493 Produits à reporter
+60,60/61,D,VERIFIE,PCMN 60 Approvisionnements et marchandises
+61,60/61,D,VERIFIE,PCMN 61 Services et biens divers
+62,62,D,VERIFIE,"PCMN 62 Rémunérations, charges sociales et pensions"
+630,630,D,VERIFIE,PCMN 630 Amortissements et réductions de valeur sur immobilisations
+631,631/4,D,VERIFIE,PCMN 631 Réductions de valeur sur stocks
+632,631/4,D,VERIFIE,PCMN 632 Réductions de valeur sur commandes en cours
+633,631/4,D,VERIFIE,PCMN 633 Réductions de valeur sur créances commerciales à plus d'un an
+634,631/4,D,VERIFIE,PCMN 634 Réductions de valeur sur créances commerciales à un an au plus
+635,635/8,D,VERIFIE,PCMN 635 Provisions pour pensions
+636,635/8,D,VERIFIE,PCMN 636 Provisions pour grosses réparations
+637,635/8,D,VERIFIE,PCMN 637 Provisions pour obligations environnementales
+638,635/8,D,VERIFIE,PCMN 638 Provisions pour autres risques et charges
+640,640/8,D,VERIFIE,PCMN 640 Charges fiscales d'exploitation
+641,640/8,D,VERIFIE,PCMN 641 Moins-values sur réalisations courantes d'immobilisations corporelles
+642,640/8,D,VERIFIE,PCMN 642 Moins-values sur réalisation de créances commerciales
+643,640/8,D,A_VERIFIER,Sous-compte 643/8 non détaillé dans la référence
+644,640/8,D,A_VERIFIER,Sous-compte 643/8 non détaillé dans la référence
+645,640/8,D,A_VERIFIER,Sous-compte 643/8 non détaillé dans la référence
+646,640/8,D,A_VERIFIER,Sous-compte 643/8 non détaillé dans la référence
+647,640/8,D,A_VERIFIER,Sous-compte 643/8 non détaillé dans la référence
+648,640/8,D,A_VERIFIER,Sous-compte 643/8 non détaillé dans la référence
+649,649,C,VERIFIE,PCMN 649 Charges d'exploitation portées à l'actif (-)
+65,65,D,VERIFIE,PCMN 65 Charges financières
+660,66A,D,VERIFIE,PCMN 660 Charges non récurrentes - amortissements et réductions de valeur
+661,66B,D,VERIFIE,PCMN 661 Réductions de valeur sur immobilisations financières
+6620,66A,D,VERIFIE,PCMN 6620 Provisions pour risques et charges d'exploitation non récurrents
+6621,66B,D,A_VERIFIER,"PCMN 6621 (libellé « Utilisations (-) » dans la référence, rattaché au financier par symétrie avec 7621)"
+6630,66A,D,VERIFIE,PCMN 6630 Moins-values sur réalisation d'immobilisations incorporelles et corporelles
+6631,66B,D,VERIFIE,PCMN 6631 Moins-values sur réalisation d'immobilisations financières
+664,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
+665,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
+666,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
+667,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
+668,66B,D,VERIFIE,PCMN 668 Autres charges financières non récurrentes
+6690,66A,D,VERIFIE,PCMN 6690 Charges d'exploitation non récurrentes portées à l'actif (-)
+6691,66B,D,VERIFIE,PCMN 6691 Charges financières non récurrentes portées à l'actif (-)
+67,67/77,D,VERIFIE,PCMN 67 Impôts sur le résultat
+77,67/77,D,VERIFIE,PCMN 77 Régularisations d'impôts et reprises de provisions fiscales (en déduction)
+680,680,D,VERIFIE,PCMN 680 Transferts aux impôts différés
+689,689,D,VERIFIE,PCMN 689 Transferts aux réserves immunisées
+70,70,C,VERIFIE,PCMN 70 Chiffre d'affaires
+71,71,C,VERIFIE,PCMN 71 Variation des stocks et des commandes en cours
+72,72,C,VERIFIE,PCMN 72 Production immobilisée
+74,74,C,VERIFIE,PCMN 74 Autres produits d'exploitation
+75,75,C,VERIFIE,PCMN 75 Produits financiers
+760,76A,C,VERIFIE,PCMN 760 Reprises d'amortissements et de réductions de valeur
+761,76B,C,VERIFIE,PCMN 761 Reprises de réductions de valeur sur immobilisations financières
+7620,76A,C,VERIFIE,PCMN 7620 Reprises de provisions d'exploitation non récurrentes
+7621,76B,C,VERIFIE,PCMN 7621 Reprises de provisions financières non récurrentes
+7630,76A,C,VERIFIE,PCMN 7630 Plus-values sur réalisation d'immobilisations incorporelles et corporelles
+7631,76B,C,VERIFIE,PCMN 7631 Plus-values sur réalisation d'immobilisations financières
+764,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
+765,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
+766,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
+767,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
+768,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
+769,76B,C,VERIFIE,PCMN 769 Autres produits financiers non récurrents
+780,780,C,VERIFIE,PCMN 780 Prélèvements sur les impôts différés
+789,789,C,VERIFIE,PCMN 789 Prélèvements sur les réserves immunisées
+690,14P,C,VERIFIE,PCMN 690 Perte reportée de l'exercice précédent (en déduction de 14P)
+790,14P,C,VERIFIE,PCMN 790 Bénéfice reporté de l'exercice précédent
+691,691,D,VERIFIE,PCMN 691 Affectations à l'apport
+6920,6920,D,VERIFIE,PCMN 6920 Dotation à la réserve légale
+6921,6921,D,VERIFIE,PCMN 6921 Dotation aux autres réserves
+693,,D,VERIFIE,PCMN 693 Bénéfice à reporter (contrepartie de 14)
+694,694,D,VERIFIE,PCMN 694 Rémunération du capital
+695,695,D,VERIFIE,PCMN 695 Administrateurs ou gérants
+696,696,D,VERIFIE,PCMN 696 Autres employés
+697,697,D,VERIFIE,PCMN 697 Autres applications
+791,791/2,C,VERIFIE,PCMN 791 Prélèvement sur le capital et les primes d'émission
+792,791/2,C,VERIFIE,PCMN 792 Prélèvement sur les réserves
+793,,C,VERIFIE,PCMN 793 Perte à reporter (contrepartie de 14)
+794,794,C,VERIFIE,PCMN 794 Intervention d'associés dans la perte

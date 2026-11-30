@@ -10,7 +10,7 @@ import { formatBce, formatDate, formatMontant, VIDE } from "@/lib/format";
 import { CHIFFRES_CLES, libelleAction, libelleSchema, libelleSource, tonNiveau } from "@/lib/sources";
 import { cn } from "@/lib/utils";
 
-const FORMATS_ACCEPTES = ".pdf,.xbrl,.xml,.csv,.xlsx";
+const FORMATS_ACCEPTES = ".pdf,.xbrl,.xml,.csv,.txt,.xlsx";
 
 export function Import() {
   const did = Number(useParams().id);
@@ -56,7 +56,8 @@ export function Import() {
             </p>
             <p className="text-xs text-attenue">
               XBRL ou CSV de consult.cbso.nbb.be (le plus fiable), PDF BNB, export Excel multi-exercices. Un dépôt
-              donne l'exercice et son comparatif : 3 dépôts couvrent 5 à 6 exercices.
+              donne l'exercice et son comparatif : 3 dépôts couvrent 5 à 6 exercices. Exercice non encore déposé :
+              balance comptable PCMN (Excel ou CSV, période dans l'en-tête ou le nom du fichier).
             </p>
             <input
               ref={champ}

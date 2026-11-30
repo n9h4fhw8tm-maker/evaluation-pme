@@ -188,3 +188,136 @@ export interface ExerciceVue {
   controles: ResultatIdentite[];
   codes_manquants: string[];
 }
+
+// --- Analyse (phase 3) ------------------------------------------------------------------------
+export interface Calcul {
+  valeur: MontantStr | null;
+  formule: string;
+  entrees: Record<string, MontantStr | null>;
+  notes: string[];
+}
+
+export type Couleur = "vert" | "orange" | "rouge";
+
+export interface SerieRatio {
+  id: string;
+  libelle: string;
+  famille: string;
+  formule: string;
+  codes: string[];
+  interpretation: string;
+  seuil: string | null;
+  source: string;
+  unite: "pourcentage" | "multiple" | "jours" | "euros" | "annees" | "score" | "euros_etp";
+  sens: string | null;
+  valeurs: { date_cloture: string; calcul: Calcul; couleur: Couleur | null }[];
+  tendance: "hausse" | "baisse" | "stable" | null;
+}
+
+export type NiveauRetraitement = "exploitation" | "amortissements" | "financier" | "bilan";
+export type CategorieRetraitement =
+  | "remuneration_dirigeant"
+  | "avantages_nature"
+  | "loyers_parties_liees"
+  | "non_recurrent"
+  | "hors_exploitation"
+  | "bfr_normatif"
+  | "dette_assimilee"
+  | "impot_normatif"
+  | "autre";
+
+export interface Retraitement {
+  id: string | null;
+  exercice: string;
+  categorie: CategorieRetraitement;
+  niveau: NiveauRetraitement | null;
+  libelle: string;
+  code_bnb: string | null;
+  montant: MontantStr;
+  impact_fiscal: boolean;
+  justification: string;
+}
+
+export interface LignePont {
+  libelle: string;
+  montant: MontantStr | null;
+  niveau: NiveauRetraitement;
+  automatique: boolean;
+  code_bnb: string | null;
+  retraitement_id: string | null;
+  justification: string | null;
+  impact_fiscal: boolean;
+}
+
+export interface PontExercice {
+  date_cloture: string;
+  ebitda_comptable: Calcul;
+  lignes: LignePont[];
+  ebitda_normatif: Calcul;
+  amortissements_et_provisions: Calcul;
+  ebit_normatif: Calcul;
+  resultat_financier_normatif: Calcul;
+  resultat_avant_impot_normatif: Calcul;
+  impot_normatif: Calcul;
+  resultat_net_normatif: Calcul;
+  capex: Calcul;
+  variation_bfr: Calcul;
+  fcf_normatif: Calcul;
+}
+
+export interface ElementBilan {
+  libelle: string;
+  montant: MontantStr | null;
+  code_bnb: string | null;
+  automatique: boolean;
+  retraitement_id: string | null;
+  justification: string | null;
+}
+
+export interface SyntheseNormative {
+  taux_impot: { normal: MontantStr; reduit: MontantStr; tranche: MontantStr; regime_pme: boolean };
+  ponts: PontExercice[];
+  date_reference: string | null;
+  dette_financiere_nette: Calcul | null;
+  dettes_assimilees: ElementBilan[];
+  dette_nette_ajustee: Calcul | null;
+  actifs_hors_exploitation: ElementBilan[];
+  pistes_hors_exploitation: ElementBilan[];
+  total_hors_exploitation: Calcul | null;
+  bfr: Calcul | null;
+  bfr_normatif: Calcul | null;
+  ecart_bfr: Calcul | null;
+}
+
+export interface ControlesExercice {
+  date_cloture: string;
+  identites: ResultatIdentite[];
+  actif_net: Calcul | null;
+  marge_distribuable: Calcul | null;
+  variation_capitaux_propres: Calcul | null;
+  alertes: Alerte[];
+}
+
+export interface HypotheseEffective {
+  cle: string;
+  valeur: MontantStr | null;
+  source: string;
+  surchargee: boolean;
+  a_verifier: boolean;
+}
+
+export interface Analyse {
+  exercices: {
+    date_cloture: string;
+    duree_mois: number;
+    schema_comptes: "complet" | "abrege" | "micro" | null;
+    comparatif: boolean;
+    verrouille: boolean;
+  }[];
+  agregats: Record<string, Record<string, Calcul>>;
+  controles: ControlesExercice[];
+  normatif: SyntheseNormative | null;
+  ratios: SerieRatio[];
+  hypotheses: Record<string, HypotheseEffective>;
+  alertes: Alerte[];
+}

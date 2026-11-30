@@ -46,6 +46,7 @@ RANG_FORMAT = {
     FormatDepot.CSV_CBSO: 50,
     FormatDepot.EXCEL_MULTI: 40,
     FormatDepot.PDF: 30,
+    FormatDepot.BALANCE: 20,  # comptes internes : un dépôt publié l'emporte toujours
 }
 MALUS_OCR = 10
 MALUS_COMPARATIF = 25

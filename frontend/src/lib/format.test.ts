@@ -84,3 +84,16 @@ describe("lireSaisieMontant", () => {
     expect(lireSaisieMontant("12.34.5")).toBeUndefined();
   });
 });
+
+describe("formatRatio", () => {
+  it("formate selon l'unité", async () => {
+    const { formatRatio } = await import("./unites");
+    expect(formatRatio("0.123", "pourcentage")).toBe("12,3 %");
+    expect(formatRatio("1.5", "multiple")).toBe("1,50×");
+    expect(formatRatio("73.4", "jours")).toBe("73 j");
+    expect(formatRatio("2.14", "annees")).toBe("2,1 ans");
+    expect(formatRatio("1.7822392", "score")).toBe("1,782");
+    expect(formatRatio("150", "euros")).toBe("150 €");
+    expect(formatRatio(null, "euros")).toBe("—");
+  });
+});

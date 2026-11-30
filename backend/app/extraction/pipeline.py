@@ -11,6 +11,7 @@ from decimal import Decimal
 
 from app.controles.identites import CODES_ESSENTIELS, verifier_exercice
 from app.core.types import NiveauAlerte, TypeSource
+from app.extraction.balance_pcmn import est_balance, extraire_balance
 from app.extraction.csv_bnb import est_csv_cbso, extraire_csv
 from app.extraction.excel_export import est_export_excel, extraire_export_excel
 from app.extraction.llm_fallback import ClientMessages, completer_par_llm
@@ -32,6 +33,8 @@ def detecter_format(contenu: bytes, nom_fichier: str) -> FormatDepot:
         return FormatDepot.CSV_CBSO
     if contenu.startswith(b"PK") and nom.endswith((".xlsx", ".xlsm")):
         return FormatDepot.EXCEL_MULTI if est_export_excel(contenu) else FormatDepot.BALANCE
+    if nom.endswith((".csv", ".txt")) and est_balance(contenu):
+        return FormatDepot.BALANCE
     return FormatDepot.INCONNU
 
 
@@ -53,14 +56,11 @@ def extraire(
     elif fmt is FormatDepot.PDF:
         resultat, pages = _extraire_pdf(contenu, nom_fichier)
     elif fmt is FormatDepot.BALANCE:
-        raise ExtractionError(
-            "Balance comptable Excel (PCMN) : format prévu en fin de phase 2, pas encore pris en "
-            "charge. Importez le XBRL, le CSV ou le PDF des comptes annuels."
-        )
+        resultat = extraire_balance(contenu, nom_fichier)
     else:
         raise ExtractionError(
             f"Format de « {nom_fichier} » non reconnu (attendu : XBRL, CSV ou PDF de la BNB, "
-            "ou export Excel multi-exercices)."
+            "export Excel multi-exercices, ou balance comptable PCMN en Excel / CSV)."
         )
     _controler(resultat)
     if client_llm is not None and modele_llm and pages:

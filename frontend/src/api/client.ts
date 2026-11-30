@@ -32,6 +32,8 @@ export const api = {
   get: <T>(chemin: string) => requete<T>(chemin),
   post: <T>(chemin: string, corps?: unknown) =>
     requete<T>(chemin, { method: "POST", body: corps === undefined ? undefined : JSON.stringify(corps) }),
+  put: <T>(chemin: string, corps: unknown) =>
+    requete<T>(chemin, { method: "PUT", body: JSON.stringify(corps) }),
   patch: <T>(chemin: string, corps: unknown) =>
     requete<T>(chemin, { method: "PATCH", body: JSON.stringify(corps) }),
   delete: (chemin: string) => requete<void>(chemin, { method: "DELETE" }),
