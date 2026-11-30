@@ -1,0 +1,98 @@
+"""Routes des dossiers : liste avec recherche, création, lecture, mise à jour, duplication."""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+
+from fastapi import APIRouter, HTTPException, Query, status
+
+from app.api.deps import SessionDep
+from app.core.types import Modele
+from app.models.dossier import Contexte, Dossier, Societe
+from app.services import depot_dossiers
+from app.services.depot_dossiers import DossierIntrouvableError
+
+router = APIRouter(prefix="/dossiers", tags=["dossiers"])
+
+
+class DossierCreation(Modele):
+    societe: Societe
+    contexte: Contexte = Contexte()
+
+
+class DossierMiseAJour(Modele):
+    societe: Societe | None = None
+    contexte: Contexte | None = None
+
+
+class DossierResume(Modele):
+    id: int
+    denomination: str
+    bce: str | None
+    forme_juridique: str | None
+    date_evaluation: date | None
+    objet: str | None
+    profil: str | None
+    nombre_exercices: int
+    modifie_le: datetime
+
+
+def _introuvable(dossier_id: int) -> HTTPException:
+    return HTTPException(status.HTTP_404_NOT_FOUND, f"Dossier {dossier_id} introuvable.")
+
+
+@router.get("", response_model=list[DossierResume])
+def lister(
+    session: SessionDep, q: str | None = Query(default=None, max_length=200)
+) -> list[DossierResume]:
+    return [
+        DossierResume(
+            id=d.id or 0,
+            denomination=d.denomination,
+            bce=d.bce,
+            forme_juridique=d.forme_juridique,
+            date_evaluation=d.date_evaluation,
+            objet=d.objet,
+            profil=d.profil,
+            nombre_exercices=n,
+            modifie_le=d.modifie_le,
+        )
+        for d, n in depot_dossiers.lister(session, q)
+    ]
+
+
+@router.post("", response_model=Dossier, status_code=status.HTTP_201_CREATED)
+def creer(session: SessionDep, corps: DossierCreation) -> Dossier:
+    return depot_dossiers.creer(session, corps.societe, corps.contexte)
+
+
+@router.get("/{dossier_id}", response_model=Dossier)
+def lire(session: SessionDep, dossier_id: int) -> Dossier:
+    try:
+        return depot_dossiers.lire(session, dossier_id)
+    except DossierIntrouvableError:
+        raise _introuvable(dossier_id) from None
+
+
+@router.patch("/{dossier_id}", response_model=Dossier)
+def mettre_a_jour(session: SessionDep, dossier_id: int, corps: DossierMiseAJour) -> Dossier:
+    try:
+        return depot_dossiers.mettre_a_jour(session, dossier_id, corps.societe, corps.contexte)
+    except DossierIntrouvableError:
+        raise _introuvable(dossier_id) from None
+
+
+@router.post("/{dossier_id}/dupliquer", response_model=Dossier, status_code=status.HTTP_201_CREATED)
+def dupliquer(session: SessionDep, dossier_id: int) -> Dossier:
+    try:
+        return depot_dossiers.dupliquer(session, dossier_id)
+    except DossierIntrouvableError:
+        raise _introuvable(dossier_id) from None
+
+
+@router.delete("/{dossier_id}", status_code=status.HTTP_204_NO_CONTENT)
+def supprimer(session: SessionDep, dossier_id: int) -> None:
+    try:
+        depot_dossiers.supprimer(session, dossier_id)
+    except DossierIntrouvableError:
+        raise _introuvable(dossier_id) from None

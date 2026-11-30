@@ -13,7 +13,7 @@ complet-capital,6,3.1,28,Immobilisations financières
 complet-capital,6,3.1,280/1,Entreprises liées
 complet-capital,6,3.1,280,Participations
 complet-capital,6,3.1,281,Créances
-complet-capital,6,3.1,282/3,participation
+complet-capital,6,3.1,282/3,Entreprises avec lesquelles il existe un lien de participation
 complet-capital,6,3.1,282,Participations
 complet-capital,6,3.1,283,Créances
 complet-capital,6,3.1,284/8,Autres immobilisations financières
@@ -74,7 +74,7 @@ complet-capital,9,3.2,17,Dettes à plus d’un an
 complet-capital,9,3.2,170/4,Dettes financières
 complet-capital,9,3.2,170,Emprunts subordonnés
 complet-capital,9,3.2,171,Emprunts obligataires non subordonnés
-complet-capital,9,3.2,172,assimilées
+complet-capital,9,3.2,172,Dettes de location-financement et dettes assimilées
 complet-capital,9,3.2,173,Etablissements de crédit
 complet-capital,9,3.2,174,Autres emprunts
 complet-capital,9,3.2,175,Dettes commerciales
@@ -98,7 +98,7 @@ complet-capital,9,3.2,47/48,Autres dettes
 complet-capital,9,3.2,492/3,Comptes de régularisation
 complet-capital,10,4,70/76A,Ventes et prestations
 complet-capital,10,4,70,Chiffre d’affaires
-complet-capital,10,4,71,en cours d'exécution: augmentation (réduction) (+)/(-)
+complet-capital,10,4,71,"En-cours de fabrication, produits finis et commandes en cours d'exécution: augmentation (réduction) (+)/(-)"
 complet-capital,10,4,72,Production immobilisée
 complet-capital,10,4,74,Autres produits d'exploitation
 complet-capital,10,4,76A,Produits d’exploitation non récurrents
@@ -108,11 +108,11 @@ complet-capital,10,4,600/8,Achats
 complet-capital,10,4,609,Stocks: réduction (augmentation)
 complet-capital,10,4,61,Services et biens divers
 complet-capital,10,4,62,"Rémunérations, charges sociales et pensions (+)/(-)"
-complet-capital,10,4,630,corporelles
-complet-capital,10,4,631/4,dotations (reprises) (+)/(-)
-complet-capital,10,4,635/8,(utilisations et reprises) (+)/(-)
+complet-capital,10,4,630,"Amortissements et réductions de valeur sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+complet-capital,10,4,631/4,"Réductions de valeur sur stocks, sur commandes en cours d'exécution et sur créances commerciales: dotations (reprises) (+)/(-)"
+complet-capital,10,4,635/8,Provisions pour risques et charges: dotations (utilisations et reprises) (+)/(-)
 complet-capital,10,4,640/8,Autres charges d'exploitation
-complet-capital,10,4,649,de restructuration (-)
+complet-capital,10,4,649,Charges d'exploitation portées à l'actif au titre de frais de restructuration (-)
 complet-capital,10,4,66A,Charges d’exploitation non récurrentes
 complet-capital,10,4,9901,Bénéfice (Perte) d'exploitation (+)/(-)
 complet-capital,11,4,75/76B,Produits financiers
@@ -124,7 +124,7 @@ complet-capital,11,4,76B,Produits financiers non récurrents
 complet-capital,11,4,65/66B,Charges financières
 complet-capital,11,4,65,Charges financières récurrentes
 complet-capital,11,4,650,Charges des dettes
-complet-capital,11,4,651,commerciales: dotations (reprises) (+)/(-)
+complet-capital,11,4,651,"Réductions de valeur sur actifs circulants autres que stocks, commandes en cours et créances commerciales: dotations (reprises) (+)/(-)"
 complet-capital,11,4,652/9,Autres charges financières
 complet-capital,11,4,66B,Charges financières non récurrentes
 complet-capital,11,4,9903,Bénéfice (Perte) de l’exercice avant impôts (+)/(-)
@@ -132,7 +132,7 @@ complet-capital,11,4,780,Prélèvement sur les impôts différés
 complet-capital,11,4,680,Transfert aux impôts différés
 complet-capital,11,4,67/77,Impôts sur le résultat (+)/(-)
 complet-capital,11,4,670/3,Impôts
-complet-capital,11,4,77,fiscales
+complet-capital,11,4,77,Régularisation d’impôts et reprise de provisions fiscales
 complet-capital,11,4,9904,Bénéfice (Perte) de l’exercice (+)/(-)
 complet-capital,11,4,789,Prélèvement sur les réserves immunisées
 complet-capital,11,4,689,Transfert aux réserves immunisées
@@ -166,7 +166,7 @@ complet-capital,14,6.2.1,8081,Repris
 complet-capital,14,6.2.1,8091,Acquis de tiers
 complet-capital,14,6.2.1,8101,Annulés à la suite de cessions et désaffectations
 complet-capital,14,6.2.1,8111,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,14,6.2.1,8121,l’exercice
+complet-capital,14,6.2.1,8121,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,14,6.2.1,81311,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-capital,15,6.2.2,8025,"Acquisitions, y compris la production immobilisée"
 complet-capital,15,6.2.2,8035,Cessions et désaffectations
@@ -177,7 +177,7 @@ complet-capital,15,6.2.2,8085,Repris
 complet-capital,15,6.2.2,8095,Acquis de tiers
 complet-capital,15,6.2.2,8105,Annulés à la suite de cessions et désaffectations
 complet-capital,15,6.2.2,8115,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,15,6.2.2,8125,l’exercice
+complet-capital,15,6.2.2,8125,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,15,6.2.2,81312,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-capital,15,6.2.2,8056,Valeur d’acquisition au terme de l’exercice
 complet-capital,15,6.2.2,8126,Amortissements et réductions de valeur au terme de l’exercice
@@ -191,7 +191,7 @@ complet-capital,16,6.2.3,8082,Repris
 complet-capital,16,6.2.3,8092,Acquis de tiers
 complet-capital,16,6.2.3,8102,Annulés à la suite de cessions et désaffectations
 complet-capital,16,6.2.3,8112,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,16,6.2.3,8122,l’exercice
+complet-capital,16,6.2.3,8122,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,16,6.2.3,211,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-capital,17,6.2.4,8023,"Acquisitions, y compris la production immobilisée"
 complet-capital,17,6.2.4,8033,Cessions et désaffectations
@@ -202,7 +202,7 @@ complet-capital,17,6.2.4,8083,Repris
 complet-capital,17,6.2.4,8093,Acquis de tiers
 complet-capital,17,6.2.4,8103,Annulés à la suite de cessions et désaffectations
 complet-capital,17,6.2.4,8113,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,17,6.2.4,8123,l’exercice
+complet-capital,17,6.2.4,8123,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,17,6.2.4,212,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-capital,18,6.2.5,8024,"Acquisitions, y compris la production immobilisée"
 complet-capital,18,6.2.5,8034,Cessions et désaffectations
@@ -213,7 +213,7 @@ complet-capital,18,6.2.5,8084,Repris
 complet-capital,18,6.2.5,8094,Acquis de tiers
 complet-capital,18,6.2.5,8104,Annulés à la suite de cessions et désaffectations
 complet-capital,18,6.2.5,8114,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,18,6.2.5,8124,l’exercice
+complet-capital,18,6.2.5,8124,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,18,6.2.5,213,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-capital,19,6.3.1,8161,"Acquisitions, y compris la production immobilisée"
 complet-capital,19,6.3.1,8171,Cessions et désaffectations
@@ -229,7 +229,7 @@ complet-capital,19,6.3.1,8281,Repris
 complet-capital,19,6.3.1,8291,Acquis de tiers
 complet-capital,19,6.3.1,8301,Annulés à la suite de cessions et désaffectations
 complet-capital,19,6.3.1,8311,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,19,6.3.1,8321,l’exercice
+complet-capital,19,6.3.1,8321,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,20,6.3.2,8162,"Acquisitions, y compris la production immobilisée"
 complet-capital,20,6.3.2,8172,Cessions et désaffectations
 complet-capital,20,6.3.2,8182,Transferts d’une rubrique à une autre
@@ -244,7 +244,7 @@ complet-capital,20,6.3.2,8282,Repris
 complet-capital,20,6.3.2,8292,Acquis de tiers
 complet-capital,20,6.3.2,8302,Annulés à la suite de cessions et désaffectations
 complet-capital,20,6.3.2,8312,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,20,6.3.2,8322,l’exercice
+complet-capital,20,6.3.2,8322,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,21,6.3.3,8163,"Acquisitions, y compris la production immobilisée"
 complet-capital,21,6.3.3,8173,Cessions et désaffectations
 complet-capital,21,6.3.3,8183,Transferts d’une rubrique à une autre
@@ -259,7 +259,7 @@ complet-capital,21,6.3.3,8283,Repris
 complet-capital,21,6.3.3,8293,Acquis de tiers
 complet-capital,21,6.3.3,8303,Annulés à la suite de cessions et désaffectations
 complet-capital,21,6.3.3,8313,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,21,6.3.3,8323,l’exercice
+complet-capital,21,6.3.3,8323,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,22,6.3.4,8164,"Acquisitions, y compris la production immobilisée"
 complet-capital,22,6.3.4,8174,Cessions et désaffectations
 complet-capital,22,6.3.4,8184,Transferts d’une rubrique à une autre
@@ -274,7 +274,7 @@ complet-capital,22,6.3.4,8284,Repris
 complet-capital,22,6.3.4,8294,Acquis de tiers
 complet-capital,22,6.3.4,8304,Annulés à la suite de cessions et désaffectations
 complet-capital,22,6.3.4,8314,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,22,6.3.4,8324,l’exercice
+complet-capital,22,6.3.4,8324,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,22,6.3.4,250,Terrains et constructions
 complet-capital,22,6.3.4,251,"Installations, machines et outillage"
 complet-capital,22,6.3.4,252,Mobilier et matériel roulant
@@ -292,7 +292,7 @@ complet-capital,23,6.3.5,8285,Repris
 complet-capital,23,6.3.5,8295,Acquis de tiers
 complet-capital,23,6.3.5,8305,Annulés à la suite de cessions et désaffectations
 complet-capital,23,6.3.5,8315,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,23,6.3.5,8325,l’exercice
+complet-capital,23,6.3.5,8325,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,24,6.3.6,8166,"Acquisitions, y compris la production immobilisée"
 complet-capital,24,6.3.6,8176,Cessions et désaffectations
 complet-capital,24,6.3.6,8186,Transferts d’une rubrique à une autre
@@ -307,7 +307,7 @@ complet-capital,24,6.3.6,8286,Repris
 complet-capital,24,6.3.6,8296,Acquis de tiers
 complet-capital,24,6.3.6,8306,Annulés à la suite de cessions et désaffectations
 complet-capital,24,6.3.6,8316,Transférés d’une rubrique à une autre (+)/(-)
-complet-capital,24,6.3.6,8326,l’exercice
+complet-capital,24,6.3.6,8326,Amortissements et réductions de valeur au terme de l’exercice
 complet-capital,25,6.4.1,8361,Acquisitions
 complet-capital,25,6.4.1,8371,Cessions et retraits
 complet-capital,25,6.4.1,8381,Transferts d’une rubrique à une autre
@@ -380,14 +380,14 @@ complet-capital,27,6.4.3,8613,Réductions de valeur reprises
 complet-capital,27,6.4.3,8623,Différences de change (+)/(-)
 complet-capital,27,6.4.3,8633,Autres (+)/(-)
 complet-capital,27,6.4.3,8653,DE L’EXERCICE
-complet-capital,30,6.6,51,fixe
-complet-capital,30,6.6,8681,appelé
+complet-capital,30,6.6,51,"Actions, parts et placements autres que placements à revenu fixe"
+complet-capital,30,6.6,8681,Actions et parts – Valeur comptable augmentée du montant non appelé
 complet-capital,30,6.6,8682,Actions et parts – Montant non appelé
 complet-capital,30,6.6,8683,Métaux précieux et œuvres d’art
 complet-capital,30,6.6,52,Titres à revenu fixe
 complet-capital,30,6.6,8684,Titres à revenu fixe émis par des établissements de crédit
-complet-capital,30,6.6,53,de crédit
-complet-capital,30,6.6,8686,d’un mois au plus
+complet-capital,30,6.6,53,Comptes à terme détenus auprès des établissements de crédit
+complet-capital,30,6.6,8686,Avec une durée résiduelle ou de préavis d’un mois au plus
 complet-capital,30,6.6,8687,de plus d’un mois à un an au plus
 complet-capital,30,6.6,8688,de plus d’un an
 complet-capital,30,6.6,8689,Autres placements de trésorerie non repris ci-avant
@@ -468,13 +468,13 @@ complet-capital,36,6.9,9022,"Dettes fiscales, salariales et sociales"
 complet-capital,36,6.9,9032,Impôts
 complet-capital,36,6.9,9042,Rémunérations et charges sociales
 complet-capital,36,6.9,9052,Autres dettes
-complet-capital,36,6.9,9062,promises sur les actifs de la société
+complet-capital,36,6.9,9062,Total des dettes garanties par des sûretés réelles constituées ou irrévocablement promises sur les actifs de la société
 complet-capital,36,6.9,9072,Dettes fiscales échues
 complet-capital,36,6.9,9073,Dettes fiscales non échues
 complet-capital,36,6.9,450,Dettes fiscales estimées
 complet-capital,36,6.9,9076,Dettes échues envers l’Office National de Sécurité Sociale
 complet-capital,36,6.9,9077,Autres dettes salariales et sociales
-complet-capital,38,6.10,740,des pouvoirs publics
+complet-capital,38,6.10,740,Subsides d’exploitation et montants compensatoires obtenus des pouvoirs publics
 complet-capital,38,6.10,9086,Nombre total à la date de clôture
 complet-capital,38,6.10,9087,Effectif moyen du personnel calculé en équivalents temps plein
 complet-capital,38,6.10,9088,Nombre d’heures effectivement prestées
@@ -503,31 +503,31 @@ complet-capital,40,6.11,6501,Amortissement des frais d'émission d'emprunts
 complet-capital,40,6.11,6502,Intérêts portés à l’actif
 complet-capital,40,6.11,6510,Actées
 complet-capital,40,6.11,6511,Reprises
-complet-capital,40,6.11,653,de créances
+complet-capital,40,6.11,653,Montant de l'escompte à charge de la société sur la négociation de créances
 complet-capital,40,6.11,6560,Dotations
 complet-capital,40,6.11,6561,Utilisations et reprises
 complet-capital,40,6.11,654,Différences de change réalisées
 complet-capital,40,6.11,655,Ecarts de conversion de devises
 complet-capital,41,6.12,76,PRODUITS NON RÉCURRENTS
-complet-capital,41,6.12,760,immobilisations incorporelles et corporelles
-complet-capital,41,6.12,7620,non récurrents
-complet-capital,41,6.12,7630,corporelles
+complet-capital,41,6.12,760,Reprises d'amortissements et de réductions de valeur sur immobilisations incorporelles et corporelles
+complet-capital,41,6.12,7620,Reprises de provisions pour risques et charges d’exploitation non récurrents
+complet-capital,41,6.12,7630,Plus-values sur réalisation d’immobilisations incorporelles et corporelles
 complet-capital,41,6.12,764/8,Autres produits d’exploitation non récurrents
-complet-capital,41,6.12,761,financières
-complet-capital,41,6.12,7621,récurrents
+complet-capital,41,6.12,761,Reprises de réductions de valeur sur immobilisations financières
+complet-capital,41,6.12,7621,Reprises de provisions pour risques et charges financiers non récurrents
 complet-capital,41,6.12,7631,Plus-values sur réalisation d’immobilisations financières
 complet-capital,41,6.12,769,Autres produits financiers non récurrents
 complet-capital,41,6.12,66,CHARGES NON RÉCURRENTES
-complet-capital,41,6.12,660,corporelles
-complet-capital,41,6.12,6620,récurrents: dotations (utilisations) (+)/(-)
-complet-capital,41,6.12,6630,corporelles
+complet-capital,41,6.12,660,"Amortissements et réductions de valeur non récurrents sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+complet-capital,41,6.12,6620,Provisions pour risques et charges d’exploitation non récurrents: dotations (utilisations) (+)/(-)
+complet-capital,41,6.12,6630,Moins-values sur réalisation d’immobilisations incorporelles et corporelles
 complet-capital,41,6.12,664/7,Autres charges d’exploitation non récurrentes
-complet-capital,41,6.12,6690,de frais de restructuration (-)
+complet-capital,41,6.12,6690,Charges d’exploitation non récurrentes portées à l'actif au titre de frais de restructuration (-)
 complet-capital,41,6.12,661,Réductions de valeur sur immobilisations financières
-complet-capital,41,6.12,6621,dotations (utilisations) (+)/(-)
+complet-capital,41,6.12,6621,Provisions pour risques et charges financiers non récurrents: dotations (utilisations) (+)/(-)
 complet-capital,41,6.12,6631,Moins-values sur réalisation d’immobilisations financières
 complet-capital,41,6.12,668,Autres charges financières non récurrentes
-complet-capital,41,6.12,6691,frais de restructuration (-)
+complet-capital,41,6.12,6691,Charges financières non récurrentes portées à l'actif au titre de frais de restructuration (-)
 complet-capital,42,6.13,9134,Impôts sur le résultat de l’exercice
 complet-capital,42,6.13,9135,Impôts et précomptes dus ou versés
 complet-capital,42,6.13,9136,Excédent de versements d'impôts ou de précomptes porté à l'actif
@@ -545,12 +545,12 @@ complet-capital,42,6.13,9148,Précompte mobilier
 complet-capital,43,6.14,9149,SOCIÉTÉ POUR SÛRETÉ DE DETTES OU D'ENGAGEMENTS DE TIERS
 complet-capital,43,6.14,9150,Effets de commerce en circulation endossés par la société
 complet-capital,43,6.14,9151,Effets de commerce en circulation tirés ou avalisés par la société
-complet-capital,43,6.14,9153,société
+complet-capital,43,6.14,9153,Montant maximum à concurrence duquel d'autres engagements de tiers sont garantis par la société
 complet-capital,43,6.14,91611,Valeur comptable des immeubles grevés
 complet-capital,43,6.14,91621,Montant de l'inscription
-complet-capital,43,6.14,91631,autorisé à prendre inscription en vertu du mandat
-complet-capital,43,6.14,91711,l’enregistrement
-complet-capital,43,6.14,91721,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+complet-capital,43,6.14,91631,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+complet-capital,43,6.14,91711,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+complet-capital,43,6.14,91721,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 complet-capital,43,6.14,91811,La valeur comptable des actifs grevés
 complet-capital,43,6.14,91821,Le montant maximum à concurrence duquel la dette est garantie
 complet-capital,43,6.14,91911,Le montant des actifs en cause
@@ -559,9 +559,9 @@ complet-capital,43,6.14,92011,La valeur comptable du bien vendu
 complet-capital,43,6.14,92021,Le montant du prix non payé
 complet-capital,44,6.14,91612,Valeur comptable des immeubles grevés
 complet-capital,44,6.14,91622,Montant de l'inscription
-complet-capital,44,6.14,91632,autorisé à prendre inscription en vertu du mandat
-complet-capital,44,6.14,91712,l’enregistrement
-complet-capital,44,6.14,91722,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+complet-capital,44,6.14,91632,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+complet-capital,44,6.14,91712,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+complet-capital,44,6.14,91722,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 complet-capital,44,6.14,91812,La valeur comptable des actifs grevés
 complet-capital,44,6.14,91822,Le montant maximum à concurrence duquel la dette est garantie
 complet-capital,44,6.14,91912,Le montant des actifs en cause
@@ -584,8 +584,8 @@ complet-capital,47,6.15,9341,Créances
 complet-capital,47,6.15,9351,Dettes
 complet-capital,47,6.15,9361,A plus d’un an
 complet-capital,47,6.15,9371,A un an au plus
-complet-capital,47,6.15,9381,sûreté de dettes ou d'engagements d'entreprises liées
-complet-capital,47,6.15,9391,liées pour sûreté de dettes ou d'engagements de la société
+complet-capital,47,6.15,9381,Constituées ou irrévocablement promises par la société pour sûreté de dettes ou d'engagements d'entreprises liées
+complet-capital,47,6.15,9391,Constituées ou irrévocablement promises par des entreprises liées pour sûreté de dettes ou d'engagements de la société
 complet-capital,47,6.15,9401,Autres engagements financiers significatifs
 complet-capital,47,6.15,9421,Produits des immobilisations financières
 complet-capital,47,6.15,9431,Produits des actifs circulants
@@ -604,8 +604,8 @@ complet-capital,48,6.15,9313,A un an au plus
 complet-capital,48,6.15,9353,Dettes
 complet-capital,48,6.15,9363,A plus d’un an
 complet-capital,48,6.15,9373,A un an au plus
-complet-capital,48,6.15,9383,sûreté de dettes ou d'engagements d'entreprises associées
-complet-capital,48,6.15,9393,société
+complet-capital,48,6.15,9383,Constituées ou irrévocablement promises par la société pour sûreté de dettes ou d'engagements d'entreprises associées
+complet-capital,48,6.15,9393,Constituées ou irrévocablement promises par des entreprises associées pour sûreté de dettes ou d'engagements de la société
 complet-capital,48,6.15,9403,Autres engagements financiers significatifs
 complet-capital,48,6.15,9252,Immobilisations financières
 complet-capital,48,6.15,9262,Participations
@@ -629,11 +629,11 @@ complet-capital,49,6.16,95063,Autres missions extérieures à la mission réviso
 complet-capital,49,6.16,95081,Autres missions d’attestation
 complet-capital,49,6.16,95082,Missions de conseils fiscaux
 complet-capital,49,6.16,95083,Autres missions extérieures à la mission révisorale
-complet-capital,52,6.18.2,9507,niveau du groupe dont la société qui publie des informations est à la tête
+complet-capital,52,6.18.2,9507,Emoluments du (des) commissaire(s) pour l'exercice d'un mandat de commissaire au niveau du groupe dont la société qui publie des informations est à la tête
 complet-capital,52,6.18.2,95071,Autres missions d'attestation
 complet-capital,52,6.18.2,95072,Missions de conseils fiscaux
 complet-capital,52,6.18.2,95073,Autres missions extérieures à la mission révisorale
-complet-capital,52,6.18.2,9509,publie des informations est à la tête
+complet-capital,52,6.18.2,9509,Emoluments des personnes avec lesquelles le (les) commissaire(s) est lié (sont liés) pour l'exercice d'un mandat de commissaire au niveau du groupe dont la société qui publie des informations est à la tête
 complet-capital,52,6.18.2,95091,Autres missions d'attestation
 complet-capital,52,6.18.2,95092,Missions de conseils fiscaux
 complet-capital,52,6.18.2,95093,Autres missions extérieures à la mission révisorale
@@ -673,12 +673,12 @@ complet-capital,59,10,133,Autres
 complet-capital,59,10,150,Nombre moyen de personnes occupées
 complet-capital,59,10,151,Nombre d'heures effectivement prestées
 complet-capital,59,10,152,Frais pour la société
-complet-capital,60,10,205,au registre général du personnel au cours de l'exercice
+complet-capital,60,10,205,Nombre de travailleurs pour lesquels la société a introduit une déclaration DIMONA ou qui ont été inscrits au registre général du personnel au cours de l'exercice
 complet-capital,60,10,210,Contrat à durée indéterminée
 complet-capital,60,10,211,Contrat à durée déterminée
 complet-capital,60,10,212,Contrat pour l'exécution d'un travail nettement défini
 complet-capital,60,10,213,Contrat de remplacement
-complet-capital,60,10,305,général du personnel au cours de l'exercice
+complet-capital,60,10,305,Nombre de travailleurs dont la date de fin de contrat a été inscrite dans une déclaration DIMONA ou au registre général du personnel au cours de l'exercice
 complet-capital,60,10,310,Contrat à durée indéterminée
 complet-capital,60,10,311,Contrat à durée déterminée
 complet-capital,60,10,312,Contrat pour l'exécution d'un travail nettement défini
@@ -687,7 +687,7 @@ complet-capital,60,10,340,Pension
 complet-capital,60,10,341,Chômage avec complément d’entreprise
 complet-capital,60,10,342,Licenciement
 complet-capital,60,10,343,Autre motif
-complet-capital,60,10,350,profit de la société comme indépendants
+complet-capital,60,10,350,"Dont: le nombre de personnes qui continuent, au moins à mi-temps, à prester des services au profit de la société comme indépendants"
 complet-capital,61,10,5811,Nombre de travailleurs concernés 5801
 complet-capital,61,10,5812,Nombre d'heures de formation suivies 5802
 complet-capital,61,10,5813,Coût net pour la société 5803
@@ -714,7 +714,7 @@ complet-sans-capital,6,3.1,28,Immobilisations financières
 complet-sans-capital,6,3.1,280/1,Entreprises liées
 complet-sans-capital,6,3.1,280,Participations
 complet-sans-capital,6,3.1,281,Créances
-complet-sans-capital,6,3.1,282/3,participation
+complet-sans-capital,6,3.1,282/3,Entreprises avec lesquelles il existe un lien de participation
 complet-sans-capital,6,3.1,282,Participations
 complet-sans-capital,6,3.1,283,Créances
 complet-sans-capital,6,3.1,284/8,Autres immobilisations financières
@@ -770,7 +770,7 @@ complet-sans-capital,9,3.2,17,Dettes à plus d’un an
 complet-sans-capital,9,3.2,170/4,Dettes financières
 complet-sans-capital,9,3.2,170,Emprunts subordonnés
 complet-sans-capital,9,3.2,171,Emprunts obligataires non subordonnés
-complet-sans-capital,9,3.2,172,assimilées
+complet-sans-capital,9,3.2,172,Dettes de location-financement et dettes assimilées
 complet-sans-capital,9,3.2,173,Etablissements de crédit
 complet-sans-capital,9,3.2,174,Autres emprunts
 complet-sans-capital,9,3.2,175,Dettes commerciales
@@ -794,7 +794,7 @@ complet-sans-capital,9,3.2,47/48,Autres dettes
 complet-sans-capital,9,3.2,492/3,Comptes de régularisation
 complet-sans-capital,10,4,70/76A,Ventes et prestations
 complet-sans-capital,10,4,70,Chiffre d’affaires
-complet-sans-capital,10,4,71,en cours d'exécution: augmentation (réduction) (+)/(-)
+complet-sans-capital,10,4,71,"En-cours de fabrication, produits finis et commandes en cours d'exécution: augmentation (réduction) (+)/(-)"
 complet-sans-capital,10,4,72,Production immobilisée
 complet-sans-capital,10,4,74,Autres produits d'exploitation
 complet-sans-capital,10,4,76A,Produits d’exploitation non récurrents
@@ -804,11 +804,11 @@ complet-sans-capital,10,4,600/8,Achats
 complet-sans-capital,10,4,609,Stocks: réduction (augmentation)
 complet-sans-capital,10,4,61,Services et biens divers
 complet-sans-capital,10,4,62,"Rémunérations, charges sociales et pensions (+)/(-)"
-complet-sans-capital,10,4,630,corporelles
-complet-sans-capital,10,4,631/4,dotations (reprises) (+)/(-)
-complet-sans-capital,10,4,635/8,(utilisations et reprises) (+)/(-)
+complet-sans-capital,10,4,630,"Amortissements et réductions de valeur sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+complet-sans-capital,10,4,631/4,"Réductions de valeur sur stocks, sur commandes en cours d'exécution et sur créances commerciales: dotations (reprises) (+)/(-)"
+complet-sans-capital,10,4,635/8,Provisions pour risques et charges: dotations (utilisations et reprises) (+)/(-)
 complet-sans-capital,10,4,640/8,Autres charges d'exploitation
-complet-sans-capital,10,4,649,de restructuration (-)
+complet-sans-capital,10,4,649,Charges d'exploitation portées à l'actif au titre de frais de restructuration (-)
 complet-sans-capital,10,4,66A,Charges d’exploitation non récurrentes
 complet-sans-capital,10,4,9901,Bénéfice (Perte) d'exploitation (+)/(-)
 complet-sans-capital,11,4,75/76B,Produits financiers
@@ -820,7 +820,7 @@ complet-sans-capital,11,4,76B,Produits financiers non récurrents
 complet-sans-capital,11,4,65/66B,Charges financières
 complet-sans-capital,11,4,65,Charges financières récurrentes
 complet-sans-capital,11,4,650,Charges des dettes
-complet-sans-capital,11,4,651,commerciales: dotations (reprises) (+)/(-)
+complet-sans-capital,11,4,651,"Réductions de valeur sur actifs circulants autres que stocks, commandes en cours et créances commerciales: dotations (reprises) (+)/(-)"
 complet-sans-capital,11,4,652/9,Autres charges financières
 complet-sans-capital,11,4,66B,Charges financières non récurrentes
 complet-sans-capital,11,4,9903,Bénéfice (Perte) de l’exercice avant impôts (+)/(-)
@@ -828,7 +828,7 @@ complet-sans-capital,11,4,780,Prélèvement sur les impôts différés
 complet-sans-capital,11,4,680,Transfert aux impôts différés
 complet-sans-capital,11,4,67/77,Impôts sur le résultat (+)/(-)
 complet-sans-capital,11,4,670/3,Impôts
-complet-sans-capital,11,4,77,fiscales
+complet-sans-capital,11,4,77,Régularisation d’impôts et reprise de provisions fiscales
 complet-sans-capital,11,4,9904,Bénéfice (Perte) de l’exercice (+)/(-)
 complet-sans-capital,11,4,789,Prélèvement sur les réserves immunisées
 complet-sans-capital,11,4,689,Transfert aux réserves immunisées
@@ -851,7 +851,7 @@ complet-sans-capital,12,5,697,Autres allocataires
 complet-sans-capital,13,6.1,8002,Nouveaux frais engagés
 complet-sans-capital,13,6.1,8003,Amortissements
 complet-sans-capital,13,6.1,8004,Autres (+)/(-)
-complet-sans-capital,13,6.1,200/2,d’émission d’emprunts et autres frais d’établissement
+complet-sans-capital,13,6.1,200/2,"Frais de constitution, d’augmentation de l’apport, frais d’émission d’emprunts et autres frais d’établissement"
 complet-sans-capital,13,6.1,204,Frais de restructuration
 complet-sans-capital,14,6.2.1,8021,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,14,6.2.1,8031,Cessions et désaffectations
@@ -862,7 +862,7 @@ complet-sans-capital,14,6.2.1,8081,Repris
 complet-sans-capital,14,6.2.1,8091,Acquis de tiers
 complet-sans-capital,14,6.2.1,8101,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,14,6.2.1,8111,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,14,6.2.1,8121,l’exercice
+complet-sans-capital,14,6.2.1,8121,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,14,6.2.1,81311,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-sans-capital,15,6.2.2,8025,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,15,6.2.2,8035,Cessions et désaffectations
@@ -873,7 +873,7 @@ complet-sans-capital,15,6.2.2,8085,Repris
 complet-sans-capital,15,6.2.2,8095,Acquis de tiers
 complet-sans-capital,15,6.2.2,8105,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,15,6.2.2,8115,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,15,6.2.2,8125,l’exercice
+complet-sans-capital,15,6.2.2,8125,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,15,6.2.2,81312,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-sans-capital,15,6.2.2,8056,Valeur d’acquisition au terme de l’exercice
 complet-sans-capital,15,6.2.2,8126,Amortissements et réductions de valeur au terme de l’exercice
@@ -887,7 +887,7 @@ complet-sans-capital,16,6.2.3,8082,Repris
 complet-sans-capital,16,6.2.3,8092,Acquis de tiers
 complet-sans-capital,16,6.2.3,8102,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,16,6.2.3,8112,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,16,6.2.3,8122,l’exercice
+complet-sans-capital,16,6.2.3,8122,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,16,6.2.3,211,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-sans-capital,17,6.2.4,8023,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,17,6.2.4,8033,Cessions et désaffectations
@@ -898,7 +898,7 @@ complet-sans-capital,17,6.2.4,8083,Repris
 complet-sans-capital,17,6.2.4,8093,Acquis de tiers
 complet-sans-capital,17,6.2.4,8103,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,17,6.2.4,8113,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,17,6.2.4,8123,l’exercice
+complet-sans-capital,17,6.2.4,8123,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,17,6.2.4,212,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-sans-capital,18,6.2.5,8024,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,18,6.2.5,8034,Cessions et désaffectations
@@ -909,7 +909,7 @@ complet-sans-capital,18,6.2.5,8084,Repris
 complet-sans-capital,18,6.2.5,8094,Acquis de tiers
 complet-sans-capital,18,6.2.5,8104,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,18,6.2.5,8114,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,18,6.2.5,8124,l’exercice
+complet-sans-capital,18,6.2.5,8124,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,18,6.2.5,213,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE
 complet-sans-capital,19,6.3.1,8161,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,19,6.3.1,8171,Cessions et désaffectations
@@ -925,7 +925,7 @@ complet-sans-capital,19,6.3.1,8281,Repris
 complet-sans-capital,19,6.3.1,8291,Acquis de tiers
 complet-sans-capital,19,6.3.1,8301,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,19,6.3.1,8311,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,19,6.3.1,8321,l’exercice
+complet-sans-capital,19,6.3.1,8321,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,20,6.3.2,8162,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,20,6.3.2,8172,Cessions et désaffectations
 complet-sans-capital,20,6.3.2,8182,Transferts d’une rubrique à une autre
@@ -940,7 +940,7 @@ complet-sans-capital,20,6.3.2,8282,Repris
 complet-sans-capital,20,6.3.2,8292,Acquis de tiers
 complet-sans-capital,20,6.3.2,8302,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,20,6.3.2,8312,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,20,6.3.2,8322,l’exercice
+complet-sans-capital,20,6.3.2,8322,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,21,6.3.3,8163,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,21,6.3.3,8173,Cessions et désaffectations
 complet-sans-capital,21,6.3.3,8183,Transferts d’une rubrique à une autre
@@ -955,7 +955,7 @@ complet-sans-capital,21,6.3.3,8283,Repris
 complet-sans-capital,21,6.3.3,8293,Acquis de tiers
 complet-sans-capital,21,6.3.3,8303,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,21,6.3.3,8313,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,21,6.3.3,8323,l’exercice
+complet-sans-capital,21,6.3.3,8323,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,22,6.3.4,8164,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,22,6.3.4,8174,Cessions et désaffectations
 complet-sans-capital,22,6.3.4,8184,Transferts d’une rubrique à une autre
@@ -970,7 +970,7 @@ complet-sans-capital,22,6.3.4,8284,Repris
 complet-sans-capital,22,6.3.4,8294,Acquis de tiers
 complet-sans-capital,22,6.3.4,8304,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,22,6.3.4,8314,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,22,6.3.4,8324,l’exercice
+complet-sans-capital,22,6.3.4,8324,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,22,6.3.4,250,Terrains et constructions
 complet-sans-capital,22,6.3.4,251,"Installations, machines et outillage"
 complet-sans-capital,22,6.3.4,252,Mobilier et matériel roulant
@@ -988,7 +988,7 @@ complet-sans-capital,23,6.3.5,8285,Repris
 complet-sans-capital,23,6.3.5,8295,Acquis de tiers
 complet-sans-capital,23,6.3.5,8305,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,23,6.3.5,8315,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,23,6.3.5,8325,l’exercice
+complet-sans-capital,23,6.3.5,8325,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,24,6.3.6,8166,"Acquisitions, y compris la production immobilisée"
 complet-sans-capital,24,6.3.6,8176,Cessions et désaffectations
 complet-sans-capital,24,6.3.6,8186,Transferts d’une rubrique à une autre
@@ -1003,7 +1003,7 @@ complet-sans-capital,24,6.3.6,8286,Repris
 complet-sans-capital,24,6.3.6,8296,Acquis de tiers
 complet-sans-capital,24,6.3.6,8306,Annulés à la suite de cessions et désaffectations
 complet-sans-capital,24,6.3.6,8316,Transférés d’une rubrique à une autre (+)/(-)
-complet-sans-capital,24,6.3.6,8326,l’exercice
+complet-sans-capital,24,6.3.6,8326,Amortissements et réductions de valeur au terme de l’exercice
 complet-sans-capital,25,6.4.1,8361,Acquisitions
 complet-sans-capital,25,6.4.1,8371,Cessions et retraits
 complet-sans-capital,25,6.4.1,8381,Transferts d’une rubrique à une autre
@@ -1076,14 +1076,14 @@ complet-sans-capital,27,6.4.3,8613,Réductions de valeur reprises
 complet-sans-capital,27,6.4.3,8623,Différences de change (+)/(-)
 complet-sans-capital,27,6.4.3,8633,Autres (+)/(-)
 complet-sans-capital,27,6.4.3,8653,DE L’EXERCICE
-complet-sans-capital,30,6.6,51,fixe
-complet-sans-capital,30,6.6,8681,appelé
+complet-sans-capital,30,6.6,51,"Actions, parts et placements autres que placements à revenu fixe"
+complet-sans-capital,30,6.6,8681,Actions et parts – Valeur comptable augmentée du montant non appelé
 complet-sans-capital,30,6.6,8682,Actions et parts – Montant non appelé
 complet-sans-capital,30,6.6,8683,Métaux précieux et œuvres d’art
 complet-sans-capital,30,6.6,52,Titres à revenu fixe
 complet-sans-capital,30,6.6,8684,Titres à revenu fixe émis par des établissements de crédit
-complet-sans-capital,30,6.6,53,de crédit
-complet-sans-capital,30,6.6,8686,d’un mois au plus
+complet-sans-capital,30,6.6,53,Comptes à terme détenus auprès des établissements de crédit
+complet-sans-capital,30,6.6,8686,Avec une durée résiduelle ou de préavis d’un mois au plus
 complet-sans-capital,30,6.6,8687,de plus d’un mois à un an au plus
 complet-sans-capital,30,6.6,8688,de plus d’un an
 complet-sans-capital,30,6.6,8689,Autres placements de trésorerie non repris ci-avant
@@ -1165,13 +1165,13 @@ complet-sans-capital,36,6.9,9022,"Dettes fiscales, salariales et sociales"
 complet-sans-capital,36,6.9,9032,Impôts
 complet-sans-capital,36,6.9,9042,Rémunérations et charges sociales
 complet-sans-capital,36,6.9,9052,Autres dettes
-complet-sans-capital,36,6.9,9062,promises sur les actifs de la société
+complet-sans-capital,36,6.9,9062,Total des dettes garanties par des sûretés réelles constituées ou irrévocablement promises sur les actifs de la société
 complet-sans-capital,36,6.9,9072,Dettes fiscales échues
 complet-sans-capital,36,6.9,9073,Dettes fiscales non échues
 complet-sans-capital,36,6.9,450,Dettes fiscales estimées
 complet-sans-capital,36,6.9,9076,Dettes échues envers l’Office National de Sécurité Sociale
 complet-sans-capital,36,6.9,9077,Autres dettes salariales et sociales
-complet-sans-capital,38,6.10,740,des pouvoirs publics
+complet-sans-capital,38,6.10,740,Subsides d’exploitation et montants compensatoires obtenus des pouvoirs publics
 complet-sans-capital,38,6.10,9086,Nombre total à la date de clôture
 complet-sans-capital,38,6.10,9087,Effectif moyen du personnel calculé en équivalents temps plein
 complet-sans-capital,38,6.10,9088,Nombre d’heures effectivement prestées
@@ -1200,31 +1200,31 @@ complet-sans-capital,40,6.11,6501,Amortissement des frais d'émission d'emprunts
 complet-sans-capital,40,6.11,6502,Intérêts portés à l’actif
 complet-sans-capital,40,6.11,6510,Actées
 complet-sans-capital,40,6.11,6511,Reprises
-complet-sans-capital,40,6.11,653,de créances
+complet-sans-capital,40,6.11,653,Montant de l'escompte à charge de la société sur la négociation de créances
 complet-sans-capital,40,6.11,6560,Dotations
 complet-sans-capital,40,6.11,6561,Utilisations et reprises
 complet-sans-capital,40,6.11,654,Différences de change réalisées
 complet-sans-capital,40,6.11,655,Ecarts de conversion de devises
 complet-sans-capital,41,6.12,76,PRODUITS NON RÉCURRENTS
-complet-sans-capital,41,6.12,760,immobilisations incorporelles et corporelles
-complet-sans-capital,41,6.12,7620,non récurrents
-complet-sans-capital,41,6.12,7630,corporelles
+complet-sans-capital,41,6.12,760,Reprises d'amortissements et de réductions de valeur sur immobilisations incorporelles et corporelles
+complet-sans-capital,41,6.12,7620,Reprises de provisions pour risques et charges d’exploitation non récurrents
+complet-sans-capital,41,6.12,7630,Plus-values sur réalisation d’immobilisations incorporelles et corporelles
 complet-sans-capital,41,6.12,764/8,Autres produits d’exploitation non récurrents
-complet-sans-capital,41,6.12,761,financières
-complet-sans-capital,41,6.12,7621,récurrents
+complet-sans-capital,41,6.12,761,Reprises de réductions de valeur sur immobilisations financières
+complet-sans-capital,41,6.12,7621,Reprises de provisions pour risques et charges financiers non récurrents
 complet-sans-capital,41,6.12,7631,Plus-values sur réalisation d’immobilisations financières
 complet-sans-capital,41,6.12,769,Autres produits financiers non récurrents
 complet-sans-capital,41,6.12,66,CHARGES NON RÉCURRENTES
-complet-sans-capital,41,6.12,660,corporelles
-complet-sans-capital,41,6.12,6620,récurrents: dotations (utilisations) (+)/(-)
-complet-sans-capital,41,6.12,6630,corporelles
+complet-sans-capital,41,6.12,660,"Amortissements et réductions de valeur non récurrents sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+complet-sans-capital,41,6.12,6620,Provisions pour risques et charges d’exploitation non récurrents: dotations (utilisations) (+)/(-)
+complet-sans-capital,41,6.12,6630,Moins-values sur réalisation d’immobilisations incorporelles et corporelles
 complet-sans-capital,41,6.12,664/7,Autres charges d’exploitation non récurrentes
-complet-sans-capital,41,6.12,6690,de frais de restructuration (-)
+complet-sans-capital,41,6.12,6690,Charges d’exploitation non récurrentes portées à l'actif au titre de frais de restructuration (-)
 complet-sans-capital,41,6.12,661,Réductions de valeur sur immobilisations financières
-complet-sans-capital,41,6.12,6621,dotations (utilisations) (+)/(-)
+complet-sans-capital,41,6.12,6621,Provisions pour risques et charges financiers non récurrents: dotations (utilisations) (+)/(-)
 complet-sans-capital,41,6.12,6631,Moins-values sur réalisation d’immobilisations financières
 complet-sans-capital,41,6.12,668,Autres charges financières non récurrentes
-complet-sans-capital,41,6.12,6691,frais de restructuration (-)
+complet-sans-capital,41,6.12,6691,Charges financières non récurrentes portées à l'actif au titre de frais de restructuration (-)
 complet-sans-capital,42,6.13,9134,Impôts sur le résultat de l’exercice
 complet-sans-capital,42,6.13,9135,Impôts et précomptes dus ou versés
 complet-sans-capital,42,6.13,9136,Excédent de versements d'impôts ou de précomptes porté à l'actif
@@ -1242,12 +1242,12 @@ complet-sans-capital,42,6.13,9148,Précompte mobilier
 complet-sans-capital,43,6.14,9149,SOCIÉTÉ POUR SÛRETÉ DE DETTES OU D'ENGAGEMENTS DE TIERS
 complet-sans-capital,43,6.14,9150,Effets de commerce en circulation endossés par la société
 complet-sans-capital,43,6.14,9151,Effets de commerce en circulation tirés ou avalisés par la société
-complet-sans-capital,43,6.14,9153,société
+complet-sans-capital,43,6.14,9153,Montant maximum à concurrence duquel d'autres engagements de tiers sont garantis par la société
 complet-sans-capital,43,6.14,91611,Valeur comptable des immeubles grevés
 complet-sans-capital,43,6.14,91621,Montant de l'inscription
-complet-sans-capital,43,6.14,91631,autorisé à prendre inscription en vertu du mandat
-complet-sans-capital,43,6.14,91711,l’enregistrement
-complet-sans-capital,43,6.14,91721,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+complet-sans-capital,43,6.14,91631,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+complet-sans-capital,43,6.14,91711,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+complet-sans-capital,43,6.14,91721,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 complet-sans-capital,43,6.14,91811,La valeur comptable des actifs grevés
 complet-sans-capital,43,6.14,91821,Le montant maximum à concurrence duquel la dette est garantie
 complet-sans-capital,43,6.14,91911,Le montant des actifs en cause
@@ -1256,9 +1256,9 @@ complet-sans-capital,43,6.14,92011,La valeur comptable du bien vendu
 complet-sans-capital,43,6.14,92021,Le montant du prix non payé
 complet-sans-capital,44,6.14,91612,Valeur comptable des immeubles grevés
 complet-sans-capital,44,6.14,91622,Montant de l'inscription
-complet-sans-capital,44,6.14,91632,autorisé à prendre inscription en vertu du mandat
-complet-sans-capital,44,6.14,91712,l’enregistrement
-complet-sans-capital,44,6.14,91722,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+complet-sans-capital,44,6.14,91632,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+complet-sans-capital,44,6.14,91712,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+complet-sans-capital,44,6.14,91722,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 complet-sans-capital,44,6.14,91812,La valeur comptable des actifs grevés
 complet-sans-capital,44,6.14,91822,Le montant maximum à concurrence duquel la dette est garantie
 complet-sans-capital,44,6.14,91912,Le montant des actifs en cause
@@ -1281,8 +1281,8 @@ complet-sans-capital,47,6.15,9341,Créances
 complet-sans-capital,47,6.15,9351,Dettes
 complet-sans-capital,47,6.15,9361,A plus d’un an
 complet-sans-capital,47,6.15,9371,A un an au plus
-complet-sans-capital,47,6.15,9381,sûreté de dettes ou d'engagements d'entreprises liées
-complet-sans-capital,47,6.15,9391,liées pour sûreté de dettes ou d'engagements de la société
+complet-sans-capital,47,6.15,9381,Constituées ou irrévocablement promises par la société pour sûreté de dettes ou d'engagements d'entreprises liées
+complet-sans-capital,47,6.15,9391,Constituées ou irrévocablement promises par des entreprises liées pour sûreté de dettes ou d'engagements de la société
 complet-sans-capital,47,6.15,9401,Autres engagements financiers significatifs
 complet-sans-capital,47,6.15,9421,Produits des immobilisations financières
 complet-sans-capital,47,6.15,9431,Produits des actifs circulants
@@ -1301,8 +1301,8 @@ complet-sans-capital,48,6.15,9313,A un an au plus
 complet-sans-capital,48,6.15,9353,Dettes
 complet-sans-capital,48,6.15,9363,A plus d’un an
 complet-sans-capital,48,6.15,9373,A un an au plus
-complet-sans-capital,48,6.15,9383,sûreté de dettes ou d'engagements d'entreprises associées
-complet-sans-capital,48,6.15,9393,société
+complet-sans-capital,48,6.15,9383,Constituées ou irrévocablement promises par la société pour sûreté de dettes ou d'engagements d'entreprises associées
+complet-sans-capital,48,6.15,9393,Constituées ou irrévocablement promises par des entreprises associées pour sûreté de dettes ou d'engagements de la société
 complet-sans-capital,48,6.15,9403,Autres engagements financiers significatifs
 complet-sans-capital,48,6.15,9252,Immobilisations financières
 complet-sans-capital,48,6.15,9262,Participations
@@ -1326,11 +1326,11 @@ complet-sans-capital,49,6.16,95063,Autres missions extérieures à la mission r�
 complet-sans-capital,49,6.16,95081,Autres missions d’attestation
 complet-sans-capital,49,6.16,95082,Missions de conseils fiscaux
 complet-sans-capital,49,6.16,95083,Autres missions extérieures à la mission révisorale
-complet-sans-capital,52,6.18.2,9507,niveau du groupe dont la société qui publie des informations est à la tête
+complet-sans-capital,52,6.18.2,9507,Emoluments du (des) commissaire(s) pour l'exercice d'un mandat de commissaire au niveau du groupe dont la société qui publie des informations est à la tête
 complet-sans-capital,52,6.18.2,95071,Autres missions d'attestation
 complet-sans-capital,52,6.18.2,95072,Missions de conseils fiscaux
 complet-sans-capital,52,6.18.2,95073,Autres missions extérieures à la mission révisorale
-complet-sans-capital,52,6.18.2,9509,publie des informations est à la tête
+complet-sans-capital,52,6.18.2,9509,Emoluments des personnes avec lesquelles le (les) commissaire(s) est lié (sont liés) pour l'exercice d'un mandat de commissaire au niveau du groupe dont la société qui publie des informations est à la tête
 complet-sans-capital,52,6.18.2,95091,Autres missions d'attestation
 complet-sans-capital,52,6.18.2,95092,Missions de conseils fiscaux
 complet-sans-capital,52,6.18.2,95093,Autres missions extérieures à la mission révisorale
@@ -1370,12 +1370,12 @@ complet-sans-capital,59,10,133,Autres
 complet-sans-capital,59,10,150,Nombre moyen de personnes occupées
 complet-sans-capital,59,10,151,Nombre d'heures effectivement prestées
 complet-sans-capital,59,10,152,Frais pour la société
-complet-sans-capital,60,10,205,au registre général du personnel au cours de l'exercice
+complet-sans-capital,60,10,205,Nombre de travailleurs pour lesquels la société a introduit une déclaration DIMONA ou qui ont été inscrits au registre général du personnel au cours de l'exercice
 complet-sans-capital,60,10,210,Contrat à durée indéterminée
 complet-sans-capital,60,10,211,Contrat à durée déterminée
 complet-sans-capital,60,10,212,Contrat pour l'exécution d'un travail nettement défini
 complet-sans-capital,60,10,213,Contrat de remplacement
-complet-sans-capital,60,10,305,général du personnel au cours de l'exercice
+complet-sans-capital,60,10,305,Nombre de travailleurs dont la date de fin de contrat a été inscrite dans une déclaration DIMONA ou au registre général du personnel au cours de l'exercice
 complet-sans-capital,60,10,310,Contrat à durée indéterminée
 complet-sans-capital,60,10,311,Contrat à durée déterminée
 complet-sans-capital,60,10,312,Contrat pour l'exécution d'un travail nettement défini
@@ -1384,7 +1384,7 @@ complet-sans-capital,60,10,340,Pension
 complet-sans-capital,60,10,341,Chômage avec complément d’entreprise
 complet-sans-capital,60,10,342,Licenciement
 complet-sans-capital,60,10,343,Autre motif
-complet-sans-capital,60,10,350,profit de la société comme indépendants
+complet-sans-capital,60,10,350,"Dont: le nombre de personnes qui continuent, au moins à mi-temps, à prester des services au profit de la société comme indépendants"
 complet-sans-capital,61,10,5811,Nombre de travailleurs concernés 5801
 complet-sans-capital,61,10,5812,Nombre d'heures de formation suivies 5802
 complet-sans-capital,61,10,5813,Coût net pour la société 5803
@@ -1453,7 +1453,7 @@ abrege-capital,7,3.2,168,Impôts différés
 abrege-capital,8,3.2,17/49,DETTES
 abrege-capital,8,3.2,17,Dettes à plus d’un an
 abrege-capital,8,3.2,170/4,Dettes financières
-abrege-capital,8,3.2,172/3,financement et dettes assimilées
+abrege-capital,8,3.2,172/3,"Etablissements de crédit, dettes de location- financement et dettes assimilées"
 abrege-capital,8,3.2,174/0,Autres emprunts
 abrege-capital,8,3.2,175,Dettes commerciales
 abrege-capital,8,3.2,176,Acomptes sur commandes
@@ -1475,13 +1475,13 @@ abrege-capital,8,3.2,492/3,Comptes de régularisation
 abrege-capital,9,4,9900,Marge brute (+)/(-)
 abrege-capital,9,4,76A,Dont: produits d’exploitation non récurrents
 abrege-capital,9,4,70,Chiffre d’affaires ∗
-abrege-capital,9,4,60/61,biens divers*
+abrege-capital,9,4,60/61,"Approvisionnements, marchandises, services et biens divers*"
 abrege-capital,9,4,62,"Rémunérations, charges sociales et pensions (+)/(-)"
-abrege-capital,9,4,630,corporelles
-abrege-capital,9,4,631/4,dotations (reprises) (+)/(-)
-abrege-capital,9,4,635/8,(utilisations et reprises) (+)/(-)
+abrege-capital,9,4,630,"Amortissements et réductions de valeur sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+abrege-capital,9,4,631/4,"Réductions de valeur sur stocks, sur commandes en cours d'exécution et sur créances commerciales: dotations (reprises) (+)/(-)"
+abrege-capital,9,4,635/8,Provisions pour risques et charges: dotations (utilisations et reprises) (+)/(-)
 abrege-capital,9,4,640/8,Autres charges d'exploitation
-abrege-capital,9,4,649,de restructuration (-)
+abrege-capital,9,4,649,Charges d'exploitation portées à l'actif au titre de frais de restructuration (-)
 abrege-capital,9,4,66A,Charges d’exploitation non récurrentes
 abrege-capital,9,4,9901,Bénéfice (Perte) d'exploitation (+)/(-)
 abrege-capital,9,4,75/76B,Produits financiers
@@ -1521,7 +1521,7 @@ abrege-capital,11,6.1.1,8089,Repris
 abrege-capital,11,6.1.1,8099,Acquis de tiers
 abrege-capital,11,6.1.1,8109,Annulés à la suite de cessions et désaffectations
 abrege-capital,11,6.1.1,8119,Transférés d’une rubrique à une autre (+)/(-)
-abrege-capital,11,6.1.1,8129,l’exercice
+abrege-capital,11,6.1.1,8129,Amortissements et réductions de valeur au terme de l’exercice
 abrege-capital,12,6.1.2,8169,"Acquisitions, y compris la production immobilisée"
 abrege-capital,12,6.1.2,8179,Cessions et désaffectations
 abrege-capital,12,6.1.2,8189,Transferts d’une rubrique à une autre
@@ -1536,7 +1536,7 @@ abrege-capital,12,6.1.2,8289,Repris
 abrege-capital,12,6.1.2,8299,Acquis de tiers
 abrege-capital,12,6.1.2,8309,Annulés à la suite de cessions et désaffectations
 abrege-capital,12,6.1.2,8319,Transférés d’une rubrique à une autre (+)/(-)
-abrege-capital,12,6.1.2,8329,l’exercice
+abrege-capital,12,6.1.2,8329,Amortissements et réductions de valeur au terme de l’exercice
 abrege-capital,13,6.1.3,8365,Acquisitions
 abrege-capital,13,6.1.3,8375,Cessions et retraits
 abrege-capital,13,6.1.3,8385,Transferts d’une rubrique à une autre
@@ -1582,7 +1582,7 @@ abrege-capital,15,6.3,9022,"Dettes fiscales, salariales et sociales"
 abrege-capital,15,6.3,9032,Impôts
 abrege-capital,15,6.3,9042,Rémunérations et charges sociales
 abrege-capital,15,6.3,9052,Autres dettes
-abrege-capital,15,6.3,9062,promises sur les actifs de la société
+abrege-capital,15,6.3,9062,Total des dettes garanties par des sûretés réelles constituées ou irrévocablement promises sur les actifs de la société
 abrege-capital,16,6.4,9087,Effectif moyen du personnel calculé en équivalents temps plein
 abrege-capital,16,6.4,76,Produits non récurrents
 abrege-capital,16,6.4,66,Charges non récurrentes
@@ -1591,9 +1591,9 @@ abrege-capital,17,6.5,9149,SOCIÉTÉ POUR SÛRETÉ DE DETTES OU D'ENGAGEMENTS DE
 abrege-capital,17,6.5,9150,Effets de commerce en circulation endossés par la société
 abrege-capital,17,6.5,91611,Valeur comptable des immeubles grevés
 abrege-capital,17,6.5,91621,Montant de l'inscription
-abrege-capital,17,6.5,91631,autorisé à prendre inscription en vertu du mandat
-abrege-capital,17,6.5,91711,l’enregistrement
-abrege-capital,17,6.5,91721,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+abrege-capital,17,6.5,91631,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+abrege-capital,17,6.5,91711,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+abrege-capital,17,6.5,91721,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 abrege-capital,17,6.5,91811,La valeur comptable des actifs grevés
 abrege-capital,17,6.5,91821,Le montant maximum à concurrence duquel la dette est garantie
 abrege-capital,17,6.5,91911,Le montant des actifs en cause
@@ -1602,9 +1602,9 @@ abrege-capital,17,6.5,92011,La valeur comptable du bien vendu
 abrege-capital,17,6.5,92021,Le montant du prix non payé
 abrege-capital,18,6.5,91612,Valeur comptable des immeubles grevés
 abrege-capital,18,6.5,91622,Montant de l'inscription
-abrege-capital,18,6.5,91632,autorisé à prendre inscription en vertu du mandat
-abrege-capital,18,6.5,91712,l’enregistrement
-abrege-capital,18,6.5,91722,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+abrege-capital,18,6.5,91632,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+abrege-capital,18,6.5,91712,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+abrege-capital,18,6.5,91722,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 abrege-capital,18,6.5,91812,La valeur comptable des actifs grevés
 abrege-capital,18,6.5,91822,Le montant maximum à concurrence duquel la dette est garantie
 abrege-capital,18,6.5,91912,Le montant des actifs en cause
@@ -1639,8 +1639,8 @@ abrege-capital,30,12,130,Personnel de direction
 abrege-capital,30,12,134,Employés
 abrege-capital,30,12,132,Ouvriers
 abrege-capital,30,12,133,Autres
-abrege-capital,31,12,205,général du personnel au cours de l'exercice
-abrege-capital,31,12,305,général du personnel au cours de l'exercice
+abrege-capital,31,12,205,Nombre de travailleurs pour lesquels la société a introduit une déclaration DIMONA ou qui ont été inscrits au registre général du personnel au cours de l'exercice
+abrege-capital,31,12,305,Nombre de travailleurs dont la date de fin de contrat a été inscrite dans une déclaration DIMONA ou au registre général du personnel au cours de l'exercice
 abrege-capital,31,12,5811,Nombre de travailleurs concernés 5801
 abrege-capital,31,12,5812,Nombre d’heures de formation suivies 5802
 abrege-capital,31,12,5813,Coût net pour la société 5803
@@ -1704,7 +1704,7 @@ abrege-sans-capital,7,3.2,168,Impôts différés
 abrege-sans-capital,8,3.2,17/49,DETTES
 abrege-sans-capital,8,3.2,17,Dettes à plus d’un an
 abrege-sans-capital,8,3.2,170/4,Dettes financières
-abrege-sans-capital,8,3.2,172/3,financement et dettes assimilées
+abrege-sans-capital,8,3.2,172/3,"Etablissements de crédit, dettes de location- financement et dettes assimilées"
 abrege-sans-capital,8,3.2,174/0,Autres emprunts
 abrege-sans-capital,8,3.2,175,Dettes commerciales
 abrege-sans-capital,8,3.2,176,Acomptes sur commandes
@@ -1726,13 +1726,13 @@ abrege-sans-capital,8,3.2,492/3,Comptes de régularisation
 abrege-sans-capital,9,4,9900,Marge brute (+)/(-)
 abrege-sans-capital,9,4,76A,Dont: produits d’exploitation non récurrents
 abrege-sans-capital,9,4,70,Chiffre d’affaires ∗
-abrege-sans-capital,9,4,60/61,biens divers*
+abrege-sans-capital,9,4,60/61,"Approvisionnements, marchandises, services et biens divers*"
 abrege-sans-capital,9,4,62,"Rémunérations, charges sociales et pensions (+)/(-)"
-abrege-sans-capital,9,4,630,corporelles
-abrege-sans-capital,9,4,631/4,dotations (reprises) (+)/(-)
-abrege-sans-capital,9,4,635/8,(utilisations et reprises) (+)/(-)
+abrege-sans-capital,9,4,630,"Amortissements et réductions de valeur sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+abrege-sans-capital,9,4,631/4,"Réductions de valeur sur stocks, sur commandes en cours d'exécution et sur créances commerciales: dotations (reprises) (+)/(-)"
+abrege-sans-capital,9,4,635/8,Provisions pour risques et charges: dotations (utilisations et reprises) (+)/(-)
 abrege-sans-capital,9,4,640/8,Autres charges d'exploitation
-abrege-sans-capital,9,4,649,de restructuration (-)
+abrege-sans-capital,9,4,649,Charges d'exploitation portées à l'actif au titre de frais de restructuration (-)
 abrege-sans-capital,9,4,66A,Charges d’exploitation non récurrentes
 abrege-sans-capital,9,4,9901,Bénéfice (Perte) d'exploitation (+)/(-)
 abrege-sans-capital,9,4,75/76B,Produits financiers
@@ -1772,7 +1772,7 @@ abrege-sans-capital,11,6.1.1,8089,Repris
 abrege-sans-capital,11,6.1.1,8099,Acquis de tiers
 abrege-sans-capital,11,6.1.1,8109,Annulés à la suite de cessions et désaffectations
 abrege-sans-capital,11,6.1.1,8119,Transférés d’une rubrique à une autre (+)/(-)
-abrege-sans-capital,11,6.1.1,8129,l’exercice
+abrege-sans-capital,11,6.1.1,8129,Amortissements et réductions de valeur au terme de l’exercice
 abrege-sans-capital,12,6.1.2,8169,"Acquisitions, y compris la production immobilisée"
 abrege-sans-capital,12,6.1.2,8179,Cessions et désaffectations
 abrege-sans-capital,12,6.1.2,8189,Transferts d’une rubrique à une autre
@@ -1787,7 +1787,7 @@ abrege-sans-capital,12,6.1.2,8289,Repris
 abrege-sans-capital,12,6.1.2,8299,Acquis de tiers
 abrege-sans-capital,12,6.1.2,8309,Annulés à la suite de cessions et désaffectations
 abrege-sans-capital,12,6.1.2,8319,Transférés d’une rubrique à une autre (+)/(-)
-abrege-sans-capital,12,6.1.2,8329,l’exercice
+abrege-sans-capital,12,6.1.2,8329,Amortissements et réductions de valeur au terme de l’exercice
 abrege-sans-capital,13,6.1.3,8365,Acquisitions
 abrege-sans-capital,13,6.1.3,8375,Cessions et retraits
 abrege-sans-capital,13,6.1.3,8385,Transferts d’une rubrique à une autre
@@ -1831,7 +1831,7 @@ abrege-sans-capital,15,6.3,9022,"Dettes fiscales, salariales et sociales"
 abrege-sans-capital,15,6.3,9032,Impôts
 abrege-sans-capital,15,6.3,9042,Rémunérations et charges sociales
 abrege-sans-capital,15,6.3,9052,Autres dettes
-abrege-sans-capital,15,6.3,9062,promises sur les actifs de la société
+abrege-sans-capital,15,6.3,9062,Total des dettes garanties par des sûretés réelles constituées ou irrévocablement promises sur les actifs de la société
 abrege-sans-capital,16,6.4,9087,Effectif moyen du personnel calculé en équivalents temps plein
 abrege-sans-capital,16,6.4,76,Produits non récurrents
 abrege-sans-capital,16,6.4,66,Charges non récurrentes
@@ -1840,9 +1840,9 @@ abrege-sans-capital,17,6.5,9149,SOCIÉTÉ POUR SÛRETÉ DE DETTES OU D'ENGAGEMEN
 abrege-sans-capital,17,6.5,9150,Effets de commerce en circulation endossés par la société
 abrege-sans-capital,17,6.5,91611,Valeur comptable des immeubles grevés
 abrege-sans-capital,17,6.5,91621,Montant de l'inscription
-abrege-sans-capital,17,6.5,91631,autorisé à prendre inscription en vertu du mandat
-abrege-sans-capital,17,6.5,91711,l’enregistrement
-abrege-sans-capital,17,6.5,91721,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+abrege-sans-capital,17,6.5,91631,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+abrege-sans-capital,17,6.5,91711,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+abrege-sans-capital,17,6.5,91721,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 abrege-sans-capital,17,6.5,91811,La valeur comptable des actifs grevés
 abrege-sans-capital,17,6.5,91821,Le montant maximum à concurrence duquel la dette est garantie
 abrege-sans-capital,17,6.5,91911,Le montant des actifs en cause
@@ -1851,9 +1851,9 @@ abrege-sans-capital,17,6.5,92011,La valeur comptable du bien vendu
 abrege-sans-capital,17,6.5,92021,Le montant du prix non payé
 abrege-sans-capital,18,6.5,91612,Valeur comptable des immeubles grevés
 abrege-sans-capital,18,6.5,91622,Montant de l'inscription
-abrege-sans-capital,18,6.5,91632,autorisé à prendre inscription en vertu du mandat
-abrege-sans-capital,18,6.5,91712,l’enregistrement
-abrege-sans-capital,18,6.5,91722,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+abrege-sans-capital,18,6.5,91632,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+abrege-sans-capital,18,6.5,91712,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+abrege-sans-capital,18,6.5,91722,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 abrege-sans-capital,18,6.5,91812,La valeur comptable des actifs grevés
 abrege-sans-capital,18,6.5,91822,Le montant maximum à concurrence duquel la dette est garantie
 abrege-sans-capital,18,6.5,91912,Le montant des actifs en cause
@@ -1888,8 +1888,8 @@ abrege-sans-capital,30,12,130,Personnel de direction
 abrege-sans-capital,30,12,134,Employés
 abrege-sans-capital,30,12,132,Ouvriers
 abrege-sans-capital,30,12,133,Autres
-abrege-sans-capital,31,12,205,général du personnel au cours de l'exercice
-abrege-sans-capital,31,12,305,général du personnel au cours de l'exercice
+abrege-sans-capital,31,12,205,Nombre de travailleurs pour lesquels la société a introduit une déclaration DIMONA ou qui ont été inscrits au registre général du personnel au cours de l'exercice
+abrege-sans-capital,31,12,305,Nombre de travailleurs dont la date de fin de contrat a été inscrite dans une déclaration DIMONA ou au registre général du personnel au cours de l'exercice
 abrege-sans-capital,31,12,5811,Nombre de travailleurs concernés 5801
 abrege-sans-capital,31,12,5812,Nombre d’heures de formation suivies 5802
 abrege-sans-capital,31,12,5813,Coût net pour la société 5803
@@ -1958,7 +1958,7 @@ micro-capital,7,3.2,168,Impôts différés
 micro-capital,8,3.2,17/49,DETTES
 micro-capital,8,3.2,17,Dettes à plus d’un an
 micro-capital,8,3.2,170/4,Dettes financières
-micro-capital,8,3.2,172/3,financement et dettes assimilées
+micro-capital,8,3.2,172/3,"Etablissements de crédit, dettes de location- financement et dettes assimilées"
 micro-capital,8,3.2,174/0,Autres emprunts
 micro-capital,8,3.2,175,Dettes commerciales
 micro-capital,8,3.2,176,Acomptes sur commandes
@@ -1980,13 +1980,13 @@ micro-capital,8,3.2,492/3,Comptes de régularisation
 micro-capital,9,4,9900,Marge brute (+)/(-)
 micro-capital,9,4,76A,Dont: produits d’exploitation non récurrents
 micro-capital,9,4,70,Chiffre d’affaires ∗
-micro-capital,9,4,60/61,biens divers ∗
+micro-capital,9,4,60/61,"Approvisionnements, marchandises, services et biens divers ∗"
 micro-capital,9,4,62,"Rémunérations, charges sociales et pensions (+)/(-)"
-micro-capital,9,4,630,corporelles
-micro-capital,9,4,631/4,dotations (reprises) (+)/(-)
-micro-capital,9,4,635/8,(utilisations et reprises) (+)/(-)
+micro-capital,9,4,630,"Amortissements et réductions de valeur sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+micro-capital,9,4,631/4,"Réductions de valeur sur stocks, sur commandes en cours d'exécution et sur créances commerciales: dotations (reprises) (+)/(-)"
+micro-capital,9,4,635/8,Provisions pour risques et charges: dotations (utilisations et reprises) (+)/(-)
 micro-capital,9,4,640/8,Autres charges d'exploitation
-micro-capital,9,4,649,de restructuration (-)
+micro-capital,9,4,649,Charges d'exploitation portées à l'actif au titre de frais de restructuration (-)
 micro-capital,9,4,66A,Charges d’exploitation non récurrentes
 micro-capital,9,4,9901,Bénéfice (Perte) d'exploitation (+)/(-)
 micro-capital,9,4,75/76B,Produits financiers
@@ -2026,7 +2026,7 @@ micro-capital,11,6.1.1,8089,Repris
 micro-capital,11,6.1.1,8099,Acquis de tiers
 micro-capital,11,6.1.1,8109,Annulés à la suite de cessions et désaffectations
 micro-capital,11,6.1.1,8119,Transférés d’une rubrique à une autre (+)/(-)
-micro-capital,11,6.1.1,8129,l’exercice
+micro-capital,11,6.1.1,8129,Amortissements et réductions de valeur au terme de l’exercice
 micro-capital,12,6.1.2,8169,"Acquisitions, y compris la production immobilisée"
 micro-capital,12,6.1.2,8179,Cessions et désaffectations
 micro-capital,12,6.1.2,8189,Transferts d’une rubrique à une autre
@@ -2041,7 +2041,7 @@ micro-capital,12,6.1.2,8289,Repris
 micro-capital,12,6.1.2,8299,Acquis de tiers
 micro-capital,12,6.1.2,8309,Annulés à la suite de cessions et désaffectations
 micro-capital,12,6.1.2,8319,Transférés d’une rubrique à une autre (+)/(-)
-micro-capital,12,6.1.2,8329,l’exercice
+micro-capital,12,6.1.2,8329,Amortissements et réductions de valeur au terme de l’exercice
 micro-capital,13,6.1.3,8365,Acquisitions
 micro-capital,13,6.1.3,8375,Cessions et retraits
 micro-capital,13,6.1.3,8385,Transferts d’une rubrique à une autre
@@ -2066,9 +2066,9 @@ micro-capital,15,6.3,9149,SOCIÉTÉ POUR SÛRETÉ DE DETTES OU D'ENGAGEMENTS DE 
 micro-capital,15,6.3,9150,Effets de commerce en circulation endossés par la société
 micro-capital,15,6.3,91611,Valeur comptable des immeubles grevés
 micro-capital,15,6.3,91621,Montant de l'inscription
-micro-capital,15,6.3,91631,autorisé à prendre inscription en vertu du mandat
-micro-capital,15,6.3,91711,l’enregistrement
-micro-capital,15,6.3,91721,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+micro-capital,15,6.3,91631,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+micro-capital,15,6.3,91711,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+micro-capital,15,6.3,91721,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 micro-capital,15,6.3,91811,La valeur comptable des actifs grevés
 micro-capital,15,6.3,91821,Le montant maximum à concurrence duquel la dette est garantie
 micro-capital,15,6.3,91911,Le montant des actifs en cause
@@ -2077,9 +2077,9 @@ micro-capital,15,6.3,92011,La valeur comptable du bien vendu
 micro-capital,15,6.3,92021,Le montant du prix non payé
 micro-capital,16,6.3,91612,Valeur comptable des immeubles grevés
 micro-capital,16,6.3,91622,Montant de l'inscription
-micro-capital,16,6.3,91632,autorisé à prendre inscription en vertu du mandat
-micro-capital,16,6.3,91712,l’enregistrement
-micro-capital,16,6.3,91722,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+micro-capital,16,6.3,91632,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+micro-capital,16,6.3,91712,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+micro-capital,16,6.3,91722,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 micro-capital,16,6.3,91812,La valeur comptable des actifs grevés
 micro-capital,16,6.3,91822,Le montant maximum à concurrence duquel la dette est garantie
 micro-capital,16,6.3,91912,Le montant des actifs en cause
@@ -2113,8 +2113,8 @@ micro-capital,26,11,130,Personnel de direction
 micro-capital,26,11,134,Employés
 micro-capital,26,11,132,Ouvriers
 micro-capital,26,11,133,Autres
-micro-capital,27,11,205,général du personnel au cours de l'exercice
-micro-capital,27,11,305,général du personnel au cours de l'exercice
+micro-capital,27,11,205,Nombre de travailleurs pour lesquels la société a introduit une déclaration DIMONA ou qui ont été inscrits au registre général du personnel au cours de l'exercice
+micro-capital,27,11,305,Nombre de travailleurs dont la date de fin de contrat a été inscrite dans une déclaration DIMONA ou au registre général du personnel au cours de l'exercice
 micro-capital,27,11,5811,Nombre de travailleurs concernés 5801
 micro-capital,27,11,5812,Nombre d'heures de formation suivies 5802
 micro-capital,27,11,5813,Coût net pour la société 5803
@@ -2178,7 +2178,7 @@ micro-sans-capital,7,3.2,168,Impôts différés
 micro-sans-capital,8,3.2,17/49,DETTES
 micro-sans-capital,8,3.2,17,Dettes à plus d’un an
 micro-sans-capital,8,3.2,170/4,Dettes financières
-micro-sans-capital,8,3.2,172/3,financement et dettes assimilées
+micro-sans-capital,8,3.2,172/3,"Etablissements de crédit, dettes de location- financement et dettes assimilées"
 micro-sans-capital,8,3.2,174/0,Autres emprunts
 micro-sans-capital,8,3.2,175,Dettes commerciales
 micro-sans-capital,8,3.2,176,Acomptes sur commandes
@@ -2200,13 +2200,13 @@ micro-sans-capital,8,3.2,492/3,Comptes de régularisation
 micro-sans-capital,9,4,9900,Marge brute (+)/(-)
 micro-sans-capital,9,4,76A,Dont: produits d’exploitation non récurrents
 micro-sans-capital,9,4,70,Chiffre d’affaires ∗
-micro-sans-capital,9,4,60/61,biens divers ∗
+micro-sans-capital,9,4,60/61,"Approvisionnements, marchandises, services et biens divers ∗"
 micro-sans-capital,9,4,62,"Rémunérations, charges sociales et pensions (+)/(-)"
-micro-sans-capital,9,4,630,corporelles
-micro-sans-capital,9,4,631/4,dotations (reprises) (+)/(-)
-micro-sans-capital,9,4,635/8,(utilisations et reprises) (+)/(-)
+micro-sans-capital,9,4,630,"Amortissements et réductions de valeur sur frais d'établissement, sur immobilisations incorporelles et corporelles"
+micro-sans-capital,9,4,631/4,"Réductions de valeur sur stocks, sur commandes en cours d'exécution et sur créances commerciales: dotations (reprises) (+)/(-)"
+micro-sans-capital,9,4,635/8,Provisions pour risques et charges: dotations (utilisations et reprises) (+)/(-)
 micro-sans-capital,9,4,640/8,Autres charges d'exploitation
-micro-sans-capital,9,4,649,de restructuration (-)
+micro-sans-capital,9,4,649,Charges d'exploitation portées à l'actif au titre de frais de restructuration (-)
 micro-sans-capital,9,4,66A,Charges d’exploitation non récurrentes
 micro-sans-capital,9,4,9901,Bénéfice (Perte) d'exploitation (+)/(-)
 micro-sans-capital,9,4,75/76B,Produits financiers
@@ -2246,7 +2246,7 @@ micro-sans-capital,11,6.1.1,8089,Repris
 micro-sans-capital,11,6.1.1,8099,Acquis de tiers
 micro-sans-capital,11,6.1.1,8109,Annulés à la suite de cessions et désaffectations
 micro-sans-capital,11,6.1.1,8119,Transférés d’une rubrique à une autre (+)/(-)
-micro-sans-capital,11,6.1.1,8129,l’exercice
+micro-sans-capital,11,6.1.1,8129,Amortissements et réductions de valeur au terme de l’exercice
 micro-sans-capital,12,6.1.2,8169,"Acquisitions, y compris la production immobilisée"
 micro-sans-capital,12,6.1.2,8179,Cessions et désaffectations
 micro-sans-capital,12,6.1.2,8189,Transferts d’une rubrique à une autre
@@ -2261,7 +2261,7 @@ micro-sans-capital,12,6.1.2,8289,Repris
 micro-sans-capital,12,6.1.2,8299,Acquis de tiers
 micro-sans-capital,12,6.1.2,8309,Annulés à la suite de cessions et désaffectations
 micro-sans-capital,12,6.1.2,8319,Transférés d’une rubrique à une autre (+)/(-)
-micro-sans-capital,12,6.1.2,8329,l’exercice
+micro-sans-capital,12,6.1.2,8329,Amortissements et réductions de valeur au terme de l’exercice
 micro-sans-capital,13,6.1.3,8365,Acquisitions
 micro-sans-capital,13,6.1.3,8375,Cessions et retraits
 micro-sans-capital,13,6.1.3,8385,Transferts d’une rubrique à une autre
@@ -2285,9 +2285,9 @@ micro-sans-capital,15,6.3,9149,SOCIÉTÉ POUR SÛRETÉ DE DETTES OU D'ENGAGEMENT
 micro-sans-capital,15,6.3,9150,Effets de commerce en circulation endossés par la société
 micro-sans-capital,15,6.3,91611,Valeur comptable des immeubles grevés
 micro-sans-capital,15,6.3,91621,Montant de l'inscription
-micro-sans-capital,15,6.3,91631,autorisé à prendre inscription en vertu du mandat
-micro-sans-capital,15,6.3,91711,l’enregistrement
-micro-sans-capital,15,6.3,91721,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+micro-sans-capital,15,6.3,91631,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+micro-sans-capital,15,6.3,91711,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+micro-sans-capital,15,6.3,91721,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 micro-sans-capital,15,6.3,91811,La valeur comptable des actifs grevés
 micro-sans-capital,15,6.3,91821,Le montant maximum à concurrence duquel la dette est garantie
 micro-sans-capital,15,6.3,91911,Le montant des actifs en cause
@@ -2296,9 +2296,9 @@ micro-sans-capital,15,6.3,92011,La valeur comptable du bien vendu
 micro-sans-capital,15,6.3,92021,Le montant du prix non payé
 micro-sans-capital,16,6.3,91612,Valeur comptable des immeubles grevés
 micro-sans-capital,16,6.3,91622,Montant de l'inscription
-micro-sans-capital,16,6.3,91632,autorisé à prendre inscription en vertu du mandat
-micro-sans-capital,16,6.3,91712,l’enregistrement
-micro-sans-capital,16,6.3,91722,lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat
+micro-sans-capital,16,6.3,91632,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat"
+micro-sans-capital,16,6.3,91712,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement
+micro-sans-capital,16,6.3,91722,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat"
 micro-sans-capital,16,6.3,91812,La valeur comptable des actifs grevés
 micro-sans-capital,16,6.3,91822,Le montant maximum à concurrence duquel la dette est garantie
 micro-sans-capital,16,6.3,91912,Le montant des actifs en cause
@@ -2332,8 +2332,8 @@ micro-sans-capital,26,11,130,Personnel de direction
 micro-sans-capital,26,11,134,Employés
 micro-sans-capital,26,11,132,Ouvriers
 micro-sans-capital,26,11,133,Autres
-micro-sans-capital,27,11,205,général du personnel au cours de l'exercice
-micro-sans-capital,27,11,305,général du personnel au cours de l'exercice
+micro-sans-capital,27,11,205,Nombre de travailleurs pour lesquels la société a introduit une déclaration DIMONA ou qui ont été inscrits au registre général du personnel au cours de l'exercice
+micro-sans-capital,27,11,305,Nombre de travailleurs dont la date de fin de contrat a été inscrite dans une déclaration DIMONA ou au registre général du personnel au cours de l'exercice
 micro-sans-capital,27,11,5811,Nombre de travailleurs concernés 5801
 micro-sans-capital,27,11,5812,Nombre d'heures de formation suivies 5802
 micro-sans-capital,27,11,5813,Coût net pour la société 5803

@@ -31,6 +31,7 @@ def main(dossier: Path, sortie: Path) -> None:
             for num, page in enumerate(pdf.pages, start=1):
                 texte = page.extract_text() or ""
                 section = ""
+                precedentes: list[str] = []  # lignes de libellé sans code (libellé sur plusieurs lignes)
                 for brut in texte.splitlines():
                     m = SECTION.match(brut.strip())
                     if m and not section:
@@ -44,14 +45,23 @@ def main(dossier: Path, sortie: Path) -> None:
                         idx = i
                         break
                     if idx is None or idx == len(jetons) - 1:
+                        precedentes = [*precedentes, brut.strip()][-2:]
                         continue  # pas de pointillés de saisie après le code
                     code = jetons[idx]
                     if not re.fullmatch(CODE, code):
+                        precedentes = [*precedentes, brut.strip()][-2:]
                         continue
                     lib_jetons = [j for j in jetons[:idx] if not re.fullmatch(r"[.…]+", j)]
                     if lib_jetons and re.fullmatch(r"\d+(?:\.\d+)+", lib_jetons[-1]):
                         lib_jetons = lib_jetons[:-1]  # référence d'annexe (ex. 6.1.2)
                     lib = re.sub(r"\.{2,}.*$", "", " ".join(lib_jetons)).strip()
+                    if lib and (lib[0].islower() or lib[0] == "(") and precedentes:
+                        # suite d'un libellé commencé sur une ou deux lignes précédentes
+                        debut = precedentes
+                        if len(debut) == 2 and not (debut[1][:1].islower() or debut[1][:1] == "("):
+                            debut = debut[1:]
+                        lib = " ".join([*debut, lib])
+                    precedentes = []
                     lignes.append({"modele": modele, "page": num, "section": section,
                                    "code": code, "libelle": lib})
     with sortie.open("w", newline="", encoding="utf-8") as f:

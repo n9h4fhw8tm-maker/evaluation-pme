@@ -11,6 +11,7 @@
 | Taxonomie XBRL CBSO 26.0.15 | `reference/bnb/nbb-cbso-26.0.15.zip` | Pour la phase 2 (lecture XBRL) |
 | Fixture CSV CBSO — ACTEUS SRL, exercice 2023, modèle `m87-f` (micro sans capital) | `fixtures/raw/…2024-00194137.csv` | Valeurs réelles |
 | Fixture Excel multi-exercices — O2Be SRL, 2018 à 2025, schéma abrégé | `fixtures/raw/…O2Be-annualaccounts.xlsx` | Valeurs réelles sur 8 exercices |
+| Fixture Excel multi-exercices — BRAUNS SA, 2007 à 2025, schéma abrégé, société à capital | `fixtures/raw/…BRAUNS-annualaccounts.xlsx` | Valeurs réelles ; 2025 = cas de non-récurrent massif (76A de 5,5 M€ dans 9900) |
 
 Liste brute extraite des modèles : `reference/bnb/codes_modeles.csv` (2.347 lignes : modèle, page,
 section, code, libellé), produite par `tools/extraire_codes_modeles.py`.
@@ -35,6 +36,10 @@ section, code, libellé), produite par `tools/extraire_codes_modeles.py`.
 - affectations : 9906 = 9905 + 14P ; et 14P(N) = 14(N-1) d'un exercice à l'autre (O2Be, 2021 → 2025) ;
 - annexe (ACTEUS) : 8199 = 8199P + 8169 − 8179 (+ 8189) ; 8329 = 8329P + 8279 (…) ;
   22/27 = 8199 − 8329 ; 8279 = 630.
+
+**Exercices antérieurs à 2020** (BRAUNS 2007-2019) : l'identité 9903 ne tient pas quand il y a des
+résultats exceptionnels (anciens codes 76/66, hors de 9903 dans l'ancien schéma). Conforme à la
+décision Q4 : hors périmètre V1, le test de référence ne contrôle que les exercices 2020+.
 
 ## 3. Points tranchés par la vérification
 

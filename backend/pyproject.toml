@@ -1,0 +1,75 @@
+[project]
+name = "evaluation-pme-backend"
+version = "0.1.0"
+description = "Moteur d'évaluation de sociétés privées belges (API + cœur de calcul)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "sqlmodel>=0.0.22",
+    "pyyaml>=6.0",
+    "python-multipart>=0.0.9",
+    "openpyxl>=3.1",
+    "pdfplumber>=0.11",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "httpx>=0.27",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-PyYAML",
+    "hypothesis>=6.100",
+]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["extraction/data/*.csv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "S", "PL", "TID"]
+ignore = [
+    "PLR0913",  # les méthodes d'évaluation ont légitimement beaucoup de paramètres
+    "PLR2004",  # constantes métier explicites dans les tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "S311"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"math.floor".msg = "Utiliser Decimal.quantize (pas de float)."
+"math.ceil".msg = "Utiliser Decimal.quantize (pas de float)."
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pdfplumber.*", "openpyxl.*", "lxml.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+markers = [
+    "reference: tests sur fixtures réelles (ignorés si fixtures absentes)",
+]

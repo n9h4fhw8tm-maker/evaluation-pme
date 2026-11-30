@@ -20,3 +20,6 @@ htmlcov/
 # Node
 node_modules/
 dist/
+
+# Build Python
+*.egg-info/

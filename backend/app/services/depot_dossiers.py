@@ -1,0 +1,286 @@
+"""Persistance des dossiers : conversion tables SQLite ↔ modèle métier `Dossier`."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from decimal import Decimal
+
+from sqlalchemy import func, or_
+from sqlmodel import Session, col, select
+
+from app.core.types import Source, StatutLigne, ValeurTracee
+from app.models.db import (
+    DossierDB,
+    ExerciceDB,
+    HypotheseDB,
+    LigneBnbDB,
+    MethodeConfigDB,
+    RetraitementDB,
+)
+from app.models.dossier import (
+    CategorieRetraitement,
+    Contexte,
+    Dossier,
+    Exercice,
+    Hypothese,
+    Langue,
+    MethodeConfig,
+    ObjetEvaluation,
+    ProfilSociete,
+    Region,
+    Retraitement,
+    Schema,
+    Societe,
+    Synthese,
+)
+
+
+class DossierIntrouvableError(LookupError):
+    pass
+
+
+def _appliquer_identite(db: DossierDB, societe: Societe, contexte: Contexte) -> None:
+    db.denomination = societe.denomination
+    db.bce = societe.bce
+    db.forme_juridique = societe.forme_juridique
+    db.nace_bel = societe.nace_bel
+    db.siege = societe.siege
+    db.region = societe.region.value if societe.region else None
+    db.date_evaluation = contexte.date_evaluation
+    db.objet = contexte.objet.value if contexte.objet else None
+    db.profil = contexte.profil.value if contexte.profil else None
+    db.quote_part_evaluee = contexte.quote_part_evaluee
+    db.nombre_actions = contexte.nombre_actions
+    db.modifie_le = datetime.now(UTC)
+
+
+def creer(session: Session, societe: Societe, contexte: Contexte) -> Dossier:
+    db = DossierDB(denomination=societe.denomination)
+    _appliquer_identite(db, societe, contexte)
+    session.add(db)
+    session.commit()
+    session.refresh(db)
+    assert db.id is not None  # noqa: S101 — garanti après commit
+    return lire(session, db.id)
+
+
+def mettre_a_jour(
+    session: Session, dossier_id: int, societe: Societe | None, contexte: Contexte | None
+) -> Dossier:
+    db = _obtenir(session, dossier_id)
+    actuel = lire(session, dossier_id)
+    _appliquer_identite(db, societe or actuel.societe, contexte or actuel.contexte)
+    session.add(db)
+    session.commit()
+    return lire(session, dossier_id)
+
+
+def lister(session: Session, recherche: str | None = None) -> list[tuple[DossierDB, int]]:
+    """Dossiers avec leur nombre d'exercices, les plus récemment modifiés d'abord."""
+    nb_exercices = (
+        select(func.count(col(ExerciceDB.id)))
+        .where(ExerciceDB.dossier_id == DossierDB.id)
+        .scalar_subquery()
+    )
+    requete = select(DossierDB, nb_exercices).order_by(col(DossierDB.modifie_le).desc())
+    if recherche:
+        motif = f"%{recherche.strip()}%"
+        chiffres = "".join(c for c in recherche if c.isdigit())
+        conditions = [col(DossierDB.denomination).ilike(motif)]
+        if chiffres:
+            conditions.append(col(DossierDB.bce).like(f"%{chiffres}%"))
+        requete = requete.where(or_(*conditions))
+    return [(d, int(n)) for d, n in session.exec(requete).all()]
+
+
+def supprimer(session: Session, dossier_id: int) -> None:
+    db = _obtenir(session, dossier_id)
+    for ex in session.exec(select(ExerciceDB).where(ExerciceDB.dossier_id == dossier_id)):
+        for ligne in session.exec(select(LigneBnbDB).where(LigneBnbDB.exercice_id == ex.id)):
+            session.delete(ligne)
+        session.delete(ex)
+    for table in (RetraitementDB, HypotheseDB, MethodeConfigDB):
+        for obj in session.exec(select(table).where(table.dossier_id == dossier_id)):
+            session.delete(obj)
+    session.delete(db)
+    session.commit()
+
+
+def dupliquer(session: Session, dossier_id: int) -> Dossier:
+    """Copie complète (identité, exercices, lignes tracées, retraitements, hypothèses, méthodes)."""
+    source = lire(session, dossier_id)
+    copie = source.model_copy(deep=True)
+    copie.societe = copie.societe.model_copy(
+        update={"denomination": f"{source.societe.denomination} (copie)"}
+    )
+    nouveau = creer(session, copie.societe, copie.contexte)
+    assert nouveau.id is not None  # noqa: S101
+    enregistrer_contenu(session, nouveau.id, copie)
+    return lire(session, nouveau.id)
+
+
+def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> None:
+    """Écrit exercices, lignes, retraitements, hypothèses surchargées et méthodes."""
+    for ex in dossier.exercices:
+        ex_db = ExerciceDB(
+            dossier_id=dossier_id,
+            date_debut=ex.date_debut,
+            date_cloture=ex.date_cloture,
+            duree_mois=ex.duree_mois,
+            schema_comptes=ex.schema_comptes.value if ex.schema_comptes else None,
+            code_modele=ex.code_modele,
+            langue=ex.langue.value if ex.langue else None,
+            verrouille=ex.verrouille,
+        )
+        session.add(ex_db)
+        session.flush()
+        assert ex_db.id is not None  # noqa: S101
+        for code, v in ex.lignes.items():
+            session.add(
+                LigneBnbDB(
+                    exercice_id=ex_db.id,
+                    code=code,
+                    valeur=v.valeur,
+                    source=v.source.model_dump(mode="json"),
+                    confiance=v.confiance,
+                    statut=v.statut.value,
+                    valeur_origine=v.valeur_origine,
+                    commentaire=v.commentaire,
+                )
+            )
+    for r in dossier.retraitements:
+        session.add(
+            RetraitementDB(
+                dossier_id=dossier_id,
+                exercice=r.exercice,
+                categorie=r.categorie.value,
+                libelle=r.libelle,
+                code_bnb=r.code_bnb,
+                montant=r.montant,
+                impact_fiscal=r.impact_fiscal,
+                justification=r.justification,
+            )
+        )
+    for h in dossier.hypotheses.values():
+        if h.surchargee:
+            session.add(
+                HypotheseDB(
+                    dossier_id=dossier_id,
+                    cle=h.cle,
+                    valeur=h.valeur,
+                    source=h.source,
+                    date_source=h.date_source,
+                )
+            )
+    for m in dossier.methodes:
+        session.add(
+            MethodeConfigDB(
+                dossier_id=dossier_id,
+                instance=m.instance,
+                methode_id=m.methode_id,
+                active=m.active,
+                poids=m.poids,
+                parametres=m.parametres,
+                justification_exclusion=m.justification_exclusion,
+            )
+        )
+    session.commit()
+
+
+def lire(session: Session, dossier_id: int) -> Dossier:
+    db = _obtenir(session, dossier_id)
+    exercices = []
+    for ex in session.exec(
+        select(ExerciceDB)
+        .where(ExerciceDB.dossier_id == dossier_id)
+        .order_by(col(ExerciceDB.date_cloture).desc())
+    ):
+        lignes = {
+            ligne.code: ValeurTracee(
+                valeur=ligne.valeur,
+                source=Source.model_validate(ligne.source),
+                confiance=ligne.confiance if ligne.confiance is not None else Decimal(1),
+                statut=StatutLigne(ligne.statut),
+                valeur_origine=ligne.valeur_origine,
+                commentaire=ligne.commentaire,
+            )
+            for ligne in session.exec(select(LigneBnbDB).where(LigneBnbDB.exercice_id == ex.id))
+        }
+        exercices.append(
+            Exercice(
+                date_debut=ex.date_debut,
+                date_cloture=ex.date_cloture,
+                duree_mois=ex.duree_mois,
+                schema_comptes=Schema(ex.schema_comptes) if ex.schema_comptes else None,
+                code_modele=ex.code_modele,
+                langue=Langue(ex.langue) if ex.langue else None,
+                verrouille=ex.verrouille,
+                lignes=lignes,
+            )
+        )
+    retraitements = [
+        Retraitement(
+            id=str(r.id),
+            exercice=r.exercice,
+            categorie=CategorieRetraitement(r.categorie),
+            libelle=r.libelle,
+            code_bnb=r.code_bnb,
+            montant=r.montant,
+            impact_fiscal=r.impact_fiscal,
+            justification=r.justification,
+        )
+        for r in session.exec(select(RetraitementDB).where(RetraitementDB.dossier_id == dossier_id))
+    ]
+    hypotheses = {
+        h.cle: Hypothese(
+            cle=h.cle, valeur=h.valeur, source=h.source, date_source=h.date_source, surchargee=True
+        )
+        for h in session.exec(select(HypotheseDB).where(HypotheseDB.dossier_id == dossier_id))
+    }
+    methodes = [
+        MethodeConfig(
+            instance=m.instance,
+            methode_id=m.methode_id,
+            active=m.active,
+            poids=m.poids if m.poids is not None else Decimal(0),
+            parametres=m.parametres,
+            justification_exclusion=m.justification_exclusion,
+        )
+        for m in session.exec(
+            select(MethodeConfigDB).where(MethodeConfigDB.dossier_id == dossier_id)
+        )
+    ]
+    return Dossier(
+        id=db.id,
+        societe=Societe(
+            denomination=db.denomination,
+            bce=db.bce,
+            forme_juridique=db.forme_juridique,
+            nace_bel=db.nace_bel,
+            siege=db.siege,
+            region=Region(db.region) if db.region else None,
+        ),
+        contexte=Contexte(
+            date_evaluation=db.date_evaluation,
+            objet=ObjetEvaluation(db.objet) if db.objet else None,
+            profil=ProfilSociete(db.profil) if db.profil else None,
+            quote_part_evaluee=db.quote_part_evaluee
+            if db.quote_part_evaluee is not None
+            else Decimal(1),
+            nombre_actions=db.nombre_actions,
+        ),
+        exercices=exercices,
+        retraitements=retraitements,
+        hypotheses=hypotheses,
+        methodes=methodes,
+        synthese=Synthese(commentaire=db.commentaire_synthese),
+        cree_le=db.cree_le,
+        modifie_le=db.modifie_le,
+    )
+
+
+def _obtenir(session: Session, dossier_id: int) -> DossierDB:
+    db = session.get(DossierDB, dossier_id)
+    if db is None:
+        raise DossierIntrouvableError(dossier_id)
+    return db

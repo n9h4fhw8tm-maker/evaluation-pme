@@ -1,0 +1,173 @@
+"""Tables SQLite (SQLModel). Les montants sont stockés en TEXT exact, jamais en REAL.
+
+Correspondance avec le modèle métier (models/dossier.py) assurée par services/depot_dossiers.py.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from typing import Any
+
+from sqlalchemy import JSON, Column, String, UniqueConstraint
+from sqlalchemy.engine import Dialect, Engine
+from sqlalchemy.types import TypeDecorator
+from sqlmodel import Field, Session, SQLModel, create_engine
+
+from app.core.decimal_utils import to_decimal
+
+
+class DecimalTexte(TypeDecorator[Decimal]):
+    """Stocke un `Decimal` sous forme de texte (représentation exacte) et le relit en `Decimal`."""
+
+    impl = String
+    cache_ok = True
+
+    def process_bind_param(self, value: Decimal | None, dialect: Dialect) -> str | None:
+        return None if value is None else format(to_decimal(value), "f")
+
+    def process_result_value(self, value: Any, dialect: Dialect) -> Decimal | None:
+        return None if value is None else to_decimal(str(value))
+
+
+def _maintenant() -> datetime:
+    return datetime.now(UTC)
+
+
+def _col_decimal(nullable: bool = True) -> Any:
+    return Field(default=None, sa_column=Column(DecimalTexte(), nullable=nullable))
+
+
+class DossierDB(SQLModel, table=True):
+    __tablename__ = "dossier"
+
+    id: int | None = Field(default=None, primary_key=True)
+    denomination: str = Field(index=True)
+    bce: str | None = Field(default=None, index=True)
+    forme_juridique: str | None = None
+    nace_bel: str | None = None
+    siege: str | None = None
+    region: str | None = None
+    date_evaluation: date | None = None
+    objet: str | None = None
+    profil: str | None = None
+    quote_part_evaluee: Decimal | None = _col_decimal()
+    nombre_actions: int | None = None
+    prereglage: str | None = None
+    commentaire_synthese: str | None = None
+    cree_le: datetime = Field(default_factory=_maintenant)
+    modifie_le: datetime = Field(default_factory=_maintenant)
+
+
+class FichierImportDB(SQLModel, table=True):
+    __tablename__ = "fichier_import"
+
+    id: int | None = Field(default=None, primary_key=True)
+    dossier_id: int = Field(foreign_key="dossier.id", index=True)
+    nom: str
+    sha256: str
+    format: str  # xbrl | csv | excel | pdf | balance
+    chemin: str
+    schema_detecte: str | None = None
+    langue: str | None = None
+    importe_le: datetime = Field(default_factory=_maintenant)
+
+
+class ExerciceDB(SQLModel, table=True):
+    __tablename__ = "exercice"
+    __table_args__ = (UniqueConstraint("dossier_id", "date_cloture"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    dossier_id: int = Field(foreign_key="dossier.id", index=True)
+    date_debut: date | None = None
+    date_cloture: date
+    duree_mois: int
+    schema_comptes: str | None = None
+    code_modele: str | None = None
+    langue: str | None = None
+    verrouille: bool = False
+    fichier_id: int | None = Field(default=None, foreign_key="fichier_import.id")
+
+
+class LigneBnbDB(SQLModel, table=True):
+    __tablename__ = "ligne_bnb"
+    __table_args__ = (UniqueConstraint("exercice_id", "code"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    exercice_id: int = Field(foreign_key="exercice.id", index=True)
+    code: str
+    valeur: Decimal | None = _col_decimal()
+    source: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
+    confiance: Decimal | None = _col_decimal()
+    statut: str = "extrait"
+    valeur_origine: Decimal | None = _col_decimal()
+    commentaire: str | None = None
+
+
+class RetraitementDB(SQLModel, table=True):
+    __tablename__ = "retraitement"
+
+    id: int | None = Field(default=None, primary_key=True)
+    dossier_id: int = Field(foreign_key="dossier.id", index=True)
+    exercice: date
+    categorie: str
+    libelle: str
+    code_bnb: str | None = None
+    montant: Decimal | None = _col_decimal(nullable=False)
+    impact_fiscal: bool = True
+    justification: str
+
+
+class HypotheseDB(SQLModel, table=True):
+    """Surcharge, pour un dossier, d'un paramètre de config/parametres_belgique.yaml."""
+
+    __tablename__ = "hypothese"
+    __table_args__ = (UniqueConstraint("dossier_id", "cle"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    dossier_id: int = Field(foreign_key="dossier.id", index=True)
+    cle: str
+    valeur: Decimal | None = _col_decimal()
+    source: str
+    date_source: date | None = None
+    modifie_le: datetime = Field(default_factory=_maintenant)
+
+
+class MethodeConfigDB(SQLModel, table=True):
+    __tablename__ = "methode_config"
+    __table_args__ = (UniqueConstraint("dossier_id", "instance"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    dossier_id: int = Field(foreign_key="dossier.id", index=True)
+    instance: str
+    methode_id: str
+    active: bool = False
+    poids: Decimal | None = _col_decimal()
+    parametres: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
+    justification_exclusion: str | None = None
+
+
+class VersionDB(SQLModel, table=True):
+    __tablename__ = "version"
+
+    id: int | None = Field(default=None, primary_key=True)
+    dossier_id: int = Field(foreign_key="dossier.id", index=True)
+    horodatage: datetime = Field(default_factory=_maintenant)
+    libelle: str
+    instantane: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
+
+
+def creer_moteur(url: str) -> Engine:
+    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
+    return create_engine(url, connect_args=connect_args)
+
+
+def initialiser_base(moteur: Engine) -> None:
+    """Crée les tables manquantes. (Migrations Alembic prévues quand le schéma se stabilisera.)"""
+    SQLModel.metadata.create_all(moteur)
+
+
+def sessions(moteur: Engine) -> Iterator[Session]:
+    with Session(moteur) as session:
+        yield session

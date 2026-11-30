@@ -1,0 +1,30 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import { Entete } from "@/components/Entete";
+import { ETAPES } from "@/lib/etapes";
+import { DossiersListe } from "@/pages/DossiersListe";
+import { NouveauDossier } from "@/pages/NouveauDossier";
+import { DossierLayout } from "@/pages/dossier/DossierLayout";
+import { EtapeAVenir } from "@/pages/dossier/EtapeAVenir";
+import { Identite } from "@/pages/dossier/Identite";
+
+export function App() {
+  return (
+    <div className="min-h-screen">
+      <Entete />
+      <main>
+        <Routes>
+          <Route path="/" element={<DossiersListe />} />
+          <Route path="/dossiers/nouveau" element={<NouveauDossier />} />
+          <Route path="/dossiers/:id" element={<DossierLayout />}>
+            <Route index element={<Navigate to="identite" replace />} />
+            <Route path="identite" element={<Identite />} />
+            {ETAPES.filter((e) => e.chemin !== "identite").map((e) => (
+              <Route key={e.chemin} path={e.chemin} element={<EtapeAVenir libelle={e.libelle} phase={e.phase} />} />
+            ))}
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </div>
+  );
+}

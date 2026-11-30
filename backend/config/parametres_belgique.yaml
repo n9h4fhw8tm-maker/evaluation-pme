@@ -1,0 +1,198 @@
+# Paramètres par défaut — Belgique (SPEC §13)
+#
+# Chaque entrée : valeur (en CHAÎNE, jamais en nombre YAML, pour éviter tout float), unité, source,
+# date de la source, a_verifier, description ; facultatif : plage_min / plage_max (fourchette
+# indicative affichée à l'analyste).
+#
+# Règle : tous les paramètres sont « à vérifier à la date d'évaluation » et modifiables par dossier.
+# valeur: null = paramètre à saisir obligatoirement par l'analyste (aucune valeur inventée).
+#
+# Les taux sont exprimés en fraction : "0.25" = 25 %.
+
+version: "2026-11-30"
+
+parametres:
+
+  # --- Coût du capital -------------------------------------------------------------------------
+  rf_olo_10_ans:
+    valeur: null
+    unite: taux
+    source: "Rendement de l'OLO 10 ans à la date d'évaluation (Agence fédérale de la Dette / BNB) — à saisir"
+    date: null
+    a_verifier: true
+    description: "Taux sans risque. Aucune valeur par défaut : dépend de la date d'évaluation."
+
+  prime_risque_marche:
+    valeur: "0.0575"
+    plage_min: "0.055"
+    plage_max: "0.06"
+    unite: taux
+    source: "SPEC §13 (fourchette 5,5 % à 6 %) — valeur centrale retenue par défaut ; à confronter à une source publiée (ex. Damodaran, enquêtes de praticiens)"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Prime de risque du marché actions (ERP)."
+
+  prime_taille:
+    valeur: "0.03"
+    plage_min: "0.02"
+    plage_max: "0.05"
+    unite: taux
+    source: "SPEC §13 (fourchette 2 % à 5 %) — à justifier selon la taille de la cible"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Prime de taille ajoutée au coût des fonds propres."
+
+  prime_specifique:
+    valeur: "0"
+    plage_min: "0"
+    plage_max: "0.05"
+    unite: taux
+    source: "SPEC §13 (fourchette 0 % à 5 %) — à justifier (dépendance au dirigeant, clients, etc.)"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Prime de risque spécifique à la société."
+
+  # --- Fiscalité -------------------------------------------------------------------------------
+  isoc_taux_normal:
+    valeur: "0.25"
+    unite: taux
+    source: "CIR 92, art. 215 (taux normal de l'impôt des sociétés)"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Taux normal de l'ISOC."
+
+  isoc_taux_reduit_pme:
+    valeur: "0.20"
+    unite: taux
+    source: "CIR 92, art. 215 (taux réduit PME)"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Taux réduit applicable à la première tranche de bénéfice imposable, sous conditions."
+
+  isoc_tranche_taux_reduit:
+    valeur: "100000"
+    unite: eur
+    source: "CIR 92, art. 215"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Plafond de la tranche de bénéfice imposable soumise au taux réduit."
+
+  isoc_remuneration_minimale_dirigeant:
+    valeur: "45000"
+    unite: eur
+    source: "CIR 92, art. 215 (condition de rémunération minimale d'au moins un dirigeant, ou égale au résultat imposable si inférieur)"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Condition d'accès au taux réduit. Autres conditions (petite société au sens de l'art. 1:24 CSA, exclusions) à vérifier par l'analyste."
+
+  tva_taux_normal:
+    valeur: "0.21"
+    unite: taux
+    source: "Code TVA, taux normal"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Utilisé pour DSO et DPO (créances et dettes commerciales TVAC)."
+
+  precompte_mobilier_dividendes:
+    valeur: "0.30"
+    unite: taux
+    source: "CIR 92, art. 269 (taux général du précompte mobilier) — régimes réduits (VVPRbis, réserve de liquidation) non appliqués par défaut"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Fiscalité des distributions et du boni de liquidation (variante liquidative de M2, M10)."
+
+  # --- Droits d'enregistrement (frais de mutation immobilière, option de M2) --------------------
+  droits_enregistrement_bruxelles:
+    valeur: "0.125"
+    unite: taux
+    source: "Code des droits d'enregistrement (Région de Bruxelles-Capitale), taux de base vente d'immeuble"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Taux de base, hors abattements et régimes particuliers."
+
+  droits_enregistrement_wallonie:
+    valeur: "0.125"
+    unite: taux
+    source: "Code des droits d'enregistrement (Région wallonne), taux de base vente d'immeuble"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Taux de base, hors réductions et régimes particuliers."
+
+  droits_enregistrement_flandre:
+    valeur: "0.12"
+    unite: taux
+    source: "Vlaamse Codex Fiscaliteit, taux général de l'impôt de vente sur immeubles"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Taux général, hors habitation propre et régimes particuliers."
+
+  # --- Décotes et primes -----------------------------------------------------------------------
+  decote_illiquidite:
+    valeur: "0.25"
+    plage_min: "0.20"
+    plage_max: "0.30"
+    unite: taux
+    source: "SPEC §13 (fourchette 20 % à 30 %) — à justifier"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Décote d'illiquidité (multiples de sociétés cotées)."
+
+  decote_minoritaire:
+    valeur: "0.20"
+    plage_min: "0.15"
+    plage_max: "0.25"
+    unite: taux
+    source: "Décision phase 0 (Q6) — fourchette usuelle de praticiens, à justifier au cas par cas"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Décote pour participation minoritaire."
+
+  prime_controle:
+    valeur: "0"
+    unite: taux
+    source: "Décision phase 0 (Q6) — 0 % par défaut, à justifier ; jamais appliquée sur M6 (déjà incluse)"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Prime de contrôle."
+
+  # --- DCF et capacité de reprise --------------------------------------------------------------
+  croissance_terminale:
+    valeur: "0.02"
+    unite: taux
+    source: "SPEC §13 — doit rester inférieure ou égale à la croissance nominale de long terme"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Taux de croissance à l'infini (Gordon)."
+
+  seuil_alerte_valeur_terminale:
+    valeur: "0.75"
+    unite: taux
+    source: "SPEC §9.3 M4"
+    date: "2026-11-30"
+    a_verifier: false
+    description: "Alerte si la valeur terminale dépasse cette part de la valeur d'entreprise."
+
+  dscr_minimum:
+    valeur: "1.25"
+    unite: multiple
+    source: "SPEC §13 — pratique bancaire usuelle"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Couverture minimale du service de la dette d'acquisition (M9)."
+
+  duree_credit_acquisition:
+    valeur: "7"
+    unite: annees
+    source: "SPEC §13"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "Durée du crédit d'acquisition (M9)."
+
+  # --- Synthèse --------------------------------------------------------------------------------
+  seuil_ecart_methodes:
+    valeur: "0.30"
+    unite: taux
+    source: "SPEC §10"
+    date: "2026-11-30"
+    a_verifier: false
+    description: "Alerte si deux méthodes actives s'écartent de plus de ce pourcentage."
