@@ -2,7 +2,7 @@
 
 Formule :
     B = moyenne pondérée des résultats nets normatifs (pont de la phase 3) des exercices de la
-        fenêtre ; poids paramétrables (défaut : 1, 2, 3… du plus ancien au plus récent)
+        fenêtre ; poids paramétrables (défaut : poids égaux, décision utilisateur du 30/11/2026)
     k = OLO 10 ans + prime de risque du marché + prime de taille + prime spécifique (− g option)
     V = B ÷ k ; fourchette : B ÷ (k + écart) et B ÷ (k − écart), écart paramétrable (1 point)
 Codes BNB : via le pont normatif (9901, 630, 631/4, 635/8, 75, 65, 76A/B, 66A/B, ISOC normatif).
@@ -111,7 +111,7 @@ class ValeurRendement:
 
     def parametres_defaut(self, ctx: ContexteMethode, instance: str) -> BaseModel:
         dates = [d for d, _ in _serie(ctx)]
-        return ParametresM3(poids_exercices={d: Decimal(i + 1) for i, d in enumerate(dates)})
+        return ParametresM3(poids_exercices=dict.fromkeys(dates, Decimal(1)))
 
     def calculer(
         self,

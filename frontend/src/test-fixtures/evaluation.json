@@ -123,7 +123,7 @@
    "parametres_defaut": {
     "poids_exercices": {
      "2024-12-31": "1",
-     "2025-12-31": "2"
+     "2025-12-31": "1"
     },
     "deduire_croissance": false,
     "ecart_fourchette_k": "0.01"
@@ -480,7 +480,7 @@
    "parametres": {
     "poids_exercices": {
      "2024-12-31": "1",
-     "2025-12-31": "2"
+     "2025-12-31": "1"
     },
     "deduire_croissance": false,
     "ecart_fourchette_k": "0.01"
@@ -1062,12 +1062,12 @@
    "methode_id": "M3",
    "nom": "Valeur de rendement",
    "famille": "rendement",
-   "basse": "752.9182879377431906614785992",
-   "centrale": "816.4556962025316455696202532",
-   "haute": "891.7050691244239631336405530",
+   "basse": "691.6342412451361867704280156",
+   "centrale": "750",
+   "haute": "819.1244239631336405529953917",
    "etapes": [
     {
-     "valeur": "96.75",
+     "valeur": "88.875",
      "formule": "Σ (résultat net normatif × poids) ÷ Σ poids",
      "entrees": {
       "2024-12-31": "65.25",
@@ -1075,7 +1075,7 @@
      },
      "notes": [
       "2024-12-31 : poids 1",
-      "2025-12-31 : poids 2"
+      "2025-12-31 : poids 1"
      ],
      "id": "benefice_normatif",
      "libelle": "Bénéfice net normatif moyen pondéré",
@@ -1096,10 +1096,10 @@
      "unite": "pourcentage"
     },
     {
-     "valeur": "816.4556962025316455696202532",
+     "valeur": "750",
      "formule": "B ÷ k",
      "entrees": {
-      "B": "96.75",
+      "B": "88.875",
       "k": "0.1185"
      },
      "notes": [],
@@ -1108,10 +1108,10 @@
      "unite": "euros"
     },
     {
-     "valeur": "891.7050691244239631336405530",
+     "valeur": "819.1244239631336405529953917",
      "formule": "basse : B ÷ (k + écart) ; haute : B ÷ (k − écart)",
      "entrees": {
-      "basse": "752.9182879377431906614785992",
+      "basse": "691.6342412451361867704280156",
       "ecart": "0.01"
      },
      "notes": [],
@@ -1142,7 +1142,7 @@
        "libelle": "2025-12-31",
        "valeurs": [
         "112.50",
-        "2"
+        "1"
        ],
        "detail": null,
        "total": false
@@ -1150,7 +1150,7 @@
       {
        "libelle": "Moyenne pondérée",
        "valeurs": [
-        "96.75",
+        "88.875",
         null
        ],
        "detail": null,
@@ -1190,7 +1190,7 @@
     {
      "id": "pe_implicite",
      "libelle": "P/E implicite (valeur ÷ résultat net normatif du dernier exercice)",
-     "valeur": "7.257383966244725738396624472888889",
+     "valeur": "6.666666666666666666666666666666667",
      "unite": "multiple",
      "interpretation": null
     }
@@ -1400,7 +1400,7 @@
     {
      "id": "pb_M3",
      "libelle": "P/B implicite — Valeur de rendement (M3)",
-     "valeur": "2.041139240506329113924050633",
+     "valeur": "1.875",
      "unite": "multiple",
      "interpretation": "> 1 : la méthode valorise un goodwill au-delà de l'ANCC"
     }

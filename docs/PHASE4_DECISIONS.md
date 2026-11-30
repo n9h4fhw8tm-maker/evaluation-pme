@@ -93,11 +93,12 @@ dans la docstring de son module (`backend/app/methodes/m*.py`, test d'architectu
   - B = moyenne pondérée des résultats nets normatifs (pont de la phase 3) ;
   - k = OLO + ERP + prime de taille + prime spécifique (− g en option), sans bêta, selon la SPEC ;
   - V = B ÷ k.
-- **Poids par défaut** : 1, 2, 3… du plus ancien au plus récent (pondération croissante, hypothèse
-  modifiable).
+- **Poids par défaut** : égaux pour tous les exercices de la fenêtre (décision utilisateur du
+  30/11/2026), modifiables par dossier.
 - **Fourchette** : B ÷ (k ± 1 point), écart paramétrable.
-- **B ≤ 0** : méthode non significative, sortie de la pondération. Cas de BRAUNS : le résultat
-  normatif 2025 de −1,99 M€, de poids 5, rend la moyenne négative.
+- **B ≤ 0** : méthode non significative, sortie de la pondération. Cas de BRAUNS : à poids égaux,
+  B = +203 k€ malgré le résultat normatif 2025 de −1,99 M€ (avec des poids croissants 1…5, B serait
+  négatif).
 - **Pertinence** :
   - « déconseillée » si les résultats sont négatifs, ou pour une société en croissance ou en
     difficulté ;
@@ -164,8 +165,9 @@ dans la docstring de son module (`backend/app/methodes/m*.py`, test d'architectu
 
 1. Défauts de M2 : 20 et 21 éliminés ; latence pleine.
 2. Seuil « peu capitalistique » de 25 % pour la pertinence de M2.
-3. Poids croissants 1…n pour M3 ; fourchette de k ± 1 point.
-4. Écart de ± 2 points entre les scénarios du DCF ; valeur terminale actualisée en fin d'année 5.
+3. M3 : fourchette de k ± 1 point (poids égaux par défaut : décision utilisateur).
+4. Valeur terminale du DCF actualisée en fin d'année 5 (écart de ± 2 points entre scénarios : validé
+   par l'utilisateur le 30/11/2026).
 5. Bêta désendetté corrigé de la trésorerie ; structure cible = D/E sectoriel.
 6. Kd prérempli à partir des comptes (charges d'intérêts ÷ dettes financières).
 7. Taux d'impôt du DCF = ISOC normal (le régime PME n'est appliqué qu'à l'impôt normatif de la phase 3).
