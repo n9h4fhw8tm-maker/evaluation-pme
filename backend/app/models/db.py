@@ -117,6 +117,7 @@ class RetraitementDB(SQLModel, table=True):
     dossier_id: int = Field(foreign_key="dossier.id", index=True)
     exercice: date
     categorie: str
+    niveau: str | None = None
     libelle: str
     code_bnb: str | None = None
     montant: Decimal | None = _col_decimal(nullable=False)

@@ -1,0 +1,104 @@
+"""Analyse complète d'un dossier (fonction pure) : contrôles, pont normatif, ratios.
+
+Fenêtre : les cinq exercices les plus récents (N à N-4, SPEC §2.5), du plus ancien au plus
+récent ; alerte si moins de trois exercices.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+from pydantic import Field
+
+from app.controles.legaux import ControlesExercice, controler_exercice
+from app.core.comptes import Calcul, ComptesExercice
+from app.core.parametres import JeuParametres
+from app.core.types import Alerte, Modele, NiveauAlerte
+from app.models.dossier import Dossier, Schema
+from app.ratios.agregats import calculer_agregats
+from app.ratios.calcul import SerieRatio, calculer_ratios
+from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives, valeur
+from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
+
+FENETRE = 5
+MINIMUM = 3
+
+
+class ExerciceResume(Modele):
+    date_cloture: str
+    duree_mois: int
+    schema_comptes: Schema | None
+    comparatif: bool
+    verrouille: bool
+
+
+class Analyse(Modele):
+    exercices: list[ExerciceResume] = Field(default_factory=list)
+    agregats: dict[str, dict[str, Calcul]] = Field(default_factory=dict)
+    controles: list[ControlesExercice] = Field(default_factory=list)
+    normatif: SyntheseNormative | None = None
+    ratios: list[SerieRatio] = Field(default_factory=list)
+    hypotheses: dict[str, HypotheseEffective] = Field(default_factory=dict)
+    alertes: list[Alerte] = Field(default_factory=list)
+
+
+def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
+    hyp = hypotheses_effectives(parametres, dossier)
+    tous = sorted(dossier.exercices, key=lambda e: e.date_cloture)
+    retenus = tous[-FENETRE:]
+    resultat = Analyse(hypotheses=hyp)
+    if len(tous) > FENETRE:
+        resultat.alertes.append(
+            Alerte(
+                code="fenetre",
+                niveau=NiveauAlerte.INFO,
+                message=f"{len(tous) - FENETRE} exercice(s) plus ancien(s) non retenu(s) dans "
+                f"l'analyse (fenêtre de {FENETRE} exercices).",
+            )
+        )
+    if len(retenus) < MINIMUM:
+        resultat.alertes.append(
+            Alerte(
+                code="exercices_insuffisants",
+                niveau=NiveauAlerte.ATTENTION,
+                message=f"{len(retenus)} exercice(s) disponible(s) : au moins {MINIMUM} sont "
+                "recommandés (importez les dépôts antérieurs).",
+            )
+        )
+    if not retenus:
+        return resultat
+    comptes = [ComptesExercice(e) for e in retenus]
+    resultat.exercices = [
+        ExerciceResume(
+            date_cloture=e.date_cloture.isoformat(),
+            duree_mois=e.duree_mois,
+            schema_comptes=e.schema_comptes,
+            comparatif=e.comparatif,
+            verrouille=e.verrouille,
+        )
+        for e in retenus
+    ]
+    resultat.agregats = {ce.date.isoformat(): calculer_agregats(ce) for ce in comptes}
+    resultat.controles = [
+        controler_exercice(ce, comptes[i - 1] if i else None) for i, ce in enumerate(comptes)
+    ]
+    taux = TauxImpot(
+        normal=valeur(hyp, "isoc_taux_normal", Decimal("0.25")) or Decimal("0.25"),
+        reduit=valeur(hyp, "isoc_taux_reduit_pme", Decimal("0.20")) or Decimal("0.20"),
+        tranche=valeur(hyp, "isoc_tranche_taux_reduit", Decimal(100000)) or Decimal(100000),
+        regime_pme=valeur(hyp, "isoc_regime_pme", Decimal(0)) == Decimal(1),
+    )
+    resultat.normatif = synthese_normative(comptes, dossier.retraitements, taux)
+    tva = valeur(hyp, "tva_taux_normal", Decimal("0.21")) or Decimal("0.21")
+    resultat.ratios = calculer_ratios(comptes, tva, taux.normal)
+    non_verrouilles = [e.date_cloture for e in retenus if not e.verrouille]
+    if non_verrouilles:
+        resultat.alertes.append(
+            Alerte(
+                code="exercices_non_valides",
+                niveau=NiveauAlerte.INFO,
+                message=f"{len(non_verrouilles)} exercice(s) non encore validé(s) et verrouillé(s) "
+                "à l'étape Validation.",
+            )
+        )
+    return resultat

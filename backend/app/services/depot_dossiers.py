@@ -26,6 +26,7 @@ from app.models.dossier import (
     Hypothese,
     Langue,
     MethodeConfig,
+    NiveauRetraitement,
     ObjetEvaluation,
     ProfilSociete,
     Region,
@@ -178,6 +179,7 @@ def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> 
                 dossier_id=dossier_id,
                 exercice=r.exercice,
                 categorie=r.categorie.value,
+                niveau=r.niveau.value if r.niveau else None,
                 libelle=r.libelle,
                 code_bnb=r.code_bnb,
                 montant=r.montant,
@@ -239,6 +241,7 @@ def lire(session: Session, dossier_id: int) -> Dossier:
                 code_modele=ex.code_modele,
                 langue=Langue(ex.langue) if ex.langue else None,
                 verrouille=ex.verrouille,
+                comparatif=ex.comparatif,
                 lignes=lignes,
             )
         )
@@ -247,6 +250,7 @@ def lire(session: Session, dossier_id: int) -> Dossier:
             id=str(r.id),
             exercice=r.exercice,
             categorie=CategorieRetraitement(r.categorie),
+            niveau=NiveauRetraitement(r.niveau) if r.niveau else None,
             libelle=r.libelle,
             code_bnb=r.code_bnb,
             montant=r.montant,

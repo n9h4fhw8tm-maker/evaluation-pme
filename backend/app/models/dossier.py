@@ -101,6 +101,7 @@ class Exercice(Modele):
     code_modele: str | None = None  # ex. "m87-f"
     langue: Langue | None = None
     verrouille: bool = False
+    comparatif: bool = False  # reconstitué depuis la colonne « exercice précédent » (sans annexe)
     lignes: dict[str, ValeurTracee] = Field(default_factory=dict)
 
     @model_validator(mode="after")
@@ -127,15 +128,50 @@ class CategorieRetraitement(StrEnum):
     AUTRE = "autre"
 
 
+class NiveauRetraitement(StrEnum):
+    """Où l'ajustement s'applique dans le pont comptable → normatif."""
+
+    EXPLOITATION = "exploitation"  # EBITDA, EBIT et résultat net
+    AMORTISSEMENTS = "amortissements"  # EBIT et résultat net (pas l'EBITDA)
+    FINANCIER = "financier"  # résultat net seulement
+    BILAN = "bilan"  # dette nette ajustée, actifs hors exploitation, BFR normatif
+
+
+NIVEAU_PAR_DEFAUT: dict[CategorieRetraitement, NiveauRetraitement] = {
+    CategorieRetraitement.REMUNERATION_DIRIGEANT: NiveauRetraitement.EXPLOITATION,
+    CategorieRetraitement.AVANTAGES_NATURE: NiveauRetraitement.EXPLOITATION,
+    CategorieRetraitement.LOYERS_PARTIES_LIEES: NiveauRetraitement.EXPLOITATION,
+    CategorieRetraitement.NON_RECURRENT: NiveauRetraitement.EXPLOITATION,
+    CategorieRetraitement.HORS_EXPLOITATION: NiveauRetraitement.BILAN,
+    CategorieRetraitement.BFR_NORMATIF: NiveauRetraitement.BILAN,
+    CategorieRetraitement.DETTE_ASSIMILEE: NiveauRetraitement.BILAN,
+    CategorieRetraitement.IMPOT_NORMATIF: NiveauRetraitement.FINANCIER,
+    CategorieRetraitement.AUTRE: NiveauRetraitement.EXPLOITATION,
+}
+
+
 class Retraitement(Modele):
+    """Ajustement justifié.
+
+    Convention de signe : pour les niveaux de résultat, `montant` est l'effet sur le résultat
+    normatif (positif = hausse ; ex. rémunération du dirigeant payée 150.000, marché 90.000 →
+    +60.000). Pour le niveau « bilan », `montant` est la valeur de l'élément (dette assimilée,
+    actif hors exploitation, BFR normatif retenu), toujours positive.
+    """
+
     id: str | None = None
     exercice: date
     categorie: CategorieRetraitement
+    niveau: NiveauRetraitement | None = None  # None → niveau par défaut de la catégorie
     libelle: str = Field(min_length=1)
     code_bnb: str | None = None
     montant: Montant
     impact_fiscal: bool = True
     justification: str = Field(min_length=1)
+
+    @property
+    def niveau_effectif(self) -> NiveauRetraitement:
+        return self.niveau or NIVEAU_PAR_DEFAUT[self.categorie]
 
 
 class Hypothese(Modele):

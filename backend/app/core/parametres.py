@@ -23,6 +23,7 @@ class Unite(StrEnum):
     EUR = "eur"
     MULTIPLE = "multiple"
     ANNEES = "annees"
+    INDICATEUR = "indicateur"  # 0 = non, 1 = oui
 
 
 class ParametreDefaut(Modele):
@@ -47,6 +48,8 @@ class ParametreDefaut(Modele):
                 raise ValueError(f"{self.cle} : valeur hors de la plage indicative.")
         if self.unite is Unite.TAUX and self.valeur is not None and self.valeur > Decimal(1):
             raise ValueError(f"{self.cle} : un taux s'exprime en fraction (0.25 = 25 %).")
+        if self.unite is Unite.INDICATEUR and self.valeur not in (None, Decimal(0), Decimal(1)):
+            raise ValueError(f"{self.cle} : un indicateur vaut 0 ou 1.")
         return self
 
 

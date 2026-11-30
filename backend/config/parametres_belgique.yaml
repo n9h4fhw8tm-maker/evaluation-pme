@@ -85,6 +85,14 @@ parametres:
     a_verifier: true
     description: "Condition d'accès au taux réduit. Autres conditions (petite société au sens de l'art. 1:24 CSA, exclusions) à vérifier par l'analyste."
 
+  isoc_regime_pme:
+    valeur: "0"
+    unite: indicateur
+    source: "Décision phase 3 — taux normal par défaut ; le taux réduit n'est appliqué que si l'analyste confirme les conditions de l'art. 215 CIR 92 pour la société évaluée"
+    date: "2026-11-30"
+    a_verifier: true
+    description: "1 = appliquer le taux réduit PME à l'impôt normatif (conditions à vérifier : petite société, rémunération du dirigeant, exclusions)."
+
   tva_taux_normal:
     valeur: "0.21"
     unite: taux

@@ -170,7 +170,8 @@ IDENTITES: tuple[Identite, ...] = (
     Identite(
         "capitaux_propres",
         "10/15",
-        ((1, "10/11"), (1, "12"), (1, "13"), (1, "14"), (1, "15"), (1, "19")),
+        # 19 « vient en déduction des autres composantes des capitaux propres » (note du modèle)
+        ((1, "10/11"), (1, "12"), (1, "13"), (1, "14"), (1, "15"), (-1, "19")),
         _TOUS,
         "Capitaux propres",
     ),
