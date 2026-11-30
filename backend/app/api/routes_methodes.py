@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, HTTPException, status
+from typing import Annotated
+
+from fastapi import APIRouter, File, HTTPException, UploadFile, status
 
 from app.api.deps import ParametresDep, SessionDep
 from app.core.types import Modele
+from app.methodes.import_csv import ResultatImportCsv, importer_comparables, importer_transactions
 from app.methodes.moteur import Evaluation, evaluation_dossier
 from app.methodes.presets import LIBELLES, Prereglage
 from app.methodes.secteurs import Referentiel, referentiel_secteurs
@@ -81,3 +84,15 @@ def prereglages() -> list[PrereglageSortie]:
 @router.get("/referentiel/secteurs", response_model=Referentiel)
 def secteurs() -> Referentiel:
     return referentiel_secteurs()
+
+
+@router.post("/methodes/{methode_id}/import-csv", response_model=ResultatImportCsv)
+async def importer_csv(
+    methode_id: str,
+    fichier: Annotated[UploadFile, File(description="CSV de comparables ou de transactions")],
+) -> ResultatImportCsv:
+    """Lit un CSV de comparables (M5) ou de transactions (M6) ; rien n'est enregistré."""
+    lecteurs = {"M5": importer_comparables, "M6": importer_transactions}
+    if methode_id not in lecteurs:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Import CSV disponible pour M5 et M6.")
+    return lecteurs[methode_id](await fichier.read())

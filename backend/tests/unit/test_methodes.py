@@ -116,11 +116,17 @@ def test_registre_decouvre_m1_a_m4_avec_docstring() -> None:
         assert "Formule" in doc and "Source" in doc and "Codes BNB" in doc, cls.id
 
 
-def test_preregage_pme_ignore_les_methodes_a_venir_et_justifie_les_exclusions() -> None:
+def test_prereglage_pme_et_justification_des_exclusions() -> None:
     ctx = ctx_de([BILAN], profil=ProfilSociete.PME_OPERATIONNELLE)
     configs = configs_prereglage(Prereglage.PME_OPERATIONNELLE, ctx)
     actives = {c.instance: c.poids for c in configs if c.active}
-    assert actives == {"M4": D("0.40"), "M3": D("0.15"), "M2-continuite": D("0.15")}
+    assert actives == {
+        "M4": D("0.40"),
+        "M5": D("0.15"),
+        "M6": D("0.15"),
+        "M3": D("0.15"),
+        "M2-continuite": D("0.15"),
+    }
     m1 = next(c for c in configs if c.instance == "M1")
     assert not m1.active and m1.justification_exclusion is not None
     assert m1.justification_exclusion.startswith(
@@ -133,7 +139,7 @@ def test_renormalisation_et_garde_fous() -> None:
     configs = [
         MethodeConfig(instance="M1", methode_id="M1", active=True, poids=D("0.2")),
         MethodeConfig(instance="M2-continuite", methode_id="M2", active=True, poids=D("0.6")),
-        MethodeConfig(instance="M5", methode_id="M5", active=True, poids=D("0.2")),
+        MethodeConfig(instance="M99", methode_id="M99", active=True, poids=D("0.2")),
     ]
     resultats, alertes = evaluer(ctx, configs)
     poids = {r.instance: r.poids_normalise for r in resultats}
@@ -180,7 +186,7 @@ def test_selection_proposee_tant_que_non_enregistree() -> None:
     assert ev.prereglage is Prereglage.HOLDING_IMMOBILIERE and not ev.configs_enregistrees
     assert ev.alertes[0].code == "selection_proposee"
     assert [e.methode_id for e in ev.catalogue][:4] == ["M1", "M2", "M3", "M4"]
-    assert next(e for e in ev.catalogue if e.methode_id == "M7").implementee is False
+    assert next(e for e in ev.catalogue if e.methode_id == "M7").implementee is True
 
 
 # --- M1 ----------------------------------------------------------------------------------------

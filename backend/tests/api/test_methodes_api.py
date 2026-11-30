@@ -67,11 +67,11 @@ def test_parcours_selection(client: TestClient) -> None:
 def test_selection_refusee(client: TestClient) -> None:
     did = _dossier(client)
     mauvais = [
-        {"instance": "M9", "methode_id": "M9", "active": True},
+        {"instance": "M99", "methode_id": "M99", "active": True},
         {"instance": "M1", "methode_id": "M1"},
     ]
     r = client.put(f"/api/dossiers/{did}/methodes", json={"configs": mauvais})
-    assert r.status_code == 422 and "M9" in r.json()["detail"]
+    assert r.status_code == 422 and "M99" in r.json()["detail"]
     double = [{"instance": "M1", "methode_id": "M1"}] * 2
     r = client.put(f"/api/dossiers/{did}/methodes", json={"configs": double})
     assert r.status_code == 422 and "double" in r.json()["detail"]
@@ -95,3 +95,12 @@ def test_referentiels(client: TestClient) -> None:
     assert isinstance(machinery["beta_desendette"], str)
     prereglages = client.get("/api/referentiel/prereglages").json()
     assert [p["id"] for p in prereglages][0] == "holding_immobiliere"
+
+
+def test_import_csv_comparables(client: TestClient) -> None:
+    csv = "Société;EV;EBITDA;Source\nAlpha;1.000.000;100.000;Bloomberg\n".encode()
+    r = client.post("/api/methodes/M5/import-csv", files=[("fichier", ("pairs.csv", csv))])
+    assert r.status_code == 200, r.text
+    assert r.json()["lignes"][0]["valeur_entreprise"] == "1000000"
+    r = client.post("/api/methodes/M3/import-csv", files=[("fichier", ("x.csv", csv))])
+    assert r.status_code == 404

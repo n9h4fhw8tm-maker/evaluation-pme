@@ -273,73 +273,163 @@
    "methode_id": "M5",
    "nom": "Multiples de sociétés cotées",
    "famille": "marche",
-   "description": "EV/CA, EV/EBITDA, EV/EBIT, P/E de pairs cotés, décotes de taille et d'illiquidité.",
+   "description": "EV/CA, EV/EBITDA, EV/EBIT, P/E de pairs cotés (médiane et quartiles), décotes de taille et d'illiquidité.",
    "dependances": [],
-   "implementee": false,
-   "phase": 5,
-   "prerequis": null,
-   "pertinence": null,
-   "parametres_defaut": {}
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": false,
+    "donnees_manquantes": [
+     "aucun comparable saisi"
+    ],
+    "lien_champ": "methodes#M5"
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Référence de marché utile si des pairs cotés réellement comparables existent (secteur, taille, géographie)."
+   },
+   "parametres_defaut": {
+    "comparables": [],
+    "multiples_retenus": [
+     "ev_ebitda",
+     "ev_ebit",
+     "pe"
+    ],
+    "decote_taille": "0",
+    "decote_illiquidite": null,
+    "justification_decotes": null
+   }
   },
   {
    "methode_id": "M6",
    "nom": "Multiples de transactions",
    "famille": "marche",
-   "description": "Multiples de transactions comparables (prime de contrôle incluse).",
+   "description": "Multiples de transactions comparables (prime de contrôle incluse), médiane et quartiles.",
    "dependances": [],
-   "implementee": false,
-   "phase": 5,
-   "prerequis": null,
-   "pertinence": null,
-   "parametres_defaut": {}
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": false,
+    "donnees_manquantes": [
+     "aucune transaction saisie"
+    ],
+    "lien_champ": "methodes#M6"
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Pertinente pour une cession du contrôle si des transactions récentes et comparables sont documentées."
+   },
+   "parametres_defaut": {
+    "transactions": [],
+    "multiples_retenus": [
+     "ev_ebitda",
+     "ev_ebit",
+     "pe"
+    ],
+    "anciennete_max_annees": null
+   }
   },
   {
    "methode_id": "M7",
    "nom": "Méthode des praticiens",
    "famille": "mixte",
-   "description": "Moyenne pondérée de l'ANCC et de la valeur de rendement.",
-   "dependances": [],
-   "implementee": false,
-   "phase": 5,
-   "prerequis": null,
-   "pertinence": null,
-   "parametres_defaut": {}
+   "description": "Moyenne pondérée de l'ANCC (M2) et de la valeur de rendement (M3).",
+   "dependances": [
+    "M2",
+    "M3"
+   ],
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Compromis usuel entre patrimoine et rendement ; ne pas pondérer en même temps M2 et M3 (double pondération)."
+   },
+   "parametres_defaut": {
+    "poids_ancc": "0.5"
+   }
   },
   {
    "methode_id": "M8",
    "nom": "Rente de goodwill",
    "famille": "mixte",
-   "description": "ANCC + valeur actualisée des superprofits.",
-   "dependances": [],
-   "implementee": false,
-   "phase": 5,
-   "prerequis": null,
-   "pertinence": null,
-   "parametres_defaut": {}
+   "description": "ANCC + valeur actualisée des superprofits sur n années.",
+   "dependances": [
+    "M2"
+   ],
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Société dont le patrimoine est significatif et la rentabilité durable ; ne pas pondérer en même temps M2 (double pondération)."
+   },
+   "parametres_defaut": {
+    "duree_annees": 5,
+    "taux_remuneration": null,
+    "taux_actualisation": null,
+    "ecart_fourchette_k": "0.01"
+   }
   },
   {
    "methode_id": "M9",
    "nom": "Capacité de reprise (LBO)",
    "famille": "acheteur",
-   "description": "Prix finançable par la dette d'acquisition et l'apport du repreneur.",
+   "description": "Prix finançable par la dette d'acquisition (DSCR minimum) et l'apport du repreneur.",
    "dependances": [],
-   "implementee": false,
-   "phase": 5,
-   "prerequis": null,
-   "pertinence": null,
-   "parametres_defaut": {}
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Vision acheteur : plafond de prix finançable."
+   },
+   "parametres_defaut": {
+    "taux_credit": null,
+    "duree_annees": null,
+    "dscr_minimum": null,
+    "part_apport": null,
+    "apport_montant": null,
+    "base_flux": "moyenne",
+    "ecart_fourchette_taux": "0.01"
+   }
   },
   {
    "methode_id": "M10",
-   "nom": "Actualisation des dividendes",
+   "nom": "Actualisation des dividendes (DDM)",
    "famille": "rendement",
-   "description": "Valeur des dividendes futurs, pour les minoritaires.",
+   "description": "Valeur des dividendes futurs (Gordon), pour les minoritaires.",
    "dependances": [],
-   "implementee": false,
-   "phase": 5,
-   "prerequis": null,
-   "pertinence": null,
-   "parametres_defaut": {}
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Pertinente surtout pour une participation minoritaire."
+   },
+   "parametres_defaut": {
+    "base_dividende": "dernier",
+    "croissance": null,
+    "taux": null,
+    "net_de_precompte": false,
+    "ecart_fourchette_g": "0.005"
+   }
   }
  ],
  "configs": [
@@ -473,6 +563,40 @@
    "justification_exclusion": null
   },
   {
+   "instance": "M5",
+   "methode_id": "M5",
+   "active": true,
+   "poids": "0.15",
+   "parametres": {
+    "comparables": [],
+    "multiples_retenus": [
+     "ev_ebitda",
+     "ev_ebit",
+     "pe"
+    ],
+    "decote_taille": "0",
+    "decote_illiquidite": null,
+    "justification_decotes": null
+   },
+   "justification_exclusion": null
+  },
+  {
+   "instance": "M6",
+   "methode_id": "M6",
+   "active": true,
+   "poids": "0.15",
+   "parametres": {
+    "transactions": [],
+    "multiples_retenus": [
+     "ev_ebitda",
+     "ev_ebit",
+     "pe"
+    ],
+    "anciennete_max_annees": null
+   },
+   "justification_exclusion": null
+  },
+  {
    "instance": "M3",
    "methode_id": "M3",
    "active": true,
@@ -567,6 +691,59 @@
    "poids": "0",
    "parametres": {},
    "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Référence de départ et plancher indicatif, rarement retenue seule."
+  },
+  {
+   "instance": "M7",
+   "methode_id": "M7",
+   "active": false,
+   "poids": "0",
+   "parametres": {
+    "poids_ancc": "0.5"
+   },
+   "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Compromis usuel entre patrimoine et rendement ; ne pas pondérer en même temps M2 et M3 (double pondération)."
+  },
+  {
+   "instance": "M8",
+   "methode_id": "M8",
+   "active": false,
+   "poids": "0",
+   "parametres": {
+    "duree_annees": 5,
+    "taux_remuneration": null,
+    "taux_actualisation": null,
+    "ecart_fourchette_k": "0.01"
+   },
+   "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Société dont le patrimoine est significatif et la rentabilité durable ; ne pas pondérer en même temps M2 (double pondération)."
+  },
+  {
+   "instance": "M9",
+   "methode_id": "M9",
+   "active": false,
+   "poids": "0",
+   "parametres": {
+    "taux_credit": null,
+    "duree_annees": null,
+    "dscr_minimum": null,
+    "part_apport": null,
+    "apport_montant": null,
+    "base_flux": "moyenne",
+    "ecart_fourchette_taux": "0.01"
+   },
+   "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Vision acheteur : plafond de prix finançable."
+  },
+  {
+   "instance": "M10",
+   "methode_id": "M10",
+   "active": false,
+   "poids": "0",
+   "parametres": {
+    "base_dividende": "dernier",
+    "croissance": null,
+    "taux": null,
+    "net_de_precompte": false,
+    "ecart_fourchette_g": "0.005"
+   },
+   "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Pertinente surtout pour une participation minoritaire."
   }
  ],
  "configs_enregistrees": false,
@@ -1056,6 +1233,66 @@
    "active": true,
    "poids": "0.40",
    "poids_normalise": "0.5714285714285714285714285714"
+  },
+  {
+   "instance": "M5",
+   "methode_id": "M5",
+   "nom": "Multiples de sociétés cotées",
+   "famille": "marche",
+   "basse": null,
+   "centrale": null,
+   "haute": null,
+   "etapes": [],
+   "tableaux": [],
+   "ratios_cles": [],
+   "alertes": [
+    {
+     "code": "prerequis_manquants",
+     "niveau": "critique",
+     "message": "Données manquantes : aucun comparable saisi",
+     "references": []
+    },
+    {
+     "code": "hors_ponderation",
+     "niveau": "attention",
+     "message": "Valeur non calculable : méthode sortie de la pondération.",
+     "references": []
+    }
+   ],
+   "intermediaire": false,
+   "active": true,
+   "poids": "0.15",
+   "poids_normalise": null
+  },
+  {
+   "instance": "M6",
+   "methode_id": "M6",
+   "nom": "Multiples de transactions",
+   "famille": "marche",
+   "basse": null,
+   "centrale": null,
+   "haute": null,
+   "etapes": [],
+   "tableaux": [],
+   "ratios_cles": [],
+   "alertes": [
+    {
+     "code": "prerequis_manquants",
+     "niveau": "critique",
+     "message": "Données manquantes : aucune transaction saisie",
+     "references": []
+    },
+    {
+     "code": "hors_ponderation",
+     "niveau": "attention",
+     "message": "Valeur non calculable : méthode sortie de la pondération.",
+     "references": []
+    }
+   ],
+   "intermediaire": false,
+   "active": true,
+   "poids": "0.15",
+   "poids_normalise": null
   },
   {
    "instance": "M3",

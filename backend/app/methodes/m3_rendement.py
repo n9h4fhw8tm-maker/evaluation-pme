@@ -32,7 +32,13 @@ from app.methodes.base import (
     UniteRatio,
     parametres_types,
 )
-from app.methodes.communs import LIEN_MARCHE, ZERO, moyenne_ponderee, ratio_cle
+from app.methodes.communs import (
+    LIEN_MARCHE,
+    ZERO,
+    moyenne_ponderee,
+    ratio_cle,
+    resultats_normatifs,
+)
 from app.methodes.cout_capital import taux_capitalisation
 from app.methodes.registry import register
 from app.models.dossier import ProfilSociete
@@ -49,10 +55,7 @@ class ParametresM3(BaseModel):
 
 
 def _serie(ctx: ContexteMethode) -> list[tuple[str, Decimal | None]]:
-    n = ctx.analyse.normatif
-    if n is None:
-        return []
-    return [(p.date_cloture.isoformat(), p.resultat_net_normatif.valeur) for p in n.ponts]
+    return resultats_normatifs(ctx)
 
 
 def _ratio_serie(ctx: ContexteMethode, ident: str) -> Decimal | None:

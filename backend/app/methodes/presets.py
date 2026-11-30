@@ -2,7 +2,7 @@
 
 Les identifiants d'instance permettent d'activer deux fois la même méthode (M2 continuité et
 liquidation). Les poids sont des fractions ; le moteur les renormalise sur les méthodes actives
-chiffrées. Une méthode du préréglage non encore livrée (M5, M6, M10 : phase 5) est ignorée.
+chiffrées. Une méthode du préréglage non encore livrée serait ignorée (toutes le sont en phase 5).
 """
 
 from __future__ import annotations
@@ -37,35 +37,8 @@ LIBELLES = {
     Prereglage.PERSONNALISE: "Personnalisé",
 }
 
-#: méthodes du catalogue SPEC §9.3 non encore livrées (cartes grisées « phase 5 »)
-METHODES_A_VENIR: dict[str, tuple[str, str, str]] = {
-    "M5": (
-        "Multiples de sociétés cotées",
-        "marche",
-        "EV/CA, EV/EBITDA, EV/EBIT, P/E de pairs cotés, décotes de taille et d'illiquidité.",
-    ),
-    "M6": (
-        "Multiples de transactions",
-        "marche",
-        "Multiples de transactions comparables (prime de contrôle incluse).",
-    ),
-    "M7": (
-        "Méthode des praticiens",
-        "mixte",
-        "Moyenne pondérée de l'ANCC et de la valeur de rendement.",
-    ),
-    "M8": ("Rente de goodwill", "mixte", "ANCC + valeur actualisée des superprofits."),
-    "M9": (
-        "Capacité de reprise (LBO)",
-        "acheteur",
-        "Prix finançable par la dette d'acquisition et l'apport du repreneur.",
-    ),
-    "M10": (
-        "Actualisation des dividendes",
-        "rendement",
-        "Valeur des dividendes futurs, pour les minoritaires.",
-    ),
-}
+#: méthodes du catalogue non encore livrées (cartes grisées) : toutes livrées en phase 5
+METHODES_A_VENIR: dict[str, tuple[str, str, str]] = {}
 
 #: préréglage → {instance: (methode_id, poids)}
 PREREGLAGES: dict[Prereglage, dict[str, tuple[str, Decimal]]] = {

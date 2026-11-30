@@ -88,6 +88,12 @@ def message_validation(e: ValidationError) -> str:
     return "; ".join(f"{'.'.join(map(str, x['loc']))} : {x['msg']}" for x in e.errors())
 
 
+def parametres_manquants(methode: ValuationMethod, params: BaseModel) -> list[str]:
+    """Prérequis portant sur les paramètres (ex. « aucun comparable saisi » pour M5)."""
+    verifier = getattr(methode, "verifier_parametres", None)
+    return list(verifier(params)) if verifier is not None else []
+
+
 def _resultat_vide(methode: ValuationMethod, config: MethodeConfig) -> MethodResult:
     return MethodResult(
         instance=config.instance,
@@ -119,6 +125,14 @@ def calculer_instance(
     except ValidationError as e:
         resultat.alerter("parametres_invalides", NiveauAlerte.CRITIQUE, message_validation(e))
         return resultat
+    manquants = parametres_manquants(methode, params)
+    if manquants:
+        resultat.alerter(
+            "prerequis_manquants",
+            NiveauAlerte.CRITIQUE,
+            "Données manquantes : " + " ; ".join(manquants),
+        )
+        return resultat
     methode.calculer(ctx, params, dependances, resultat)
     return resultat
 
@@ -131,7 +145,8 @@ def _instance_dependance(dep: str, configs: list[MethodeConfig]) -> MethodeConfi
         prefere = [c for c in groupe if c.instance in (dep, f"{dep}-continuite")]
         if prefere or groupe:
             return (prefere or groupe)[0]
-    return MethodeConfig(instance=dep, methode_id=dep)
+    # même nom d'instance que les préréglages (M2 : variante de continuité)
+    return MethodeConfig(instance=f"{dep}-continuite" if dep == "M2" else dep, methode_id=dep)
 
 
 def _ratios_croises(resultats: list[MethodResult]) -> None:
@@ -251,7 +266,29 @@ def _garde_fous(resultats: list[MethodResult], alertes: list[Alerte]) -> None:
             )
 
 
-def catalogue(ctx: ContexteMethode) -> list[EntreeCatalogue]:
+def _prerequis_catalogue(
+    m: ValuationMethod, ctx: ContexteMethode, configs: list[MethodeConfig]
+) -> PrerequisResult:
+    pr = m.prerequis(ctx)
+    config = next((c for c in configs if c.methode_id == m.id), None) or MethodeConfig(
+        instance=m.id, methode_id=m.id
+    )
+    try:
+        manquants = parametres_manquants(m, parametres_instance(m, ctx, config))
+    except ValidationError:
+        manquants = []
+    if not manquants:
+        return pr
+    return PrerequisResult(
+        disponible=False,
+        donnees_manquantes=[*pr.donnees_manquantes, *manquants],
+        lien_champ=pr.lien_champ or f"methodes#{config.instance}",
+    )
+
+
+def catalogue(
+    ctx: ContexteMethode, configs: list[MethodeConfig] | None = None
+) -> list[EntreeCatalogue]:
     entrees = []
     for mid, cls in sorted(registry.methodes().items(), key=lambda x: int(x[0][1:])):
         m = cls()
@@ -262,7 +299,7 @@ def catalogue(ctx: ContexteMethode) -> list[EntreeCatalogue]:
                 famille=m.famille,
                 description=m.description,
                 dependances=list(m.dependances),
-                prerequis=m.prerequis(ctx),
+                prerequis=_prerequis_catalogue(m, ctx, configs or []),
                 pertinence=m.pertinence(ctx),
                 parametres_defaut=m.parametres_defaut(ctx, mid).model_dump(mode="json"),
             )
@@ -300,7 +337,7 @@ def evaluation_dossier(dossier: Dossier, analyse: Analyse) -> Evaluation:
             ),
         )
     return Evaluation(
-        catalogue=catalogue(ctx),
+        catalogue=catalogue(ctx, configs),
         configs=configs,
         configs_enregistrees=enregistrees,
         prereglage=choisi,

@@ -25,6 +25,8 @@ _MODULES_TECHNIQUES = {
     "secteurs",
     "cout_capital",
     "communs",
+    "multiples",
+    "import_csv",
 }
 
 
