@@ -134,7 +134,15 @@ def calculer_instance(
         )
         return resultat
     methode.calculer(ctx, params, dependances, resultat)
+    _ordonner_fourchette(resultat)
     return resultat
+
+
+def _ordonner_fourchette(r: MethodResult) -> None:
+    """Basse = minimum, haute = maximum : une sensibilité peut jouer en sens inverse (ex. M8
+    avec un superprofit négatif, où un taux plus élevé réduit le badwill)."""
+    if r.basse is not None and r.haute is not None and r.basse > r.haute:
+        r.basse, r.haute = r.haute, r.basse
 
 
 def _instance_dependance(dep: str, configs: list[MethodeConfig]) -> MethodeConfig:
@@ -315,13 +323,32 @@ def catalogue(
     return sorted(entrees, key=lambda e: int(e.methode_id[1:]))
 
 
+def completer_configs(configs: list[MethodeConfig], ctx: ContexteMethode) -> list[MethodeConfig]:
+    """Ajoute, inactives et à leurs paramètres par défaut, les méthodes livrées depuis
+    l'enregistrement de la sélection (ex. M5 à M10 pour un dossier créé en phase 4)."""
+    presentes = {c.methode_id for c in configs}
+    ajouts = []
+    for mid, cls in sorted(registry.methodes().items(), key=lambda x: int(x[0][1:])):
+        if mid in presentes:
+            continue
+        instance = f"{mid}-continuite" if mid == "M2" else mid
+        ajouts.append(
+            MethodeConfig(
+                instance=instance,
+                methode_id=mid,
+                parametres=cls().parametres_defaut(ctx, instance).model_dump(mode="json"),
+            )
+        )
+    return [*configs, *ajouts]
+
+
 def evaluation_dossier(dossier: Dossier, analyse: Analyse) -> Evaluation:
     """Catalogue, configuration (enregistrée ou proposée) et résultats d'un dossier."""
     ctx = contexte(dossier, analyse)
     propose = prereglage_propose(dossier.contexte.profil, dossier.contexte.objet)
     enregistrees = bool(dossier.methodes)
     if enregistrees:
-        configs = dossier.methodes
+        configs = completer_configs(dossier.methodes, ctx)
         choisi = Prereglage(dossier.contexte.prereglage) if dossier.contexte.prereglage else None
     else:
         configs = configs_prereglage(propose, ctx)

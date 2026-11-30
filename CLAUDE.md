@@ -12,7 +12,7 @@
 | 2 — Extraction XBRL/CSV/Excel/PDF/OCR/IA, import, écran de validation | Validée |
 | 3 — Contrôles, retraitements, ratios (infobulles), balance PCMN | Validée |
 | 4 — Moteur de méthodes, sélection, préréglages, M1 à M4 | Validée |
-| 5 — Méthodes M5 à M10 | **En cours** |
+| 5 — Méthodes M5 à M10 | **Livrée, en attente de validation** |
 | 6 → 7 | À faire |
 
 Livrables de la phase 0 :
@@ -21,6 +21,7 @@ Livrables de la phase 0 :
 - `docs/QUESTIONS_PHASE0.md` — questions métier et techniques bloquantes
 - `docs/PHASE3_DECISIONS.md` — agrégats, contrôles CSA, pont normatif, ratios, OV82, balance PCMN
 - `docs/PHASE4_DECISIONS.md` — moteur, préréglages, M1 à M4, référentiel sectoriel, hypothèses
+- `docs/PHASE5_DECISIONS.md` — M5 à M10, import CSV, compléments du moteur, hypothèses
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
 (fait / reste / hypothèses prises / questions), puis attente de validation. Ne rien coder d'une phase
@@ -102,7 +103,13 @@ ou proposée, résultats, garde-fous) ; plugins `m1_anc.py` … `m4_dcf.py` (`@r
 et `codes={…}` pour les entrées nommées par code BNB) ; `cout_capital.py` (k, Hamada, Ke, WACC) ;
 `secteurs.py` (référentiel Damodaran). API : `GET /dossiers/{id}/evaluation`,
 `PUT /dossiers/{id}/methodes`, `POST /dossiers/{id}/methodes/prereglage`,
-`GET /referentiel/secteurs`. Écrans « Choix des méthodes » et « Méthodes » (éditeurs M2/M3/M4).
+`GET /referentiel/secteurs`, `POST /methodes/{M5|M6}/import-csv`. Écrans « Choix des méthodes » et
+« Méthodes » (éditeurs M2 à M10 ; `EditeurSimple` pour les paramètres scalaires ; section
+« Méthodes inactives — paramètres »). Phase 5 : `m5_comparables.py`, `m6_transactions.py`
+(`multiples.py` : quartiles, cible, pont), `m7_praticiens.py`, `m8_rente_goodwill.py`,
+`m9_lbo.py`, `m10_ddm.py`, `import_csv.py`. Prérequis portant sur les paramètres :
+méthode `verifier_parametres(params)` (facultative) ; sélections anciennes complétées
+(`completer_configs`) ; bornes basse/haute toujours ordonnées par le moteur.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation}.json`, régénérées par
 `backend/.venv/bin/python tools/generer_analyse_frontend.py` après un changement du modèle `Analyse`.
 
@@ -193,4 +200,6 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - OLO 10 ans : aucune valeur par défaut, à saisir par dossier (M3, M4 indisponibles sans elle).
 - Hypothèses de la phase 4 (défauts M2, fourchette M3, Kd prérempli…) : docs/PHASE4_DECISIONS.md.
   Validé : poids égaux des exercices dans M3 ; scénarios DCF à ± 2 points ; secteur choisi à la main.
+- Hypothèses de la phase 5 (décote de taille 0 %, M8 r = OLO / k = taux M3, M9 flux moyen,
+  M10 dividende brut) : docs/PHASE5_DECISIONS.md.
 - Origine de l'export Excel multi-exercices (Q16).

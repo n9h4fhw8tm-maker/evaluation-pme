@@ -54,3 +54,19 @@ export function useMettreAJourContexte(did: number) {
     },
   });
 }
+
+export interface ResultatImportCsv {
+  lignes: Record<string, unknown>[];
+  erreurs: string[];
+}
+
+/** Lecture d'un CSV de comparables (M5) ou de transactions (M6) ; rien n'est enregistré. */
+export function useImportCsv(methodeId: "M5" | "M6") {
+  return useMutation({
+    mutationFn: (fichier: File) => {
+      const formulaire = new FormData();
+      formulaire.append("fichier", fichier);
+      return api.envoyer<ResultatImportCsv>(`/methodes/${methodeId}/import-csv`, formulaire);
+    },
+  });
+}

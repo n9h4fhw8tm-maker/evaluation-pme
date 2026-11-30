@@ -1,6 +1,6 @@
 import { AlertTriangle, ChevronDown, ChevronRight } from "lucide-react";
-import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useAnalyse, useMutationsAnalyse } from "@/api/analyse";
 import { useDossier } from "@/api/dossiers";
 import {
@@ -20,6 +20,14 @@ import { DetailCalcul, Infobulle } from "@/components/Infobulle";
 import { EditeurM2 } from "@/components/methodes/EditeurM2";
 import { EditeurM3 } from "@/components/methodes/EditeurM3";
 import { EditeurM4 } from "@/components/methodes/EditeurM4";
+import {
+  EditeurM7,
+  EditeurM8,
+  EditeurM9,
+  EditeurM10,
+} from "@/components/methodes/EditeursMixtes";
+import { EditeurM5, EditeurM6 } from "@/components/methodes/EditeursMarche";
+import type { ProprietesEditeur } from "@/components/methodes/saisie";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,9 +39,29 @@ import { formatRatio, formatUnite } from "@/lib/unites";
 import { cn } from "@/lib/utils";
 import { LIBELLES_FAMILLES } from "@/lib/methodes";
 
+const EDITEURS: Record<string, (p: ProprietesEditeur) => React.ReactNode> = {
+  M2: EditeurM2,
+  M3: EditeurM3,
+  M4: EditeurM4,
+  M5: EditeurM5,
+  M6: EditeurM6,
+  M7: EditeurM7,
+  M8: EditeurM8,
+  M9: EditeurM9,
+  M10: EditeurM10,
+};
+
 export function Methodes() {
   const did = Number(useParams().id);
+  const { hash } = useLocation();
   const { data: ev, isLoading } = useEvaluation(did);
+  useEffect(() => {
+    // lien « Compléter » d'une carte grisée : methodes#M5 → défilement vers le champ
+    if (ev && hash)
+      document
+        .getElementById(decodeURIComponent(hash.slice(1)))
+        ?.scrollIntoView?.({ block: "start" });
+  }, [ev, hash]);
   if (isLoading || !ev)
     return <p className="text-attenue">Calcul des méthodes…</p>;
   const rang = (r: MethodResult) => Number(r.methode_id.slice(1));
@@ -64,7 +92,89 @@ export function Methodes() {
       {intermediaires.map((r) => (
         <CarteResultat key={r.instance} did={did} ev={ev} r={r} />
       ))}
+      <AParametrer did={did} ev={ev} />
     </div>
+  );
+}
+
+/** Méthodes inactives dont des paramètres sont à saisir avant activation (ex. comparables). */
+function AParametrer({ did, ev }: { did: number; ev: Evaluation }) {
+  const calculees = new Set(ev.resultats.map((r) => r.instance));
+  const configs = ev.configs.filter(
+    (c) => !calculees.has(c.instance) && EDITEURS[c.methode_id],
+  );
+  const { enregistrer } = useMutationsMethodes(did);
+  if (configs.length === 0) return null;
+  return (
+    <section aria-label="Méthodes inactives" className="space-y-2">
+      <h2 className="pt-2 text-sm font-semibold text-primaire uppercase">
+        Méthodes inactives — paramètres
+      </h2>
+      <p className="text-xs text-attenue">
+        Préparez ici les données d'une méthode avant de l'activer à l'étape «
+        Choix des méthodes » (comparables, transactions, taux…).
+      </p>
+      {configs.map((c) => {
+        const Editeur = EDITEURS[c.methode_id];
+        const entree = ev.catalogue.find((m) => m.methode_id === c.methode_id);
+        if (!Editeur || !entree) return null;
+        return (
+          <details
+            key={c.instance}
+            id={c.instance}
+            className="rounded-md border border-bordure bg-surface"
+            open={false}
+          >
+            <summary className="cursor-pointer px-4 py-2 text-sm font-medium text-primaire">
+              {c.methode_id} — {entree.nom}
+              {entree.prerequis && !entree.prerequis.disponible && (
+                <span className="ml-2 text-xs font-normal text-attention">
+                  ({entree.prerequis.donnees_manquantes.join(" ; ")})
+                </span>
+              )}
+            </summary>
+            <div className="border-t border-bordure p-4">
+              <Editeur
+                key={JSON.stringify(c.parametres)}
+                parametres={c.parametres}
+                defaut={entree.parametres_defaut}
+                resultat={{
+                  instance: c.instance,
+                  methode_id: c.methode_id,
+                  nom: entree.nom,
+                  famille: entree.famille,
+                  basse: null,
+                  centrale: null,
+                  haute: null,
+                  etapes: [],
+                  tableaux: [],
+                  ratios_cles: [],
+                  alertes: [],
+                  intermediaire: false,
+                  active: false,
+                  poids: c.poids,
+                  poids_normalise: null,
+                }}
+                enCours={enregistrer.isPending}
+                onEnregistrer={(parametres) =>
+                  enregistrer.mutate({
+                    configs: ev.configs.map((x) =>
+                      x.instance === c.instance ? { ...x, parametres } : x,
+                    ),
+                    prereglage: ev.prereglage,
+                  })
+                }
+              />
+              {enregistrer.isError && (
+                <p className="mt-2 text-sm text-critique">
+                  {enregistrer.error.message}
+                </p>
+              )}
+            </div>
+          </details>
+        );
+      })}
+    </section>
   );
 }
 
@@ -258,7 +368,7 @@ function CarteResultat({
       ),
       prereglage: ev.prereglage,
     });
-  const Editeur = { M2: EditeurM2, M3: EditeurM3, M4: EditeurM4 }[r.methode_id];
+  const Editeur = EDITEURS[r.methode_id];
   return (
     <Card id={r.instance}>
       <CardHeader className="flex flex-wrap items-center justify-between gap-3">

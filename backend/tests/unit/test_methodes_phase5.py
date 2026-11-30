@@ -244,3 +244,28 @@ def test_toutes_les_methodes_sont_livrees() -> None:
     assert [e.methode_id for e in catalogue(ctx, [])] == [f"M{i}" for i in range(1, 11)]
     assert all(e.implementee for e in catalogue(ctx, []))
     assert date(2025, 12, 31) == ctx.comptes[-1].date
+
+
+def test_selection_ancienne_completee_par_les_nouvelles_methodes() -> None:
+    from app.methodes.moteur import completer_configs
+
+    ctx = ctx_de([BILAN])
+    anciennes = [MethodeConfig(instance="M1", methode_id="M1", active=True, poids=D(1))]
+    configs = completer_configs(anciennes, ctx)
+    assert [c.methode_id for c in configs] == [f"M{i}" for i in range(1, 11)]
+    assert configs[0] is anciennes[0] and not any(c.active for c in configs[1:])
+    assert configs[1].instance == "M2-continuite"
+
+
+def test_fourchette_ordonnee_quand_le_superprofit_est_negatif() -> None:
+    from app.methodes.moteur import calculer_instance
+
+    ctx = ctx_de([BILAN])
+    m2 = calculer(ctx, "M2-continuite", "M2")
+    config = MethodeConfig(
+        instance="M8", methode_id="M8", active=True, parametres={"taux_remuneration": "0.9"}
+    )
+    r = calculer_instance(ctx, config, {"M2": m2})  # SP = 112,5 − 90 % × 240 < 0
+    assert r.basse is not None and r.centrale is not None and r.haute is not None
+    assert r.basse <= r.centrale <= r.haute
+    assert "badwill" in {a.code for a in r.alertes}

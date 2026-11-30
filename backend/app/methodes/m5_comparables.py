@@ -327,7 +327,7 @@ class ComparablesCotes:
                 pairs["levier"].append(comp.dette_nette / comp.ebitda)
         positionnement(c, pairs, resultat)
         for t, valeurs in multiples.items():
-            if t in prm.multiples_retenus and len(valeurs) < 3:
+            if t in prm.multiples_retenus and 0 < len(valeurs) < 3:
                 resultat.alerter(
                     f"peu_de_pairs_{t.value}",
                     NiveauAlerte.ATTENTION,

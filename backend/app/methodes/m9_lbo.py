@@ -197,10 +197,13 @@ class CapaciteReprise:
         )
         resultat.etape(
             "dette_acquisition",
-            "Dette d'acquisition (après refinancement de la dette nette)",
+            "Dette d'acquisition des titres",
             dette_acq,
             "dette totale − dette nette ajustée",
-            None,
+            [
+                "dette nette ajustée refinancée à la reprise ; une trésorerie nette (dette "
+                "négative) reprise avec les titres augmente la dette d'acquisition finançable"
+            ],
             dette_nette_ajustee=dna,
         )
         resultat.centrale = resultat.etape(
