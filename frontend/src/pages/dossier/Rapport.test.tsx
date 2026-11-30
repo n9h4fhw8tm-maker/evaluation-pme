@@ -25,6 +25,14 @@ function corps(url: string, init?: RequestInit): unknown {
   if (url.endsWith("/versions"))
     return init?.method === "POST" ? VERSION : [VERSION];
   if (url.endsWith("/restaurer")) return {};
+  if (url.endsWith("/reglages/emetteur"))
+    return {
+      societe: "Optivy",
+      nom: "Jean Exemple",
+      fonction: null,
+      email: null,
+      telephone: null,
+    };
   return EVALUATION_JSON;
 }
 
@@ -69,6 +77,15 @@ describe("Écran Rapport", () => {
     const liens = screen
       .getAllByRole("link", { name: "Télécharger" })
       .map((a) => a.getAttribute("href"));
+    expect(
+      await screen.findByText(/Optivy — Jean Exemple/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "PowerPoint" }).getAttribute("href"),
+    ).toBe("/api/dossiers/1/presentation.pptx");
+    expect(screen.getByRole("link", { name: "PDF" }).getAttribute("href")).toBe(
+      "/api/dossiers/1/presentation.pdf",
+    );
     expect(liens).toEqual([
       "/api/dossiers/1/export.pdf",
       "/api/dossiers/1/export.xlsx",

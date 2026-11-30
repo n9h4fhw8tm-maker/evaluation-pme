@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { Entete } from "@/components/Entete";
 import { DossiersListe } from "@/pages/DossiersListe";
 import { NouveauDossier } from "@/pages/NouveauDossier";
+import { Reglages } from "@/pages/Reglages";
 import { DossierLayout } from "@/pages/dossier/DossierLayout";
 import { Identite } from "@/pages/dossier/Identite";
 import { AnalyseRatios } from "@/pages/dossier/AnalyseRatios";
@@ -21,6 +22,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<DossiersListe />} />
           <Route path="/dossiers/nouveau" element={<NouveauDossier />} />
+          <Route path="/reglages" element={<Reglages />} />
           <Route path="/dossiers/:id" element={<DossierLayout />}>
             <Route index element={<Navigate to="identite" replace />} />
             <Route path="identite" element={<Identite />} />

@@ -15,6 +15,7 @@
 | 5 — Méthodes M5 à M10 | Validée |
 | 6 — Synthèse, rapport PDF, exports Excel et JSON | Validée |
 | 7 — Finitions UX, README, test Playwright de bout en bout | Validée |
+| 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | **Livrée, en attente de validation** |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -25,6 +26,7 @@ Livrables de la phase 0 :
 - `docs/PHASE5_DECISIONS.md` — M5 à M10, import CSV, compléments du moteur, hypothèses
 - `docs/PHASE6_DECISIONS.md` — synthèse, rapport PDF, Excel avec formules, sauvegarde JSON
 - `docs/PHASE7_DECISIONS.md` — versions, tableau de bord, finitions, test de bout en bout
+- `docs/PHASE8_DECISIONS.md` — présentation client (contenu, rendus PowerPoint et PDF, charte)
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -124,6 +126,12 @@ Versions (phase 7) : `services/versions.py` (instantané = sauvegarde JSON sans 
 restauration en place après instantané de l'état courant ; version automatique au rapport PDF),
 API `/dossiers/{id}/versions`. Tableau de bord : `components/TableauDeBord.tsx`. Invalidation des
 données dérivées après toute modification : `frontend/src/api/recalcul.ts`.
+Présentation client (phase 8) : `presentation/contenu.construire()` (modèle indépendant du format,
+mêmes chiffres que `evaluer_dossier`) → `pptx_rendu.py` (python-pptx, graphiques natifs ; seule
+conversion en nombres binaires, pour les données de graphique) et `pdf_rendu.py` + `templates/`
+(WeasyPrint, SVG en Decimal via `svg.py`, géométrie commune `charte.py`). API
+`/dossiers/{id}/presentation.{pptx,pdf}`, `/reglages/emetteur` (table `reglage`). Nom de code :
+`Contexte.nom_code`. Bases existantes : colonnes ajoutées au démarrage (`ajouter_colonnes_manquantes`).
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -141,7 +149,8 @@ Dépendances facultatives : OCR = paquet `ocrmypdf` + `tesseract` (langues fra, 
 Pièges connus :
 - `.gitignore` : n'ignorer que `/backend/data/` (la base), jamais `data/` (cela excluait les
   référentiels de `app/extraction/data/` au commit de la phase 1).
-- Base SQLite de dev : pas de migrations ; après un changement de tables, supprimer `backend/data/`.
+- Base SQLite : pas d'Alembic ; les colonnes **ajoutées** sont créées au démarrage
+  (`ajouter_colonnes_manquantes`) ; un renommage ou une suppression exigerait une vraie migration.
 - `Exercice.schema_comptes` (et non `schema`, qui masque un attribut Pydantic).
 - Vitest : `globals: true` requis pour le nettoyage automatique de Testing Library.
 - Les montants d'entrée API doivent être des chaînes : un nombre JSON renvoie 422 « float interdit ».
@@ -228,3 +237,5 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   « à confirmer » sinon) ; M9 apport à saisir ; M10 net de précompte par défaut, signalé par « * »
   (`MethodResult.renvoi`) ; M5 décote de taille saisie. Détail : docs/PHASE6_DECISIONS.md.
 - Origine de l'export Excel multi-exercices (Q16).
+- Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute
+  définition souhaitable (fichier actuel 132 × 175 px).

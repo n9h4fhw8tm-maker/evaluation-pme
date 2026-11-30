@@ -22,9 +22,11 @@ calcul. Référence fonctionnelle : [`SPEC.md`](SPEC.md).
 | 6. Choix des méthodes | Préréglages par profil, activation, poids, justification des exclusions |
 | 7. Méthodes | M1 ANC, M2 ANCC (continuité / liquidation), M3 rendement, M4 DCF, M5 comparables, M6 transactions, M7 praticiens, M8 rente de goodwill, M9 capacité de reprise (LBO), M10 dividendes ; paramètres de marché |
 | 8. Synthèse | Football field, pondération, contexte (contrôle / minoritaire) et prime / décote choisis par l'analyste, écarts entre méthodes, commentaire |
-| 9. Rapport | Points à vérifier avant diffusion, rapport PDF, classeur Excel, sauvegarde JSON, historique des versions |
+| 9. Rapport | Points à vérifier avant diffusion, **présentation client** (PowerPoint modifiable et PDF, style banque d'affaires), rapport PDF, classeur Excel, sauvegarde JSON, historique des versions |
 
 La liste des dossiers permet la recherche, la duplication et le rechargement d'une sauvegarde.
+La page **Réglages** (en-tête) enregistre les coordonnées du conseiller qui figurent sur la
+présentation client ; un **nom de code** de projet peut remplacer le nom de la société (étape Dossier).
 
 ## Installation
 

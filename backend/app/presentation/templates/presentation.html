@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{{ p.projet }} — présentation</title>
+<style>{{ css }}</style>
+</head>
+<body>
+{%- macro bloc(b) -%}
+  {%- if b.type == "kpis" -%}
+  <div class="kpis">{% for k in b.kpis %}<div class="kpi{{ ' accent' if k.accent }}"><div class="libelle">{{ k.libelle }}</div><div class="valeur">{{ k.valeur }}</div>{% if k.detail %}<div class="detail">{{ k.detail }}</div>{% endif %}</div>{% endfor %}</div>
+  {%- elif b.type == "puces" -%}
+  <div>{% if b.titre %}<h3>{{ b.titre }}</h3>{% endif %}<ul class="puces">{% for x in b.puces %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  {%- elif b.type == "tableau" -%}
+  {%- set t = b.tableau -%}
+  <div>{% if t.titre %}<h3>{{ t.titre }}</h3>{% endif %}
+  <table>
+    {% if t.entete %}<thead><tr>{% for c in t.colonnes %}<th{% if loop.first and t.largeur_premiere %} style="width: {{ (t.largeur_premiere * 100) | round(0) }}%"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>{% endif %}
+    <tbody>{% for ligne in t.lignes %}{% set i = loop.index0 %}<tr class="{{ 'total' if i in t.totaux }}">{% for v in ligne %}{% set j = loop.index0 %}{% set intensite = t.intensites[i][j] if t.intensites else 0 %}<td class="{{ 'n' if (t.entete and j > 0 and numerique(v)) }}{{ (' i' ~ intensite) if intensite }}"{% if j == 0 and t.largeur_premiere and not t.entete %} style="width: {{ (t.largeur_premiere * 100) | round(0) }}%"{% endif %}>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table>
+  {% if t.note %}<div class="note">{{ t.note }}</div>{% endif %}</div>
+  {%- elif b.type == "graphique" -%}
+  <div class="graphique"><h3>{{ b.graphique.titre }}</h3>{{ svg(b.graphique) | safe }}{% if b.graphique.type == "cascade" %}<div class="legende-graphique">Bleu foncé : totaux ; bleu clair : ajustements positifs ; orange : ajustements négatifs.</div>{% elif b.graphique.type == "fourchettes" %}<div class="legende-graphique">Barres : fourchette de chaque méthode (pastille : valeur centrale) ; bande bleu clair : fourchette retenue.</div>{% endif %}</div>
+  {%- endif -%}
+{%- endmacro -%}
+{%- macro pied(sombre=False) -%}<div class="pied"><span>{{ p.projet }}  |  Strictement confidentiel</span><span>{{ numero() }}</span></div>{%- endmacro -%}
+{%- macro entete(d, message) -%}
+<div class="rubrique">{% if d.section and d.section != d.titre %}{{ d.section | upper }}  —  {{ d.titre }}{% else %}{{ d.titre | upper }}{% endif %}</div>
+<h2 class="message">{{ message }}</h2><div class="regle"></div><img class="logo-entete" src="{{ logo }}" alt="Optivy">
+{%- endmacro -%}
+
+{% for d in p.diapositives %}
+{%- if d.genre == "couverture" -%}
+<section class="page sombre couverture"><div class="liseret"></div><div class="carte-logo"><img src="{{ logo }}" alt="Optivy"></div>
+  <div class="confidentiel">STRICTEMENT CONFIDENTIEL</div><h1>{{ d.titre }}</h1><div class="sous-titre">{{ d.message }}</div>
+  <div class="trait"></div><div class="dates">{{ d.source }}<br>Document émis le {{ p.date }}</div>
+  <div class="signature">{{ [p.emetteur.societe, p.emetteur.nom, p.emetteur.fonction] | select | join(" — ") }}</div><span hidden>{{ numero() }}</span></section>
+{%- elif d.genre == "intercalaire" -%}
+<section class="page sombre intercalaire"><div class="liseret"></div><div class="numero">{{ "%02d" % d.numero_section }}</div><div class="trait"></div><h2>{{ d.titre }}</h2>{{ pied(True) }}</section>
+{%- elif d.genre == "sommaire" -%}
+<section class="page">{{ entete(d, "Sommaire") }}<div class="sommaire-liste">{% for t in d.gauche[0].puces %}<div><span class="num">{{ "%02d" % loop.index }}</span><span class="titre">{{ t }}</span></div>{% endfor %}</div>{{ pied() }}</section>
+{%- elif d.genre == "avertissement" -%}
+<section class="page">{{ entete(d, "Avertissement") }}<div class="avertissement-texte">{% for x in d.gauche[0].puces %}<p>{{ x }}</p>{% endfor %}</div>{{ pied() }}</section>
+{%- elif d.genre == "contact" -%}
+<section class="page sombre contact"><div class="liseret"></div><div class="carte-logo"><img src="{{ logo }}" alt="Optivy"></div>
+  <h2>Contact</h2><div class="trait"></div>{% if p.emetteur.nom %}<div class="nom">{{ p.emetteur.nom }}</div>{% endif %}
+  <div class="fonction">{{ [p.emetteur.fonction, p.emetteur.societe] | select | join(" — ") }}</div>
+  <div class="coordonnees">{{ [p.emetteur.email, p.emetteur.telephone] | select | join("<br>" | safe) }}</div>{{ pied(True) }}</section>
+{%- else -%}
+<section class="page">{{ entete(d, d.message or d.titre) }}
+  <div class="corps">
+    <div class="colonne{{ ' multi' if d.gauche | length > 1 }}" style="flex: {{ d.proportion if d.droite else 1 }} 1 0">{% for b in d.gauche %}{{ bloc(b) }}{% endfor %}</div>
+    {% if d.droite %}<div class="colonne{{ ' multi' if d.droite | length > 1 }}" style="flex: {{ 1 - d.proportion }} 1 0">{% for b in d.droite %}{{ bloc(b) }}{% endfor %}</div>{% endif %}
+  </div>
+  {% if d.source %}<div class="source">{{ d.source }}</div>{% endif %}{{ pied() }}</section>
+{%- endif %}
+{% endfor %}
+</body>
+</html>

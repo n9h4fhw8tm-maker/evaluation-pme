@@ -10,7 +10,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import JSON, Column, String, UniqueConstraint
+from sqlalchemy import JSON, Column, String, UniqueConstraint, inspect, text
 from sqlalchemy.engine import Dialect, Engine
 from sqlalchemy.types import TypeDecorator
 from sqlmodel import Field, Session, SQLModel, create_engine
@@ -56,6 +56,7 @@ class DossierDB(SQLModel, table=True):
     nombre_actions: int | None = None
     prereglage: str | None = None
     secteur_reference: str | None = None
+    nom_code: str | None = None
     commentaire_synthese: str | None = None
     justification_ponderation: str | None = None
     contexte_synthese: str | None = None  # « controle » | « minoritaire » | None (proposé)
@@ -170,14 +171,60 @@ class VersionDB(SQLModel, table=True):
     instantane: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
 
 
+class ReglageDB(SQLModel, table=True):
+    """Réglage global de l'outil (ex. émetteur de la présentation client), valeur JSON."""
+
+    __tablename__ = "reglage"
+
+    cle: str = Field(primary_key=True)
+    valeur: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
+
+
 def creer_moteur(url: str) -> Engine:
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     return create_engine(url, connect_args=connect_args)
 
 
 def initialiser_base(moteur: Engine) -> None:
-    """Crée les tables manquantes. (Migrations Alembic prévues quand le schéma se stabilisera.)"""
+    """Crée les tables manquantes et ajoute les colonnes apparues depuis la création de la base.
+
+    Mise à jour légère (sans Alembic) : une base existante garde ses dossiers quand une version de
+    l'outil ajoute un champ. Seuls des ajouts de colonnes sont gérés (jamais de suppression).
+    """
     SQLModel.metadata.create_all(moteur)
+    ajouter_colonnes_manquantes(moteur)
+
+
+def _defaut_sql(colonne: Column[Any]) -> str:
+    if colonne.nullable:
+        return ""
+    if isinstance(colonne.type, JSON):
+        return " DEFAULT '{}'"
+    python = getattr(colonne.type, "python_type", str)
+    return " DEFAULT 0" if python in (int, bool) else " DEFAULT ''"
+
+
+def ajouter_colonnes_manquantes(moteur: Engine) -> list[str]:
+    """Ajoute (ALTER TABLE … ADD COLUMN) les colonnes du modèle absentes de la base."""
+    ajoutees: list[str] = []
+    inspecteur = inspect(moteur)
+    with moteur.begin() as connexion:
+        for table in SQLModel.metadata.sorted_tables:
+            if not inspecteur.has_table(table.name):
+                continue
+            existantes = {c["name"] for c in inspecteur.get_columns(table.name)}
+            for colonne in table.columns:
+                if colonne.name in existantes:
+                    continue
+                type_sql = colonne.type.compile(dialect=moteur.dialect)
+                connexion.execute(
+                    text(
+                        f'ALTER TABLE "{table.name}" ADD COLUMN "{colonne.name}" {type_sql}'
+                        + _defaut_sql(colonne)
+                    )
+                )
+                ajoutees.append(f"{table.name}.{colonne.name}")
+    return ajoutees
 
 
 def sessions(moteur: Engine) -> Iterator[Session]:

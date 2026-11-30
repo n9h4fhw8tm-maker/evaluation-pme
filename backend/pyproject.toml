@@ -18,6 +18,7 @@ dependencies = [
     "anthropic>=0.70",
     "weasyprint>=62",  # rapport PDF (nécessite pango, présent sur la plupart des systèmes)
     "jinja2>=3.1",
+    "python-pptx>=1.0",  # présentation client PowerPoint (graphiques natifs)
 ]
 
 [project.optional-dependencies]
@@ -72,6 +73,11 @@ plugins = ["pydantic.mypy"]
 [[tool.mypy.overrides]]
 module = ["tests.synthetiques", "tests.reference.test_rapport_fixture", "app.api.routes_import"]
 disallow_untyped_calls = false  # pymupdf n'est pas typé
+
+[[tool.mypy.overrides]]
+module = ["app.presentation.pptx_rendu", "tests.api.test_presentation"]
+disallow_untyped_calls = false  # python-pptx : annotations partielles
+warn_return_any = false
 
 [[tool.mypy.overrides]]
 module = ["pdfplumber.*", "openpyxl.*", "lxml.*", "ocrmypdf.*", "weasyprint.*"]

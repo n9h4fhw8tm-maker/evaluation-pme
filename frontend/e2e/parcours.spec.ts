@@ -44,10 +44,20 @@ async function telecharger(page: Page, index: number): Promise<Buffer> {
 test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   const erreurs = surveiller(page);
 
+  // 0. Réglages : conseiller émetteur de la présentation client
+  await page.goto("/");
+  await page.getByRole("link", { name: "Réglages" }).click();
+  await page.getByLabel("Nom du conseiller").fill("Jean Exemple");
+  await page.getByLabel("Fonction").fill("Associé");
+  await page.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(page.getByText("Enregistré.")).toBeVisible();
+
   // 1. Nouveau dossier
   await page.goto("/");
   await page.getByRole("link", { name: "Nouveau dossier" }).click();
+  await expect(page.getByRole("heading", { name: "Nouveau dossier" })).toBeVisible();
   await page.getByLabel("Dénomination").fill("Exemple Logistique");
+  await expect(page.getByLabel("Dénomination")).toHaveValue("Exemple Logistique");
   await page.getByLabel("Numéro d'entreprise (BCE)").fill("0123.456.749");
   await page.getByLabel("Forme juridique").fill("SRL");
   await page.getByLabel("Date d'évaluation").fill("2026-06-30");
@@ -60,6 +70,7 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   // Dossier : secteur de référence et nombre d'actions
   await page.getByLabel("Secteur de référence (Damodaran Europe)").selectOption("Transportation");
   await page.getByLabel("Nombre d'actions").fill("1000");
+  await page.getByLabel(/Nom de code du projet/).fill("Projet Atlas");
   await page.getByRole("button", { name: "Enregistrer le contexte" }).click();
   await expect(page.getByText("Enregistré.")).toBeVisible();
 
@@ -148,11 +159,25 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   expect((await telecharger(page, 0)).subarray(0, 4).toString()).toBe("%PDF");
   expect((await telecharger(page, 1)).subarray(0, 2).toString()).toBe("PK");
   const sauvegarde = await telecharger(page, 2);
+  // présentation client : PowerPoint (archive OOXML) et PDF
+  for (const [nom, debut] of [
+    ["PowerPoint", "PK"],
+    ["PDF", "%PDF"],
+  ] as const) {
+    const [fichier] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("link", { name: nom, exact: true }).click(),
+    ]);
+    expect(fichier.suggestedFilename()).toContain("Projet_Atlas");
+    const contenu = readFileSync(await fichier.path());
+    expect(contenu.subarray(0, debut.length).toString()).toBe(debut);
+  }
   expect(JSON.parse(sauvegarde.toString()).format).toBe("evaluation-pme/dossier");
   await page.getByLabel("Libellé de la version").fill("Version de test");
   await page.getByRole("button", { name: "Enregistrer une version" }).click();
   await expect(page.getByRole("cell", { name: "Version de test" })).toBeVisible();
   await expect(page.getByRole("cell", { name: "Rapport PDF émis" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Présentation client émise" })).toBeVisible();
   await page
     .getByRole("row", { name: /Version de test/ })
     .getByRole("button", { name: /Restaurer/ })

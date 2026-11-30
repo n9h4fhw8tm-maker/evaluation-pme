@@ -87,6 +87,8 @@ class Contexte(Modele):
     nombre_actions: int | None = Field(default=None, ge=1)
     secteur_reference: str | None = None  # secteur Damodaran Europe (bêta, D/E cible, multiples)
     prereglage: str | None = None  # préréglage de méthodes retenu (SPEC §9.2)
+    #: nom de code du projet (confidentialité) : remplace la dénomination dans la présentation
+    nom_code: str | None = Field(default=None, max_length=60)
 
     @field_validator("quote_part_evaluee")
     @classmethod

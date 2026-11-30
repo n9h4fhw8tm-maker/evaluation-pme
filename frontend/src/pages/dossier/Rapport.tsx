@@ -5,11 +5,12 @@ import {
   FileSpreadsheet,
   FileText,
 } from "lucide-react";
-import { History, RotateCcw } from "lucide-react";
+import { History, Presentation, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useEvaluation } from "@/api/methodes";
+import { useEmetteur } from "@/api/reglages";
 import { useSynthese } from "@/api/synthese";
 import { cleVersions, useMutationsVersions, useVersions } from "@/api/versions";
 import { Badge } from "@/components/ui/badge";
@@ -40,6 +41,63 @@ const EXPORTS = [
       "Dossier complet (comptes tracés, retraitements, paramètres, méthodes, synthèse et fichiers importés) à recharger depuis la liste des dossiers.",
   },
 ] as const;
+
+/** Présentation client « prête à remettre » : PowerPoint modifiable et PDF. */
+function PresentationClient({ did }: { did: number }) {
+  const { data: emetteur } = useEmetteur();
+  const qc = useQueryClient();
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Presentation className="size-4" aria-hidden /> Présentation client
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center justify-between gap-4 text-sm">
+        <div className="max-w-2xl space-y-1 text-attenue">
+          <p>
+            Présentation au format 16:9, de type banque d'affaires : synthèse,
+            société, normalisation, une page par méthode, football field,
+            conclusion et annexes. Graphiques modifiables dans PowerPoint.
+          </p>
+          <p>
+            Émetteur :{" "}
+            {emetteur?.nom
+              ? `${emetteur.societe} — ${emetteur.nom}`
+              : `${emetteur?.societe ?? "Optivy"} (aucun conseiller renseigné)`}{" "}
+            ·{" "}
+            <Link className="text-primaire underline" to="/reglages">
+              modifier
+            </Link>
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button asChild>
+            <a href={`/api/dossiers/${did}/presentation.pptx`} download>
+              PowerPoint
+            </a>
+          </Button>
+          <Button asChild variant="secondaire">
+            <a
+              href={`/api/dossiers/${did}/presentation.pdf`}
+              download
+              onClick={() =>
+                // la présentation PDF enregistre une version côté serveur
+                setTimeout(
+                  () =>
+                    void qc.invalidateQueries({ queryKey: cleVersions(did) }),
+                  3000,
+                )
+              }
+            >
+              PDF
+            </a>
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 /** Historique des versions (SPEC §12) : instantanés horodatés, restauration non destructive. */
 function Versions({ did }: { did: number }) {
@@ -240,6 +298,7 @@ export function Rapport() {
           </p>
         </CardContent>
       </Card>
+      <PresentationClient did={did} />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {EXPORTS.map(({ ext, icone: Icone, titre, texte }) => (
           <Card key={ext} className="flex flex-col">

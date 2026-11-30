@@ -1,0 +1,81 @@
+@page { size: 13.333in 7.5in; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, Arial, sans-serif; color: #16232c; font-size: 11pt; }
+.page { width: 13.333in; height: 7.5in; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.sombre { background: #14526c; color: #fff; }
+.liseret { position: absolute; left: 0; top: 0; width: 0.18in; height: 7.5in; background: #3eb8eb; }
+.carte-logo { position: absolute; left: 0.9in; top: 0.6in; width: 1.3in; height: 1.55in; background: #fff;
+  display: flex; align-items: center; justify-content: center; }
+.carte-logo img { height: 1.35in; }
+.trait { width: 1.2in; height: 0.04in; background: #3eb8eb; }
+
+/* couverture, intercalaires, contact */
+.couverture .confidentiel { position: absolute; left: 0.9in; top: 2.55in; color: #3eb8eb; font-weight: 700;
+  font-size: 11pt; letter-spacing: 0.08em; }
+.couverture h1 { position: absolute; left: 0.9in; top: 2.95in; width: 11.5in; margin: 0; font-size: 40pt;
+  line-height: 1.1; }
+.couverture .sous-titre { position: absolute; left: 0.9in; top: 4.3in; color: #3eb8eb; font-size: 20pt; }
+.couverture .trait { position: absolute; left: 0.9in; top: 5.1in; }
+.couverture .dates { position: absolute; left: 0.9in; top: 5.3in; font-size: 12pt; line-height: 1.6; }
+.couverture .signature { position: absolute; right: 0.6in; top: 6.3in; font-size: 12pt; text-align: right; }
+.intercalaire .numero { position: absolute; left: 0.9in; top: 2.2in; font-size: 96pt; font-weight: 700;
+  color: #3eb8eb; line-height: 1; }
+.intercalaire .trait { position: absolute; left: 0.95in; top: 4.05in; }
+.intercalaire h2 { position: absolute; left: 0.9in; top: 4.25in; margin: 0; font-size: 36pt; }
+.contact h2 { position: absolute; left: 0.9in; top: 2.55in; margin: 0; font-size: 36pt; }
+.contact .trait { position: absolute; left: 0.95in; top: 3.45in; }
+.contact .nom { position: absolute; left: 0.9in; top: 3.7in; font-size: 22pt; font-weight: 700; }
+.contact .fonction { position: absolute; left: 0.9in; top: 4.3in; font-size: 14pt; color: #3eb8eb; }
+.contact .coordonnees { position: absolute; left: 0.9in; top: 4.85in; font-size: 14pt; line-height: 1.6; }
+
+/* pages de contenu */
+.rubrique { position: absolute; left: 0.6in; top: 0.32in; font-size: 9pt; font-weight: 700; color: #3eb8eb;
+  letter-spacing: 0.04em; }
+.message { position: absolute; left: 0.6in; top: 0.6in; width: 10.8in; margin: 0; font-size: 20pt;
+  line-height: 1.2; color: #14526c; font-weight: 700; }
+.regle { position: absolute; left: 0.6in; top: 1.6in; width: 12.133in; height: 1px; background: #d8e2e8; }
+.regle::before { content: ""; position: absolute; left: 0; top: -1px; width: 0.8in; height: 4px;
+  background: #3eb8eb; }
+.logo-entete { position: absolute; right: 0.6in; top: 0.4in; height: 0.9in; }
+.corps { position: absolute; left: 0.6in; top: 1.85in; width: 12.133in; height: 4.75in; display: flex;
+  gap: 0.5in; }
+.colonne { display: flex; flex-direction: column; gap: 0.22in; min-width: 0; }
+.colonne > * { flex: none; }
+.source { position: absolute; left: 0.6in; top: 6.72in; width: 12.1in; font-size: 8pt; color: #566673; }
+.pied { position: absolute; left: 0.6in; top: 7.02in; width: 12.133in; border-top: 1px solid #d8e2e8;
+  padding-top: 0.06in; font-size: 8pt; color: #566673; display: flex; justify-content: space-between; }
+.sombre .pied { border-top: 0; color: #fff; }
+
+/* blocs */
+.kpis { display: flex; flex-wrap: wrap; gap: 0.15in; }
+.kpi { flex: 1 1 2.4in; min-height: 0.95in; background: #f5f9fb; border-left: 4px solid #3eb8eb;
+  padding: 0.1in 0.18in; }
+.kpi.accent { background: #e3f5fc; border-left-color: #14526c; }
+.kpi .libelle { font-size: 9pt; color: #566673; }
+.kpi .valeur { font-size: 17pt; font-weight: 700; color: #14526c; margin: 0.04in 0; }
+.kpi.accent .valeur { font-size: 20pt; }
+.kpi .detail { font-size: 8pt; color: #566673; }
+h3 { margin: 0 0 0.08in; font-size: 11pt; color: #14526c; }
+ul.puces { margin: 0; padding-left: 0.2in; list-style: square; }
+ul.puces li { margin-bottom: 0.08in; line-height: 1.35; padding-left: 0.02in; }
+ul.puces li::marker { color: #3eb8eb; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { background: #14526c; color: #fff; font-weight: 600; padding: 4px 6px; text-align: right; }
+th:first-child { text-align: left; }
+td { padding: 4px 6px; border-bottom: 1px solid #eef2f5; vertical-align: middle; }
+td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.total td { background: #e3f5fc; font-weight: 700; }
+.i1 { background: #eef8fd; } .i2 { background: #cdeefa; } .i3 { background: #9ed9f2; font-weight: 700; }
+.note { font-size: 8pt; color: #566673; margin-top: 0.05in; }
+.graphique svg { display: block; max-height: 4.1in; }
+.multi .graphique svg { height: 2.1in; }
+.legende-graphique { font-size: 8pt; color: #566673; margin-top: 0.03in; }
+.sommaire-liste { position: absolute; left: 1.2in; top: 2.05in; width: 10in; }
+.sommaire-liste div { display: flex; align-items: baseline; gap: 0.5in; border-bottom: 1px solid #d8e2e8;
+  padding: 0.12in 0; }
+.sommaire-liste .num { width: 0.6in; font-size: 28pt; color: #3eb8eb; font-weight: 700; }
+.sommaire-liste .titre { font-size: 20pt; color: #14526c; font-weight: 700; }
+.avertissement-texte { position: absolute; left: 1.2in; top: 2.05in; width: 10.9in; font-size: 12pt;
+  line-height: 1.5; }
+.avertissement-texte p { margin: 0 0 0.16in; }

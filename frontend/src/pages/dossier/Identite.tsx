@@ -185,9 +185,22 @@ function FormulaireContexte({
             onChange={(e) => setActions(e.target.value)}
           />
         </div>
+        <div className="col-span-2">
+          <Label htmlFor="ctx-nom-code">
+            Nom de code du projet (facultatif, ex. « Projet Atlas »)
+          </Label>
+          <Input
+            id="ctx-nom-code"
+            maxLength={60}
+            value={c.nom_code ?? ""}
+            onChange={(e) => setC({ ...c, nom_code: e.target.value || null })}
+          />
+        </div>
         <p className="col-span-2 text-xs text-attenue">
-          Le profil détermine le préréglage de méthodes proposé ; le nombre
-          d'actions donne la valeur par action à la synthèse.
+          Le nom de code remplace la dénomination sur la couverture et en pied
+          de page de la présentation client. Le profil détermine le préréglage
+          de méthodes proposé ; le nombre d'actions donne la valeur par action à
+          la synthèse.
         </p>
         <div className="col-span-2 flex items-center gap-3">
           <Button

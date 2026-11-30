@@ -17,6 +17,9 @@ export function Entete() {
           </span>
         </Link>
         <div className="flex items-center gap-2 text-xs">
+          <Link to="/reglages" className="mr-2 text-primaire underline">
+            Réglages
+          </Link>
           {sante.isError && <Badge ton="critique">API indisponible</Badge>}
           {sante.data && (
             <>

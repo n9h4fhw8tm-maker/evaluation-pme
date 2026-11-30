@@ -30,6 +30,7 @@ export interface Contexte {
   nombre_actions: number | null;
   secteur_reference?: string | null;
   prereglage?: Prereglage | null;
+  nom_code?: string | null;
 }
 
 export interface Dossier {
@@ -514,4 +515,12 @@ export interface VersionDossier {
     contexte: ContexteSynthese | null;
     methodes: string[];
   };
+}
+
+export interface Emetteur {
+  societe: string;
+  nom: string | null;
+  fonction: string | null;
+  email: string | null;
+  telephone: string | null;
 }
