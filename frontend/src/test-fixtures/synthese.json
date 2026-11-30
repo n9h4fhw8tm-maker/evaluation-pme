@@ -1,0 +1,120 @@
+{
+ "synthese": {
+  "contexte": "controle",
+  "motif_contexte": "quote-part évaluée 100 %",
+  "quote_part": "1",
+  "nombre_actions": null,
+  "lignes": [
+   {
+    "instance": "M4",
+    "methode_id": "M4",
+    "nom": "Flux de trésorerie actualisés (DCF)",
+    "famille": "flux",
+    "basse": "1112.045354063498966639142475",
+    "centrale": "1293.601976793742581879592309",
+    "haute": "1496.426626951992445081773246",
+    "poids": "0.5714285714285714285714285714",
+    "facteur_contexte": "1",
+    "motif_facteur": "prime de contrôle 0 %"
+   },
+   {
+    "instance": "M3",
+    "methode_id": "M3",
+    "nom": "Valeur de rendement",
+    "famille": "rendement",
+    "basse": "691.6342412451361867704280156",
+    "centrale": "750",
+    "haute": "819.1244239631336405529953917",
+    "poids": "0.2142857142857142857142857143",
+    "facteur_contexte": "1",
+    "motif_facteur": "prime de contrôle 0 %"
+   },
+   {
+    "instance": "M2-continuite",
+    "methode_id": "M2",
+    "nom": "Actif net comptable corrigé (ANCC)",
+    "famille": "patrimoniale",
+    "basse": "400",
+    "centrale": "400",
+    "haute": "400",
+    "poids": "0.2142857142857142857142857143",
+    "facteur_contexte": "1",
+    "motif_facteur": "prime de contrôle 0 %"
+   }
+  ],
+  "valeur_100": {
+   "basse": "869.3761111602428781017445605",
+   "centrale": "985.6297010249957610740527479",
+   "haute": "1116.341877678952891593798010"
+  },
+  "valeur_quote_part": {
+   "basse": "869.3761111602428781017445605",
+   "centrale": "985.6297010249957610740527479",
+   "haute": "1116.341877678952891593798010"
+  },
+  "valeur_par_action": {
+   "basse": null,
+   "centrale": null,
+   "haute": null
+  },
+  "etapes": [
+   {
+    "valeur": "985.6297010249957610740527479",
+    "formule": "Σ poids × facteur de contexte × valeur centrale",
+    "entrees": {
+     "M4 (poids 0.5714, facteur 1)": "1293.601976793742581879592309",
+     "M3 (poids 0.2143, facteur 1)": "750",
+     "M2-continuite (poids 0.2143, facteur 1)": "400"
+    },
+    "notes": [
+     "contexte : controle (quote-part évaluée 100 %)"
+    ]
+   }
+  ],
+  "ecarts": [
+   {
+    "instance_a": "M4",
+    "instance_b": "M3",
+    "ecart": "0.7248026357249901091727897453",
+    "causes": "le DCF repose sur des hypothèses de croissance et d'investissement, la valeur de rendement sur un bénéfice historique ; comparer k au WACC et le plan à l'historique"
+   },
+   {
+    "instance_a": "M4",
+    "instance_b": "M2-continuite",
+    "ecart": "2.234004941984356454698980772",
+    "causes": "les flux futurs intègrent croissance et rentabilité que le patrimoine ignore ; vérifier le plan d'affaires, le WACC et la réévaluation des actifs"
+   },
+   {
+    "instance_a": "M3",
+    "instance_b": "M2-continuite",
+    "ecart": "0.875",
+    "causes": "la rentabilité diffère du rendement normal des actifs (goodwill si le rendement l'emporte, badwill sinon) ; vérifier la réévaluation des actifs (M2) et la normalisation des résultats"
+   }
+  ],
+  "seuil_ecart": "0.30",
+  "alertes": [
+   {
+    "code": "ecart_methodes",
+    "niveau": "attention",
+    "message": "M4 et M3 s'écartent de 72 % (seuil 30 %) : le DCF repose sur des hypothèses de croissance et d'investissement, la valeur de rendement sur un bénéfice historique ; comparer k au WACC et le plan à l'historique.",
+    "references": []
+   },
+   {
+    "code": "ecart_methodes",
+    "niveau": "attention",
+    "message": "M4 et M2-continuite s'écartent de 223 % (seuil 30 %) : les flux futurs intègrent croissance et rentabilité que le patrimoine ignore ; vérifier le plan d'affaires, le WACC et la réévaluation des actifs.",
+    "references": []
+   },
+   {
+    "code": "ecart_methodes",
+    "niveau": "attention",
+    "message": "M3 et M2-continuite s'écartent de 88 % (seuil 30 %) : la rentabilité diffère du rendement normal des actifs (goodwill si le rendement l'emporte, badwill sinon) ; vérifier la réévaluation des actifs (M2) et la normalisation des résultats.",
+    "references": []
+   }
+  ]
+ },
+ "justification_ponderation": null,
+ "commentaire": null,
+ "trame_commentaire": "Facteurs de valeur\n- Valeur de 100 % des fonds propres : 986 € (fourchette 869 € – 1.116 €), contrôle.\n- Flux de trésorerie actualisés (DCF) (M4) : 1.294 €, poids 57 %.\n- Valeur de rendement (M3) : 750 €, poids 21 %.\n- Actif net comptable corrigé (ANCC) (M2-continuite) : 400 €, poids 21 %.\n\nForces\n- Score de défaillance Ooghe-Verbaere (1982) : 1,78 (favorable).\n- Altman Z'' (non industriel) : 3,76 (favorable).\n- Marge d'EBITDA : 35 % (favorable).\n- Marge d'exploitation (EBIT) : 23 % (favorable).\n- Marge nette : 16 % (favorable).\n- Rentabilité des fonds propres (ROE) : 21 % (favorable).\n\nFaiblesses\n- (à compléter)\n\nPoints de due diligence\n- Écart de 72 % entre M4 et M3 : le DCF repose sur des hypothèses de croissance et d'investissement, la valeur de rendement sur un bénéfice historique ; comparer k au WACC et le plan à l'historique.\n- Écart de 223 % entre M4 et M2-continuite : les flux futurs intègrent croissance et rentabilité que le patrimoine ignore ; vérifier le plan d'affaires, le WACC et la réévaluation des actifs.\n- Écart de 88 % entre M3 et M2-continuite : la rentabilité diffère du rendement normal des actifs (goodwill si le rendement l'emporte, badwill sinon) ; vérifier la réévaluation des actifs (M2) et la normalisation des résultats.\n- 2 exercice(s) disponible(s) : au moins 3 sont recommandés (importez les dépôts antérieurs).\n- Données manquantes : aucun comparable saisi\n- Valeur non calculable : méthode sortie de la pondération.\n- Données manquantes : aucune transaction saisie\n- Paramètres laissés à leur valeur par défaut, à confirmer à la date d'évaluation : prime_risque_marche, prime_taille, prime_specifique, croissance_terminale, decote_illiquidite, decote_minoritaire, prime_controle, isoc_taux_normal.\n",
+ "llm_disponible": false
+}

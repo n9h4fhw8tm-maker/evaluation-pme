@@ -11,6 +11,7 @@ import { ChoixMethodes } from "@/pages/dossier/ChoixMethodes";
 import { Import } from "@/pages/dossier/Import";
 import { Methodes } from "@/pages/dossier/Methodes";
 import { Retraitements } from "@/pages/dossier/Retraitements";
+import { Synthese } from "@/pages/dossier/Synthese";
 import { Validation } from "@/pages/dossier/Validation";
 
 export function App() {
@@ -30,8 +31,25 @@ export function App() {
             <Route path="ratios" element={<AnalyseRatios />} />
             <Route path="choix-methodes" element={<ChoixMethodes />} />
             <Route path="methodes" element={<Methodes />} />
-            {ETAPES.filter((e) => !["identite", "import", "validation", "retraitements", "ratios", "choix-methodes", "methodes"].includes(e.chemin)).map((e) => (
-              <Route key={e.chemin} path={e.chemin} element={<EtapeAVenir libelle={e.libelle} phase={e.phase} />} />
+            <Route path="synthese" element={<Synthese />} />
+            {ETAPES.filter(
+              (e) =>
+                ![
+                  "identite",
+                  "import",
+                  "validation",
+                  "retraitements",
+                  "ratios",
+                  "choix-methodes",
+                  "methodes",
+                  "synthese",
+                ].includes(e.chemin),
+            ).map((e) => (
+              <Route
+                key={e.chemin}
+                path={e.chemin}
+                element={<EtapeAVenir libelle={e.libelle} phase={e.phase} />}
+              />
             ))}
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

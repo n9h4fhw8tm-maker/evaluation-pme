@@ -204,6 +204,7 @@ class Fourchette(Modele):
 class Synthese(Modele):
     fourchette: Fourchette = Field(default_factory=Fourchette)
     commentaire: str | None = None
+    justification_ponderation: str | None = None
 
 
 class Dossier(Modele):

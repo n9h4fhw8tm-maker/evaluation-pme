@@ -25,6 +25,7 @@ export function useMutationsAnalyse(did: number) {
     void qc.invalidateQueries({ queryKey: clesAnalyse.analyse(did) });
     void qc.invalidateQueries({ queryKey: clesAnalyse.retraitements(did) });
     void qc.invalidateQueries({ queryKey: ["evaluation", did] });
+    void qc.invalidateQueries({ queryKey: ["synthese", did] });
   };
   const creer = useMutation({
     mutationFn: (r: Retraitement) => api.post<Retraitement[]>(`/dossiers/${did}/retraitements`, r),

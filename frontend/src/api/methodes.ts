@@ -29,6 +29,7 @@ export function useMutationsMethodes(did: number) {
   const maj = (ev: Evaluation) => {
     qc.setQueryData(clesMethodes.evaluation(did), ev);
     void qc.invalidateQueries({ queryKey: cles.dossier(did) });
+    void qc.invalidateQueries({ queryKey: ["synthese", did] });
   };
   const enregistrer = useMutation({
     mutationFn: (corps: { configs: MethodeConfig[]; prereglage: Prereglage | null }) =>

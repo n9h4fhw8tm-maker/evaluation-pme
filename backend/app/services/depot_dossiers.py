@@ -304,7 +304,10 @@ def lire(session: Session, dossier_id: int) -> Dossier:
         retraitements=retraitements,
         hypotheses=hypotheses,
         methodes=methodes,
-        synthese=Synthese(commentaire=db.commentaire_synthese),
+        synthese=Synthese(
+            commentaire=db.commentaire_synthese,
+            justification_ponderation=db.justification_ponderation,
+        ),
         cree_le=db.cree_le,
         modifie_le=db.modifie_le,
     )
@@ -315,3 +318,17 @@ def _obtenir(session: Session, dossier_id: int) -> DossierDB:
     if db is None:
         raise DossierIntrouvableError(dossier_id)
     return db
+
+
+def enregistrer_synthese(
+    session: Session,
+    dossier_id: int,
+    *,
+    commentaire: str | None,
+    justification_ponderation: str | None,
+) -> None:
+    db = _obtenir(session, dossier_id)
+    db.commentaire_synthese = commentaire
+    db.justification_ponderation = justification_ponderation
+    db.modifie_le = datetime.now(UTC)
+    session.commit()

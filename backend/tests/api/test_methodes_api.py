@@ -104,3 +104,24 @@ def test_import_csv_comparables(client: TestClient) -> None:
     assert r.json()["lignes"][0]["valeur_entreprise"] == "1000000"
     r = client.post("/api/methodes/M3/import-csv", files=[("fichier", ("x.csv", csv))])
     assert r.status_code == 404
+
+
+def test_synthese_api(client: TestClient) -> None:
+    did = _dossier(client)
+    client.patch(f"/api/dossiers/{did}", json={"contexte": {"profil": "holding"}})
+    client.put(
+        f"/api/dossiers/{did}/hypotheses/rf_olo_10_ans", json={"valeur": "0.03", "source": "test"}
+    )
+    r = client.get(f"/api/dossiers/{did}/synthese")
+    assert r.status_code == 200, r.text
+    corps = r.json()
+    assert corps["synthese"]["contexte"] == "controle" and corps["llm_disponible"] is False
+    assert isinstance(corps["synthese"]["valeur_100"]["centrale"], str)
+    r = client.put(
+        f"/api/dossiers/{did}/synthese",
+        json={"justification_ponderation": " Holding patrimoniale ", "commentaire": "Texte"},
+    )
+    assert r.json()["justification_ponderation"] == "Holding patrimoniale"
+    proposition = client.post(f"/api/dossiers/{did}/synthese/commentaire").json()
+    assert proposition["origine"] == "trame"
+    assert proposition["texte"].startswith("Facteurs de valeur")

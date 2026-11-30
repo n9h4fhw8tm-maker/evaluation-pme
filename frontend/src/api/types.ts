@@ -451,3 +451,44 @@ export interface ReferentielSecteurs {
   date_mise_a_jour: string | null;
   secteurs: Secteur[];
 }
+
+// --- Phase 6 : synthèse -----------------------------------------------------------------------
+
+export interface FourchetteValeur {
+  basse: MontantStr | null;
+  centrale: MontantStr | null;
+  haute: MontantStr | null;
+}
+
+export interface LigneSynthese extends FourchetteValeur {
+  instance: string;
+  methode_id: string;
+  nom: string;
+  famille: Famille;
+  poids: MontantStr;
+  facteur_contexte: MontantStr;
+  motif_facteur: string;
+}
+
+export interface ResultatSynthese {
+  contexte: "controle" | "minoritaire";
+  motif_contexte: string;
+  quote_part: MontantStr;
+  nombre_actions: number | null;
+  lignes: LigneSynthese[];
+  valeur_100: FourchetteValeur;
+  valeur_quote_part: FourchetteValeur;
+  valeur_par_action: FourchetteValeur;
+  etapes: Calcul[];
+  ecarts: { instance_a: string; instance_b: string; ecart: MontantStr; causes: string }[];
+  seuil_ecart: MontantStr;
+  alertes: Alerte[];
+}
+
+export interface SyntheseSortie {
+  synthese: ResultatSynthese;
+  justification_ponderation: string | null;
+  commentaire: string | null;
+  trame_commentaire: string;
+  llm_disponible: boolean;
+}

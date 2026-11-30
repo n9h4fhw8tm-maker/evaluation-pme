@@ -2,13 +2,15 @@
 sur le dossier fictif des tests unitaires (tests/unit/test_analyse.py).
 - analyse.json : `Analyse` (phase 3) ;
 - evaluation.json : `Evaluation` (phase 4), même dossier en PME opérationnelle, secteur
-  « Machinery », OLO 10 ans fictive de 3,1 %.
+  « Machinery », OLO 10 ans fictive de 3,1 % ;
+- synthese.json : réponse de `GET /dossiers/{id}/synthese` (phase 6) pour ce même dossier.
 
 Usage : backend/.venv/bin/python tools/generer_analyse_frontend.py
 """
 
 from __future__ import annotations
 
+import json as json_module
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -19,6 +21,7 @@ sys.path.insert(0, str(RACINE / "backend"))
 from app.core.parametres import charger_parametres
 from app.methodes import registry
 from app.methodes.moteur import evaluation_dossier
+from app.synthese.dossier import evaluer_dossier
 from app.models.dossier import Contexte, Dossier, Hypothese, ProfilSociete, Societe
 from app.ratios.analyse import analyser
 from tests.unit.test_analyse import (
@@ -65,6 +68,18 @@ def main() -> None:
     sortie = sortie.with_name("evaluation.json")
     evaluation = evaluation_dossier(evalue, analyser(evalue, parametres))
     sortie.write_text(evaluation.model_dump_json(indent=1) + "\n", encoding="utf-8")
+    print(f"{sortie.relative_to(RACINE)} écrit")
+
+    complete = evaluer_dossier(evalue, parametres)
+    synthese = {
+        "synthese": complete.synthese.model_dump(mode="json"),
+        "justification_ponderation": None,
+        "commentaire": None,
+        "trame_commentaire": complete.trame_commentaire,
+        "llm_disponible": False,
+    }
+    sortie = sortie.with_name("synthese.json")
+    sortie.write_text(json_module.dumps(synthese, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"{sortie.relative_to(RACINE)} écrit")
 
 

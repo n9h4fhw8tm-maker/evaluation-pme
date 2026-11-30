@@ -12,8 +12,9 @@
 | 2 — Extraction XBRL/CSV/Excel/PDF/OCR/IA, import, écran de validation | Validée |
 | 3 — Contrôles, retraitements, ratios (infobulles), balance PCMN | Validée |
 | 4 — Moteur de méthodes, sélection, préréglages, M1 à M4 | Validée |
-| 5 — Méthodes M5 à M10 | **Livrée, en attente de validation** |
-| 6 → 7 | À faire |
+| 5 — Méthodes M5 à M10 | Validée |
+| 6 — Synthèse, rapport PDF, exports Excel et JSON | **En cours** |
+| 7 | À faire |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé

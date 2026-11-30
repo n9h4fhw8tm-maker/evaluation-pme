@@ -16,6 +16,8 @@ dependencies = [
     "lxml>=5.0",
     "pymupdf>=1.24",
     "anthropic>=0.70",
+    "weasyprint>=62",  # rapport PDF (nécessite pango, présent sur la plupart des systèmes)
+    "jinja2>=3.1",
 ]
 
 [project.optional-dependencies]
@@ -40,7 +42,7 @@ build-backend = "setuptools.build_meta"
 include = ["app*"]
 
 [tool.setuptools.package-data]
-app = ["extraction/data/*.csv", "methodes/data/*.csv"]
+app = ["extraction/data/*.csv", "methodes/data/*.csv", "rapport/templates/*"]
 
 [tool.ruff]
 line-length = 100
