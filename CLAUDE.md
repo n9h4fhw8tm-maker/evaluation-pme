@@ -14,7 +14,7 @@
 | 4 — Moteur de méthodes, sélection, préréglages, M1 à M4 | Validée |
 | 5 — Méthodes M5 à M10 | Validée |
 | 6 — Synthèse, rapport PDF, exports Excel et JSON | Validée |
-| 7 — Finitions UX, README, test Playwright de bout en bout | **Livrée, en attente de validation** |
+| 7 — Finitions UX, README, test Playwright de bout en bout | Validée |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
