@@ -70,11 +70,11 @@ strict = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["tests.synthetiques", "app.api.routes_import"]
+module = ["tests.synthetiques", "tests.reference.test_rapport_fixture", "app.api.routes_import"]
 disallow_untyped_calls = false  # pymupdf n'est pas typé
 
 [[tool.mypy.overrides]]
-module = ["pdfplumber.*", "openpyxl.*", "lxml.*", "ocrmypdf.*"]
+module = ["pdfplumber.*", "openpyxl.*", "lxml.*", "ocrmypdf.*", "weasyprint.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

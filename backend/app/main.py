@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import (
     routes_analyse,
     routes_dossiers,
+    routes_exports,
     routes_import,
     routes_methodes,
     routes_referentiels,
@@ -61,6 +62,7 @@ def creer_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(routes_analyse.router, prefix="/api")
     app.include_router(routes_methodes.router, prefix="/api")
     app.include_router(routes_synthese.router, prefix="/api")
+    app.include_router(routes_exports.router, prefix="/api")
     return app
 
 

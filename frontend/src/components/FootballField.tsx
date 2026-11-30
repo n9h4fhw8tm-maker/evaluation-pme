@@ -17,7 +17,7 @@ function etiquetteAxe(v: number): string {
   if (abs >= 1_000_000)
     return `${(v / 1_000_000).toLocaleString("fr-BE", { maximumFractionDigits: 1 })} M€`;
   if (abs >= 1_000)
-    return `${(v / 1_000).toLocaleString("fr-BE", { maximumFractionDigits: 0 })} k€`;
+    return `${(v / 1_000).toLocaleString("fr-BE", { maximumFractionDigits: 1 })} k€`;
   return `${v.toLocaleString("fr-BE")} €`;
 }
 

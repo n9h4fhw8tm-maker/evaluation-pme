@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Évaluation — {{ d.societe.denomination }}</title>
+<style>{{ css }}</style>
+</head>
+<body>
+{% set s = c.synthese %}
+{% set a = c.analyse %}
+{% set n = a.normatif %}
+
+<div class="couverture">
+  <div>
+    <img src="{{ logo }}" alt="Optivy — Patrimoine & Finance">
+  </div>
+  <div class="bandeau">
+    <p class="attenue">Rapport d'évaluation</p>
+    <h1>{{ d.societe.denomination }}</h1>
+    <p class="attenue">{{ d.societe.forme_juridique or "" }}{% if d.societe.bce %} · BCE {{ bce }}{% endif %}</p>
+    <p style="margin-top:8mm">Valeur de 100 % des fonds propres</p>
+    <p class="valeur">{{ s.valeur_100.centrale | montant }}</p>
+    <p class="attenue">fourchette {{ s.valeur_100.basse | montant }} – {{ s.valeur_100.haute | montant }}</p>
+  </div>
+  <div class="attenue petit">
+    <p>Date d'évaluation : {{ d.contexte.date_evaluation | date_be }} · Rapport généré le {{ genere_le }}</p>
+    <p>Paramètres Belgique du {{ version_parametres | date_be }} ; données sectorielles Damodaran du {{ date_secteurs | date_be }}.</p>
+    <p>Document confidentiel. Les chiffres reposent sur les comptes annuels importés et les hypothèses listées en section 8.</p>
+  </div>
+</div>
+
+<section class="nouvelle-page">
+  <h2>1. Identification de la société</h2>
+  <dl class="grille">
+    <dt>Dénomination</dt><dd>{{ d.societe.denomination }}</dd>
+    <dt>Numéro d'entreprise</dt><dd>{{ bce or "—" }}</dd>
+    <dt>Forme juridique</dt><dd>{{ d.societe.forme_juridique or "—" }}</dd>
+    <dt>Siège</dt><dd>{{ d.societe.siege or "—" }}</dd>
+    <dt>Région</dt><dd>{{ regions.get(d.societe.region.value, "—") if d.societe.region else "—" }}</dd>
+    <dt>Code NACE-BEL</dt><dd>{{ d.societe.nace_bel or "—" }}</dd>
+    <dt>Exercices analysés</dt><dd>{% for e in a.exercices %}{{ e.date_cloture | date_be }}{% if e.comparatif %} (comparatif){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>2. Date, contexte et objet de l'évaluation</h2>
+  <dl class="grille">
+    <dt>Date d'évaluation</dt><dd>{{ d.contexte.date_evaluation | date_be }}</dd>
+    <dt>Objet</dt><dd>{{ objets.get(d.contexte.objet.value, "—") if d.contexte.objet else "—" }}</dd>
+    <dt>Profil de la société</dt><dd>{{ profils.get(d.contexte.profil.value, "—") if d.contexte.profil else "—" }}</dd>
+    <dt>Quote-part évaluée</dt><dd>{{ d.contexte.quote_part_evaluee | taux(0) }}</dd>
+    <dt>Nombre d'actions</dt><dd>{{ d.contexte.nombre_actions or "—" }}</dd>
+    <dt>Contexte retenu</dt><dd>{{ "participation minoritaire" if s.contexte == "minoritaire" else "contrôle" }} ({{ s.motif_contexte }})</dd>
+    <dt>Secteur de référence</dt><dd>{{ d.contexte.secteur_reference or "—" }}</dd>
+  </dl>
+</section>
+
+<section class="nouvelle-page">
+  <h2>3. Analyse historique et ratios</h2>
+  <table>
+    <thead><tr><th>Agrégat</th>{% for e in a.exercices %}<th class="n">{{ e.date_cloture | date_be }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for cle, libelle in agregats_cles %}
+      <tr><td>{{ libelle }}</td>{% for e in a.exercices %}<td class="n">{{ (a.agregats[e.date_cloture][cle].valeur if cle in a.agregats[e.date_cloture] else none) | montant }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% for famille, series in ratios_par_famille %}
+  <h3>{{ familles.get(famille, famille) }}</h3>
+  <table>
+    <thead><tr><th>Ratio</th>{% for e in a.exercices %}<th class="n">{{ e.date_cloture | date_be }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for r in series %}
+      <tr><td>{{ r.libelle }}<div class="formule">{{ r.formule }}</div></td>
+      {% for v in r.valeurs %}<td class="n">{{ v.calcul.valeur | unite(r.unite) }}{% if v.couleur %}<span class="pastille {{ v.couleur }}"></span>{% endif %}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endfor %}
+  <p class="petit attenue">Pastilles : vert favorable, orange à surveiller, rouge défavorable (repères de l'outil, voir section 8).</p>
+  {% if alertes_analyse %}
+  <h3>Contrôles et alertes</h3>
+  {% for al in alertes_analyse %}<p class="alerte {{ al.niveau }}"><b>{{ al.niveau }}</b> {{ al.date | date_be }} — {{ al.message }}</p>{% endfor %}
+  {% endif %}
+</section>
+
+<section class="nouvelle-page">
+  <h2>4. Retraitements</h2>
+  {% if n %}
+  <table>
+    <thead><tr><th>Rubrique</th>{% for p in n.ponts %}<th class="n">{{ p.date_cloture | date_be }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for champ, libelle, total in lignes_pont %}
+      <tr class="{{ 'total' if total else '' }}"><td>{{ libelle }}</td>{% for p in n.ponts %}<td class="n">{{ p[champ].valeur | montant }}</td>{% endfor %}</tr>
+      {% if champ == "ebitda_comptable" %}
+        {% for lib in ajustements %}<tr><td class="attenue">&nbsp;&nbsp;{{ lib }}</td>{% for p in n.ponts %}<td class="n attenue">{% for l in p.lignes if l.libelle == lib %}{{ l.montant | montant }}{% endfor %}</td>{% endfor %}</tr>{% endfor %}
+      {% endif %}
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  <h3>Retraitements saisis par l'analyste</h3>
+  {% if d.retraitements %}
+  <table>
+    <thead><tr><th>Exercice</th><th>Libellé</th><th>Catégorie</th><th class="n">Montant</th><th>Justification</th></tr></thead>
+    <tbody>{% for r in d.retraitements %}<tr><td>{{ r.exercice | date_be }}</td><td>{{ r.libelle }}</td><td>{{ r.categorie.value }}</td><td class="n">{{ r.montant | montant }}</td><td>{{ r.justification }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p class="attenue">Aucun retraitement saisi : seuls les éléments non récurrents publiés sont neutralisés.</p>{% endif %}
+  {% if n %}
+  <h3>Bilan normatif au {{ n.date_reference | date_be }}</h3>
+  <table><tbody>
+    <tr><td>Dette financière nette</td><td class="n">{{ n.dette_financiere_nette.valeur | montant }}</td></tr>
+    {% for el in n.dettes_assimilees %}<tr><td class="attenue">&nbsp;&nbsp;{{ el.libelle }}</td><td class="n attenue">{{ el.montant | montant }}</td></tr>{% endfor %}
+    <tr class="total"><td>Dette nette ajustée</td><td class="n">{{ n.dette_nette_ajustee.valeur | montant }}</td></tr>
+    <tr><td>Actifs hors exploitation retenus</td><td class="n">{{ n.total_hors_exploitation.valeur | montant }}</td></tr>
+    <tr><td>BFR d'exploitation</td><td class="n">{{ n.bfr.valeur | montant }}</td></tr>
+    <tr><td>BFR normatif</td><td class="n">{{ (n.bfr_normatif.valeur if n.bfr_normatif else none) | montant }}{% if n.bfr_saisie_requise %} (saisie requise){% endif %}</td></tr>
+    <tr class="total"><td>Écart de BFR</td><td class="n">{{ (n.ecart_bfr.valeur if n.ecart_bfr else none) | montant }}</td></tr>
+  </tbody></table>
+  {% endif %}
+</section>
+
+<section class="nouvelle-page">
+  <h2>5. Méthodes retenues</h2>
+  {% for r in retenues %}
+  <div class="methode">
+    <h3>{{ r.methode_id }} — {{ r.nom }}{% if r.intermediaire %} (calcul intermédiaire){% endif %}</h3>
+    <p>Fourchette : {{ r.basse | montant }} · <b>{{ r.centrale | montant }}</b> · {{ r.haute | montant }}{% if r.poids_normalise %} — poids {{ r.poids_normalise | taux(0) }}{% endif %}</p>
+    {% for al in r.alertes %}<p class="alerte {{ al.niveau }}"><b>{{ al.niveau }}</b> {{ al.message }}</p>{% endfor %}
+    <table>
+      <thead><tr><th>Étape</th><th>Formule</th><th class="n">Valeur</th></tr></thead>
+      <tbody>{% for e in r.etapes %}<tr><td>{{ e.libelle }}</td><td class="formule">{{ e.formule }}</td><td class="n">{{ e.valeur | unite(e.unite) }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% if r.ratios_cles %}
+    <table>
+      <thead><tr><th>Ratio clé de la méthode</th><th class="n">Valeur</th><th>Interprétation</th></tr></thead>
+      <tbody>{% for k in r.ratios_cles %}<tr><td>{{ k.libelle }}</td><td class="n">{{ k.valeur | unite(k.unite) }}</td><td class="attenue">{{ k.interpretation or "" }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+    {% for t in r.tableaux %}
+    <p class="petit"><b>{{ t.titre }}</b></p>
+    <table>
+      <thead><tr><th></th>{% for col in t.colonnes %}<th class="n">{{ col }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for l in t.lignes %}<tr class="{{ 'total' if l.total else '' }}"><td>{{ l.libelle }}{% if l.detail %}<div class="petit attenue">{{ l.detail }}</div>{% endif %}</td>{% for v in l.valeurs %}<td class="n">{{ v | unite(t.unites[loop.index0] if t.unites else t.unite) if v is not none else "" }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    {% if t.note %}<p class="petit attenue">{{ t.note }}</p>{% endif %}
+    {% endfor %}
+  </div>
+  {% else %}<p class="attenue">Aucune méthode retenue.</p>{% endfor %}
+</section>
+
+<section>
+  <h2>6. Méthodes écartées</h2>
+  <table>
+    <thead><tr><th>Méthode</th><th>Pertinence</th><th>Justification</th></tr></thead>
+    <tbody>{% for e in ecartees %}<tr><td>{{ e.methode_id }} — {{ e.nom }}</td><td>{{ e.pertinence }}</td><td>{{ e.justification }}</td></tr>{% else %}<tr><td colspan="3" class="attenue">Aucune.</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+
+<section class="nouvelle-page">
+  <h2>7. Synthèse</h2>
+  <div class="chiffres-cles">
+    <div><p class="attenue petit">Valeur de 100 % des fonds propres</p><p class="grand">{{ s.valeur_100.centrale | montant }}</p><p class="petit">{{ s.valeur_100.basse | montant }} – {{ s.valeur_100.haute | montant }}</p></div>
+    <div><p class="attenue petit">Quote-part évaluée ({{ s.quote_part | taux(0) }})</p><p class="grand">{{ s.valeur_quote_part.centrale | montant }}</p><p class="petit">{{ s.valeur_quote_part.basse | montant }} – {{ s.valeur_quote_part.haute | montant }}</p></div>
+    {% if s.nombre_actions %}<div><p class="attenue petit">Par action ({{ s.nombre_actions }})</p><p class="grand">{{ s.valeur_par_action.centrale | montant(2) }}</p><p class="petit">{{ s.valeur_par_action.basse | montant(2) }} – {{ s.valeur_par_action.haute | montant(2) }}</p></div>{% endif %}
+  </div>
+  {{ graphique | safe }}
+  <p class="petit attenue">Barres : valeurs basse à haute de chaque méthode (pastille : valeur centrale). Bande : fourchette finale pondérée ; trait : valeur centrale retenue.</p>
+  <table>
+    <thead><tr><th>Méthode</th><th class="n">Basse</th><th class="n">Centrale</th><th class="n">Haute</th><th class="n">Poids</th><th>Ajustement de contexte</th></tr></thead>
+    <tbody>
+    {% for l in s.lignes %}<tr><td>{{ l.methode_id }} — {{ l.nom }}</td><td class="n">{{ l.basse | montant }}</td><td class="n">{{ l.centrale | montant }}</td><td class="n">{{ l.haute | montant }}</td><td class="n">{{ l.poids | taux(0) }}</td><td class="petit">× {{ l.facteur_contexte | nombre(2) }} — {{ l.motif_facteur }}</td></tr>{% endfor %}
+    <tr class="total"><td>Valeur de 100 % des fonds propres</td><td class="n">{{ s.valeur_100.basse | montant }}</td><td class="n">{{ s.valeur_100.centrale | montant }}</td><td class="n">{{ s.valeur_100.haute | montant }}</td><td class="n">100 %</td><td></td></tr>
+    </tbody>
+  </table>
+  <h3>Justification de la pondération</h3>
+  <p>{{ d.synthese.justification_ponderation or "(à compléter par l'analyste)" }}</p>
+  {% if s.alertes %}<h3>Écarts et alertes</h3>{% for al in s.alertes %}<p class="alerte {{ al.niveau }}"><b>{{ al.niveau }}</b> {{ al.message }}</p>{% endfor %}{% endif %}
+  <h3>Commentaire analytique</h3>
+  <pre class="commentaire">{{ d.synthese.commentaire or c.trame_commentaire }}</pre>
+  {% if not d.synthese.commentaire %}<p class="petit attenue">Trame générée à partir des faits du dossier, non relue par l'analyste.</p>{% endif %}
+</section>
+
+<section class="nouvelle-page">
+  <h2>8. Hypothèses et sources</h2>
+  <table>
+    <thead><tr><th>Paramètre</th><th class="n">Valeur</th><th>Source</th><th>Statut</th></tr></thead>
+    <tbody>{% for h in hypotheses %}<tr><td>{{ h.cle }}</td><td class="n">{{ h.valeur_texte }}</td><td class="petit">{{ h.source }}</td><td class="petit">{{ "saisi pour le dossier" if h.surchargee else ("défaut, à vérifier" if h.a_verifier else "défaut") }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <h3>Documents importés</h3>
+  <table>
+    <thead><tr><th>Fichier</th><th>Format</th><th>Importé le</th></tr></thead>
+    <tbody>{% for f in fichiers %}<tr><td>{{ f.nom }}</td><td>{{ f.format }}</td><td>{{ f.importe_le | date_be }}</td></tr>{% else %}<tr><td colspan="3" class="attenue">Aucun fichier enregistré.</td></tr>{% endfor %}</tbody>
+  </table>
+  <h3>Références</h3>
+  <ul class="petit">
+    <li>Comptes annuels : Centrale des bilans de la Banque nationale de Belgique (rubriques par code, schémas 2020+).</li>
+    <li>Bêtas, structure financière et multiples sectoriels : A. Damodaran (NYU Stern), données Europe du {{ date_secteurs | date_be }}.</li>
+    <li>Modèle de défaillance : Ooghe-Verbaere (1982), Vlerick WP 2005/22 ; Altman Z'' (2000).</li>
+    <li>Code des sociétés et des associations (art. 5:142, 5:153, 7:212, 7:228) ; CIR 92 (art. 215, 269).</li>
+  </ul>
+</section>
+
+<section>
+  <h2>9. Limites</h2>
+  <ul>
+    <li>L'évaluation repose sur les comptes annuels publiés ou importés, sans audit par l'évaluateur ; leur exactitude n'est pas vérifiée au-delà des contrôles de cohérence de l'outil.</li>
+    <li>Les paramètres de marché (taux sans risque, primes, décotes, multiples) sont à confirmer à la date d'évaluation ; ceux restés à leur valeur par défaut sont signalés en section 8.</li>
+    <li>Les méthodes reposent sur des hypothèses normatives (retraitements, BFR normatif, plans d'affaires) dont la responsabilité incombe à l'analyste.</li>
+    <li>La valeur obtenue est une fourchette indicative ; elle ne constitue pas un prix de transaction, qui dépend de la négociation et des garanties.</li>
+    {% for l in limites %}<li>{{ l }}</li>{% endfor %}
+  </ul>
+</section>
+</body>
+</html>

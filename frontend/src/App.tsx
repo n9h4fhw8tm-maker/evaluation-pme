@@ -10,6 +10,7 @@ import { AnalyseRatios } from "@/pages/dossier/AnalyseRatios";
 import { ChoixMethodes } from "@/pages/dossier/ChoixMethodes";
 import { Import } from "@/pages/dossier/Import";
 import { Methodes } from "@/pages/dossier/Methodes";
+import { Rapport } from "@/pages/dossier/Rapport";
 import { Retraitements } from "@/pages/dossier/Retraitements";
 import { Synthese } from "@/pages/dossier/Synthese";
 import { Validation } from "@/pages/dossier/Validation";
@@ -32,6 +33,7 @@ export function App() {
             <Route path="choix-methodes" element={<ChoixMethodes />} />
             <Route path="methodes" element={<Methodes />} />
             <Route path="synthese" element={<Synthese />} />
+            <Route path="rapport" element={<Rapport />} />
             {ETAPES.filter(
               (e) =>
                 ![

@@ -1,0 +1,54 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-left {
+    content: "Évaluation de " string(societe) " — document confidentiel";
+    font: 7.5pt Inter, sans-serif;
+    color: #566673;
+  }
+  @bottom-right {
+    content: "page " counter(page) " / " counter(pages);
+    font: 7.5pt Inter, sans-serif;
+    color: #566673;
+  }
+}
+@page :first {
+  @bottom-left { content: none; }
+}
+* { box-sizing: border-box; }
+body { font: 9pt/1.45 Inter, sans-serif; color: #16232c; }
+h1, h2, h3 { color: #14526c; font-weight: 600; margin: 0; }
+h1 { font-size: 22pt; string-set: societe content(); }
+h2 {
+  font-size: 13pt; margin: 0 0 3mm; padding-bottom: 1.5mm;
+  border-bottom: 2px solid #3eb8eb; break-after: avoid;
+}
+h3 { font-size: 10.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+section { margin-bottom: 7mm; }
+section.nouvelle-page { break-before: page; }
+.couverture { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; }
+.couverture img { width: 34mm; }
+.couverture .bandeau { border-top: 3px solid #3eb8eb; padding-top: 6mm; }
+.couverture .valeur { font-size: 20pt; color: #14526c; font-weight: 600; }
+.attenue { color: #566673; }
+.petit { font-size: 7.5pt; }
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 3mm; break-inside: auto; }
+tr { break-inside: avoid; }
+th { text-align: left; font-weight: 500; color: #566673; font-size: 7.5pt; border-bottom: 1px solid #d8e2e8; padding: 1.2mm 1.5mm; }
+td { border-bottom: 1px solid #e8eef2; padding: 1.1mm 1.5mm; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 600; color: #14526c; background: #e3f5fc; }
+dl.grille { display: grid; grid-template-columns: 48mm 1fr; gap: 1.2mm 4mm; margin: 0; }
+dl.grille dt { color: #566673; }
+dl.grille dd { margin: 0; }
+.pastille { display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: 50%; margin-left: 1mm; }
+.vert { background: #2f6b45; } .orange { background: #9a6b00; } .rouge { background: #a12f2f; }
+.alerte { margin: 0.8mm 0; }
+.alerte b { font-weight: 600; }
+.alerte.critique b { color: #a12f2f; } .alerte.attention b { color: #9a6b00; } .alerte.info b { color: #566673; }
+.chiffres-cles { display: flex; gap: 10mm; margin: 2mm 0 4mm; }
+.chiffres-cles div p { margin: 0; }
+.chiffres-cles .grand { font-size: 15pt; color: #14526c; font-weight: 600; }
+.methode { break-inside: auto; border-top: 1px solid #d8e2e8; padding-top: 2mm; margin-top: 4mm; }
+.formule { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; color: #566673; }
+pre.commentaire { white-space: pre-wrap; font: inherit; margin: 0; }

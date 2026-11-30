@@ -13,7 +13,7 @@
 | 3 — Contrôles, retraitements, ratios (infobulles), balance PCMN | Validée |
 | 4 — Moteur de méthodes, sélection, préréglages, M1 à M4 | Validée |
 | 5 — Méthodes M5 à M10 | Validée |
-| 6 — Synthèse, rapport PDF, exports Excel et JSON | **En cours** |
+| 6 — Synthèse, rapport PDF, exports Excel et JSON | **Livrée, en attente de validation** |
 | 7 | À faire |
 
 Livrables de la phase 0 :
@@ -23,6 +23,7 @@ Livrables de la phase 0 :
 - `docs/PHASE3_DECISIONS.md` — agrégats, contrôles CSA, pont normatif, ratios, OV82, balance PCMN
 - `docs/PHASE4_DECISIONS.md` — moteur, préréglages, M1 à M4, référentiel sectoriel, hypothèses
 - `docs/PHASE5_DECISIONS.md` — M5 à M10, import CSV, compléments du moteur, hypothèses
+- `docs/PHASE6_DECISIONS.md` — synthèse, rapport PDF, Excel avec formules, sauvegarde JSON
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
 (fait / reste / hypothèses prises / questions), puis attente de validation. Ne rien coder d'une phase
@@ -111,7 +112,13 @@ et `codes={…}` pour les entrées nommées par code BNB) ; `cout_capital.py` (k
 `m9_lbo.py`, `m10_ddm.py`, `import_csv.py`. Prérequis portant sur les paramètres :
 méthode `verifier_parametres(params)` (facultative) ; sélections anciennes complétées
 (`completer_configs`) ; bornes basse/haute toujours ordonnées par le moteur.
-Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation}.json`, régénérées par
+Synthèse et exports (phase 6) : `synthese/dossier.evaluer_dossier()` (point d'entrée commun écran /
+PDF / Excel) → `synthese/calcul.py` (contexte, facteurs, pondération, écarts) et
+`synthese/commentaire.py` (trame, LLM facultatif) ; `rapport/pdf.py` + `templates/` (WeasyPrint,
+Jinja2), `rapport/graphique.py` (football field SVG), `rapport/excel.py` + `core/expr.py`
+(formules traduites et vérifiées), `services/json_io.py` (sauvegarde / rechargement). API :
+`/dossiers/{id}/synthese`, `/dossiers/{id}/export.{pdf,xlsx,json}`, `POST /dossiers/import-json`.
+Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
 `backend/.venv/bin/python tools/generer_analyse_frontend.py` après un changement du modèle `Analyse`.
 
 Fixtures (hors Git) : `fixtures/raw/` (fichiers fournis), `fixtures/cbso/<bce>/<ref>.{pdf,xbrl,csv,json}`
@@ -132,6 +139,8 @@ Pièges connus :
 - Les montants d'entrée API doivent être des chaînes : un nombre JSON renvoie 422 « float interdit ».
 - Méthodes : les paramètres stockés sont complétés par les défauts (champs ajoutés) ; un
   `MethodeConfig.parametres` vide = paramètres par défaut de l'instance.
+- Rapport PDF : WeasyPrint a besoin de pango (et des polices Inter) ; avertissement HarfBuzz-Subset
+  sans conséquence. Test de recalcul Excel : LibreOffice (`soffice`), ignoré s'il est absent.
 - Infobulles : rendues dans un portail en position fixe (sinon rognées par les tableaux
   `overflow-x-auto`). Recharts exige `ResizeObserver` : doublure dans `src/test-setup.ts`.
 
@@ -203,4 +212,7 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   Validé : poids égaux des exercices dans M3 ; scénarios DCF à ± 2 points ; secteur choisi à la main.
 - Hypothèses de la phase 5 (décote de taille 0 %, M8 r = OLO / k = taux M3, M9 flux moyen,
   M10 dividende brut) : docs/PHASE5_DECISIONS.md.
+- Hypothèses de la phase 6 (facteurs de contexte par méthode, seuil minoritaire < 50 %) :
+  docs/PHASE6_DECISIONS.md. Questions de la phase 5 sans réponse (apport M9, dividendes bruts ou
+  nets M10, décote de taille M5) : défauts conservés.
 - Origine de l'export Excel multi-exercices (Q16).
