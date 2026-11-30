@@ -1,0 +1,83 @@
+"""Routes du moteur de méthodes : catalogue, sélection, préréglages, résultats (SPEC §9)."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, HTTPException, status
+
+from app.api.deps import ParametresDep, SessionDep
+from app.core.types import Modele
+from app.methodes.moteur import Evaluation, evaluation_dossier
+from app.methodes.presets import LIBELLES, Prereglage
+from app.methodes.secteurs import Referentiel, referentiel_secteurs
+from app.models.dossier import MethodeConfig
+from app.ratios.analyse import analyser
+from app.services import depot_dossiers
+from app.services import methodes as service
+from app.services.depot_dossiers import DossierIntrouvableError
+from app.services.methodes import SelectionInvalideError
+
+router = APIRouter(tags=["methodes"])
+
+
+class Selection(Modele):
+    configs: list[MethodeConfig]
+    prereglage: Prereglage | None = None
+
+
+class ChoixPrereglage(Modele):
+    prereglage: Prereglage
+
+
+class PrereglageSortie(Modele):
+    id: Prereglage
+    libelle: str
+
+
+def _evaluation(session: SessionDep, parametres: ParametresDep, dossier_id: int) -> Evaluation:
+    try:
+        dossier = depot_dossiers.lire(session, dossier_id)
+    except DossierIntrouvableError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+    return evaluation_dossier(dossier, analyser(dossier, parametres))
+
+
+@router.get("/dossiers/{dossier_id}/evaluation", response_model=Evaluation)
+def evaluation(session: SessionDep, parametres: ParametresDep, dossier_id: int) -> Evaluation:
+    return _evaluation(session, parametres, dossier_id)
+
+
+@router.put("/dossiers/{dossier_id}/methodes", response_model=Evaluation)
+def enregistrer(
+    session: SessionDep, parametres: ParametresDep, dossier_id: int, selection: Selection
+) -> Evaluation:
+    """Enregistre la sélection (instances, activation, poids, paramètres, justifications)."""
+    try:
+        service.enregistrer(session, dossier_id, selection.configs, selection.prereglage)
+    except DossierIntrouvableError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+    except SelectionInvalideError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from None
+    return _evaluation(session, parametres, dossier_id)
+
+
+@router.post("/dossiers/{dossier_id}/methodes/prereglage", response_model=Evaluation)
+def prereglage(
+    session: SessionDep, parametres: ParametresDep, dossier_id: int, choix: ChoixPrereglage
+) -> Evaluation:
+    """Remplace la sélection par celle du préréglage (paramètres par défaut)."""
+    try:
+        dossier = depot_dossiers.lire(session, dossier_id)
+    except DossierIntrouvableError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+    service.appliquer_prereglage(session, dossier, analyser(dossier, parametres), choix.prereglage)
+    return _evaluation(session, parametres, dossier_id)
+
+
+@router.get("/referentiel/prereglages", response_model=list[PrereglageSortie])
+def prereglages() -> list[PrereglageSortie]:
+    return [PrereglageSortie(id=p, libelle=LIBELLES[p]) for p in Prereglage]
+
+
+@router.get("/referentiel/secteurs", response_model=Referentiel)
+def secteurs() -> Referentiel:
+    return referentiel_secteurs()

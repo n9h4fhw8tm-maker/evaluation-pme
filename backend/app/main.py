@@ -10,7 +10,13 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import routes_analyse, routes_dossiers, routes_import, routes_referentiels
+from app.api import (
+    routes_analyse,
+    routes_dossiers,
+    routes_import,
+    routes_methodes,
+    routes_referentiels,
+)
 from app.core.decimal_utils import CONTEXTE
 from app.core.parametres import charger_parametres
 from app.methodes import registry
@@ -52,6 +58,7 @@ def creer_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(routes_dossiers.router, prefix="/api")
     app.include_router(routes_import.router, prefix="/api")
     app.include_router(routes_analyse.router, prefix="/api")
+    app.include_router(routes_methodes.router, prefix="/api")
     return app
 
 

@@ -1,0 +1,67 @@
+"""Outils partagés par les méthodes : libellés BNB, liens vers les champs, ratios clés."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from decimal import Decimal
+
+from app.core.decimal_utils import diviser
+from app.extraction.mapping_codes import referentiel
+from app.methodes.base import ContexteMethode, PrerequisResult, RatioCle, UniteRatio
+
+ZERO = Decimal(0)
+UN = Decimal(1)
+
+LIEN_IMPORT = "import"
+LIEN_MARCHE = "methodes#parametres-marche"
+LIEN_IDENTITE = "identite"
+LIEN_RETRAITEMENTS = "retraitements"
+
+
+def libelle_code(code: str) -> str:
+    info = referentiel().get(code)
+    return info.libelle if info else code
+
+
+def comptes_requis(ctx: ContexteMethode, codes: Iterable[str]) -> PrerequisResult:
+    """Prérequis commun : un exercice importé dont les rubriques `codes` sont connues."""
+    if ctx.dernier is None:
+        return PrerequisResult(
+            disponible=False,
+            donnees_manquantes=["comptes annuels à importer"],
+            lien_champ=LIEN_IMPORT,
+        )
+    manquants = [c for c in codes if ctx.dernier.valeur(c) is None]
+    if manquants:
+        return PrerequisResult(
+            disponible=False,
+            donnees_manquantes=[f"rubrique {c} du dernier exercice" for c in manquants],
+            lien_champ="validation",
+        )
+    return PrerequisResult(disponible=True)
+
+
+def ratio_cle(  # noqa: PLR0917 — (id, libellé, numérateur, dénominateur, unité, sens)
+    id_: str,
+    libelle: str,
+    numerateur: Decimal | None,
+    denominateur: Decimal | None,
+    unite: UniteRatio = UniteRatio.MULTIPLE,
+    interpretation: str | None = None,
+) -> RatioCle:
+    return RatioCle(
+        id=id_,
+        libelle=libelle,
+        valeur=diviser(numerateur, denominateur),
+        unite=unite,
+        interpretation=interpretation,
+    )
+
+
+def moyenne_ponderee(paires: Iterable[tuple[Decimal | None, Decimal]]) -> Decimal | None:
+    """Moyenne pondérée des valeurs connues (poids > 0) ; `None` si aucune."""
+    retenues = [(v, p) for v, p in paires if v is not None and p > 0]
+    total = sum((p for _, p in retenues), ZERO)
+    if not retenues or total == 0:
+        return None
+    return sum((v * p for v, p in retenues), ZERO) / total

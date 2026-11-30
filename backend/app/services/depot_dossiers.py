@@ -53,6 +53,7 @@ def _appliquer_identite(db: DossierDB, societe: Societe, contexte: Contexte) -> 
     db.profil = contexte.profil.value if contexte.profil else None
     db.quote_part_evaluee = contexte.quote_part_evaluee
     db.nombre_actions = contexte.nombre_actions
+    db.secteur_reference = contexte.secteur_reference  # prereglage : géré par services.methodes
     db.modifie_le = datetime.now(UTC)
 
 
@@ -296,6 +297,8 @@ def lire(session: Session, dossier_id: int) -> Dossier:
             if db.quote_part_evaluee is not None
             else Decimal(1),
             nombre_actions=db.nombre_actions,
+            secteur_reference=db.secteur_reference,
+            prereglage=db.prereglage,
         ),
         exercices=exercices,
         retraitements=retraitements,

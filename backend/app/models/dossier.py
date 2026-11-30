@@ -84,6 +84,8 @@ class Contexte(Modele):
     profil: ProfilSociete | None = None
     quote_part_evaluee: Taux = Decimal(1)
     nombre_actions: int | None = Field(default=None, ge=1)
+    secteur_reference: str | None = None  # secteur Damodaran Europe (bêta, D/E cible, multiples)
+    prereglage: str | None = None  # préréglage de méthodes retenu (SPEC §9.2)
 
     @field_validator("quote_part_evaluee")
     @classmethod

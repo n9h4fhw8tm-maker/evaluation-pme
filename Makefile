@@ -60,6 +60,7 @@ codes:
 	$(PY) -I tools/generer_codes_bnb.py
 	$(PY) -I tools/generer_mapping_xbrl.py
 	$(PY) -I tools/generer_listes_cbso.py
+	$(PY) -I tools/generer_secteurs.py reference/damodaran
 
 # Exemple : make fixtures BCE="0442663260 0688633583"
 BCE ?=

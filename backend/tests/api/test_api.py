@@ -37,8 +37,8 @@ def test_referentiel_codes(client: TestClient) -> None:
     assert "20/28" not in codes
 
 
-def test_methodes_vide_en_phase_1(client: TestClient) -> None:
-    assert client.get("/api/methodes").json() == []
+def test_methodes_livrees(client: TestClient) -> None:
+    assert [m["id"] for m in client.get("/api/methodes").json()][:4] == ["M1", "M2", "M3", "M4"]
 
 
 def test_cycle_de_vie_dossier(client: TestClient) -> None:

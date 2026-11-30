@@ -79,5 +79,5 @@ def methodes() -> list[MethodeSortie]:
             description=m.description,
             dependances=list(m.dependances),
         )
-        for m in registry.methodes().values()
+        for m in sorted(registry.methodes().values(), key=lambda m: int(m.id[1:]))
     ]

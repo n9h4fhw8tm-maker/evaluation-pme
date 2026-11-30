@@ -29,6 +29,7 @@ dev = [
     "mypy>=1.11",
     "types-PyYAML",
     "hypothesis>=6.100",
+    "xlrd>=2.0",  # tools/generer_betas.py (fichier .xls de Damodaran)
 ]
 
 [build-system]
@@ -39,7 +40,7 @@ build-backend = "setuptools.build_meta"
 include = ["app*"]
 
 [tool.setuptools.package-data]
-app = ["extraction/data/*.csv"]
+app = ["extraction/data/*.csv", "methodes/data/*.csv"]
 
 [tool.ruff]
 line-length = 100

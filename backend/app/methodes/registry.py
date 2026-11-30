@@ -17,7 +17,15 @@ from graphlib import CycleError, TopologicalSorter
 from app.methodes.base import ValuationMethod
 
 _REGISTRE: dict[str, type[ValuationMethod]] = {}
-_MODULES_TECHNIQUES = {"base", "registry", "presets"}
+_MODULES_TECHNIQUES = {
+    "base",
+    "registry",
+    "presets",
+    "moteur",
+    "secteurs",
+    "cout_capital",
+    "communs",
+}
 
 
 class RegistreError(Exception):

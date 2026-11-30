@@ -5,9 +5,11 @@ from __future__ import annotations
 from datetime import date, datetime
 
 from fastapi import APIRouter, HTTPException, Query, status
+from pydantic import field_validator
 
 from app.api.deps import SessionDep
 from app.core.types import Modele
+from app.methodes.secteurs import secteur
 from app.models.dossier import Contexte, Dossier, Societe
 from app.services import depot_dossiers
 from app.services.depot_dossiers import DossierIntrouvableError
@@ -15,14 +17,24 @@ from app.services.depot_dossiers import DossierIntrouvableError
 router = APIRouter(prefix="/dossiers", tags=["dossiers"])
 
 
+def _secteur_connu(c: Contexte | None) -> Contexte | None:
+    if c is not None and c.secteur_reference and secteur(c.secteur_reference) is None:
+        raise ValueError(f"Secteur de référence inconnu : {c.secteur_reference}")
+    return c
+
+
 class DossierCreation(Modele):
     societe: Societe
     contexte: Contexte = Contexte()
+
+    _secteur = field_validator("contexte")(_secteur_connu)
 
 
 class DossierMiseAJour(Modele):
     societe: Societe | None = None
     contexte: Contexte | None = None
+
+    _secteur = field_validator("contexte")(_secteur_connu)
 
 
 class DossierResume(Modele):

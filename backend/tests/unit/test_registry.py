@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from app.methodes import registry
 from app.methodes.base import (
+    ContexteMethode,
     Famille,
     MethodResult,
     NiveauPertinence,
@@ -14,7 +15,6 @@ from app.methodes.base import (
     PrerequisResult,
     ValuationMethod,
 )
-from app.models.dossier import Dossier
 
 
 def fabriquer(ident: str, deps: tuple[str, ...] = ()) -> type[ValuationMethod]:
@@ -24,20 +24,25 @@ def fabriquer(ident: str, deps: tuple[str, ...] = ()) -> type[ValuationMethod]:
         famille: ClassVar[Famille] = "patrimoniale"
         dependances: ClassVar[tuple[str, ...]] = deps
         description: ClassVar[str] = "test"
+        Parametres: ClassVar[type[BaseModel]] = BaseModel
 
-        def prerequis(self, dossier: Dossier) -> PrerequisResult:
+        def prerequis(self, ctx: ContexteMethode) -> PrerequisResult:
             return PrerequisResult(disponible=True)
 
-        def pertinence(self, dossier: Dossier) -> Pertinence:
+        def pertinence(self, ctx: ContexteMethode) -> Pertinence:
             return Pertinence(niveau=NiveauPertinence.POSSIBLE, raison="test")
 
-        def parametres_defaut(self, dossier: Dossier) -> BaseModel:
+        def parametres_defaut(self, ctx: ContexteMethode, instance: str) -> BaseModel:
             return BaseModel()
 
         def calculer(
-            self, dossier: Dossier, params: BaseModel, dependances: dict[str, MethodResult]
-        ) -> MethodResult:
-            return MethodResult(instance=ident)
+            self,
+            ctx: ContexteMethode,
+            params: BaseModel,
+            dependances: dict[str, MethodResult],
+            resultat: MethodResult,
+        ) -> None:
+            resultat.centrale = None
 
     return Factice
 

@@ -55,6 +55,7 @@ class DossierDB(SQLModel, table=True):
     quote_part_evaluee: Decimal | None = _col_decimal()
     nombre_actions: int | None = None
     prereglage: str | None = None
+    secteur_reference: str | None = None
     commentaire_synthese: str | None = None
     cree_le: datetime = Field(default_factory=_maintenant)
     modifie_le: datetime = Field(default_factory=_maintenant)

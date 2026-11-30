@@ -42,6 +42,12 @@ class Analyse(Modele):
     alertes: list[Alerte] = Field(default_factory=list)
 
 
+def fenetre(dossier: Dossier) -> list[ComptesExercice]:
+    """Comptes des exercices de la fenêtre d'analyse, du plus ancien au plus récent."""
+    tous = sorted(dossier.exercices, key=lambda e: e.date_cloture)
+    return [ComptesExercice(e) for e in tous[-FENETRE:]]
+
+
 def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
     hyp = hypotheses_effectives(parametres, dossier)
     tous = sorted(dossier.exercices, key=lambda e: e.date_cloture)
