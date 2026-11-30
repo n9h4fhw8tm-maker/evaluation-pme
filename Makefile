@@ -34,8 +34,10 @@ dev:
 	  $(MAKE) --no-print-directory dev-frontend & \
 	  wait
 
+# macOS (Homebrew) : WeasyPrint doit trouver pango dans /opt/homebrew/lib pour le rapport PDF
 dev-backend:
-	cd $(BACKEND) && .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+	cd $(BACKEND) && DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib \
+	  .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 dev-frontend:
 	cd $(FRONTEND) && npx vite --host 127.0.0.1 --port 5173
