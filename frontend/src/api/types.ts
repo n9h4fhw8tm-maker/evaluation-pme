@@ -28,6 +28,8 @@ export interface Contexte {
   profil: Profil | null;
   quote_part_evaluee: MontantStr;
   nombre_actions: number | null;
+  secteur_reference?: string | null;
+  prereglage?: Prereglage | null;
 }
 
 export interface Dossier {
@@ -336,4 +338,116 @@ export interface Analyse {
   ratios: SerieRatio[];
   hypotheses: Record<string, HypotheseEffective>;
   alertes: Alerte[];
+}
+
+// --- Phase 4 : moteur de méthodes ----------------------------------------------------------
+
+export type Prereglage =
+  | "holding_immobiliere"
+  | "pme_operationnelle"
+  | "croissance"
+  | "difficulte"
+  | "minoritaire"
+  | "personnalise";
+export type Famille = "patrimoniale" | "rendement" | "flux" | "marche" | "mixte" | "acheteur";
+export type NiveauPertinence = "recommandee" | "possible" | "deconseillee";
+export type UniteMethode = "euros" | "pourcentage" | "multiple" | "jours" | "annees";
+
+export interface MethodeConfig {
+  instance: string;
+  methode_id: string;
+  active: boolean;
+  poids: MontantStr;
+  parametres: Record<string, unknown>;
+  justification_exclusion: string | null;
+}
+
+export interface EntreeCatalogue {
+  methode_id: string;
+  nom: string;
+  famille: Famille;
+  description: string;
+  dependances: string[];
+  implementee: boolean;
+  phase: number | null;
+  prerequis: { disponible: boolean; donnees_manquantes: string[]; lien_champ: string | null } | null;
+  pertinence: { niveau: NiveauPertinence; raison: string } | null;
+  parametres_defaut: Record<string, unknown>;
+}
+
+export interface EtapeMethode extends Calcul {
+  id: string;
+  libelle: string;
+  unite: UniteMethode;
+}
+
+export interface LigneTableau {
+  libelle: string;
+  valeurs: (MontantStr | null)[];
+  detail: string | null;
+  total: boolean;
+}
+
+export interface Tableau {
+  id: string;
+  titre: string;
+  colonnes: string[];
+  lignes: LigneTableau[];
+  unite: UniteMethode;
+  unites: UniteMethode[] | null;
+  note: string | null;
+}
+
+export interface RatioCle {
+  id: string;
+  libelle: string;
+  valeur: MontantStr | null;
+  unite: UniteMethode;
+  interpretation: string | null;
+}
+
+export interface MethodResult {
+  instance: string;
+  methode_id: string;
+  nom: string;
+  famille: Famille;
+  basse: MontantStr | null;
+  centrale: MontantStr | null;
+  haute: MontantStr | null;
+  etapes: EtapeMethode[];
+  tableaux: Tableau[];
+  ratios_cles: RatioCle[];
+  alertes: Alerte[];
+  intermediaire: boolean;
+  active: boolean;
+  poids: MontantStr | null;
+  poids_normalise: MontantStr | null;
+}
+
+export interface Evaluation {
+  catalogue: EntreeCatalogue[];
+  configs: MethodeConfig[];
+  configs_enregistrees: boolean;
+  prereglage: Prereglage | null;
+  prereglage_propose: Prereglage;
+  resultats: MethodResult[];
+  alertes: Alerte[];
+}
+
+export interface Secteur {
+  secteur: string;
+  nombre_societes: number | null;
+  beta: MontantStr | null;
+  dette_sur_fonds_propres: MontantStr | null;
+  taux_impot_effectif: MontantStr | null;
+  beta_desendette: MontantStr | null;
+  beta_desendette_hors_tresorerie: MontantStr | null;
+  ev_ebitda: MontantStr | null;
+  ev_ebit: MontantStr | null;
+}
+
+export interface ReferentielSecteurs {
+  source: string;
+  date_mise_a_jour: string | null;
+  secteurs: Secteur[];
 }

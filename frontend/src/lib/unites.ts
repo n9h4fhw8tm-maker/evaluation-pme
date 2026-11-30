@@ -1,4 +1,4 @@
-import type { SerieRatio } from "@/api/types";
+import type { SerieRatio, UniteMethode } from "@/api/types";
 import { formatMontant, formatNombre, formatTaux, VIDE } from "./format";
 
 /** Affichage d'une valeur de ratio selon son unité (chaînes décimales, aucun calcul). */
@@ -30,3 +30,8 @@ export const LIBELLES_FAMILLES: Record<string, string> = {
   investissement: "Investissement",
   defaillance: "Risque de défaillance",
 };
+
+/** Formatage selon l'unité déclarée par le backend pour une méthode (aucun calcul). */
+export function formatUnite(valeur: string | null, unite: UniteMethode): string {
+  return formatRatio(valeur, unite);
+}

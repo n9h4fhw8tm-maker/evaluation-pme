@@ -379,3 +379,17 @@ def test_referentiel_secteurs_date_et_valeurs() -> None:
 def test_parametres_m2_refusent_les_montants_flottants() -> None:
     with pytest.raises(ValidationError):
         PosteActif(code="22", libelle="x", valeur_corrigee=1.5, justification="y")
+
+
+def test_m3_pertinence_selon_profil_et_resultats() -> None:
+    m3 = registry.obtenir("M3")()
+    croissance = ctx_de([COMPTES_2024, COMPTES_2025], profil=ProfilSociete.CROISSANCE)
+    assert m3.pertinence(croissance).niveau == "deconseillee"
+    pme = ctx_de([COMPTES_2024, COMPTES_2025], profil=ProfilSociete.PME_OPERATIONNELLE)
+    assert m3.pertinence(pme).niveau in {"recommandee", "possible"}
+    perte = {**BILAN, "9901": -100, "9903": -110, "9904": -110, "67/77": 0, "62": 560}
+    assert m3.pertinence(ctx_de([perte])).niveau == "deconseillee"
+    r = calculer(ctx_de([perte]), "M3", "M3")
+    assert r.centrale is None and r.alertes[-1].code == "benefice_negatif"
+    ratios = {k.id for k in calculer(pme, "M3", "M3").ratios_cles}
+    assert ratios == {"roe_k", "cv_resultats", "taux_distribution", "pe_implicite"}

@@ -110,7 +110,9 @@ def _tables(rend: bytes) -> list[tuple[str, dict[str, list[str]], dict[str, Noeu
             label = e.get(f"{{{XL}}}label", "")
             if nom == "ruleNode":
                 concept, dims = _aspects(e)
-                n = Noeud(e.get("id", label), e.get("abstract") == "true", concept, dims)
+                n = Noeud(
+                    e.get("id", label), e.get("abstract") == "true", concept, dims
+                )
                 noeuds[label] = n
                 par_label[label] = n.id
         for e in lien:
@@ -132,7 +134,9 @@ def _tables(rend: bytes) -> list[tuple[str, dict[str, list[str]], dict[str, Noeu
 
 
 def _feuilles(
-    racines: list[str], noeuds: dict[str, Noeud], heritage: tuple[str | None, dict[str, str]]
+    racines: list[str],
+    noeuds: dict[str, Noeud],
+    heritage: tuple[str | None, dict[str, str]],
 ) -> list[tuple[Noeud, str | None, dict[str, str]]]:
     """Noeuds non abstraits avec aspects hérités (concept, dimensions) le long de l'arbre."""
     sortie = []
@@ -168,8 +172,12 @@ def main(zip_taxo: Path) -> None:
             for _role, axes, noeuds in _tables(z.read(nom)):
                 # axe portant les codes de rubrique (en principe l'axe des lignes « y »)
                 axes_codes = [
-                    a for a, racines in axes.items()
-                    if any(f.id in codes for f, _, _ in _feuilles(racines, noeuds, (None, {})))
+                    a
+                    for a, racines in axes.items()
+                    if any(
+                        f.id in codes
+                        for f, _, _ in _feuilles(racines, noeuds, (None, {}))
+                    )
                 ]
                 for axe_code in axes_codes:
                     lignes_code = _feuilles(axes[axe_code], noeuds, (None, {}))
@@ -201,10 +209,17 @@ def main(zip_taxo: Path) -> None:
                                 if not concept or not code.strip():
                                     continue
                                 periode = PERIODES.get(dims.pop("dim:prd", ""), "autre")
-                                lignes.add((
-                                    m["version"], code.strip(), periode, concept,
-                                    ";".join(f"{k}={v}" for k, v in sorted(dims.items())),
-                                ))
+                                lignes.add(
+                                    (
+                                        m["version"],
+                                        code.strip(),
+                                        periode,
+                                        concept,
+                                        ";".join(
+                                            f"{k}={v}" for k, v in sorted(dims.items())
+                                        ),
+                                    )
+                                )
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     tampon = io.StringIO()
     w = csv.writer(tampon, lineterminator="\n")
@@ -213,7 +228,9 @@ def main(zip_taxo: Path) -> None:
     SORTIE.write_text(tampon.getvalue(), encoding="utf-8")
     print(f"{len(lignes)} correspondances écrites dans {SORTIE.relative_to(RACINE)}")
     if ignores:
-        print(f"{len(ignores)} lignes multi-colonnes ignorées (nombre de colonnes incohérent) :")
+        print(
+            f"{len(ignores)} lignes multi-colonnes ignorées (nombre de colonnes incohérent) :"
+        )
         for version, code in sorted(set(ignores))[:20]:
             print(f"  {version} {code}")
 

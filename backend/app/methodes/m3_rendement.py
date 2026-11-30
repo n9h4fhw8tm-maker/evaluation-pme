@@ -130,7 +130,7 @@ class ValeurRendement:
             b,
             "Σ (résultat net normatif × poids) ÷ Σ poids",
             [f"{d} : poids {prm.poids_exercices.get(d, ZERO)}" for d, _ in serie],
-            **{d: v for d, v in serie},
+            codes=dict(serie),
         )
         k_calc = taux_capitalisation(ctx, deduire_croissance=prm.deduire_croissance)
         k = resultat.etape(
@@ -139,7 +139,8 @@ class ValeurRendement:
             k_calc.valeur,
             k_calc.formule,
             k_calc.notes,
-            **k_calc.entrees,
+            unite=UniteRatio.POURCENTAGE,
+            codes=k_calc.entrees,
         )
         e = prm.ecart_fourchette_k
         if b is None or k is None:
@@ -172,6 +173,7 @@ class ValeurRendement:
                 id="benefices",
                 titre="Résultats nets normatifs retenus",
                 colonnes=["Résultat net normatif", "Poids"],
+                unites=[UniteRatio.EUROS, UniteRatio.MULTIPLE],
                 lignes=[
                     LigneTableau(libelle=d, valeurs=[v, prm.poids_exercices.get(d, ZERO)])
                     for d, v in serie

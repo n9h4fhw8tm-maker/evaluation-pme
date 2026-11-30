@@ -10,14 +10,16 @@
 | 0 — Spec, CLAUDE.md, plan, codes BNB, questions | Validée |
 | 1 — Squelette, modèle de données, YAML, Makefile | Validée |
 | 2 — Extraction XBRL/CSV/Excel/PDF/OCR/IA, import, écran de validation | Validée |
-| 3 — Contrôles, retraitements, ratios (infobulles), balance PCMN | **Livrée, en attente de validation** |
-| 4 → 7 | À faire |
+| 3 — Contrôles, retraitements, ratios (infobulles), balance PCMN | Validée |
+| 4 — Moteur de méthodes, sélection, préréglages, M1 à M4 | **Livrée, en attente de validation** |
+| 5 → 7 | À faire |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
 - `docs/CODES_BNB_A_VERIFIER.md` — référentiel des codes BNB vérifié (modèles officiels + fixtures)
 - `docs/QUESTIONS_PHASE0.md` — questions métier et techniques bloquantes
 - `docs/PHASE3_DECISIONS.md` — agrégats, contrôles CSA, pont normatif, ratios, OV82, balance PCMN
+- `docs/PHASE4_DECISIONS.md` — moteur, préréglages, M1 à M4, référentiel sectoriel, hypothèses
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
 (fait / reste / hypothèses prises / questions), puis attente de validation. Ne rien coder d'une phase
@@ -93,7 +95,14 @@ publiée », annualisation, `Calcul` tracé) → `ratios/agregats.py` → `contr
 `retraitements/normalisation.py` (pont normatif), `ratios/definitions.py` (décorateur `@ratio`,
 docstring obligatoire, un test calculé à la main par ratio), `ratios/defaillance.py` ;
 `ratios/analyse.analyser()` assemble le tout pour `GET /api/dossiers/{id}/analyse`.
-Fixture d'interface : `frontend/src/test-fixtures/analyse.json`, régénérée par
+Méthodes (phase 4) : `methodes/moteur.py` (`evaluation_dossier` : catalogue, configuration enregistrée
+ou proposée, résultats, garde-fous) ; plugins `m1_anc.py` … `m4_dcf.py` (`@register`, classe
+`Parametres`, `calculer(ctx, params, deps, resultat)`, étapes via `resultat.etape(...)` avec `unite`
+et `codes={…}` pour les entrées nommées par code BNB) ; `cout_capital.py` (k, Hamada, Ke, WACC) ;
+`secteurs.py` (référentiel Damodaran). API : `GET /dossiers/{id}/evaluation`,
+`PUT /dossiers/{id}/methodes`, `POST /dossiers/{id}/methodes/prereglage`,
+`GET /referentiel/secteurs`. Écrans « Choix des méthodes » et « Méthodes » (éditeurs M2/M3/M4).
+Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation}.json`, régénérées par
 `backend/.venv/bin/python tools/generer_analyse_frontend.py` après un changement du modèle `Analyse`.
 
 Fixtures (hors Git) : `fixtures/raw/` (fichiers fournis), `fixtures/cbso/<bce>/<ref>.{pdf,xbrl,csv,json}`
@@ -112,6 +121,8 @@ Pièges connus :
 - `Exercice.schema_comptes` (et non `schema`, qui masque un attribut Pydantic).
 - Vitest : `globals: true` requis pour le nettoyage automatique de Testing Library.
 - Les montants d'entrée API doivent être des chaînes : un nombre JSON renvoie 422 « float interdit ».
+- Méthodes : les paramètres stockés sont complétés par les défauts (champs ajoutés) ; un
+  `MethodeConfig.parametres` vide = paramètres par défaut de l'instance.
 - Infobulles : rendues dans un portail en position fixe (sinon rognées par les tableaux
   `overflow-x-auto`). Recharts exige `ResizeObserver` : doublure dans `src/test-setup.ts`.
 
@@ -175,7 +186,9 @@ Pièges connus :
 ## Points ouverts
 
 Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
-- Pas de dépôt GitHub : le travail n'est pas sauvegardé hors du conteneur (Q2).
+- GitHub : https://github.com/n9h4fhw8tm-maker/evaluation-pme (branche `main`, poussée à chaque phase).
 - Balance PCMN : prise en charge (phase 3), à valider sur un export réel de logiciel comptable.
 - Seuil d'anomalie du BFR (25 %) : hypothèse à confirmer (`seuil_anomalie_bfr`).
+- OLO 10 ans : aucune valeur par défaut, à saisir par dossier (M3, M4 indisponibles sans elle).
+- Hypothèses de la phase 4 (défauts M2, poids M3, écarts de scénarios DCF) : docs/PHASE4_DECISIONS.md.
 - Origine de l'export Excel multi-exercices (Q16).

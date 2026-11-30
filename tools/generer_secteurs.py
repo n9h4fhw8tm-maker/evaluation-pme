@@ -44,7 +44,9 @@ def texte(valeur: object) -> str:
 def lire(fichier: Path) -> tuple[date, xlrd.sheet.Sheet, int]:
     feuille = xlrd.open_workbook(str(fichier)).sheet_by_name("Industry Averages")
     maj = ORIGINE_EXCEL + timedelta(days=int(feuille.cell_value(0, 1)))
-    entete = next(r for r in range(feuille.nrows) if feuille.cell_value(r, 0) == "Industry Name")
+    entete = next(
+        r for r in range(feuille.nrows) if feuille.cell_value(r, 0) == "Industry Name"
+    )
     return maj, feuille, entete
 
 
@@ -53,7 +55,9 @@ def main(dossier: Path) -> None:
     maj_m, fm, em = lire(dossier / "vebitdaEurope.xls")
     noms = [str(fb.cell_value(eb, c)) for c in range(fb.ncols)]
     multiples = {
-        texte(fm.cell_value(r, 0)): {v: texte(fm.cell_value(r, c)) for c, v in MULTIPLES.items()}
+        texte(fm.cell_value(r, 0)): {
+            v: texte(fm.cell_value(r, c)) for c, v in MULTIPLES.items()
+        }
         for r in range(em + 1, fm.nrows)
         if texte(fm.cell_value(r, 0))
     }
@@ -70,7 +74,9 @@ def main(dossier: Path) -> None:
     with SORTIE.open("w", encoding="utf-8", newline="") as f:
         f.write(f"# Damodaran (NYU Stern), Europe — bêtas du {maj_b.isoformat()}, ")
         f.write(f"multiples du {maj_m.isoformat()}\n")
-        f.write("# https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaEurope.xls ; vebitdaEurope.xls\n")
+        f.write(
+            "# https://pages.stern.nyu.edu/~adamodar/pc/datasets/betaEurope.xls ; vebitdaEurope.xls\n"
+        )
         champs = ["secteur", *BETAS.values(), *MULTIPLES.values()]
         w = csv.DictWriter(f, fieldnames=champs, lineterminator="\n")
         w.writeheader()

@@ -30,13 +30,18 @@ def main() -> None:
                 "date_debut": ex.date_debut.isoformat() if ex.date_debut else None,
                 "date_cloture": ex.date_cloture.isoformat(),
                 "duree_mois": ex.duree_mois,
-                "lignes": {c: format(v.valeur, "f") for c, v in sorted(ex.lignes.items())
-                           if v.valeur is not None},
+                "lignes": {
+                    c: format(v.valeur, "f")
+                    for c, v in sorted(ex.lignes.items())
+                    if v.valeur is not None
+                },
             },
         }
         cible = RACINE / "fixtures" / "attendus" / csv.parent.name / f"{csv.stem}.json"
         cible.parent.mkdir(parents=True, exist_ok=True)
-        cible.write_text(json.dumps(attendu, indent=2, ensure_ascii=False) + "\n", "utf-8")
+        cible.write_text(
+            json.dumps(attendu, indent=2, ensure_ascii=False) + "\n", "utf-8"
+        )
         n += 1
     print(f"{n} fichiers attendus écrits dans fixtures/attendus/")
 

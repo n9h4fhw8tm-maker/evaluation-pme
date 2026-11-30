@@ -336,7 +336,7 @@ class ActifNetCorrige:
             c["passif"],
             "16 + 17/49 + ajustements de passif",
             None,
-            **{"16": d.valeur("16"), "17/49": d.valeur("17/49"), "ajustements": c["ajouts"]},
+            codes={"16": d.valeur("16"), "17/49": d.valeur("17/49"), "ajustements": c["ajouts"]},
         )
         resultat.etape(
             "latence", "Latence fiscale", c["latence"], "Σ plus-values × ISOC selon l'option", notes

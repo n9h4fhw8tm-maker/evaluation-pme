@@ -15,6 +15,7 @@ UN = Decimal(1)
 LIEN_IMPORT = "import"
 LIEN_MARCHE = "methodes#parametres-marche"
 LIEN_IDENTITE = "identite"
+LIEN_SECTEUR = "methodes#parametres-marche"
 LIEN_RETRAITEMENTS = "retraitements"
 
 

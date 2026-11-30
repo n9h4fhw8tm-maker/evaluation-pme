@@ -65,6 +65,7 @@ class EtapeMethode(Calcul):
 
     id: str
     libelle: str
+    unite: UniteRatio = UniteRatio.EUROS
 
 
 class LigneTableau(Modele):
@@ -82,6 +83,7 @@ class Tableau(Modele):
     colonnes: list[str]
     lignes: list[LigneTableau]
     unite: UniteRatio = UniteRatio.EUROS
+    unites: list[UniteRatio] | None = None  # unité par colonne, si elles diffèrent
     note: str | None = None
 
 
@@ -112,17 +114,23 @@ class MethodResult(Modele):
         valeur: Decimal | None,
         formule: str,
         notes: list[str] | None = None,
+        *,
+        unite: UniteRatio = UniteRatio.EUROS,
+        codes: dict[str, Decimal | None] | None = None,
         **entrees: Decimal | None,
     ) -> Decimal | None:
-        """Ajoute une étape tracée et renvoie sa valeur (pour chaîner les calculs)."""
+        """Ajoute une étape tracée et renvoie sa valeur (pour chaîner les calculs).
+
+        `codes` : entrées dont le nom n'est pas un identifiant Python (codes BNB, dates)."""
         self.etapes.append(
             EtapeMethode(
                 id=id_,
                 libelle=libelle,
                 valeur=valeur,
                 formule=formule,
-                entrees=dict(entrees),
+                entrees={**(codes or {}), **entrees},
                 notes=notes or [],
+                unite=unite,
             )
         )
         return valeur

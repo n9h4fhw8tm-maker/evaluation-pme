@@ -8,6 +8,7 @@ Sortie :
 
 Usage : python -I tools/generer_codes_bnb.py
 """
+
 import csv
 from pathlib import Path
 
@@ -31,7 +32,10 @@ LIBELLES_COMPLETS = {
     "20/58": "TOTAL DE L'ACTIF",
     "10/49": "TOTAL DU PASSIF",
 }
-TOTAUX = {"20/58": "3.1", "10/49": "3.2"}  # lignes de total sans pointillés après le code
+TOTAUX = {
+    "20/58": "3.1",
+    "10/49": "3.2",
+}  # lignes de total sans pointillés après le code
 
 
 def main() -> None:
@@ -46,24 +50,44 @@ def main() -> None:
         social = r["section"] == SECTIONS_BILAN_SOCIAL[schema]
         # un même numéro peut désigner une rubrique du bilan et une ligne du bilan social
         cle = f"{r['code']}#social" if social else r["code"]
-        e = codes.setdefault(cle, {
-            "code": r["code"], "libelle": r["libelle"], "section": r["section"],
-            "complet": False, "abrege": False, "micro": False,
-            "avec_capital": False, "sans_capital": False, "bilan_social": social,
-        })
+        e = codes.setdefault(
+            cle,
+            {
+                "code": r["code"],
+                "libelle": r["libelle"],
+                "section": r["section"],
+                "complet": False,
+                "abrege": False,
+                "micro": False,
+                "avec_capital": False,
+                "sans_capital": False,
+                "bilan_social": social,
+            },
+        )
         e[schema] = True
         e["avec_capital" if capital == "capital" else "sans_capital"] = True
     for code, section in TOTAUX.items():
-        codes[code] = {"code": code, "libelle": "", "section": section, "complet": True,
-                       "abrege": True, "micro": True, "avec_capital": True,
-                       "sans_capital": True, "bilan_social": False}
+        codes[code] = {
+            "code": code,
+            "libelle": "",
+            "section": section,
+            "complet": True,
+            "abrege": True,
+            "micro": True,
+            "avec_capital": True,
+            "sans_capital": True,
+            "bilan_social": False,
+        }
     lignes = []
     for e in codes.values():
         code = str(e["code"])
         if code in LIBELLES_COMPLETS and not e["bilan_social"]:
             e["libelle"] = LIBELLES_COMPLETS[code]
         if e["bilan_social"]:
-            statut, preuve = "TODO-VERIFIER", "modele (tableau du bilan social; lecture à confirmer)"
+            statut, preuve = (
+                "TODO-VERIFIER",
+                "modele (tableau du bilan social; lecture à confirmer)",
+            )
         elif code in vus:
             statut, preuve = "VERIFIE", "modele+fixture"
         else:
@@ -71,12 +95,25 @@ def main() -> None:
         lignes.append({**e, "statut": statut, "preuve": preuve})
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     with SORTIE.open("w", newline="", encoding="utf-8") as f:
-        champs = ["code", "libelle", "section", "complet", "abrege", "micro", "avec_capital",
-                  "sans_capital", "bilan_social", "statut", "preuve"]
+        champs = [
+            "code",
+            "libelle",
+            "section",
+            "complet",
+            "abrege",
+            "micro",
+            "avec_capital",
+            "sans_capital",
+            "bilan_social",
+            "statut",
+            "preuve",
+        ]
         w = csv.DictWriter(f, fieldnames=champs)
         w.writeheader()
         for ligne in lignes:
-            w.writerow({k: (int(v) if isinstance(v, bool) else v) for k, v in ligne.items()})
+            w.writerow(
+                {k: (int(v) if isinstance(v, bool) else v) for k, v in ligne.items()}
+            )
     print(f"{len(lignes)} codes écrits dans {SORTIE.relative_to(RACINE)}")
 
 

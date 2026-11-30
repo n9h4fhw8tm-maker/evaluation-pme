@@ -23,8 +23,12 @@ def main() -> None:
         w.writerow(["code", "libelle_fr", "libelle_nl"])
         for ligne in lignes[1:]:
             d = dict(zip(entete, ligne, strict=False))
-            w.writerow([str(d["code"]).removeprefix("lgf:m"), d["label_fr"], d["label_nl"]])
-    print(f"{len(lignes) - 1} formes juridiques écrites dans {SORTIE.relative_to(RACINE)}")
+            w.writerow(
+                [str(d["code"]).removeprefix("lgf:m"), d["label_fr"], d["label_nl"]]
+            )
+    print(
+        f"{len(lignes) - 1} formes juridiques écrites dans {SORTIE.relative_to(RACINE)}"
+    )
 
 
 if __name__ == "__main__":

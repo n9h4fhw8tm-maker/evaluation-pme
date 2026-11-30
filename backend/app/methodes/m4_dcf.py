@@ -51,9 +51,9 @@ from app.methodes.base import (
     parametres_types,
 )
 from app.methodes.communs import (
-    LIEN_IDENTITE,
     LIEN_MARCHE,
     LIEN_RETRAITEMENTS,
+    LIEN_SECTEUR,
     UN,
     ZERO,
     ratio_cle,
@@ -266,7 +266,7 @@ class FluxActualises:
             lien = lien or LIEN_MARCHE
         if secteur(ctx.dossier.contexte.secteur_reference) is None:
             manquants.append("secteur de référence (bêta et structure financière cible)")
-            lien = lien or LIEN_IDENTITE
+            lien = lien or LIEN_SECTEUR
         return PrerequisResult(
             disponible=not manquants, donnees_manquantes=manquants, lien_champ=lien
         )
@@ -380,10 +380,24 @@ class FluxActualises:
                     NiveauAlerte.ATTENTION,
                     "Bêta ou structure financière cible modifiés sans justification.",
                 )
-        resultat.etape("beta", "Bêta réendetté βL", bl.valeur, bl.formule, bl.notes, **bl.entrees)
+        resultat.etape(
+            "beta",
+            "Bêta réendetté βL",
+            bl.valeur,
+            bl.formule,
+            bl.notes,
+            unite=UniteRatio.MULTIPLE,
+            codes=bl.entrees,
+        )
         ke_c = cout_fonds_propres(ctx, bl.valeur)
         ke = resultat.etape(
-            "ke", "Coût des fonds propres Ke", ke_c.valeur, ke_c.formule, None, **ke_c.entrees
+            "ke",
+            "Coût des fonds propres Ke",
+            ke_c.valeur,
+            ke_c.formule,
+            None,
+            unite=UniteRatio.POURCENTAGE,
+            codes=ke_c.entrees,
         )
         if prm.cout_dette_avant_impot is None:
             resultat.alerter(
@@ -397,7 +411,8 @@ class FluxActualises:
             w_c.valeur,
             w_c.formule,
             None,
-            **w_c.entrees,
+            unite=UniteRatio.POURCENTAGE,
+            codes=w_c.entrees,
         )
         g = prm.croissance_terminale
         if g is None:

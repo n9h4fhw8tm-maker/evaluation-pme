@@ -76,7 +76,7 @@ class ActifNetComptable:
             anc,
             "10/15 − 20",
             notes,
-            **{"10/15": cp, "20": fe},
+            codes={"10/15": cp, "20": fe},
         )
         resultat.basse = resultat.centrale = resultat.haute = anc
         if anc is not None and anc < 0:

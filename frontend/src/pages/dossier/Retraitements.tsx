@@ -65,7 +65,7 @@ export function Retraitements() {
           }
           surSaisieBfr={() => {
             setPrerempli({ categorie: "bfr_normatif", libelle: "BFR normatif retenu", montant: "" });
-            document.getElementById("rt-montant")?.scrollIntoView({ block: "center" });
+            document.getElementById("rt-montant")?.scrollIntoView?.({ block: "center" });
           }}
         />
         <div className="space-y-4">

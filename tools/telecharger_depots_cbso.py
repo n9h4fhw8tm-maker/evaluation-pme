@@ -69,14 +69,17 @@ def main() -> None:
     dossier = RACINE / "fixtures" / "cbso" / bce
     dossier.mkdir(parents=True, exist_ok=True)
     retenus = [
-        d for d in lister(bce)
+        d
+        for d in lister(bce)
         if int(str(d.get("periodEndDateYear", 0))) >= a.depuis
         and str(d.get("modelId", "")).split("-")[0] in MODELES_V1
     ]
     retenus.sort(key=lambda d: str(d.get("periodEndDate")), reverse=True)
     for d in retenus[: a.max]:
         ref = str(d["reference"])
-        (dossier / f"{ref}.json").write_text(json.dumps(d, indent=2, ensure_ascii=False), "utf-8")
+        (dossier / f"{ref}.json").write_text(
+            json.dumps(d, indent=2, ensure_ascii=False), "utf-8"
+        )
         obtenus = []
         for ext, modele in FORMATS.items():
             cible = dossier / f"{ref}.{ext}"
@@ -87,7 +90,9 @@ def main() -> None:
                 cible.write_bytes(contenu)
                 time.sleep(0.5)  # courtoisie envers le service public
             obtenus.append(ext)
-        print(f"{bce} {d['periodEndDate'][:10]} {d['modelId']} {d['language']} {ref}: {obtenus}")
+        print(
+            f"{bce} {d['periodEndDate'][:10]} {d['modelId']} {d['language']} {ref}: {obtenus}"
+        )
 
 
 if __name__ == "__main__":

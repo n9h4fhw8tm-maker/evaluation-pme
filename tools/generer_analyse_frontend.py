@@ -1,5 +1,8 @@
-"""Génère frontend/src/test-fixtures/analyse.json : réponse `Analyse` réelle du backend sur le
-dossier fictif des tests unitaires (tests/unit/test_analyse.py), pour les tests de l'interface.
+"""Génère les fixtures de l'interface (frontend/src/test-fixtures/) : réponses réelles du backend
+sur le dossier fictif des tests unitaires (tests/unit/test_analyse.py).
+- analyse.json : `Analyse` (phase 3) ;
+- evaluation.json : `Evaluation` (phase 4), même dossier en PME opérationnelle, secteur
+  « Machinery », OLO 10 ans fictive de 3,1 %.
 
 Usage : backend/.venv/bin/python tools/generer_analyse_frontend.py
 """
@@ -7,15 +10,18 @@ Usage : backend/.venv/bin/python tools/generer_analyse_frontend.py
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "backend"))
 
-from app.core.parametres import charger_parametres  # noqa: E402
-from app.models.dossier import Dossier, Societe  # noqa: E402
-from app.ratios.analyse import analyser  # noqa: E402
-from tests.unit.test_analyse import (  # noqa: E402
+from app.core.parametres import charger_parametres
+from app.methodes import registry
+from app.methodes.moteur import evaluation_dossier
+from app.models.dossier import Contexte, Dossier, Hypothese, ProfilSociete, Societe
+from app.ratios.analyse import analyser
+from tests.unit.test_analyse import (
     COMPTES_2024,
     COMPTES_2025,
     N1,
@@ -32,10 +38,33 @@ def main() -> None:
         exercices=[exercice(COMPTES_2024, N1), exercice(COMPTES_2025, N)],
         retraitements=RETRAITEMENTS,
     )
-    parametres = charger_parametres(RACINE / "backend" / "config" / "parametres_belgique.yaml")
+    parametres = charger_parametres(
+        RACINE / "backend" / "config" / "parametres_belgique.yaml"
+    )
     sortie = RACINE / "frontend" / "src" / "test-fixtures" / "analyse.json"
     json = analyser(dossier, parametres).model_dump_json(indent=1)
     sortie.write_text(json + "\n", encoding="utf-8")
+    print(f"{sortie.relative_to(RACINE)} écrit")
+
+    registry.decouvrir()
+    evalue = dossier.model_copy(
+        update={
+            "contexte": Contexte(
+                profil=ProfilSociete.PME_OPERATIONNELLE, secteur_reference="Machinery"
+            ),
+            "hypotheses": {
+                "rf_olo_10_ans": Hypothese(
+                    cle="rf_olo_10_ans",
+                    valeur=Decimal("0.031"),
+                    source="fictive",
+                    surchargee=True,
+                )
+            },
+        }
+    )
+    sortie = sortie.with_name("evaluation.json")
+    evaluation = evaluation_dossier(evalue, analyser(evalue, parametres))
+    sortie.write_text(evaluation.model_dump_json(indent=1) + "\n", encoding="utf-8")
     print(f"{sortie.relative_to(RACINE)} écrit")
 
 

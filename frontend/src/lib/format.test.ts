@@ -97,3 +97,19 @@ describe("formatRatio", () => {
     expect(formatRatio(null, "euros")).toBe("—");
   });
 });
+
+describe("taux saisis en pourcentage", () => {
+  it("convertit sans flottant", async () => {
+    const { decalerVirgule, lireSaisieTaux, tauxEnSaisie } = await import("./taux");
+    expect(lireSaisieTaux("3,1")).toBe("0.031");
+    expect(lireSaisieTaux("3,1 %")).toBe("0.031");
+    expect(lireSaisieTaux("-0,5")).toBe("-0.005");
+    expect(lireSaisieTaux("120")).toBe("1.2");
+    expect(lireSaisieTaux("")).toBeNull();
+    expect(lireSaisieTaux("abc")).toBeUndefined();
+    expect(tauxEnSaisie("0.0575")).toBe("5,75");
+    expect(tauxEnSaisie("0.25")).toBe("25");
+    expect(decalerVirgule("0.1", 1)).toBe("1");
+    expect(decalerVirgule("1234.5", -2)).toBe("12.345");
+  });
+});

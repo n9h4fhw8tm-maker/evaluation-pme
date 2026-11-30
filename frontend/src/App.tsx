@@ -7,7 +7,9 @@ import { DossierLayout } from "@/pages/dossier/DossierLayout";
 import { EtapeAVenir } from "@/pages/dossier/EtapeAVenir";
 import { Identite } from "@/pages/dossier/Identite";
 import { AnalyseRatios } from "@/pages/dossier/AnalyseRatios";
+import { ChoixMethodes } from "@/pages/dossier/ChoixMethodes";
 import { Import } from "@/pages/dossier/Import";
+import { Methodes } from "@/pages/dossier/Methodes";
 import { Retraitements } from "@/pages/dossier/Retraitements";
 import { Validation } from "@/pages/dossier/Validation";
 
@@ -26,7 +28,9 @@ export function App() {
             <Route path="validation" element={<Validation />} />
             <Route path="retraitements" element={<Retraitements />} />
             <Route path="ratios" element={<AnalyseRatios />} />
-            {ETAPES.filter((e) => !["identite", "import", "validation", "retraitements", "ratios"].includes(e.chemin)).map((e) => (
+            <Route path="choix-methodes" element={<ChoixMethodes />} />
+            <Route path="methodes" element={<Methodes />} />
+            {ETAPES.filter((e) => !["identite", "import", "validation", "retraitements", "ratios", "choix-methodes", "methodes"].includes(e.chemin)).map((e) => (
               <Route key={e.chemin} path={e.chemin} element={<EtapeAVenir libelle={e.libelle} phase={e.phase} />} />
             ))}
           </Route>

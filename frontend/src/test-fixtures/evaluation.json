@@ -1,0 +1,1423 @@
+{
+ "catalogue": [
+  {
+   "methode_id": "M1",
+   "nom": "Actif net comptable (ANC)",
+   "famille": "patrimoniale",
+   "description": "Capitaux propres comptables moins les frais d'établissement. Référence de départ et plancher indicatif.",
+   "dependances": [],
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Référence de départ et plancher indicatif, rarement retenue seule."
+   },
+   "parametres_defaut": {}
+  },
+  {
+   "methode_id": "M2",
+   "nom": "Actif net comptable corrigé (ANCC)",
+   "famille": "patrimoniale",
+   "description": "Réévaluation poste par poste du bilan (valeur vénale, latence fiscale, passifs omis). Variantes continuité d'exploitation et valeur liquidative.",
+   "dependances": [],
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Valeur patrimoniale de référence ; plancher pour une société rentable."
+   },
+   "parametres_defaut": {
+    "variante": "continuite",
+    "postes": [
+     {
+      "code": "21/28",
+      "libelle": "ACTIFS IMMOBILISÉS",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "3",
+      "libelle": "Stocks et commandes en cours d’exécution",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "40",
+      "libelle": "Créances commerciales",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "41",
+      "libelle": "Autres créances",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "54/58",
+      "libelle": "Valeurs disponibles",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     }
+    ],
+    "ajustements_passif": [],
+    "taux_actualisation_latence": null,
+    "actif_impot_moins_values": false,
+    "frais_liquidation": "0",
+    "couts_sociaux": "0",
+    "fiscalite_boni": true
+   }
+  },
+  {
+   "methode_id": "M3",
+   "nom": "Valeur de rendement",
+   "famille": "rendement",
+   "description": "Bénéfice net normatif moyen capitalisé au taux OLO + primes de risque.",
+   "dependances": [],
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "recommandee",
+    "raison": "Résultats positifs et stables : la capitalisation est représentative."
+   },
+   "parametres_defaut": {
+    "poids_exercices": {
+     "2024-12-31": "1",
+     "2025-12-31": "2"
+    },
+    "deduire_croissance": false,
+    "ecart_fourchette_k": "0.01"
+   }
+  },
+  {
+   "methode_id": "M4",
+   "nom": "Flux de trésorerie actualisés (DCF)",
+   "famille": "flux",
+   "description": "Plan à 5 ans (trois scénarios), FCFF actualisés au WACC, valeur terminale de Gordon, passage de la valeur d'entreprise aux fonds propres.",
+   "dependances": [],
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "recommandee",
+    "raison": "Société opérationnelle : la valeur dépend des flux futurs."
+   },
+   "parametres_defaut": {
+    "plan": {
+     "base": [
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      }
+     ],
+     "prudent": [
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      }
+     ],
+     "optimiste": [
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      }
+     ]
+    },
+    "cout_dette_avant_impot": "0.05",
+    "beta_desendette": null,
+    "dette_sur_fonds_propres_cible": null,
+    "justification_structure": null,
+    "croissance_terminale": null,
+    "convention_mi_annee": false,
+    "notes_prefill": []
+   }
+  },
+  {
+   "methode_id": "M5",
+   "nom": "Multiples de sociétés cotées",
+   "famille": "marche",
+   "description": "EV/CA, EV/EBITDA, EV/EBIT, P/E de pairs cotés, décotes de taille et d'illiquidité.",
+   "dependances": [],
+   "implementee": false,
+   "phase": 5,
+   "prerequis": null,
+   "pertinence": null,
+   "parametres_defaut": {}
+  },
+  {
+   "methode_id": "M6",
+   "nom": "Multiples de transactions",
+   "famille": "marche",
+   "description": "Multiples de transactions comparables (prime de contrôle incluse).",
+   "dependances": [],
+   "implementee": false,
+   "phase": 5,
+   "prerequis": null,
+   "pertinence": null,
+   "parametres_defaut": {}
+  },
+  {
+   "methode_id": "M7",
+   "nom": "Méthode des praticiens",
+   "famille": "mixte",
+   "description": "Moyenne pondérée de l'ANCC et de la valeur de rendement.",
+   "dependances": [],
+   "implementee": false,
+   "phase": 5,
+   "prerequis": null,
+   "pertinence": null,
+   "parametres_defaut": {}
+  },
+  {
+   "methode_id": "M8",
+   "nom": "Rente de goodwill",
+   "famille": "mixte",
+   "description": "ANCC + valeur actualisée des superprofits.",
+   "dependances": [],
+   "implementee": false,
+   "phase": 5,
+   "prerequis": null,
+   "pertinence": null,
+   "parametres_defaut": {}
+  },
+  {
+   "methode_id": "M9",
+   "nom": "Capacité de reprise (LBO)",
+   "famille": "acheteur",
+   "description": "Prix finançable par la dette d'acquisition et l'apport du repreneur.",
+   "dependances": [],
+   "implementee": false,
+   "phase": 5,
+   "prerequis": null,
+   "pertinence": null,
+   "parametres_defaut": {}
+  },
+  {
+   "methode_id": "M10",
+   "nom": "Actualisation des dividendes",
+   "famille": "rendement",
+   "description": "Valeur des dividendes futurs, pour les minoritaires.",
+   "dependances": [],
+   "implementee": false,
+   "phase": 5,
+   "prerequis": null,
+   "pertinence": null,
+   "parametres_defaut": {}
+  }
+ ],
+ "configs": [
+  {
+   "instance": "M4",
+   "methode_id": "M4",
+   "active": true,
+   "poids": "0.40",
+   "parametres": {
+    "plan": {
+     "base": [
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.111111111111111111111111111111111",
+       "marge_ebitda": "0.3811111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      }
+     ],
+     "prudent": [
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.09111111111111111111111111111",
+       "marge_ebitda": "0.3611111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      }
+     ],
+     "optimiste": [
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      },
+      {
+       "croissance": "0.1311111111111111111111111111",
+       "marge_ebitda": "0.4011111111111111111111111111",
+       "amortissements": "0.11",
+       "investissements": "0.1044444444444444444444444444",
+       "bfr_jours": "81.11111111111111111111111110"
+      }
+     ]
+    },
+    "cout_dette_avant_impot": "0.05",
+    "beta_desendette": null,
+    "dette_sur_fonds_propres_cible": null,
+    "justification_structure": null,
+    "croissance_terminale": null,
+    "convention_mi_annee": false,
+    "notes_prefill": []
+   },
+   "justification_exclusion": null
+  },
+  {
+   "instance": "M3",
+   "methode_id": "M3",
+   "active": true,
+   "poids": "0.15",
+   "parametres": {
+    "poids_exercices": {
+     "2024-12-31": "1",
+     "2025-12-31": "2"
+    },
+    "deduire_croissance": false,
+    "ecart_fourchette_k": "0.01"
+   },
+   "justification_exclusion": null
+  },
+  {
+   "instance": "M2-continuite",
+   "methode_id": "M2",
+   "active": true,
+   "poids": "0.15",
+   "parametres": {
+    "variante": "continuite",
+    "postes": [
+     {
+      "code": "21/28",
+      "libelle": "ACTIFS IMMOBILISÉS",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "3",
+      "libelle": "Stocks et commandes en cours d’exécution",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "40",
+      "libelle": "Créances commerciales",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "41",
+      "libelle": "Autres créances",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     },
+     {
+      "code": "54/58",
+      "libelle": "Valeurs disponibles",
+      "valeur_corrigee": null,
+      "valeur_basse": null,
+      "valeur_haute": null,
+      "justification": null,
+      "latence": "pleine",
+      "horizon_annees": null,
+      "decote_liquidation": null
+     }
+    ],
+    "ajustements_passif": [],
+    "taux_actualisation_latence": null,
+    "actif_impot_moins_values": false,
+    "frais_liquidation": "0",
+    "couts_sociaux": "0",
+    "fiscalite_boni": true
+   },
+   "justification_exclusion": null
+  },
+  {
+   "instance": "M1",
+   "methode_id": "M1",
+   "active": false,
+   "poids": "0",
+   "parametres": {},
+   "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Référence de départ et plancher indicatif, rarement retenue seule."
+  }
+ ],
+ "configs_enregistrees": false,
+ "prereglage": "pme_operationnelle",
+ "prereglage_propose": "pme_operationnelle",
+ "resultats": [
+  {
+   "instance": "M4",
+   "methode_id": "M4",
+   "nom": "Flux de trésorerie actualisés (DCF)",
+   "famille": "flux",
+   "basse": "1112.045354063498966639142475",
+   "centrale": "1293.601976793742581879592309",
+   "haute": "1496.426626951992445081773246",
+   "etapes": [
+    {
+     "valeur": "1.176730657912138787443748496",
+     "formule": "βU × (1 + (1 − t) × D/E)  (Hamada, structure cible sectorielle)",
+     "entrees": {
+      "beta_desendette": "1.0843768780451168",
+      "t": "0.25",
+      "D/E": "0.11355680451064173"
+     },
+     "notes": [
+      "secteur Damodaran Europe : Machinery"
+     ],
+     "id": "beta",
+     "libelle": "Bêta réendetté βL",
+     "unite": "multiple"
+    },
+    {
+     "valeur": "0.1286620128299479802780155385",
+     "formule": "OLO 10 ans + βL × ERP + prime de taille + prime spécifique",
+     "entrees": {
+      "rf_olo_10_ans": "0.031",
+      "beta_reendette": "1.176730657912138787443748496",
+      "prime_risque_marche": "0.0575",
+      "prime_taille": "0.03",
+      "prime_specifique": "0"
+     },
+     "notes": [],
+     "id": "ke",
+     "libelle": "Coût des fonds propres Ke",
+     "unite": "pourcentage"
+    },
+    {
+     "valeur": "0.1193656151717465334792212733",
+     "formule": "Ke × E/V + Kd × (1 − t) × D/V ; D/V = (D/E) / (1 + D/E)",
+     "entrees": {
+      "Ke": "0.1286620128299479802780155385",
+      "Kd": "0.05",
+      "t": "0.25",
+      "D/E": "0.11355680451064173"
+     },
+     "notes": [],
+     "id": "wacc",
+     "libelle": "Coût moyen pondéré du capital (WACC)",
+     "unite": "pourcentage"
+    },
+    {
+     "valeur": "1622.513337814044508210466470",
+     "formule": "FCFF₅ × (1 + g) ÷ (WACC − g)",
+     "entrees": {
+      "FCFF_5": "158.0608195453493426363415695",
+      "g": "0.02",
+      "WACC": "0.1193656151717465334792212733"
+     },
+     "notes": [
+      "actualisée en fin d'année 5"
+     ],
+     "id": "valeur_terminale",
+     "libelle": "Valeur terminale (scénario base)",
+     "unite": "euros"
+    },
+    {
+     "valeur": "1379.713087904853692990703420",
+     "formule": "Σ FCFF actualisés + VT actualisée",
+     "entrees": {
+      "flux_actualises": "456.4436382353858322033059448",
+      "VT_actualisee": "923.2694496694678607873974750"
+     },
+     "notes": [],
+     "id": "valeur_entreprise",
+     "libelle": "Valeur d'entreprise (scénario base)",
+     "unite": "euros"
+    },
+    {
+     "valeur": "1293.601976793742581879592309",
+     "formule": "VE − dette nette ajustée + actifs hors exploitation + écart de BFR",
+     "entrees": {
+      "VE": "1379.713087904853692990703420",
+      "dette_nette_ajustee": "145",
+      "hors_exploitation": "70",
+      "ecart_bfr": "-11.1111111111111111111111111"
+     },
+     "notes": [],
+     "id": "fonds_propres",
+     "libelle": "Valeur des fonds propres (scénario base)",
+     "unite": "euros"
+    }
+   ],
+   "tableaux": [
+    {
+     "id": "plan_base",
+     "titre": "Plan d'affaires — scénario base",
+     "colonnes": [
+      "Année 1",
+      "Année 2",
+      "Année 3",
+      "Année 4",
+      "Année 5",
+      "Valeur terminale"
+     ],
+     "lignes": [
+      {
+       "libelle": "Activité",
+       "valeurs": [
+        "555.5555555555555555555555555",
+        "617.2839506172839506172839505",
+        "685.8710562414266117969821672",
+        "762.0789513793629019966468524",
+        "846.7543904215143355518298359",
+        null
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "EBITDA",
+       "valeurs": [
+        "211.7283950617283950617283950",
+        "235.2537722908093278463648834",
+        "261.3930803231214753848498704",
+        "290.4367559145794170942776337",
+        "322.7075065717549078825307041",
+        null
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "Amortissements",
+       "valeurs": [
+        "61.11111111111111111111111110",
+        "67.90123456790123456790123456",
+        "75.44581618655692729766803839",
+        "83.82868465172991921963115376",
+        "93.14298294636657691070128195",
+        null
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "EBIT",
+       "valeurs": [
+        "150.6172839506172839506172839",
+        "167.3525377229080932784636488",
+        "185.9472641365645480871818320",
+        "206.6080712628494978746464799",
+        "229.5645236253883309718294222",
+        null
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "Impôt sur l'EBIT",
+       "valeurs": [
+        "37.65432098765432098765432098",
+        "41.83813443072702331961591220",
+        "46.48681603414113702179545800",
+        "51.65201781571237446866161998",
+        "57.39113090634708274295735555",
+        null
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "Investissements",
+       "valeurs": [
+        "58.02469135802469135802469133",
+        "64.47187928669410150891632369",
+        "71.63542142966011278768480410",
+        "79.59491269962234754187200455",
+        "88.43879188846927504652444949",
+        null
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "Variation du BFR",
+       "valeurs": [
+        "12.3456790123456790123456790",
+        "13.7174211248285322359396433",
+        "15.2415790275872580399329371",
+        "16.9350878084302867110365967",
+        "18.8167642315892074567073296",
+        null
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "FCFF",
+       "valeurs": [
+        "103.7037037037037037037037037",
+        "115.2263374485596707818930042",
+        "128.0292638317329675354366712",
+        "142.2547375908144083727074125",
+        "158.0608195453493426363415695",
+        null
+       ],
+       "detail": null,
+       "total": true
+      },
+      {
+       "libelle": "FCFF actualisés",
+       "valeurs": [
+        "92.64506815120655140437538921",
+        "91.96187842223256960719065773",
+        "91.28372671865043878536222193",
+        "90.61057588870161734963885576",
+        "89.94238905459465505673882024",
+        "923.2694496694678607873974750"
+       ],
+       "detail": null,
+       "total": false
+      }
+     ],
+     "unite": "euros",
+     "unites": null,
+     "note": "WACC 11.94%, g 2.00% ; année 0 : activité 500 €, BFR normatif 111 €."
+    },
+    {
+     "id": "scenarios",
+     "titre": "Scénarios",
+     "colonnes": [
+      "Valeur d'entreprise",
+      "Valeur terminale actualisée",
+      "Fonds propres"
+     ],
+     "lignes": [
+      {
+       "libelle": "Prudent",
+       "valeurs": [
+        "1198.156465174610077750253586",
+        "791.9211461547363753926307892",
+        "1112.045354063498966639142475"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "Base",
+       "valeurs": [
+        "1379.713087904853692990703420",
+        "923.2694496694678607873974750",
+        "1293.601976793742581879592309"
+       ],
+       "detail": null,
+       "total": true
+      },
+      {
+       "libelle": "Optimiste",
+       "valeurs": [
+        "1582.537738063103556192884357",
+        "1071.399713583777844049368132",
+        "1496.426626951992445081773246"
+       ],
+       "detail": null,
+       "total": false
+      }
+     ],
+     "unite": "euros",
+     "unites": null,
+     "note": null
+    },
+    {
+     "id": "sensibilite_wacc_g",
+     "titre": "Sensibilité WACC × croissance terminale",
+     "colonnes": [
+      "g 1.50%",
+      "g 1.75%",
+      "g 2.00%",
+      "g 2.25%",
+      "g 2.50%"
+     ],
+     "lignes": [
+      {
+       "libelle": "WACC 10.94%",
+       "valeurs": [
+        "1394.582344987774167644744303",
+        "1424.677644646883947640866024",
+        "1456.456774244458952154053685",
+        "1490.065116099078520945302719",
+        "1525.665284943058725147592166"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "WACC 11.44%",
+       "valeurs": [
+        "1316.023513932168712190888562",
+        "1342.645941823678385107744728",
+        "1370.678969743760782311421098",
+        "1400.237760478780710947738094",
+        "1431.450363514997952593378114"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "WACC 11.94%",
+       "valeurs": [
+        "1245.060518141067701119307229",
+        "1268.735591875343562939635772",
+        "1293.601976793742581879592309",
+        "1319.751912375310876292124991",
+        "1347.287412790742390002660897"
+       ],
+       "detail": null,
+       "total": true
+      },
+      {
+       "libelle": "WACC 12.44%",
+       "valeurs": [
+        "1180.650034929593535698207181",
+        "1201.805141858965478147374414",
+        "1223.973758213570942018453077",
+        "1247.230505058392802066864803",
+        "1271.657513205609066641338598"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "WACC 12.94%",
+       "valeurs": [
+        "1121.931236426187298754630754",
+        "1140.917255306895655595847756",
+        "1160.771280957871473835934537",
+        "1181.554231484218471701879610",
+        "1203.332861981030171049703742"
+       ],
+       "detail": null,
+       "total": false
+      }
+     ],
+     "unite": "euros",
+     "unites": null,
+     "note": "Valeur des fonds propres, scénario base."
+    },
+    {
+     "id": "sensibilite_croissance_marge",
+     "titre": "Sensibilité croissance × marge d'EBITDA (écarts au plan base)",
+     "colonnes": [
+      "marge -2%",
+      "marge -1%",
+      "marge +0%",
+      "marge +1%",
+      "marge +2%"
+     ],
+     "lignes": [
+      {
+       "libelle": "croissance -2%",
+       "valeurs": [
+        "1112.045354063498966639142475",
+        "1163.297492560842798881010040",
+        "1214.549631058186631122877604",
+        "1265.801769555530463364745168",
+        "1317.053908052874295606612731"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "croissance -1%",
+       "valeurs": [
+        "1146.971590863907193550682174",
+        "1200.280096767347657033462773",
+        "1253.588602670788120516243372",
+        "1306.897108574228583999023971",
+        "1360.205614477669047481804571"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "croissance +0%",
+       "valeurs": [
+        "1182.732175087102552978553641",
+        "1238.167075940422567429072975",
+        "1293.601976793742581879592309",
+        "1349.036877647062596330111643",
+        "1404.471778500382610780630975"
+       ],
+       "detail": null,
+       "total": true
+      },
+      {
+       "libelle": "croissance +1%",
+       "valeurs": [
+        "1219.339472578772751282072158",
+        "1276.972640053214569489664491",
+        "1334.605807527656387697256823",
+        "1392.238975002098205904849155",
+        "1449.872142476540024112441489"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "croissance +2%",
+       "valeurs": [
+        "1256.805896876563091070978051",
+        "1316.711079395420429573676850",
+        "1376.616261914277768076375649",
+        "1436.521444433135106579074447",
+        "1496.426626951992445081773246"
+       ],
+       "detail": null,
+       "total": false
+      }
+     ],
+     "unite": "euros",
+     "unites": null,
+     "note": "Valeur des fonds propres, scénario base."
+    }
+   ],
+   "ratios_cles": [
+    {
+     "id": "roce_wacc",
+     "libelle": "ROCE du dernier exercice",
+     "valeur": "0.1707920792079207920792079208",
+     "unite": "pourcentage",
+     "interpretation": "Supérieur au WACC (11.94%) : création de valeur."
+    },
+    {
+     "id": "fcf_ebitda",
+     "libelle": "FCFF ÷ EBITDA (année 1)",
+     "valeur": "0.4897959183673469387755102042069376",
+     "unite": "pourcentage",
+     "interpretation": null
+    },
+    {
+     "id": "capex_amortissements",
+     "libelle": "Investissements ÷ amortissements (année 1)",
+     "valeur": "0.9494949494949494949494949492089991",
+     "unite": "multiple",
+     "interpretation": null
+    },
+    {
+     "id": "part_valeur_terminale",
+     "libelle": "Part de la valeur terminale dans la VE",
+     "valeur": "0.6691749594631209201977282191",
+     "unite": "pourcentage",
+     "interpretation": null
+    },
+    {
+     "id": "ev_ebitda",
+     "libelle": "VE ÷ EBITDA normatif du dernier exercice",
+     "valeur": "6.271423126840244059048651909090909",
+     "unite": "multiple",
+     "interpretation": null
+    },
+    {
+     "id": "multiple_sortie",
+     "libelle": "Multiple de sortie implicite (VT ÷ EBITDA₅)",
+     "valeur": "5.027814056916814154448271205233359",
+     "unite": "multiple",
+     "interpretation": "Multiple EV/EBITDA du secteur « Machinery » (Damodaran Europe) : 15.0×."
+    },
+    {
+     "id": "bfr_jours",
+     "libelle": "BFR normatif en jours d'activité (année 0)",
+     "valeur": "81.1111111111111111111111111",
+     "unite": "jours",
+     "interpretation": null
+    }
+   ],
+   "alertes": [],
+   "intermediaire": false,
+   "active": true,
+   "poids": "0.40",
+   "poids_normalise": "0.5714285714285714285714285714"
+  },
+  {
+   "instance": "M3",
+   "methode_id": "M3",
+   "nom": "Valeur de rendement",
+   "famille": "rendement",
+   "basse": "752.9182879377431906614785992",
+   "centrale": "816.4556962025316455696202532",
+   "haute": "891.7050691244239631336405530",
+   "etapes": [
+    {
+     "valeur": "96.75",
+     "formule": "Σ (résultat net normatif × poids) ÷ Σ poids",
+     "entrees": {
+      "2024-12-31": "65.25",
+      "2025-12-31": "112.50"
+     },
+     "notes": [
+      "2024-12-31 : poids 1",
+      "2025-12-31 : poids 2"
+     ],
+     "id": "benefice_normatif",
+     "libelle": "Bénéfice net normatif moyen pondéré",
+     "unite": "euros"
+    },
+    {
+     "valeur": "0.1185",
+     "formule": "OLO 10 ans + prime de risque du marché + prime de taille + prime spécifique",
+     "entrees": {
+      "rf_olo_10_ans": "0.031",
+      "prime_risque_marche": "0.0575",
+      "prime_taille": "0.03",
+      "prime_specifique": "0"
+     },
+     "notes": [],
+     "id": "taux",
+     "libelle": "Taux de capitalisation k",
+     "unite": "pourcentage"
+    },
+    {
+     "valeur": "816.4556962025316455696202532",
+     "formule": "B ÷ k",
+     "entrees": {
+      "B": "96.75",
+      "k": "0.1185"
+     },
+     "notes": [],
+     "id": "valeur",
+     "libelle": "Valeur de rendement",
+     "unite": "euros"
+    },
+    {
+     "valeur": "891.7050691244239631336405530",
+     "formule": "basse : B ÷ (k + écart) ; haute : B ÷ (k − écart)",
+     "entrees": {
+      "basse": "752.9182879377431906614785992",
+      "ecart": "0.01"
+     },
+     "notes": [],
+     "id": "fourchette",
+     "libelle": "Fourchette (k ± écart)",
+     "unite": "euros"
+    }
+   ],
+   "tableaux": [
+    {
+     "id": "benefices",
+     "titre": "Résultats nets normatifs retenus",
+     "colonnes": [
+      "Résultat net normatif",
+      "Poids"
+     ],
+     "lignes": [
+      {
+       "libelle": "2024-12-31",
+       "valeurs": [
+        "65.25",
+        "1"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "2025-12-31",
+       "valeurs": [
+        "112.50",
+        "2"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "Moyenne pondérée",
+       "valeurs": [
+        "96.75",
+        null
+       ],
+       "detail": null,
+       "total": true
+      }
+     ],
+     "unite": "euros",
+     "unites": [
+      "euros",
+      "multiple"
+     ],
+     "note": null
+    }
+   ],
+   "ratios_cles": [
+    {
+     "id": "roe_k",
+     "libelle": "ROE du dernier exercice",
+     "valeur": "0.2133333333333333333333333333",
+     "unite": "pourcentage",
+     "interpretation": "Supérieur à k (11.85%) : création de valeur."
+    },
+    {
+     "id": "cv_resultats",
+     "libelle": "Stabilité des résultats (coefficient de variation)",
+     "valeur": null,
+     "unite": "multiple",
+     "interpretation": "Plus il est faible, plus la moyenne est représentative."
+    },
+    {
+     "id": "taux_distribution",
+     "libelle": "Taux de distribution (bénéfice distribué ÷ résultat net)",
+     "valeur": "0.375",
+     "unite": "pourcentage",
+     "interpretation": null
+    },
+    {
+     "id": "pe_implicite",
+     "libelle": "P/E implicite (valeur ÷ résultat net normatif du dernier exercice)",
+     "valeur": "7.257383966244725738396624472888889",
+     "unite": "multiple",
+     "interpretation": null
+    }
+   ],
+   "alertes": [],
+   "intermediaire": false,
+   "active": true,
+   "poids": "0.15",
+   "poids_normalise": "0.2142857142857142857142857143"
+  },
+  {
+   "instance": "M2-continuite",
+   "methode_id": "M2",
+   "nom": "Actif net comptable corrigé (ANCC)",
+   "famille": "patrimoniale",
+   "basse": "400",
+   "centrale": "400",
+   "haute": "400",
+   "etapes": [
+    {
+     "valeur": "1000",
+     "formule": "Σ postes à leur valeur corrigée",
+     "entrees": {},
+     "notes": [],
+     "id": "actif_corrige",
+     "libelle": "Actif corrigé",
+     "unite": "euros"
+    },
+    {
+     "valeur": "600",
+     "formule": "16 + 17/49 + ajustements de passif",
+     "entrees": {
+      "16": "0",
+      "17/49": "600",
+      "ajustements": "0"
+     },
+     "notes": [],
+     "id": "passif",
+     "libelle": "Provisions, dettes et ajustements de passif",
+     "unite": "euros"
+    },
+    {
+     "valeur": "0",
+     "formule": "Σ plus-values × ISOC selon l'option",
+     "entrees": {},
+     "notes": [
+      "ISOC 0.25"
+     ],
+     "id": "latence",
+     "libelle": "Latence fiscale",
+     "unite": "euros"
+    },
+    {
+     "valeur": "400",
+     "formule": "actif corrigé − passif − latence",
+     "entrees": {
+      "actif": "1000",
+      "passif": "600",
+      "latence": "0"
+     },
+     "notes": [],
+     "id": "ancc",
+     "libelle": "ANCC",
+     "unite": "euros"
+    }
+   ],
+   "tableaux": [
+    {
+     "id": "pont_anc_ancc",
+     "titre": "Pont ANC → ANCC, poste par poste",
+     "colonnes": [
+      "Valeur comptable",
+      "Valeur corrigée",
+      "Écart",
+      "Latence fiscale"
+     ],
+     "lignes": [
+      {
+       "libelle": "21/28 ACTIFS IMMOBILISÉS",
+       "valeurs": [
+        "400",
+        "400",
+        "0",
+        "0"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "3 Stocks et commandes en cours d’exécution",
+       "valeurs": [
+        "100",
+        "100",
+        "0",
+        "0"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "40 Créances commerciales",
+       "valeurs": [
+        "250",
+        "250",
+        "0",
+        "0"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "41 Autres créances",
+       "valeurs": [
+        "50",
+        "50",
+        "0",
+        "0"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "54/58 Valeurs disponibles",
+       "valeurs": [
+        "200",
+        "200",
+        "0",
+        "0"
+       ],
+       "detail": null,
+       "total": false
+      },
+      {
+       "libelle": "ANC → ANCC",
+       "valeurs": [
+        "400",
+        "400",
+        "0",
+        "0"
+       ],
+       "detail": null,
+       "total": true
+      }
+     ],
+     "unite": "euros",
+     "unites": null,
+     "note": null
+    }
+   ],
+   "ratios_cles": [
+    {
+     "id": "ancc_anc",
+     "libelle": "ANCC ÷ ANC (ampleur de la réévaluation)",
+     "valeur": "1",
+     "unite": "multiple",
+     "interpretation": null
+    },
+    {
+     "id": "part_plus_values",
+     "libelle": "Part des plus-values latentes nettes dans l'ANCC",
+     "valeur": "0",
+     "unite": "pourcentage",
+     "interpretation": null
+    },
+    {
+     "id": "latence_plus_values",
+     "libelle": "Latence fiscale ÷ plus-values",
+     "valeur": null,
+     "unite": "pourcentage",
+     "interpretation": null
+    },
+    {
+     "id": "immobilier_ancc",
+     "libelle": "Immobilier (22) ÷ ANCC",
+     "valeur": "0",
+     "unite": "pourcentage",
+     "interpretation": null
+    },
+    {
+     "id": "solvabilite_corrigee",
+     "libelle": "Solvabilité corrigée (ANCC ÷ actif corrigé)",
+     "valeur": "0.4",
+     "unite": "pourcentage",
+     "interpretation": null
+    },
+    {
+     "id": "liquidite_corrigee",
+     "libelle": "Liquidité corrigée (actifs circulants corrigés ÷ 42/48)",
+     "valeur": "1.5",
+     "unite": "multiple",
+     "interpretation": null
+    },
+    {
+     "id": "rentabilite_ancc",
+     "libelle": "Rentabilité de l'ANCC (résultat net normatif ÷ ANCC)",
+     "valeur": "0.28125",
+     "unite": "pourcentage",
+     "interpretation": "Supérieure au coût des fonds propres (11.85%) : goodwill."
+    },
+    {
+     "id": "pb_M4",
+     "libelle": "P/B implicite — Flux de trésorerie actualisés (DCF) (M4)",
+     "valeur": "3.234004941984356454698980772",
+     "unite": "multiple",
+     "interpretation": "> 1 : la méthode valorise un goodwill au-delà de l'ANCC"
+    },
+    {
+     "id": "pb_M3",
+     "libelle": "P/B implicite — Valeur de rendement (M3)",
+     "valeur": "2.041139240506329113924050633",
+     "unite": "multiple",
+     "interpretation": "> 1 : la méthode valorise un goodwill au-delà de l'ANCC"
+    }
+   ],
+   "alertes": [],
+   "intermediaire": false,
+   "active": true,
+   "poids": "0.15",
+   "poids_normalise": "0.2142857142857142857142857143"
+  }
+ ],
+ "alertes": [
+  {
+   "code": "selection_proposee",
+   "niveau": "info",
+   "message": "Sélection proposée par le préréglage, non encore enregistrée.",
+   "references": []
+  }
+ ]
+}

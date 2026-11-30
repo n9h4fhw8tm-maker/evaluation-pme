@@ -3,6 +3,7 @@
 Usage : python -I tools/extraire_codes_modeles.py reference/bnb reference/bnb/codes_modeles.csv
 Source : modèles normalisés publiés par la Centrale des Bilans (release 2021, v8).
 """
+
 import csv
 import re
 import sys
@@ -20,8 +21,12 @@ MODELES = {
 }
 # code : chiffres, éventuel suffixe lettre (A/B) ou P, éventuel intervalle « /nnn »
 CODE = r"\d{1,5}[A-Z]?(?:/\d{1,5}[A-Z]?)?"
-LIGNE = re.compile(rf"^(?P<lib>.*?)[\s.…]*?(?:\s(?P<ann>\d+(?:\.\d+)+))?\s(?P<code>{CODE})(?:\s|$)(?P<reste>[.\s…]*|.*)$")
-SECTION = re.compile(r"^N°\s+\S+\s+(?P<sec>[\d.]+\S*)|^(?P<sec2>[CAM]-(?:cap|app))\s+(?P<sec3>[\d.]+)")
+LIGNE = re.compile(
+    rf"^(?P<lib>.*?)[\s.…]*?(?:\s(?P<ann>\d+(?:\.\d+)+))?\s(?P<code>{CODE})(?:\s|$)(?P<reste>[.\s…]*|.*)$"
+)
+SECTION = re.compile(
+    r"^N°\s+\S+\s+(?P<sec>[\d.]+\S*)|^(?P<sec2>[CAM]-(?:cap|app))\s+(?P<sec3>[\d.]+)"
+)
 
 
 def main(dossier: Path, sortie: Path) -> None:
@@ -31,7 +36,9 @@ def main(dossier: Path, sortie: Path) -> None:
             for num, page in enumerate(pdf.pages, start=1):
                 texte = page.extract_text() or ""
                 section = ""
-                precedentes: list[str] = []  # lignes de libellé sans code (libellé sur plusieurs lignes)
+                precedentes: list[
+                    str
+                ] = []  # lignes de libellé sans code (libellé sur plusieurs lignes)
                 for brut in texte.splitlines():
                     m = SECTION.match(brut.strip())
                     if m and not section:
@@ -51,21 +58,34 @@ def main(dossier: Path, sortie: Path) -> None:
                     if not re.fullmatch(CODE, code):
                         precedentes = [*precedentes, brut.strip()][-2:]
                         continue
-                    lib_jetons = [j for j in jetons[:idx] if not re.fullmatch(r"[.…]+", j)]
+                    lib_jetons = [
+                        j for j in jetons[:idx] if not re.fullmatch(r"[.…]+", j)
+                    ]
                     if lib_jetons and re.fullmatch(r"\d+(?:\.\d+)+", lib_jetons[-1]):
                         lib_jetons = lib_jetons[:-1]  # référence d'annexe (ex. 6.1.2)
                     lib = re.sub(r"\.{2,}.*$", "", " ".join(lib_jetons)).strip()
                     if lib and (lib[0].islower() or lib[0] == "(") and precedentes:
                         # suite d'un libellé commencé sur une ou deux lignes précédentes
                         debut = precedentes
-                        if len(debut) == 2 and not (debut[1][:1].islower() or debut[1][:1] == "("):
+                        if len(debut) == 2 and not (
+                            debut[1][:1].islower() or debut[1][:1] == "("
+                        ):
                             debut = debut[1:]
                         lib = " ".join([*debut, lib])
                     precedentes = []
-                    lignes.append({"modele": modele, "page": num, "section": section,
-                                   "code": code, "libelle": lib})
+                    lignes.append(
+                        {
+                            "modele": modele,
+                            "page": num,
+                            "section": section,
+                            "code": code,
+                            "libelle": lib,
+                        }
+                    )
     with sortie.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["modele", "page", "section", "code", "libelle"])
+        w = csv.DictWriter(
+            f, fieldnames=["modele", "page", "section", "code", "libelle"]
+        )
         w.writeheader()
         w.writerows(lignes)
     print(f"{len(lignes)} lignes écrites dans {sortie}")
