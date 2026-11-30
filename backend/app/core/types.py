@@ -80,6 +80,10 @@ class Source(Modele):
     code_bnb: str | None = None
     exercice: date | None = None
     texte_brut: str | None = None  # chaîne lue avant conversion, pour l'audit
+    precision: MontantOpt = None  # pas d'arrondi du support (ex. 1 = montants publiés à l'euro)
+    detail: str | None = (
+        None  # précision libre (version de taxonomie, colonne, référence de dépôt…)
+    )
 
 
 class ValeurTracee(Modele):

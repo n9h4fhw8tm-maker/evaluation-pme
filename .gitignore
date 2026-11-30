@@ -2,7 +2,7 @@
 .env
 .env.*
 fixtures/
-data/
+/backend/data/
 
 # Gros fichiers de référence téléchargeables
 reference/bnb/*.zip

@@ -6,6 +6,8 @@ import { NouveauDossier } from "@/pages/NouveauDossier";
 import { DossierLayout } from "@/pages/dossier/DossierLayout";
 import { EtapeAVenir } from "@/pages/dossier/EtapeAVenir";
 import { Identite } from "@/pages/dossier/Identite";
+import { Import } from "@/pages/dossier/Import";
+import { Validation } from "@/pages/dossier/Validation";
 
 export function App() {
   return (
@@ -18,7 +20,9 @@ export function App() {
           <Route path="/dossiers/:id" element={<DossierLayout />}>
             <Route index element={<Navigate to="identite" replace />} />
             <Route path="identite" element={<Identite />} />
-            {ETAPES.filter((e) => e.chemin !== "identite").map((e) => (
+            <Route path="import" element={<Import />} />
+            <Route path="validation" element={<Validation />} />
+            {ETAPES.filter((e) => !["identite", "import", "validation"].includes(e.chemin)).map((e) => (
               <Route key={e.chemin} path={e.chemin} element={<EtapeAVenir libelle={e.libelle} phase={e.phase} />} />
             ))}
           </Route>

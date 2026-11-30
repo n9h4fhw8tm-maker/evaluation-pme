@@ -20,6 +20,10 @@ def bce_valide(base8: str) -> str:
 
 @pytest.fixture
 def client(tmp_path: Path) -> Iterator[TestClient]:
-    settings = Settings(database_url=f"sqlite:///{tmp_path / 'test.db'}", anthropic_api_key=None)
+    settings = Settings(
+        database_url=f"sqlite:///{tmp_path / 'test.db'}",
+        anthropic_api_key=None,
+        dossier_uploads=tmp_path / "uploads",
+    )
     with TestClient(creer_app(settings)) as c:
         yield c

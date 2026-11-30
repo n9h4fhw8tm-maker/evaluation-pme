@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     dossier_uploads: Path = RACINE_BACKEND / "data" / "uploads"
     fichier_parametres: Path = RACINE_BACKEND / "config" / "parametres_belgique.yaml"
     anthropic_api_key: str | None = None  # absente → extraction de secours LLM désactivée
-    modele_llm: str = "claude-sonnet-5-5"
+    modele_llm: str = "claude-opus-5-5"
     cors_origines: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     @property

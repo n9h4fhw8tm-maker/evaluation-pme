@@ -10,9 +10,10 @@ export class ErreurApi extends Error {
 }
 
 async function requete<T>(chemin: string, init?: RequestInit): Promise<T> {
+  const estFormulaire = init?.body instanceof FormData;
   const reponse = await fetch(`/api${chemin}`, {
     ...init,
-    headers: { "Content-Type": "application/json", ...init?.headers },
+    headers: estFormulaire ? init?.headers : { "Content-Type": "application/json", ...init?.headers },
   });
   if (!reponse.ok) {
     let detail = reponse.statusText;
@@ -34,4 +35,6 @@ export const api = {
   patch: <T>(chemin: string, corps: unknown) =>
     requete<T>(chemin, { method: "PATCH", body: JSON.stringify(corps) }),
   delete: (chemin: string) => requete<void>(chemin, { method: "DELETE" }),
+  envoyer: <T>(chemin: string, formulaire: FormData) =>
+    requete<T>(chemin, { method: "POST", body: formulaire }),
 };

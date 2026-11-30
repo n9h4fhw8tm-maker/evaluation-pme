@@ -3,7 +3,8 @@
 #   make dev       lance l'API (http://127.0.0.1:8000) et l'interface (http://localhost:5173)
 #   make test      tests backend (pytest) + frontend (vitest)
 #   make lint      ruff + mypy --strict + eslint + tsc
-#   make codes     régénère le référentiel des codes BNB depuis les modèles officiels
+#   make codes     régénère les référentiels BNB (codes des modèles, correspondance XBRL, listes)
+#   make fixtures  télécharge des dépôts publics de test (BCE=...) et régénère les JSON attendus
 
 SHELL := /bin/bash
 BACKEND := backend
@@ -12,7 +13,7 @@ PY := $(BACKEND)/.venv/bin/python
 PYTHON312 ?= python3.12
 
 .PHONY: install install-backend install-frontend dev dev-backend dev-frontend test test-backend \
-        test-frontend lint lint-backend lint-frontend codes clean
+        test-frontend lint lint-backend lint-frontend codes fixtures clean
 
 install: install-backend install-frontend
 
@@ -55,8 +56,16 @@ lint-frontend:
 	cd $(FRONTEND) && npx eslint . && npx tsc --noEmit
 
 codes:
-	python3 -I tools/extraire_codes_modeles.py reference/bnb reference/bnb/codes_modeles.csv
-	python3 -I tools/generer_codes_bnb.py
+	$(PY) -I tools/extraire_codes_modeles.py reference/bnb reference/bnb/codes_modeles.csv
+	$(PY) -I tools/generer_codes_bnb.py
+	$(PY) -I tools/generer_mapping_xbrl.py
+	$(PY) -I tools/generer_listes_cbso.py
+
+# Exemple : make fixtures BCE="0442663260 0688633583"
+BCE ?=
+fixtures:
+	@for b in $(BCE); do $(PY) -I tools/telecharger_depots_cbso.py $$b --depuis 2020 --max 6; done
+	$(PY) -I tools/generer_attendus.py
 
 clean:
 	rm -rf $(BACKEND)/.pytest_cache $(BACKEND)/.mypy_cache $(BACKEND)/.ruff_cache $(FRONTEND)/dist

@@ -71,3 +71,31 @@ export function formatBce(valeur: string | null | undefined): string {
   if (!valeur) return VIDE;
   return valeur.length === 10 ? `${valeur.slice(0, 4)}.${valeur.slice(4, 7)}.${valeur.slice(7)}` : valeur;
 }
+
+/**
+ * Saisie d'un montant par l'analyste → chaîne décimale machine (« 1234567.89 »), sans float.
+ * Accepte le format belge (« 1.234.567,89 », « -944 », « 1 234,5 ») et le point décimal seul
+ * (« 1234.5 »). Renvoie `null` si la saisie est vide, `undefined` si elle est illisible.
+ */
+export function lireSaisieMontant(saisie: string): string | null | undefined {
+  const t = saisie.trim().replace(/[\s\u00a0€]/g, "");
+  if (t === "") return null;
+  const negatif = /^[-−]/.test(t);
+  const corps = t.replace(/^[-−+]/, "");
+  let entier: string;
+  let decimales = "";
+  if (corps.includes(",")) {
+    const [e = "", d = "", ...reste] = corps.split(",");
+    if (reste.length || !/^\d{1,3}(\.\d{3})*$|^\d+$/.test(e) || !/^\d*$/.test(d)) return undefined;
+    entier = e.replace(/\./g, "");
+    decimales = d;
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(corps)) {
+    entier = corps.replace(/\./g, ""); // « 1.234.567 » : séparateurs de milliers
+  } else if (/^\d+(\.\d+)?$/.test(corps)) {
+    [entier = "", decimales = ""] = corps.split(".");
+  } else {
+    return undefined;
+  }
+  const normal = entier.replace(/^0+(?=\d)/, "") || "0";
+  return `${negatif ? "-" : ""}${normal}${decimales ? "." + decimales : ""}`;
+}

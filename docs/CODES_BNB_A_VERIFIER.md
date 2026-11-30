@@ -59,14 +59,24 @@ décision Q4 : hors périmètre V1, le test de référence ne contrôle que les 
 | 91611 / 91621 | Hypothèques sur actifs propres : valeur comptable des immeubles grevés / montant de l'inscription. | Alimente les engagements (ANCC, M9). |
 | Code d'identification du modèle | Champ « Model code » du CSV (`m87-f`). Liste officielle : m02/m82 complet, m01/m81 abrégé, m07/m87 micro (avec / sans capital), m05/m04/m08 associations. | Détection automatique du schéma. |
 
+## 3 bis. Vérifications de la phase 2
+
+- **XBRL** : 2.285 valeurs comparées sur 19 dépôts (5 sociétés, modèles complet / abrégé / micro,
+  avec et sans capital, FR et NL, taxonomies 22.18 à 26.0) avec le CSV publié par la BNB pour le
+  même dépôt : **0 écart**, bilan social compris (codes par colonne, ex. 1001-1002-1003-1003P).
+- **PDF** : 1.572 valeurs comparées : **0 écart** à l'euro près ; tableaux multi-colonnes non lus.
+- **Export Excel** : identique aux XBRL des mêmes exercices (le dépôt rectificatif est suivi).
+- **76 / 66** : rubriques de l'annexe « Résultats » (non récurrents) des schémas complet et abrégé.
+- Codes du bilan social : vérifiés par la correspondance XBRL ; les libellés du référentiel restent
+  issus d'une lecture imparfaite des tableaux du modèle (statut inchangé dans `codes_bnb.csv`).
+
 ## 4. Restant à vérifier (`TODO-VERIFIER`)
 
 | Élément | Pourquoi | Quand |
 |---|---|---|
-| Codes du bilan social en abrégé / micro (ETP) | Tableau à plusieurs colonnes mal lu par mon extracteur | Phase 2 (via la taxonomie XBRL) |
+| Libellés des codes du bilan social | Valeurs vérifiées via XBRL ; libellés à reprendre de la taxonomie | Phase 3 (ratio VA/ETP) |
 | Annexe immobilisations complet par catégorie (8191 à 8195 pour la valeur d'acquisition, etc.) | Lus dans le modèle, à confirmer sur une fixture complète | Dès réception d'une fixture complète |
-| Correspondance concept XBRL → code | Taxonomie téléchargée, pas encore analysée | Phase 2 |
-| Format négatif des montants en PDF | Pas de fixture PDF | Dès réception d'un PDF BNB |
+| Taxonomies antérieures à 22.18 | Non embarquées (repli sur 23.0 validé pour 22.18 / 22.19) | Si un dépôt plus ancien en XBRL est importé |
 | Ligne « Marge brute » sans code dans l'export Excel | Le code 9900 est absent de cette ligne dans l'export. Je la rattache à 9900 par sa position **et** je la contrôle par l'identité de 9901 (vérifiée sur les 8 exercices). | Phase 2 : règle explicite et testée |
 
 ## 5. Référentiel des codes (généré depuis les modèles officiels et les fixtures)

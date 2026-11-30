@@ -8,8 +8,9 @@
 | Phase | Statut |
 |---|---|
 | 0 — Spec, CLAUDE.md, plan, codes BNB, questions | Validée |
-| 1 — Squelette, modèle de données, YAML, Makefile | **Livrée, en attente de validation** |
-| 2 → 7 | À faire |
+| 1 — Squelette, modèle de données, YAML, Makefile | Validée |
+| 2 — Extraction XBRL/CSV/Excel/PDF/OCR/IA, import, écran de validation | **Livrée, en attente de validation** |
+| 3 → 7 | À faire |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -62,7 +63,8 @@ make install  # venv Python 3.12 (backend/.venv, via uv si présent) + npm insta
 make dev      # API http://127.0.0.1:8000 (uvicorn --reload) + interface http://localhost:5173
 make test     # pytest (avec couverture) + vitest
 make lint     # ruff + ruff format --check + mypy --strict + eslint + tsc --noEmit
-make codes    # régénère reference/bnb/codes_modeles.csv puis backend/app/extraction/data/codes_bnb.csv
+make codes    # régénère les référentiels de backend/app/extraction/data/ (déterministe)
+make fixtures BCE="0442663260 …"  # télécharge des dépôts publics CBSO + JSON attendus
 make e2e      # playwright (phase 7)
 ```
 
@@ -70,7 +72,29 @@ Structure : `backend/app/{core,models,extraction,controles,retraitements,ratios,
 rapport,services,api}` ; `frontend/src/{api,lib,i18n,components,pages}`. L'interface appelle `/api`
 (proxy Vite vers le port 8000). Base SQLite : `backend/data/evaluation.db` (ignorée par Git).
 
+Extraction (`backend/app/extraction/`) : `pipeline.extraire()` détecte le format puis appelle
+`xbrl.py` / `csv_bnb.py` / `excel_export.py` / `pdf_bnb.py` (+ `ocr.py`, `llm_fallback.py`), contrôle
+les identités (`controles/identites.py`) et renvoie un `ResultatExtraction`. L'import en base et la
+fusion des exercices sont dans `services/import_depots.py` (rangs de fiabilité, lignes manuelles
+jamais écrasées, rapprochement des comparatifs).
+
+Données de référence versionnées (`backend/app/extraction/data/`, générées par `make codes`) :
+`codes_bnb.csv` (codes des modèles), `xbrl_mapping.csv` (concept + dimensions → code, depuis les
+tables de rendu de la taxonomie), `formes_juridiques.csv`.
+
+Fixtures (hors Git) : `fixtures/raw/` (fichiers fournis), `fixtures/cbso/<bce>/<ref>.{pdf,xbrl,csv,json}`
+(dépôts publics téléchargés), `fixtures/attendus/` (JSON générés depuis les CSV officiels),
+`fixtures/synthetiques/` (PDF scanné de test). Les tests unitaires utilisent `tests/synthetiques.py`
+(données fictives) et tournent sans fixtures.
+
+Dépendances facultatives : OCR = paquet `ocrmypdf` + `tesseract` (langues fra, nld) + ghostscript
+(sinon l'OCR est désactivé proprement) ; IA de secours = `ANTHROPIC_API_KEY` dans `.env`
+(modèle `MODELE_LLM`, défaut `claude-opus-5-5`).
+
 Pièges connus :
+- `.gitignore` : n'ignorer que `/backend/data/` (la base), jamais `data/` (cela excluait les
+  référentiels de `app/extraction/data/` au commit de la phase 1).
+- Base SQLite de dev : pas de migrations ; après un changement de tables, supprimer `backend/data/`.
 - `Exercice.schema_comptes` (et non `schema`, qui masque un attribut Pydantic).
 - Vitest : `globals: true` requis pour le nettoyage automatique de Testing Library.
 - Les montants d'entrée API doivent être des chaînes : un nombre JSON renvoie 422 « float interdit ».
@@ -108,16 +132,27 @@ Pièges connus :
 - 9901 = 9900 − 62 − 630 − 631/4 − 635/8 − 640/8 + 649 − 66A.
 - Abrégé/micro : 172/3 et 174/0 (pas 172, 173, 174). 650 : complet uniquement. 9087 : pas en micro.
 - SRL/SC : apport 110 (disponible) / 111 (indisponible) ; sociétés à capital : 10, 100, 101, 11.
-- Codes suffixés `P` (CSV CBSO) = exercice précédent.
+- Codes suffixés `P` (CSV CBSO) = exercice précédent, publiés dans le dépôt de l'exercice ; `14P` est en
+  plus une rubrique à part entière (affectations, deux colonnes).
+- XBRL CBSO = dimensionnel : (métrique, dimensions) → code via `xbrl_mapping.csv` ; dim:prd m1 = N,
+  m2 = N-1 ; sans dim:prd, période par les dates du contexte. Taxonomies 22.x : repli sur 23.0
+  (validé). Ancienne taxonomie « pfs » (dépôts < 2022) : non prise en charge → PDF ou CSV.
+- PDF BNB : montants arrondis à l'euro (precision = 1) ; tableaux multi-colonnes (bilan social,
+  6.7.1, 6.13) non lus en PDF.
+- Un même exercice peut avoir un dépôt initial et un rectificatif (BRAUNS 2024 : +1.000.000 € en 41
+  et 14) : seul le CSV l'indique (« Correction flag ») ; le XBRL ne le dit pas.
+- Comparatifs parfois republiés en euros entiers : tolérance d'arrondi par identité si tous ses
+  montants sont entiers.
 - Exercices < 2020 : ancien schéma (76/66 exceptionnels hors de 9903) → hors périmètre V1.
 - Export Excel multi-exercices : « Date de dépôt » 1970-01-01 = valeur inconnue (à traiter comme absente) ;
-  lignes 76 et 66 = agrégats (76A + 76B, 66A + 66B) ; ligne « Marge brute » sans code = 9900.
+  lignes 76 et 66 = rubriques de l'annexe « Résultats » (non récurrents), présentes en abrégé ;
+  ligne « Marge brute » sans code = 9900.
 
 ## Points ouverts
 
 Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Pas de dépôt GitHub : le travail n'est pas sauvegardé hors du conteneur (Q2).
-- Fixtures manquantes : PDF BNB, schéma complet, XBRL (Q17). L'utilisateur autorise le
-  téléchargement de dépôts publics sur la BCE / consult.cbso.nbb.be (phase 2).
+- Balance comptable Excel (PCMN) : non encore prise en charge (prévue en fin de phase 2, reportée,
+  question posée).
 - Origine de l'export Excel multi-exercices (Q16).
 - Modèle de défaillance : choix en phase 3 selon le critère retenu (Q5).

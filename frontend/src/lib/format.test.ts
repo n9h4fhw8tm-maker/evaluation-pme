@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { arrondirChaine, formatBce, formatDate, formatMontant, formatNombre, formatTaux, VIDE } from "./format";
+import {
+  arrondirChaine,
+  formatBce,
+  formatDate,
+  formatMontant,
+  formatNombre,
+  formatTaux,
+  lireSaisieMontant,
+  VIDE,
+} from "./format";
 
 describe("formatMontant (format belge, sans float)", () => {
   it.each([
@@ -52,5 +61,26 @@ describe("dates et BCE", () => {
   });
   it("BCE groupé", () => {
     expect(formatBce("0123456749")).toBe("0123.456.749");
+  });
+});
+
+describe("lireSaisieMontant", () => {
+  it.each([
+    ["1.234.567,89", "1234567.89"],
+    ["1.234.567", "1234567"],
+    ["-944", "-944"],
+    ["1 234,5", "1234.5"],
+    ["1234.5", "1234.5"],
+    ["0,30", "0.30"],
+    ["12 € ", "12"],
+    ["007", "7"],
+  ])("%s → %s", (entree, attendu) => {
+    expect(lireSaisieMontant(entree)).toBe(attendu);
+  });
+  it("vide → null, illisible → undefined", () => {
+    expect(lireSaisieMontant("  ")).toBeNull();
+    expect(lireSaisieMontant("abc")).toBeUndefined();
+    expect(lireSaisieMontant("1,2,3")).toBeUndefined();
+    expect(lireSaisieMontant("12.34.5")).toBeUndefined();
   });
 });

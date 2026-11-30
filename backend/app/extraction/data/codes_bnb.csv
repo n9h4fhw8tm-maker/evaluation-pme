@@ -1,0 +1,761 @@
+code,libelle,section,complet,abrege,micro,avec_capital,sans_capital,bilan_social,statut,preuve
+20,FRAIS D’ÉTABLISSEMENT,3.1,1,1,1,1,1,0,VERIFIE,modele
+21/28,ACTIFS IMMOBILISÉS,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+21,Immobilisations incorporelles,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+22/27,Immobilisations corporelles,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+22,Terrains et constructions,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+23,"Installations, machines et outillage",3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+24,Mobilier et matériel roulant,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+25,Location-financement et droits similaires,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+26,Autres immobilisations corporelles,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+27,Immobilisations en cours et acomptes versés,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+28,Immobilisations financières,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+280/1,Entreprises liées,3.1,1,0,0,1,1,0,VERIFIE,modele
+280,Participations,3.1,1,0,0,1,1,0,VERIFIE,modele
+281,Créances,3.1,1,0,0,1,1,0,VERIFIE,modele
+282/3,Entreprises avec lesquelles il existe un lien de participation,3.1,1,0,0,1,1,0,VERIFIE,modele
+282,Participations,3.1,1,0,0,1,1,0,VERIFIE,modele
+283,Créances,3.1,1,0,0,1,1,0,VERIFIE,modele
+284/8,Autres immobilisations financières,3.1,1,0,0,1,1,0,VERIFIE,modele
+284,Actions et parts,3.1,1,0,0,1,1,0,VERIFIE,modele
+285/8,Créances et cautionnements en numéraire,3.1,1,0,0,1,1,0,VERIFIE,modele
+29/58,ACTIFS CIRCULANTS,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+29,Créances à plus d’un an,3.1,1,1,1,1,1,0,VERIFIE,modele
+290,Créances commerciales,3.1,1,1,1,1,1,0,VERIFIE,modele
+291,Autres créances,3.1,1,1,1,1,1,0,VERIFIE,modele
+3,Stocks et commandes en cours d’exécution,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+30/36,Stocks,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+30/31,Approvisionnements,3.1,1,0,0,1,1,0,VERIFIE,modele
+32,En-cours de fabrication,3.1,1,0,0,1,1,0,VERIFIE,modele
+33,Produits finis,3.1,1,0,0,1,1,0,VERIFIE,modele
+34,Marchandises,3.1,1,0,0,1,1,0,VERIFIE,modele
+35,Immeubles destinés à la vente,3.1,1,0,0,1,1,0,VERIFIE,modele
+36,Acomptes versés,3.1,1,0,0,1,1,0,VERIFIE,modele
+37,Commandes en cours d’exécution,3.1,1,1,1,1,1,0,VERIFIE,modele
+40/41,Créances à un an au plus,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+40,Créances commerciales,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+41,Autres créances,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+50/53,Placements de trésorerie,3.1,1,1,1,1,1,0,VERIFIE,modele
+50,Actions propres,3.1,1,0,0,1,1,0,VERIFIE,modele
+51/53,Autres placements,3.1,1,0,0,1,1,0,VERIFIE,modele
+54/58,Valeurs disponibles,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+490/1,Comptes de régularisation,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+10/15,CAPITAUX PROPRES,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+10/11,Apport,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+10,Capital,3.2,1,1,1,1,0,0,VERIFIE,modele+fixture
+100,Capital souscrit,3.2,1,1,1,1,0,0,VERIFIE,modele+fixture
+101,Capital non appelé6,3.2,1,1,1,1,0,0,VERIFIE,modele+fixture
+11,En dehors du capital,3.2,1,1,1,1,0,0,VERIFIE,modele+fixture
+1100/10,Primes d’émission,3.2,1,1,1,1,0,0,VERIFIE,modele
+1109/19,Autres,3.2,1,1,1,1,0,0,VERIFIE,modele+fixture
+12,Plus-values de réévaluation,3.2,1,1,1,1,1,0,VERIFIE,modele
+13,Réserves,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+130/1,Réserves indisponibles,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+130,Réserve légale,3.2,1,1,1,1,0,0,VERIFIE,modele+fixture
+1311,Réserves statutairement indisponibles,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+1312,Acquisition d’actions propres,3.2,1,1,1,1,1,0,VERIFIE,modele
+1313,Soutien financier,3.2,1,1,1,1,1,0,VERIFIE,modele
+1319,Autres,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+132,Réserves immunisées,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+133,Réserves disponibles,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+14,Bénéfice (Perte) reporté(e) (+)/(-),3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+15,Subsides en capital,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+19,Avance aux associés sur la répartition de l’actif net7,3.2,1,1,1,1,1,0,VERIFIE,modele
+16,PROVISIONS ET IMPÔTS DIFFÉRÉS,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+160/5,Provisions pour risques et charges,3.2,1,1,1,1,1,0,VERIFIE,modele
+160,Pensions et obligations similaires,3.2,1,1,1,1,1,0,VERIFIE,modele
+161,Charges fiscales,3.2,1,1,1,1,1,0,VERIFIE,modele
+162,Grosses réparations et gros entretien,3.2,1,1,1,1,1,0,VERIFIE,modele
+163,Obligations environnementales,3.2,1,1,1,1,1,0,VERIFIE,modele
+164/5,Autres risques et charges,3.2,1,1,1,1,1,0,VERIFIE,modele
+168,Impôts différés,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+17/49,DETTES,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+17,Dettes à plus d’un an,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+170/4,Dettes financières,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+170,Emprunts subordonnés,3.2,1,0,0,1,1,0,VERIFIE,modele
+171,Emprunts obligataires non subordonnés,3.2,1,0,0,1,1,0,VERIFIE,modele
+172,Dettes de location-financement et dettes assimilées,3.2,1,0,0,1,1,0,VERIFIE,modele
+173,Etablissements de crédit,3.2,1,0,0,1,1,0,VERIFIE,modele
+174,Autres emprunts,3.2,1,0,0,1,1,0,VERIFIE,modele
+175,Dettes commerciales,3.2,1,1,1,1,1,0,VERIFIE,modele
+1750,Fournisseurs,3.2,1,0,0,1,1,0,VERIFIE,modele
+1751,Effets à payer,3.2,1,0,0,1,1,0,VERIFIE,modele
+176,Acomptes sur commandes,3.2,1,1,1,1,1,0,VERIFIE,modele
+178/9,Autres dettes,3.2,1,1,1,1,1,0,VERIFIE,modele
+42/48,Dettes à un an au plus,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+42,Dettes à plus d'un an échéant dans l'année,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+43,Dettes financières,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+430/8,Etablissements de crédit,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+439,Autres emprunts,3.2,1,1,1,1,1,0,VERIFIE,modele
+44,Dettes commerciales,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+440/4,Fournisseurs,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+441,Effets à payer,3.2,1,1,1,1,1,0,VERIFIE,modele
+46,Acomptes sur commandes,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+45,"Dettes fiscales, salariales et sociales",3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+450/3,Impôts,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+454/9,Rémunérations et charges sociales,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+47/48,Autres dettes,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+492/3,Comptes de régularisation,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture
+70/76A,Ventes et prestations,4,1,0,0,1,1,0,VERIFIE,modele
+70,Chiffre d’affaires,4,1,1,1,1,1,0,VERIFIE,modele
+71,"En-cours de fabrication, produits finis et commandes en cours d'exécution: augmentation (réduction) (+)/(-)",4,1,0,0,1,1,0,VERIFIE,modele
+72,Production immobilisée,4,1,0,0,1,1,0,VERIFIE,modele
+74,Autres produits d'exploitation,4,1,0,0,1,1,0,VERIFIE,modele
+76A,Produits d’exploitation non récurrents,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+60/66A,Coût des ventes et des prestations,4,1,0,0,1,1,0,VERIFIE,modele
+60,Approvisionnements et marchandises,4,1,0,0,1,1,0,VERIFIE,modele
+600/8,Achats,4,1,0,0,1,1,0,VERIFIE,modele
+609,Stocks: réduction (augmentation),4,1,0,0,1,1,0,VERIFIE,modele
+61,Services et biens divers,4,1,0,0,1,1,0,VERIFIE,modele
+62,"Rémunérations, charges sociales et pensions (+)/(-)",4,1,1,1,1,1,0,VERIFIE,modele+fixture
+630,"Amortissements et réductions de valeur sur frais d'établissement, sur immobilisations incorporelles et corporelles",4,1,1,1,1,1,0,VERIFIE,modele+fixture
+631/4,"Réductions de valeur sur stocks, sur commandes en cours d'exécution et sur créances commerciales: dotations (reprises) (+)/(-)",4,1,1,1,1,1,0,VERIFIE,modele+fixture
+635/8,Provisions pour risques et charges: dotations (utilisations et reprises) (+)/(-),4,1,1,1,1,1,0,VERIFIE,modele
+640/8,Autres charges d'exploitation,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+649,Charges d'exploitation portées à l'actif au titre de frais de restructuration (-),4,1,1,1,1,1,0,VERIFIE,modele
+66A,Charges d’exploitation non récurrentes,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+9901,Bénéfice (Perte) d'exploitation (+)/(-),4,1,1,1,1,1,0,VERIFIE,modele+fixture
+75/76B,Produits financiers,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+75,Produits financiers récurrents,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+750,Produits des immobilisations financières,4,1,0,0,1,1,0,VERIFIE,modele
+751,Produits des actifs circulants,4,1,0,0,1,1,0,VERIFIE,modele
+752/9,Autres produits financiers,4,1,0,0,1,1,0,VERIFIE,modele
+76B,Produits financiers non récurrents,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+65/66B,Charges financières,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+65,Charges financières récurrentes,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+650,Charges des dettes,4,1,0,0,1,1,0,VERIFIE,modele
+651,"Réductions de valeur sur actifs circulants autres que stocks, commandes en cours et créances commerciales: dotations (reprises) (+)/(-)",4,1,0,0,1,1,0,VERIFIE,modele
+652/9,Autres charges financières,4,1,0,0,1,1,0,VERIFIE,modele
+66B,Charges financières non récurrentes,4,1,1,1,1,1,0,VERIFIE,modele
+9903,Bénéfice (Perte) de l’exercice avant impôts (+)/(-),4,1,1,1,1,1,0,VERIFIE,modele+fixture
+780,Prélèvement sur les impôts différés,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+680,Transfert aux impôts différés,4,1,1,1,1,1,0,VERIFIE,modele
+67/77,Impôts sur le résultat (+)/(-),4,1,1,1,1,1,0,VERIFIE,modele+fixture
+670/3,Impôts,4,1,0,0,1,1,0,VERIFIE,modele
+77,Régularisation d’impôts et reprise de provisions fiscales,4,1,0,0,1,1,0,VERIFIE,modele
+9904,Bénéfice (Perte) de l’exercice (+)/(-),4,1,1,1,1,1,0,VERIFIE,modele+fixture
+789,Prélèvement sur les réserves immunisées,4,1,1,1,1,1,0,VERIFIE,modele
+689,Transfert aux réserves immunisées,4,1,1,1,1,1,0,VERIFIE,modele+fixture
+9905,Bénéfice (Perte) de l’exercice à affecter (+)/(-),4,1,1,1,1,1,0,VERIFIE,modele+fixture
+9906,Bénéfice (Perte) à affecter (+)/(-),5,1,1,1,1,1,0,VERIFIE,modele+fixture
+14P,Bénéfice (Perte) reporté(e) de l’exercice précédent (+)/(-),5,1,1,1,1,1,0,VERIFIE,modele+fixture
+791/2,Prélèvement sur les capitaux propres,5,1,1,1,1,1,0,VERIFIE,modele
+791,Prélèvement sur l'apport,5,1,0,0,1,1,0,VERIFIE,modele
+792,Prélèvement sur les réserves,5,1,0,0,1,1,0,VERIFIE,modele
+691/2,Affectation aux capitaux propres,5,1,1,1,1,1,0,VERIFIE,modele+fixture
+691,Affectation à l'apport,5,1,1,1,1,1,0,VERIFIE,modele
+6920,Affectation à la réserve légale,5,1,1,1,1,1,0,VERIFIE,modele+fixture
+6921,Affectation aux autres réserves,5,1,1,1,1,1,0,VERIFIE,modele+fixture
+794,Intervention des associés dans la perte,5,1,1,1,1,1,0,VERIFIE,modele
+694/7,Bénéfice à distribuer,5,1,1,1,1,1,0,VERIFIE,modele+fixture
+694,Rémunération de l’apport,5,1,1,1,1,1,0,VERIFIE,modele+fixture
+695,Administrateurs ou gérants,5,1,1,1,1,1,0,VERIFIE,modele
+696,Travailleurs,5,1,1,1,1,1,0,VERIFIE,modele
+697,Autres allocataires,5,1,1,1,1,1,0,VERIFIE,modele
+8002,Nouveaux frais engagés,6.1,1,0,0,1,1,0,VERIFIE,modele
+8003,Amortissements,6.1,1,0,0,1,1,0,VERIFIE,modele
+8004,Autres (+)/(-),6.1,1,0,0,1,1,0,VERIFIE,modele
+200/2,,6.1,1,0,0,1,1,0,VERIFIE,modele
+204,Frais de restructuration,6.1,1,0,0,1,1,0,VERIFIE,modele
+8021,"Acquisitions, y compris la production immobilisée",6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8031,Cessions et désaffectations,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8041,Transferts d’une rubrique à une autre,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8051,Valeur d’acquisition au terme de l’exercice,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8071,Actés,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8081,Repris,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8091,Acquis de tiers,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8101,Annulés à la suite de cessions et désaffectations,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8111,Transférés d’une rubrique à une autre (+)/(-),6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8121,Amortissements et réductions de valeur au terme de l’exercice,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+81311,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE,6.2.1,1,0,0,1,1,0,VERIFIE,modele
+8025,"Acquisitions, y compris la production immobilisée",6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8035,Cessions et désaffectations,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8045,Transferts d’une rubrique à une autre,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8055,Valeur d’acquisition au terme de l’exercice,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8075,Actés,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8085,Repris,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8095,Acquis de tiers,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8105,Annulés à la suite de cessions et désaffectations,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8115,Transférés d’une rubrique à une autre (+)/(-),6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8125,Amortissements et réductions de valeur au terme de l’exercice,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+81312,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8056,Valeur d’acquisition au terme de l’exercice,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8126,Amortissements et réductions de valeur au terme de l’exercice,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+81313,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE,6.2.2,1,0,0,1,1,0,VERIFIE,modele
+8022,"Acquisitions, y compris la production immobilisée",6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8032,Cessions et désaffectations,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8042,Transferts d’une rubrique à une autre,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8052,Valeur d’acquisition au terme de l’exercice,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8072,Actés,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8082,Repris,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8092,Acquis de tiers,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8102,Annulés à la suite de cessions et désaffectations,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8112,Transférés d’une rubrique à une autre (+)/(-),6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8122,Amortissements et réductions de valeur au terme de l’exercice,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+211,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE,6.2.3,1,0,0,1,1,0,VERIFIE,modele
+8023,"Acquisitions, y compris la production immobilisée",6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8033,Cessions et désaffectations,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8043,Transferts d’une rubrique à une autre,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8053,Valeur d’acquisition au terme de l’exercice,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8073,Actés,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8083,Repris,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8093,Acquis de tiers,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8103,Annulés à la suite de cessions et désaffectations,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8113,Transférés d’une rubrique à une autre (+)/(-),6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8123,Amortissements et réductions de valeur au terme de l’exercice,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+212,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE,6.2.4,1,0,0,1,1,0,VERIFIE,modele
+8024,"Acquisitions, y compris la production immobilisée",6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8034,Cessions et désaffectations,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8044,Transferts d’une rubrique à une autre,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8054,Valeur d’acquisition au terme de l’exercice,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8074,Actés,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8084,Repris,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8094,Acquis de tiers,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8104,Annulés à la suite de cessions et désaffectations,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8114,Transférés d’une rubrique à une autre (+)/(-),6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8124,Amortissements et réductions de valeur au terme de l’exercice,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+213,VALEUR COMPTABLE NETTE AU TERME DE L’EXERCICE,6.2.5,1,0,0,1,1,0,VERIFIE,modele
+8161,"Acquisitions, y compris la production immobilisée",6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8171,Cessions et désaffectations,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8181,Transferts d’une rubrique à une autre,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8191,Valeur d’acquisition au terme de l’exercice,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8211,Actées,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8221,Acquises de tiers,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8231,Annulées,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8241,Transférées d’une rubrique à une autre (+)/(-),6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8251,Plus-values au terme de l’exercice,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8271,Actés,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8281,Repris,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8291,Acquis de tiers,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8301,Annulés à la suite de cessions et désaffectations,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8311,Transférés d’une rubrique à une autre (+)/(-),6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8321,Amortissements et réductions de valeur au terme de l’exercice,6.3.1,1,0,0,1,1,0,VERIFIE,modele
+8162,"Acquisitions, y compris la production immobilisée",6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8172,Cessions et désaffectations,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8182,Transferts d’une rubrique à une autre,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8192,Valeur d’acquisition au terme de l’exercice,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8212,Actées,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8222,Acquises de tiers,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8232,Annulées,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8242,Transférées d’une rubrique à une autre (+)/(-),6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8252,Plus-values au terme de l’exercice,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8272,Actés,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8282,Repris,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8292,Acquis de tiers,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8302,Annulés à la suite de cessions et désaffectations,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8312,Transférés d’une rubrique à une autre (+)/(-),6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8322,Amortissements et réductions de valeur au terme de l’exercice,6.3.2,1,0,0,1,1,0,VERIFIE,modele
+8163,"Acquisitions, y compris la production immobilisée",6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8173,Cessions et désaffectations,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8183,Transferts d’une rubrique à une autre,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8193,Valeur d’acquisition au terme de l’exercice,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8213,Actées,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8223,Acquises de tiers,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8233,Annulées,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8243,Transférées d’une rubrique à une autre (+)/(-),6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8253,Plus-values au terme de l’exercice,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8273,Actés,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8283,Repris,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8293,Acquis de tiers,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8303,Annulés à la suite de cessions et désaffectations,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8313,Transférés d’une rubrique à une autre (+)/(-),6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8323,Amortissements et réductions de valeur au terme de l’exercice,6.3.3,1,0,0,1,1,0,VERIFIE,modele
+8164,"Acquisitions, y compris la production immobilisée",6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8174,Cessions et désaffectations,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8184,Transferts d’une rubrique à une autre,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8194,Valeur d’acquisition au terme de l’exercice,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8214,Actées,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8224,Acquises de tiers,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8234,Annulées,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8244,Transférées d’une rubrique à une autre (+)/(-),6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8254,Plus-values au terme de l’exercice,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8274,Actés,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8284,Repris,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8294,Acquis de tiers,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8304,Annulés à la suite de cessions et désaffectations,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8314,Transférés d’une rubrique à une autre (+)/(-),6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8324,Amortissements et réductions de valeur au terme de l’exercice,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+250,Terrains et constructions,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+251,"Installations, machines et outillage",6.3.4,1,0,0,1,1,0,VERIFIE,modele
+252,Mobilier et matériel roulant,6.3.4,1,0,0,1,1,0,VERIFIE,modele
+8165,"Acquisitions, y compris la production immobilisée",6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8175,Cessions et désaffectations,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8185,Transferts d’une rubrique à une autre,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8195,Valeur d’acquisition au terme de l’exercice,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8215,Actées,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8225,Acquises de tiers,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8235,Annulées,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8245,Transférées d’une rubrique à une autre (+)/(-),6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8255,Plus-values au terme de l’exercice,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8275,Actés,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8285,Repris,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8295,Acquis de tiers,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8305,Annulés à la suite de cessions et désaffectations,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8315,Transférés d’une rubrique à une autre (+)/(-),6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8325,Amortissements et réductions de valeur au terme de l’exercice,6.3.5,1,0,0,1,1,0,VERIFIE,modele
+8166,"Acquisitions, y compris la production immobilisée",6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8176,Cessions et désaffectations,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8186,Transferts d’une rubrique à une autre,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8196,Valeur d’acquisition au terme de l’exercice,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8216,Actées,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8226,Acquises de tiers,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8236,Annulées,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8246,Transférées d’une rubrique à une autre (+)/(-),6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8256,Plus-values au terme de l’exercice,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8276,Actés,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8286,Repris,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8296,Acquis de tiers,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8306,Annulés à la suite de cessions et désaffectations,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8316,Transférés d’une rubrique à une autre (+)/(-),6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8326,Amortissements et réductions de valeur au terme de l’exercice,6.3.6,1,0,0,1,1,0,VERIFIE,modele
+8361,Acquisitions,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8371,Cessions et retraits,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8381,Transferts d’une rubrique à une autre,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8391,Valeur d’acquisition au terme de l’exercice,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8411,Actées,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8421,Acquises de tiers,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8431,Annulées,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8441,Transférées d’une rubrique à une autre (+)/(-),6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8451,Plus-values au terme de l'exercice,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8471,Actées,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8481,Reprises,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8491,Acquises de tiers,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8501,Annulées à la suite de cessions et retraits,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8511,Transférées d’une rubrique à une autre (+)/(-),6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8521,Réductions de valeur au terme de l’exercice,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8541,Mutations de l'exercice (+)/(-),6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8551,Montants non appelés au terme de l’exercice,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8581,Additions,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8591,Remboursements,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8601,Réductions de valeur actées,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8611,Réductions de valeur reprises,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8621,Différences de change (+)/(-),6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8631,Autres (+)/(-),6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8651,DE L’EXERCICE,6.4.1,1,0,0,1,1,0,VERIFIE,modele
+8362,Acquisitions,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8372,Cessions et retraits,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8382,Transferts d’une rubrique à une autre,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8392,Valeur d’acquisition au terme de l’exercice,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8412,Actées,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8422,Acquises de tiers,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8432,Annulées,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8442,Transférées d’une rubrique à une autre (+)/(-),6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8452,Plus-values au terme de l'exercice,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8472,Actées,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8482,Reprises,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8492,Acquises de tiers,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8502,Annulées à la suite de cessions et retraits,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8512,Transférées d’une rubrique à une autre (+)/(-),6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8522,Réductions de valeur au terme de l’exercice,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8542,Mutations de l'exercice (+)/(-),6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8552,Montants non appelés au terme de l’exercice,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8582,Additions,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8592,Remboursements,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8602,Réductions de valeur actées,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8612,Réductions de valeur reprises,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8622,Différences de change (+)/(-),6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8632,Autres (+)/(-),6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8652,DE L’EXERCICE,6.4.2,1,0,0,1,1,0,VERIFIE,modele
+8363,Acquisitions,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8373,Cessions et retraits,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8383,Transferts d’une rubrique à une autre,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8393,Valeur d’acquisition au terme de l’exercice,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8413,Actées,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8423,Acquises de tiers,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8433,Annulées,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8443,Transférées d’une rubrique à une autre (+)/(-),6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8453,Plus-values au terme de l'exercice,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8473,Actées,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8483,Reprises,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8493,Acquises de tiers,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8503,Annulées à la suite de cessions et retraits,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8513,Transférées d’une rubrique à une autre (+)/(-),6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8523,Réductions de valeur au terme de l’exercice,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8543,Mutations de l'exercice (+)/(-),6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8553,Montants non appelés au terme de l’exercice,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8583,Additions,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8593,Remboursements,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8603,Réductions de valeur actées,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8613,Réductions de valeur reprises,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8623,Différences de change (+)/(-),6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8633,Autres (+)/(-),6.4.3,1,0,0,1,1,0,VERIFIE,modele
+8653,DE L’EXERCICE,6.4.3,1,0,0,1,1,0,VERIFIE,modele
+51,"Actions, parts et placements autres que placements à revenu fixe",6.6,1,0,0,1,1,0,VERIFIE,modele
+8681,Actions et parts – Valeur comptable augmentée du montant non appelé,6.6,1,0,0,1,1,0,VERIFIE,modele
+8682,Actions et parts – Montant non appelé,6.6,1,0,0,1,1,0,VERIFIE,modele
+8683,Métaux précieux et œuvres d’art,6.6,1,0,0,1,1,0,VERIFIE,modele
+52,Titres à revenu fixe,6.6,1,0,0,1,1,0,VERIFIE,modele
+8684,Titres à revenu fixe émis par des établissements de crédit,6.6,1,0,0,1,1,0,VERIFIE,modele
+53,Comptes à terme détenus auprès des établissements de crédit,6.6,1,0,0,1,1,0,VERIFIE,modele
+8686,Avec une durée résiduelle ou de préavis d’un mois au plus,6.6,1,0,0,1,1,0,VERIFIE,modele
+8687,de plus d’un mois à un an au plus,6.6,1,0,0,1,1,0,VERIFIE,modele
+8688,de plus d’un an,6.6,1,0,0,1,1,0,VERIFIE,modele
+8689,Autres placements de trésorerie non repris ci-avant,6.6,1,0,0,1,1,0,VERIFIE,modele
+8721,Montant du capital détenu,6.7.1,1,1,1,1,0,0,VERIFIE,modele
+8722,Nombre d’actions correspondantes,6.7.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+8731,Montant du capital détenu,6.7.1,1,1,0,1,0,0,VERIFIE,modele
+8732,Nombre d’actions correspondantes,6.7.1,1,1,0,1,1,0,VERIFIE,modele
+8740,Montant des emprunts convertibles en cours,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8741,Montant du capital à souscrire,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8742,Nombre maximum correspondant d’actions à émettre,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8745,Nombre de droits de souscription en circulation,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8746,Montant du capital à souscrire,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8747,Nombre maximum correspondant d’actions à émettre,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8751,Capital autorisé non souscrit,6.7.1,1,0,0,1,0,0,VERIFIE,modele
+8761,Nombre de parts,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8762,Nombre de voix qui y sont attachées,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8771,Nombre de parts détenues par la société elle-même,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8781,Nombre de parts détenues par les filiales,6.7.1,1,0,0,1,1,0,VERIFIE,modele
+8801,Dettes financières,6.9,1,0,0,1,1,0,VERIFIE,modele
+8811,Emprunts subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8821,Emprunts obligataires non subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8831,Dettes de location-financement et dettes assimilées,6.9,1,0,0,1,1,0,VERIFIE,modele
+8841,Etablissements de crédit,6.9,1,0,0,1,1,0,VERIFIE,modele
+8851,Autres emprunts,6.9,1,0,0,1,1,0,VERIFIE,modele
+8861,Dettes commerciales,6.9,1,0,0,1,1,0,VERIFIE,modele
+8871,Fournisseurs,6.9,1,0,0,1,1,0,VERIFIE,modele
+8881,Effets à payer,6.9,1,0,0,1,1,0,VERIFIE,modele
+8891,Acomptes sur commandes,6.9,1,0,0,1,1,0,VERIFIE,modele
+8901,Autres dettes,6.9,1,0,0,1,1,0,VERIFIE,modele
+8802,Dettes financières,6.9,1,0,0,1,1,0,VERIFIE,modele
+8812,Emprunts subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8822,Emprunts obligataires non subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8832,Dettes de location-financement et dettes assimilées,6.9,1,0,0,1,1,0,VERIFIE,modele
+8842,Etablissements de crédit,6.9,1,0,0,1,1,0,VERIFIE,modele
+8852,Autres emprunts,6.9,1,0,0,1,1,0,VERIFIE,modele
+8862,Dettes commerciales,6.9,1,0,0,1,1,0,VERIFIE,modele
+8872,Fournisseurs,6.9,1,0,0,1,1,0,VERIFIE,modele
+8882,Effets à payer,6.9,1,0,0,1,1,0,VERIFIE,modele
+8892,Acomptes sur commandes,6.9,1,0,0,1,1,0,VERIFIE,modele
+8902,Autres dettes,6.9,1,0,0,1,1,0,VERIFIE,modele
+8912,Total des dettes ayant plus d’un an mais 5 ans au plus à courir,6.9,1,1,0,1,1,0,VERIFIE,modele
+8803,Dettes financières,6.9,1,0,0,1,1,0,VERIFIE,modele
+8813,Emprunts subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8823,Emprunts obligataires non subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8833,Dettes de location-financement et dettes assimilées,6.9,1,0,0,1,1,0,VERIFIE,modele
+8843,Etablissements de crédit,6.9,1,0,0,1,1,0,VERIFIE,modele
+8853,Autres emprunts,6.9,1,0,0,1,1,0,VERIFIE,modele
+8863,Dettes commerciales,6.9,1,0,0,1,1,0,VERIFIE,modele
+8873,Fournisseurs,6.9,1,0,0,1,1,0,VERIFIE,modele
+8883,Effets à payer,6.9,1,0,0,1,1,0,VERIFIE,modele
+8893,Acomptes sur commandes,6.9,1,0,0,1,1,0,VERIFIE,modele
+8903,Autres dettes,6.9,1,0,0,1,1,0,VERIFIE,modele
+8913,Total des dettes ayant plus de 5 ans à courir,6.9,1,1,0,1,1,0,VERIFIE,modele
+8921,Dettes financières,6.9,1,1,0,1,1,0,VERIFIE,modele
+8931,Emprunts subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8941,Emprunts obligataires non subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8951,Dettes de location-financement et dettes assimilées,6.9,1,0,0,1,1,0,VERIFIE,modele
+8961,Etablissements de crédit,6.9,1,0,0,1,1,0,VERIFIE,modele
+8971,Autres emprunts,6.9,1,0,0,1,1,0,VERIFIE,modele
+8981,Dettes commerciales,6.9,1,1,0,1,1,0,VERIFIE,modele
+8991,Fournisseurs,6.9,1,1,0,1,1,0,VERIFIE,modele
+9001,Effets à payer,6.9,1,1,0,1,1,0,VERIFIE,modele
+9011,Acomptes sur commandes,6.9,1,1,0,1,1,0,VERIFIE,modele
+9021,Dettes salariales et sociales,6.9,1,1,0,1,1,0,VERIFIE,modele
+9051,Autres dettes,6.9,1,1,0,1,1,0,VERIFIE,modele
+9061,Total des dettes garanties par les pouvoirs publics belges,6.9,1,1,1,1,1,0,VERIFIE,modele
+8922,Dettes financières,6.9,1,1,0,1,1,0,VERIFIE,modele
+8932,Emprunts subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8942,Emprunts obligataires non subordonnés,6.9,1,0,0,1,1,0,VERIFIE,modele
+8952,Dettes de location-financement et dettes assimilées,6.9,1,0,0,1,1,0,VERIFIE,modele
+8962,Etablissements de crédit,6.9,1,0,0,1,1,0,VERIFIE,modele
+8972,Autres emprunts,6.9,1,0,0,1,1,0,VERIFIE,modele
+8982,Dettes commerciales,6.9,1,1,0,1,1,0,VERIFIE,modele
+8992,Fournisseurs,6.9,1,1,0,1,1,0,VERIFIE,modele
+9002,Effets à payer,6.9,1,1,0,1,1,0,VERIFIE,modele
+9012,Acomptes sur commandes,6.9,1,1,0,1,1,0,VERIFIE,modele
+9022,"Dettes fiscales, salariales et sociales",6.9,1,1,0,1,1,0,VERIFIE,modele
+9032,Impôts,6.9,1,1,0,1,1,0,VERIFIE,modele
+9042,Rémunérations et charges sociales,6.9,1,1,0,1,1,0,VERIFIE,modele
+9052,Autres dettes,6.9,1,1,0,1,1,0,VERIFIE,modele
+9062,Total des dettes garanties par des sûretés réelles constituées ou irrévocablement promises sur les actifs de la société,6.9,1,1,0,1,1,0,VERIFIE,modele
+9072,Dettes fiscales échues,6.9,1,1,1,1,1,0,VERIFIE,modele
+9073,Dettes fiscales non échues,6.9,1,0,0,1,1,0,VERIFIE,modele
+450,Dettes fiscales estimées,6.9,1,0,0,1,1,0,VERIFIE,modele
+9076,Dettes échues envers l’Office National de Sécurité Sociale,6.9,1,1,1,1,1,0,VERIFIE,modele
+9077,Autres dettes salariales et sociales,6.9,1,0,0,1,1,0,VERIFIE,modele
+740,Subsides d’exploitation et montants compensatoires obtenus des pouvoirs publics,6.10,1,0,0,1,1,0,VERIFIE,modele
+9086,Nombre total à la date de clôture,6.10,1,0,0,1,1,0,VERIFIE,modele
+9087,Effectif moyen du personnel calculé en équivalents temps plein,6.10,1,1,0,1,1,0,VERIFIE,modele
+9088,Nombre d’heures effectivement prestées,6.10,1,0,0,1,1,0,VERIFIE,modele
+620,Rémunérations et avantages sociaux directs,6.10,1,0,0,1,1,0,VERIFIE,modele
+621,Cotisations patronales d’assurances sociales,6.10,1,0,0,1,1,0,VERIFIE,modele
+622,Primes patronales pour assurances extralégales,6.10,1,0,0,1,1,0,VERIFIE,modele
+623,Autres frais de personnel,6.10,1,0,0,1,1,0,VERIFIE,modele
+624,Pensions de retraite et de survie,6.10,1,0,0,1,1,0,VERIFIE,modele
+635,Dotations (utilisations et reprises) (+)/(-),6.10,1,0,0,1,1,0,VERIFIE,modele
+9110,Actées,6.10,1,0,0,1,1,0,VERIFIE,modele
+9111,Reprises,6.10,1,0,0,1,1,0,VERIFIE,modele
+9112,Actées,6.10,1,0,0,1,1,0,VERIFIE,modele
+9113,Reprises,6.10,1,0,0,1,1,0,VERIFIE,modele
+9115,Constitutions,6.10,1,0,0,1,1,0,VERIFIE,modele
+9116,Utilisations et reprises,6.10,1,0,0,1,1,0,VERIFIE,modele
+640,Impôts et taxes relatifs à l’exploitation,6.10,1,0,0,1,1,0,VERIFIE,modele
+641/8,Autres,6.10,1,0,0,1,1,0,VERIFIE,modele
+9096,Nombre total à la date de clôture,6.10,1,0,0,1,1,0,VERIFIE,modele
+9097,Nombre moyen calculé en équivalents temps plein,6.10,1,0,0,1,1,0,VERIFIE,modele
+9098,Nombre d'heures effectivement prestées,6.10,1,0,0,1,1,0,VERIFIE,modele
+617,Frais pour la société,6.10,1,0,0,1,1,0,VERIFIE,modele
+9125,Subsides en capital,6.11,1,0,0,1,1,0,VERIFIE,modele
+9126,Subsides en intérêts,6.11,1,0,0,1,1,0,VERIFIE,modele
+754,Différences de change réalisées,6.11,1,0,0,1,1,0,VERIFIE,modele
+6501,Amortissement des frais d'émission d'emprunts,6.11,1,0,0,1,1,0,VERIFIE,modele
+6502,Intérêts portés à l’actif,6.11,1,1,0,1,1,0,VERIFIE,modele
+6510,Actées,6.11,1,0,0,1,1,0,VERIFIE,modele
+6511,Reprises,6.11,1,0,0,1,1,0,VERIFIE,modele
+653,Montant de l'escompte à charge de la société sur la négociation de créances,6.11,1,0,0,1,1,0,VERIFIE,modele
+6560,Dotations,6.11,1,0,0,1,1,0,VERIFIE,modele
+6561,Utilisations et reprises,6.11,1,0,0,1,1,0,VERIFIE,modele
+654,Différences de change réalisées,6.11,1,0,0,1,1,0,VERIFIE,modele
+655,Ecarts de conversion de devises,6.11,1,0,0,1,1,0,VERIFIE,modele
+76,PRODUITS NON RÉCURRENTS,6.12,1,1,0,1,1,0,VERIFIE,modele+fixture
+760,Reprises d'amortissements et de réductions de valeur sur immobilisations incorporelles et corporelles,6.12,1,0,0,1,1,0,VERIFIE,modele
+7620,Reprises de provisions pour risques et charges d’exploitation non récurrents,6.12,1,0,0,1,1,0,VERIFIE,modele
+7630,Plus-values sur réalisation d’immobilisations incorporelles et corporelles,6.12,1,0,0,1,1,0,VERIFIE,modele
+764/8,Autres produits d’exploitation non récurrents,6.12,1,0,0,1,1,0,VERIFIE,modele
+761,Reprises de réductions de valeur sur immobilisations financières,6.12,1,0,0,1,1,0,VERIFIE,modele
+7621,Reprises de provisions pour risques et charges financiers non récurrents,6.12,1,0,0,1,1,0,VERIFIE,modele
+7631,Plus-values sur réalisation d’immobilisations financières,6.12,1,0,0,1,1,0,VERIFIE,modele
+769,Autres produits financiers non récurrents,6.12,1,0,0,1,1,0,VERIFIE,modele
+66,CHARGES NON RÉCURRENTES,6.12,1,1,0,1,1,0,VERIFIE,modele+fixture
+660,"Amortissements et réductions de valeur non récurrents sur frais d'établissement, sur immobilisations incorporelles et corporelles",6.12,1,0,0,1,1,0,VERIFIE,modele
+6620,Provisions pour risques et charges d’exploitation non récurrents: dotations (utilisations) (+)/(-),6.12,1,0,0,1,1,0,VERIFIE,modele
+6630,Moins-values sur réalisation d’immobilisations incorporelles et corporelles,6.12,1,0,0,1,1,0,VERIFIE,modele
+664/7,Autres charges d’exploitation non récurrentes,6.12,1,0,0,1,1,0,VERIFIE,modele
+6690,Charges d’exploitation non récurrentes portées à l'actif au titre de frais de restructuration (-),6.12,1,0,0,1,1,0,VERIFIE,modele
+661,Réductions de valeur sur immobilisations financières,6.12,1,0,0,1,1,0,VERIFIE,modele
+6621,Provisions pour risques et charges financiers non récurrents: dotations (utilisations) (+)/(-),6.12,1,0,0,1,1,0,VERIFIE,modele
+6631,Moins-values sur réalisation d’immobilisations financières,6.12,1,0,0,1,1,0,VERIFIE,modele
+668,Autres charges financières non récurrentes,6.12,1,0,0,1,1,0,VERIFIE,modele
+6691,Charges financières non récurrentes portées à l'actif au titre de frais de restructuration (-),6.12,1,0,0,1,1,0,VERIFIE,modele
+9134,Impôts sur le résultat de l’exercice,6.13,1,0,0,1,1,0,VERIFIE,modele
+9135,Impôts et précomptes dus ou versés,6.13,1,0,0,1,1,0,VERIFIE,modele
+9136,Excédent de versements d'impôts ou de précomptes porté à l'actif,6.13,1,0,0,1,1,0,VERIFIE,modele
+9137,Suppléments d'impôts estimés,6.13,1,0,0,1,1,0,VERIFIE,modele
+9138,Impôts sur le résultat d’exercices antérieurs,6.13,1,0,0,1,1,0,VERIFIE,modele
+9139,Suppléments d’impôts dus ou versés,6.13,1,0,0,1,1,0,VERIFIE,modele
+9140,Suppléments d’impôts estimés ou provisionnés,6.13,1,0,0,1,1,0,VERIFIE,modele
+9141,Latences actives,6.13,1,0,0,1,1,0,VERIFIE,modele
+9142,"Pertes fiscales cumulées, déductibles des bénéfices taxables ultérieurs",6.13,1,0,0,1,1,0,VERIFIE,modele
+9144,Latences passives,6.13,1,0,0,1,1,0,VERIFIE,modele
+9145,A la société (déductibles),6.13,1,0,0,1,1,0,VERIFIE,modele
+9146,Par la société,6.13,1,0,0,1,1,0,VERIFIE,modele
+9147,Précompte professionnel,6.13,1,0,0,1,1,0,VERIFIE,modele
+9148,Précompte mobilier,6.13,1,0,0,1,1,0,VERIFIE,modele
+9149,SOCIÉTÉ POUR SÛRETÉ DE DETTES OU D'ENGAGEMENTS DE TIERS,6.14,1,1,1,1,1,0,VERIFIE,modele
+9150,Effets de commerce en circulation endossés par la société,6.14,1,1,1,1,1,0,VERIFIE,modele
+9151,Effets de commerce en circulation tirés ou avalisés par la société,6.14,1,0,0,1,1,0,VERIFIE,modele
+9153,Montant maximum à concurrence duquel d'autres engagements de tiers sont garantis par la société,6.14,1,0,0,1,1,0,VERIFIE,modele
+91611,Valeur comptable des immeubles grevés,6.14,1,1,1,1,1,0,VERIFIE,modele+fixture
+91621,Montant de l'inscription,6.14,1,1,1,1,1,0,VERIFIE,modele+fixture
+91631,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat",6.14,1,1,1,1,1,0,VERIFIE,modele
+91711,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement,6.14,1,1,1,1,1,0,VERIFIE,modele
+91721,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat",6.14,1,1,1,1,1,0,VERIFIE,modele
+91811,La valeur comptable des actifs grevés,6.14,1,1,1,1,1,0,VERIFIE,modele
+91821,Le montant maximum à concurrence duquel la dette est garantie,6.14,1,1,1,1,1,0,VERIFIE,modele
+91911,Le montant des actifs en cause,6.14,1,1,1,1,1,0,VERIFIE,modele
+91921,Le montant maximum à concurrence duquel la dette est garantie,6.14,1,1,1,1,1,0,VERIFIE,modele
+92011,La valeur comptable du bien vendu,6.14,1,1,1,1,1,0,VERIFIE,modele
+92021,Le montant du prix non payé,6.14,1,1,1,1,1,0,VERIFIE,modele
+91612,Valeur comptable des immeubles grevés,6.14,1,1,1,1,1,0,VERIFIE,modele
+91622,Montant de l'inscription,6.14,1,1,1,1,1,0,VERIFIE,modele
+91632,"Pour les mandats irrévocables d’hypothéquer, le montant pour lequel le mandataire est autorisé à prendre inscription en vertu du mandat",6.14,1,1,1,1,1,0,VERIFIE,modele
+91712,Le montant maximum à concurrence duquel la dette est garantie et qui fait l’objet de l’enregistrement,6.14,1,1,1,1,1,0,VERIFIE,modele
+91722,"Pour les mandats irrévocables de mise en gage du fonds de commerce, le montant pour lequel le mandataire est autorisé à procéder à l’enregistrement en vertu du mandat",6.14,1,1,1,1,1,0,VERIFIE,modele
+91812,La valeur comptable des actifs grevés,6.14,1,1,1,1,1,0,VERIFIE,modele
+91822,Le montant maximum à concurrence duquel la dette est garantie,6.14,1,1,1,1,1,0,VERIFIE,modele
+91912,Le montant des actifs en cause,6.14,1,1,1,1,1,0,VERIFIE,modele
+91922,Le montant maximum à concurrence duquel la dette est garantie,6.14,1,1,1,1,1,0,VERIFIE,modele
+92012,La valeur comptable du bien vendu,6.14,1,1,1,1,1,0,VERIFIE,modele
+92022,Le montant du prix non payé,6.14,1,1,1,1,1,0,VERIFIE,modele
+9213,Marchandises achetées (à recevoir),6.14,1,0,0,1,1,0,VERIFIE,modele
+9214,Marchandises vendues (à livrer),6.14,1,0,0,1,1,0,VERIFIE,modele
+9215,Devises achetées (à recevoir),6.14,1,0,0,1,1,0,VERIFIE,modele
+9216,Devises vendues (à livrer),6.14,1,0,0,1,1,0,VERIFIE,modele
+9220,Montant estimé des engagements résultant de prestations déjà effectuées,6.14,1,1,1,1,1,0,VERIFIE,modele
+9271,Créances subordonnées,6.15,1,0,0,1,1,0,VERIFIE,modele
+9281,Autres créances,6.15,1,0,0,1,1,0,VERIFIE,modele
+9291,Créances,6.15,1,0,0,1,1,0,VERIFIE,modele
+9301,A plus d'un an,6.15,1,0,0,1,1,0,VERIFIE,modele
+9311,A un an au plus,6.15,1,0,0,1,1,0,VERIFIE,modele
+9321,Placements de trésorerie,6.15,1,0,0,1,1,0,VERIFIE,modele
+9331,Actions,6.15,1,0,0,1,1,0,VERIFIE,modele
+9341,Créances,6.15,1,0,0,1,1,0,VERIFIE,modele
+9351,Dettes,6.15,1,0,0,1,1,0,VERIFIE,modele
+9361,A plus d’un an,6.15,1,0,0,1,1,0,VERIFIE,modele
+9371,A un an au plus,6.15,1,0,0,1,1,0,VERIFIE,modele
+9381,Constituées ou irrévocablement promises par la société pour sûreté de dettes ou d'engagements d'entreprises liées,6.15,1,0,0,1,1,0,VERIFIE,modele
+9391,Constituées ou irrévocablement promises par des entreprises liées pour sûreté de dettes ou d'engagements de la société,6.15,1,0,0,1,1,0,VERIFIE,modele
+9401,Autres engagements financiers significatifs,6.15,1,0,0,1,1,0,VERIFIE,modele
+9421,Produits des immobilisations financières,6.15,1,0,0,1,1,0,VERIFIE,modele
+9431,Produits des actifs circulants,6.15,1,0,0,1,1,0,VERIFIE,modele
+9441,Autres produits financiers,6.15,1,0,0,1,1,0,VERIFIE,modele
+9461,Charges des dettes,6.15,1,0,0,1,1,0,VERIFIE,modele
+9471,Autres charges financières,6.15,1,0,0,1,1,0,VERIFIE,modele
+9481,Plus-values réalisées,6.15,1,0,0,1,1,0,VERIFIE,modele
+9491,Moins-values réalisées,6.15,1,0,0,1,1,0,VERIFIE,modele
+9253,Immobilisations financières,6.15,1,0,0,1,1,0,VERIFIE,modele
+9263,Participations,6.15,1,0,0,1,1,0,VERIFIE,modele
+9273,Créances subordonnées,6.15,1,0,0,1,1,0,VERIFIE,modele
+9283,Autres créances,6.15,1,0,0,1,1,0,VERIFIE,modele
+9293,Créances,6.15,1,0,0,1,1,0,VERIFIE,modele
+9303,A plus d'un an,6.15,1,0,0,1,1,0,VERIFIE,modele
+9313,A un an au plus,6.15,1,0,0,1,1,0,VERIFIE,modele
+9353,Dettes,6.15,1,0,0,1,1,0,VERIFIE,modele
+9363,A plus d’un an,6.15,1,0,0,1,1,0,VERIFIE,modele
+9373,A un an au plus,6.15,1,0,0,1,1,0,VERIFIE,modele
+9383,Constituées ou irrévocablement promises par la société pour sûreté de dettes ou d'engagements d'entreprises associées,6.15,1,0,0,1,1,0,VERIFIE,modele
+9393,Constituées ou irrévocablement promises par des entreprises associées pour sûreté de dettes ou d'engagements de la société,6.15,1,0,0,1,1,0,VERIFIE,modele
+9403,Autres engagements financiers significatifs,6.15,1,0,0,1,1,0,VERIFIE,modele
+9252,Immobilisations financières,6.15,1,0,0,1,1,0,VERIFIE,modele
+9262,Participations,6.15,1,0,0,1,1,0,VERIFIE,modele
+9272,Créances subordonnées,6.15,1,0,0,1,1,0,VERIFIE,modele
+9282,Autres créances,6.15,1,0,0,1,1,0,VERIFIE,modele
+9292,Créances,6.15,1,0,0,1,1,0,VERIFIE,modele
+9302,A plus d'un an,6.15,1,0,0,1,1,0,VERIFIE,modele
+9312,A un an au plus,6.15,1,0,0,1,1,0,VERIFIE,modele
+9352,Dettes,6.15,1,0,0,1,1,0,VERIFIE,modele
+9362,A plus d’un an,6.15,1,0,0,1,1,0,VERIFIE,modele
+9372,A un an au plus,6.15,1,0,0,1,1,0,VERIFIE,modele
+9500,Créances sur les personnes précitées,6.16,1,1,1,1,1,0,VERIFIE,modele
+9501,Garanties constituées en leur faveur,6.16,1,1,1,1,1,0,VERIFIE,modele
+9502,Autres engagements significatifs souscrits en leur faveur,6.16,1,1,1,1,1,0,VERIFIE,modele
+9503,Aux administrateurs et gérants,6.16,1,0,0,1,1,0,VERIFIE,modele
+9504,Aux anciens administrateurs et anciens gérants,6.16,1,0,0,1,1,0,VERIFIE,modele
+9505,Emoluments du (des) commissaire(s),6.16,1,0,0,1,1,0,VERIFIE,modele
+95061,Autres missions d’attestation,6.16,1,0,0,1,1,0,VERIFIE,modele
+95062,Missions de conseils fiscaux,6.16,1,0,0,1,1,0,VERIFIE,modele
+95063,Autres missions extérieures à la mission révisorale,6.16,1,0,0,1,1,0,VERIFIE,modele
+95081,Autres missions d’attestation,6.16,1,0,0,1,1,0,VERIFIE,modele
+95082,Missions de conseils fiscaux,6.16,1,0,0,1,1,0,VERIFIE,modele
+95083,Autres missions extérieures à la mission révisorale,6.16,1,0,0,1,1,0,VERIFIE,modele
+9507,Emoluments du (des) commissaire(s) pour l'exercice d'un mandat de commissaire au niveau du groupe dont la société qui publie des informations est à la tête,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+95071,Autres missions d'attestation,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+95072,Missions de conseils fiscaux,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+95073,Autres missions extérieures à la mission révisorale,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+9509,Emoluments des personnes avec lesquelles le (les) commissaire(s) est lié (sont liés) pour l'exercice d'un mandat de commissaire au niveau du groupe dont la société qui publie des informations est à la tête,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+95091,Autres missions d'attestation,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+95092,Missions de conseils fiscaux,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+95093,Autres missions extérieures à la mission révisorale,6.18.2,1,0,0,1,1,0,VERIFIE,modele
+1001,Temps plein,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1002,Temps partiel,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1003,Total en équivalents temps plein (ETP),10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1011,Temps plein,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1012,Temps partiel,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1013,Total,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1021,Temps plein,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1022,Temps partiel,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1023,Total,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1033,Montant des avantages accordés en sus du salaire,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+105,Nombre de travailleurs,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+110,Contrat à durée indéterminée,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+111,Contrat à durée déterminée,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+112,Contrat pour l'exécution d'un travail nettement défini,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+113,Contrat de remplacement,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+120,Hommes,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1200,de niveau primaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1201,de niveau secondaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1202,de niveau supérieur non universitaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1203,de niveau universitaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+121,Femmes,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1210,de niveau primaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1211,de niveau secondaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1212,de niveau supérieur non universitaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+1213,de niveau universitaire,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+130,Personnel de direction,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+134,Employés,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+132,Ouvriers,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+133,Autres,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+150,Nombre moyen de personnes occupées,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+151,Nombre d'heures effectivement prestées,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+152,Frais pour la société,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+205,Nombre de travailleurs pour lesquels la société a introduit une déclaration DIMONA ou qui ont été inscrits au registre général du personnel au cours de l'exercice,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+210,Contrat à durée indéterminée,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+211,Contrat à durée déterminée,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+212,Contrat pour l'exécution d'un travail nettement défini,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+213,Contrat de remplacement,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+305,Nombre de travailleurs dont la date de fin de contrat a été inscrite dans une déclaration DIMONA ou au registre général du personnel au cours de l'exercice,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+310,Contrat à durée indéterminée,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+311,Contrat à durée déterminée,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+312,Contrat pour l'exécution d'un travail nettement défini,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+313,Contrat de remplacement,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+340,Pension,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+341,Chômage avec complément d’entreprise,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+342,Licenciement,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+343,Autre motif,10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+350,"Dont: le nombre de personnes qui continuent, au moins à mi-temps, à prester des services au profit de la société comme indépendants",10,1,0,0,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5811,Nombre de travailleurs concernés 5801,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5812,Nombre d'heures de formation suivies 5802,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5813,Coût net pour la société 5803,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+58131,dont coût brut directement lié aux formations 58031,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+58132,dont cotisations payées et versements à des fonds collectifs 58032,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+58133,dont subventions et autres avantages financiers reçus (à déduire) 58033,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5831,Nombre de travailleurs concernés 5821,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5832,Nombre d'heures de formation suivies 5822,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5833,Coût net pour la société 5823,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5851,Nombre de travailleurs concernés 5841,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5852,Nombre d'heures de formation suivies 5842,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+5853,Coût net pour la société 5843,10,1,1,1,1,1,1,TODO-VERIFIER,modele (tableau du bilan social; lecture à confirmer)
+110,Disponible,3.2,1,1,1,0,1,0,VERIFIE,modele+fixture
+111,Indisponible,3.2,1,1,1,0,1,0,VERIFIE,modele+fixture
+8790,En espèces,6.7.1,1,0,0,0,1,0,VERIFIE,modele
+87901,dont montant non libéré,6.7.1,1,0,0,0,1,0,VERIFIE,modele
+8791,En nature,6.7.1,1,0,0,0,1,0,VERIFIE,modele
+87911,dont montant non libéré,6.7.1,1,0,0,0,1,0,VERIFIE,modele
+172/3,"Etablissements de crédit, dettes de location- financement et dettes assimilées",3.2,0,1,1,1,1,0,VERIFIE,modele+fixture
+174/0,Autres emprunts,3.2,0,1,1,1,1,0,VERIFIE,modele
+9900,Marge brute (+)/(-),4,0,1,1,1,1,0,VERIFIE,modele+fixture
+60/61,"Approvisionnements, marchandises, services et biens divers*",4,0,1,1,1,1,0,VERIFIE,modele
+753,Dont: subsides en capital et en intérêts,4,0,1,1,1,1,0,VERIFIE,modele+fixture
+8029,"Acquisitions, y compris la production immobilisée",6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8039,Cessions et désaffectations,6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8049,Transferts d’une rubrique à une autre,6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8059,Valeur d’acquisition au terme de l’exercice,6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8079,Amortissements et réductions de valeur actés (immobilisations incorporelles),6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8089,Repris,6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8099,Acquis de tiers,6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8109,Annulés à la suite de cessions et désaffectations,6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8119,Transférés d’une rubrique à une autre (+)/(-),6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8129,Amortissements et réductions de valeur au terme de l’exercice,6.1.1,0,1,1,1,1,0,VERIFIE,modele
+8169,"Acquisitions, y compris la production immobilisée",6.1.2,0,1,1,1,1,0,VERIFIE,modele+fixture
+8179,Cessions et désaffectations,6.1.2,0,1,1,1,1,0,VERIFIE,modele+fixture
+8189,Transferts d’une rubrique à une autre,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8199,Valeur d’acquisition au terme de l’exercice,6.1.2,0,1,1,1,1,0,VERIFIE,modele+fixture
+8219,Actées,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8229,Acquises de tiers,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8239,Annulées,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8249,Transférées d’une rubrique à une autre (+)/(-),6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8259,Plus-values au terme de l'exercice,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8279,Amortissements et réductions de valeur actés (immobilisations corporelles),6.1.2,0,1,1,1,1,0,VERIFIE,modele+fixture
+8289,Repris,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8299,Acquis de tiers,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8309,Annulés à la suite de cessions et désaffectations,6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8319,Transférés d’une rubrique à une autre (+)/(-),6.1.2,0,1,1,1,1,0,VERIFIE,modele
+8329,Amortissements et réductions de valeur au terme de l’exercice,6.1.2,0,1,1,1,1,0,VERIFIE,modele+fixture
+8365,Acquisitions,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8375,Cessions et retraits,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8385,Transferts d’une rubrique à une autre,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8386,Autres mutations (+)/(-),6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8395,Valeur d’acquisition au terme de l’exercice,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8415,Actées,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8425,Acquises de tiers,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8435,Annulées,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8445,Transférées d’une rubrique à une autre (+)/(-),6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8455,Plus-values au terme de l'exercice,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8475,Actées,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8485,Reprises,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8495,Acquises de tiers,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8505,Annulées à la suite de cessions et retraits,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8515,Transférées d’une rubrique à une autre (+)/(-),6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8525,Réductions de valeur au terme de l'exercice,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8545,Mutations de l'exercice (+)/(-),6.1.3,0,1,1,1,1,0,VERIFIE,modele
+8555,Montants non appelés au terme de l'exercice,6.1.3,0,1,1,1,1,0,VERIFIE,modele
+891,"Etablissements de crédit, dettes de location-financement et dettes assimilées",6.3,0,1,0,1,1,0,VERIFIE,modele
+901,Autres emprunts,6.3,0,1,0,1,1,0,VERIFIE,modele
+892,"Etablissements de crédit, dettes de location-financement et dettes assimilées",6.3,0,1,0,1,1,0,VERIFIE,modele
+902,Autres emprunts,6.3,0,1,0,1,1,0,VERIFIE,modele
+9294,Garanties constituées en leur faveur,6.6,0,1,0,1,1,0,VERIFIE,modele
+9295,Autres engagements significatifs souscrits en leur faveur,6.6,0,1,0,1,1,0,VERIFIE,modele
+9078,POUVOIRS OU INSTITUTIONS PUBLICS,9,0,1,1,1,1,0,VERIFIE,modele
+20/58,TOTAL DE L'ACTIF,3.1,1,1,1,1,1,0,VERIFIE,modele+fixture
+10/49,TOTAL DU PASSIF,3.2,1,1,1,1,1,0,VERIFIE,modele+fixture

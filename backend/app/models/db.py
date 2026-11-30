@@ -71,7 +71,9 @@ class FichierImportDB(SQLModel, table=True):
     chemin: str
     schema_detecte: str | None = None
     langue: str | None = None
+    taille: int = 0
     importe_le: datetime = Field(default_factory=_maintenant)
+    rapport: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
 
 
 class ExerciceDB(SQLModel, table=True):
@@ -88,6 +90,9 @@ class ExerciceDB(SQLModel, table=True):
     langue: str | None = None
     verrouille: bool = False
     fichier_id: int | None = Field(default=None, foreign_key="fichier_import.id")
+    rang_source: int = 0  # fiabilité de la source principale (voir services/import_depots.py)
+    reference_depot: str | None = None
+    comparatif: bool = False  # exercice alimenté par la colonne « exercice précédent »
 
 
 class LigneBnbDB(SQLModel, table=True):

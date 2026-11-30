@@ -12,6 +12,7 @@ from app.core.types import Source, StatutLigne, ValeurTracee
 from app.models.db import (
     DossierDB,
     ExerciceDB,
+    FichierImportDB,
     HypotheseDB,
     LigneBnbDB,
     MethodeConfigDB,
@@ -99,7 +100,8 @@ def supprimer(session: Session, dossier_id: int) -> None:
         for ligne in session.exec(select(LigneBnbDB).where(LigneBnbDB.exercice_id == ex.id)):
             session.delete(ligne)
         session.delete(ex)
-    for table in (RetraitementDB, HypotheseDB, MethodeConfigDB):
+    session.flush()
+    for table in (RetraitementDB, HypotheseDB, MethodeConfigDB, FichierImportDB):
         for obj in session.exec(select(table).where(table.dossier_id == dossier_id)):
             session.delete(obj)
     session.delete(db)
@@ -107,7 +109,8 @@ def supprimer(session: Session, dossier_id: int) -> None:
 
 
 def dupliquer(session: Session, dossier_id: int) -> Dossier:
-    """Copie complète (identité, exercices, lignes tracées, retraitements, hypothèses, méthodes)."""
+    """Copie complète (identité, exercices, lignes tracées, retraitements, hypothèses, méthodes,
+    fichiers importés — les fichiers sur disque sont partagés, pas recopiés)."""
     source = lire(session, dossier_id)
     copie = source.model_copy(deep=True)
     copie.societe = copie.societe.model_copy(
@@ -116,6 +119,27 @@ def dupliquer(session: Session, dossier_id: int) -> Dossier:
     nouveau = creer(session, copie.societe, copie.contexte)
     assert nouveau.id is not None  # noqa: S101
     enregistrer_contenu(session, nouveau.id, copie)
+    correspondance: dict[int | None, int | None] = {None: None}
+    for f in session.exec(select(FichierImportDB).where(FichierImportDB.dossier_id == dossier_id)):
+        clone = FichierImportDB.model_validate(f.model_dump(exclude={"id"}))
+        clone.dossier_id = nouveau.id
+        session.add(clone)
+        session.flush()
+        correspondance[f.id] = clone.id
+    origine = {
+        e.date_cloture: e
+        for e in session.exec(select(ExerciceDB).where(ExerciceDB.dossier_id == dossier_id))
+    }
+    for e in session.exec(select(ExerciceDB).where(ExerciceDB.dossier_id == nouveau.id)):
+        o = origine[e.date_cloture]
+        e.fichier_id = correspondance.get(o.fichier_id)
+        e.rang_source, e.reference_depot, e.comparatif = (
+            o.rang_source,
+            o.reference_depot,
+            o.comparatif,
+        )
+        session.add(e)
+    session.commit()
     return lire(session, nouveau.id)
 
 

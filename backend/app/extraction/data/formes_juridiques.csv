@@ -1,0 +1,82 @@
+code,libelle_fr,libelle_nl
+001,Société coopérative européenne,Europese coöperatieve vennootschap
+002,Organisme de financement de Pensions,Organisme van de financiering van Pensioenen
+006,Société coopérative à responsabilité illimitée,Coöperatieve vennootschap met onbeperkte aansprakelijkheid
+008,Société coopérative à responsabilité limitée,Coöperatieve vennootschap met beperkte aansprakelijkheid
+009,"Société coopérative à responsabilité limitée, coopérative de participation","Coöperatieve vennootschap met beperkte aansprakelijkheid, bij wijze van deelneming"
+010,Société privée à responsabilité limitée unipersonnelle,Eenmans besloten vennootschap met beperkte aansprakelijkheid
+011,Société en nom collectif,Vennootschap onder firma
+012,Société en commandite simple,Gewone commanditaire vennootschap
+013,Société en commandite par actions,Commanditaire vennootschap op aandelen
+014,Société anonyme,Naamloze vennootschap
+015,Société privée à responsabilité limitée,Besloten vennootschap met beperkte aansprakelijkheid
+016,Société coopérative (ancien statut),Coöperatieve Vennootschap (oude status)
+017,Association sans but lucratif,Vereniging zonder winstoogmerk
+018,Etablissement d'utilité publique,Instelling van openbaar nut
+019,Mutualité,Mutualiteit
+020,Union professionnelle,Beroepsvereniging
+021,Société d'assurance mutuelle,Onderlinge verzekeringsmaatschappij
+022,Organisation scientifique internationale de droit belge,Internationale wetenschappelijke organisaties van Belgisch recht
+023,"Association étrangère privée avec établissement, agence, bureau, succursale en Belgique","Buitenlandse privaatrechtelijke vereniging met vestiging, agentschap, kantoor of bijhuis in België"
+025,Société agricole,Landbouwvennootschap
+026,Fondation privée,Private stichting
+027,Société Européenne,Europese vennootschap
+028,Institution sans but lucratif,Instelling zonder winstoogmerk
+029,Fondation d'utilité publique,Stichting van openbaar nut
+030,Entreprise étrangère,Buitenlandse onderneming
+051,Autre forme de droit privé avec personnalité juridique,Andere privaatrechtelijke vorm met rechtspersoonlijkheid
+060,Groupement d'intérêt économique avec un siège en Belgique,Economisch samenwerkingsverband met zetel in België
+065,Groupement européen d'intérêt économique avec un siège en Belgique,Europees economisch samenwerkingsverband met zetel in België
+106,"Société coopérative à responsabilité illimitée, de droit public","Coöperatieve vennootschap met onbeperkte aansprakelijkheid, van publiek recht"
+107,"Coopérative à responsabilité illimitée, Coopérative de participation, de droit public","Coöperatieve vennootschap met onbeperkte aansprakelijkheid, Coöperatieve bij wijze van deelneming, van publiek recht"
+108,"Société coopérative à responsabilité limitée, de droit public","Coöperatieve vennootschap met beperkte aansprakelijkheid, van publiek recht"
+109,"Société coopérative à responsabilité limitée, Coopérative de participation, de droit public","Coöperatieve vennootschap met beperkte aansprakelijkheid, Coöperatieve bij wijze van deelneming"
+114,"Société anonyme, de droit public","Naamloze vennootschap, van publiek recht"
+116,"Société coopérative, de droit public","Coöperatieve Vennootschap, van publiek recht"
+117,"Association sans but lucratif, de droit public","Vereniging zonder winstoogmerk, van publiek recht"
+121,"Société d'assurance mutuelle, de droit public","Onderlinge verzekeringsmaatschappij, van publiek recht"
+123,Corporations professionnelles - Ordres,Beroepsverenigingen - Orden
+124,Etablissement public,Openbare instelling
+125,Association internationale sans but lucratif,Internationale vereniging zonder winstoogmerk
+129,Polders et Wateringues,Polders en Wateringen
+160,Organismes publics étrangers ou internationaux,Buitenlandse of Internationale Publieke Organisaties
+206,Société civile sous forme de société coopérative à responsabilité illimitée et solidaire,Burgerlijke Vennootschap onder vorm van coöperatieve vennootschap  met onbeperkte aansprakelijkheid
+208,Société civile sous forme de société coopérative à responsabilité limitée,Burgerlijke Vennootschap onder vorm van coöperatieve vennootschap  met beperkte aansprakelijkheid
+211,Société civile sous forme de société en nom collectif,Burgerlijke Vennootschap onder vorm van Vennootschap onder firma
+212,Société civile sous forme de société en commandite simple,Burgerlijke Vennootschap onder vorm van Gewone Commanditaire Vennootschap
+213,Société civile sous forme de société en commandite par actions,Burgerlijke Vennootschap onder vorm van Commanditaire Vennootschap op Aandelen
+214,Société civile sous forme de société anonyme,Burgerlijke vennootschap onder vorm van naamloze vennootschap
+215,Société civile sous forme de société privée à responsabilité limitée,Burgerlijke vennootschap onder vorm van besloten vennootschap met beperkte aansprakelijkheid
+225,Société civile sous forme de société agricole,Burgerlijke Vennootschap onder vorm van Landbouwvennootschap
+230,"Société étrangère avec un bien immobilier en Belgique, avec personnalité juridique","Buitenlandse onderneming met onroerend goed in België, met juridische persoonlijkheid"
+235,Société étrangère sans établissement belge avec représentant pour la TVA,Buitenlandse onderneming zonder Belgische vestiging met vertegenwoordiger voor de BTW
+265,Groupement européen d'intérêt économique sans siège avec établissement belge,Europees economisch samenwerkingsverband zonder zetel met vestiging in België
+310,Autorités de la Région flamande et de la Communauté flamande,Overheden van het Vlaams Gewest en Vlaams Gemeenschap
+320,Autorités de la Région wallonne,Overheden van het Waals Gewest
+330,Autorités de la Région de Bruxelles-Capitale,Overheden van het Brussels Hoofdstedelijk Gewest
+340,Autorités de la Communauté française,Overheden van de Franse Gemeenschap
+350,Autorités de la Communauté germanophone,Overheden van de Duitstalige Gemeenschap
+401,Organismes immatriculés par l'ONSS-APL,Organismen ingeschreven door de RSZ-PPO
+414,Intercommunale,Intercommunale
+415,Association de projet,Projectvereniging
+416,"Association prestataire de services, Région flamande","Dienstverlenende vereniging of stichting, Vlaams Gewest"
+417,"Association chargée de mission, Région flamande","Opdrachthoudende vereniging of stichting, Vlaams Gewest"
+418,Régie communale autonome,Autonoom gemeentebedrijf
+419,Régie provinciale autonome,Autonoom provinciebedrijf
+420,Association de Centres publics d'aide sociale,Vereniging van openbare centra voor maatschappelijk welzijn
+506,Société coopérative à responsabilité illimitée à finalité sociale,Coöperatieve vennootschap met onbeperkte aansprakelijkheid met sociaal oogmerk
+508,Société coopérative à responsabilité limitée à finalité sociale,Coöperatieve vennootschap met beperkte aansprakelijkheid met sociaal oogmerk
+510,Société privée à responsabilité limitée unipersonnelle à finalité sociale,Eenpersoons besloten vennootschap met beperkte aansprakelijkheid met sociaal oogmerk
+511,Société en nom collectif à finalité sociale,Vennootschap onder firma met sociaal oogmerk
+512,Société en commandite simple à finalité sociale,Gewone commanditaire vennootschap met sociaal oogmerk
+513,Société en commandite par actions à finalité sociale,Commanditaire vennootschap op aandelen met sociaal oogmerk
+514,Société anonyme à finalité sociale,Naamloze vennootschap met sociaal oogmerk
+515,Société privée à responsabilité limitée à finalité sociale,Besloten vennootschap met beperkte aansprakelijkheid met sociaal oogmerk
+560,Groupement d'intérêt économique à finalité sociale,Economisch samenwerkingsverband met sociaal oogmerk
+606,"Coopérative à responsabilité illimitée et à finalité sociale, de droit public","Coöperatieve vennootschap met onbeperkte aansprakelijkheid met sociaal oogmerk, van publiek recht"
+608,"Coopérative à responsabilité limitée à finalité sociale, de droit public","Coöperatieve vennootschap met beperkte aansprakelijkheid met sociaal oogmerk, van publiek recht"
+610,Société à responsabilité limitée,Besloten vennootschap
+612,Société en commandite,Commanditaire vennootschap
+614,"Société anonyme à finalité sociale, de droit public","Naamloze vennootschap met sociaal oogmerk, van publiek recht"
+651,"Autre forme à finalité sociale, de droit public","Andere vorm met sociaal oogmerk, van publiek recht"
+706,Société coopérative,Coöperatieve vennootschap
