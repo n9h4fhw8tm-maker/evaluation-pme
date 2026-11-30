@@ -2,7 +2,7 @@ import { AlertTriangle, ArrowDownRight, ArrowRight, ArrowUpRight, CheckCircle2, 
 import { useParams } from "react-router-dom";
 import { useAnalyse } from "@/api/analyse";
 import type { Analyse, Couleur, SerieRatio } from "@/api/types";
-import { GraphiqueEvolution } from "@/components/GraphiqueEvolution";
+import { TableauDeBord } from "@/components/TableauDeBord";
 import { DetailCalcul, Infobulle } from "@/components/Infobulle";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,14 +32,7 @@ export function AnalyseRatios() {
   return (
     <div className="space-y-4">
       <Alertes analyse={data} />
-      <Card>
-        <CardHeader>
-          <CardTitle>Évolution</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <GraphiqueEvolution analyse={data} />
-        </CardContent>
-      </Card>
+      <TableauDeBord analyse={data} />
       <IndicateursLegaux analyse={data} />
       {familles.map((f) => (
         <TableRatios key={f} titre={LIBELLES_FAMILLES[f] ?? f} series={data.ratios.filter((r) => r.famille === f)} analyse={data} />

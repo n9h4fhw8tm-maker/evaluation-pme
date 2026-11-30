@@ -1,10 +1,8 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Entete } from "@/components/Entete";
-import { ETAPES } from "@/lib/etapes";
 import { DossiersListe } from "@/pages/DossiersListe";
 import { NouveauDossier } from "@/pages/NouveauDossier";
 import { DossierLayout } from "@/pages/dossier/DossierLayout";
-import { EtapeAVenir } from "@/pages/dossier/EtapeAVenir";
 import { Identite } from "@/pages/dossier/Identite";
 import { AnalyseRatios } from "@/pages/dossier/AnalyseRatios";
 import { ChoixMethodes } from "@/pages/dossier/ChoixMethodes";
@@ -34,25 +32,6 @@ export function App() {
             <Route path="methodes" element={<Methodes />} />
             <Route path="synthese" element={<Synthese />} />
             <Route path="rapport" element={<Rapport />} />
-            {ETAPES.filter(
-              (e) =>
-                ![
-                  "identite",
-                  "import",
-                  "validation",
-                  "retraitements",
-                  "ratios",
-                  "choix-methodes",
-                  "methodes",
-                  "synthese",
-                ].includes(e.chemin),
-            ).map((e) => (
-              <Route
-                key={e.chemin}
-                path={e.chemin}
-                element={<EtapeAVenir libelle={e.libelle} phase={e.phase} />}
-              />
-            ))}
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -8,7 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { t } from "@/i18n/fr";
-import { formatBce, formatTaux, VIDE } from "@/lib/format";
+import { formatBce, VIDE } from "@/lib/format";
+import { lireSaisieTaux, tauxEnSaisie } from "@/lib/taux";
 
 export function Identite() {
   const { data } = useDossier(Number(useParams().id));
@@ -47,7 +48,46 @@ function FormulaireContexte({
   const maj = useMettreAJourContexte(did);
   const { data: secteurs } = useSecteurs();
   const [c, setC] = useState(contexte);
-  const modifie = JSON.stringify(c) !== JSON.stringify(contexte);
+  const [quote, setQuote] = useState(tauxEnSaisie(contexte.quote_part_evaluee));
+  const [actions, setActions] = useState(
+    contexte.nombre_actions ? String(contexte.nombre_actions) : "",
+  );
+  const [erreur, setErreur] = useState<string | null>(null);
+  const modifie =
+    JSON.stringify(c) !== JSON.stringify(contexte) ||
+    quote !== tauxEnSaisie(contexte.quote_part_evaluee) ||
+    actions !==
+      (contexte.nombre_actions ? String(contexte.nombre_actions) : "");
+  const enregistrer = () => {
+    const q = lireSaisieTaux(quote);
+    if (q == null || !/^(0\.\d*[1-9]\d*|1(\.0*)?)$/.test(q)) {
+      setErreur("Quote-part évaluée : pourcentage entre 0 (exclu) et 100.");
+      return;
+    }
+    const n = actions.trim().replace(/[.\s]/g, "");
+    if (n !== "" && !/^[1-9]\d*$/.test(n)) {
+      setErreur("Nombre d'actions : entier positif.");
+      return;
+    }
+    setErreur(null);
+    maj.mutate(
+      {
+        ...c,
+        quote_part_evaluee: q,
+        nombre_actions: n === "" ? null : Number(n),
+      },
+      {
+        // formulaire aligné sur la valeur enregistrée (normalisée par le backend)
+        onSuccess: (d) => {
+          setC(d.contexte);
+          setQuote(tauxEnSaisie(d.contexte.quote_part_evaluee));
+          setActions(
+            d.contexte.nombre_actions ? String(d.contexte.nombre_actions) : "",
+          );
+        },
+      },
+    );
+  };
   return (
     <Card>
       <CardHeader>
@@ -125,18 +165,39 @@ function FormulaireContexte({
               ))}
           </Select>
         </div>
+        <div>
+          <Label htmlFor="ctx-quote">{t.formulaire.quotePart}</Label>
+          <Input
+            id="ctx-quote"
+            inputMode="decimal"
+            className="chiffres"
+            value={quote}
+            onChange={(e) => setQuote(e.target.value)}
+          />
+        </div>
+        <div>
+          <Label htmlFor="ctx-actions">{t.formulaire.nombreActions}</Label>
+          <Input
+            id="ctx-actions"
+            inputMode="numeric"
+            className="chiffres"
+            value={actions}
+            onChange={(e) => setActions(e.target.value)}
+          />
+        </div>
         <p className="col-span-2 text-xs text-attenue">
-          Quote-part évaluée : {formatTaux(c.quote_part_evaluee)}. Le profil
-          détermine le préréglage de méthodes proposé.
+          Le profil détermine le préréglage de méthodes proposé ; le nombre
+          d'actions donne la valeur par action à la synthèse.
         </p>
         <div className="col-span-2 flex items-center gap-3">
           <Button
             taille="petit"
             disabled={!modifie || maj.isPending}
-            onClick={() => maj.mutate(c)}
+            onClick={enregistrer}
           >
             Enregistrer le contexte
           </Button>
+          {erreur && <span className="text-critique">{erreur}</span>}
           {maj.isError && (
             <span className="text-critique">{maj.error.message}</span>
           )}

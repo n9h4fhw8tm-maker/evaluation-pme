@@ -14,7 +14,7 @@ from app.methodes.secteurs import referentiel_secteurs
 from app.models.dossier import Dossier
 from app.rapport.excel import exporter_excel
 from app.rapport.pdf import DocumentSource, generer_pdf
-from app.services import depot_dossiers, import_depots, json_io
+from app.services import depot_dossiers, import_depots, json_io, versions
 from app.services.depot_dossiers import DossierIntrouvableError
 from app.settings import Settings
 from app.synthese.dossier import evaluer_dossier
@@ -56,13 +56,16 @@ def export_pdf(session: SessionDep, parametres: ParametresDep, dossier_id: int) 
         DocumentSource(nom=f.nom, format=f.format, importe_le=f.importe_le.date())
         for f in import_depots.lister_imports(session, dossier_id)
     ]
+    complete = evaluer_dossier(dossier, parametres)
     pdf = generer_pdf(
         dossier,
-        evaluer_dossier(dossier, parametres),
+        complete,
         fichiers=fichiers,
         version_parametres=parametres.version,
         date_secteurs=referentiel_secteurs().date_mise_a_jour,
     )
+    # trace de ce qui a été émis : instantané du dossier au moment du rapport
+    versions.creer(session, dossier_id, "Rapport PDF émis", versions.resume(complete))
     return _reponse(pdf, dossier, "pdf")
 
 

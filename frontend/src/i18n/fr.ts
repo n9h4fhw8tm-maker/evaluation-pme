@@ -62,7 +62,6 @@ export const fr = {
     synthese: "Synthèse",
     rapport: "Rapport",
   },
-  aVenir: (phase: number) => `Cette étape sera livrée en phase ${phase}.`,
   erreurs: {
     chargement: "Impossible de joindre le serveur. Le backend est-il démarré ?",
     bce: "Numéro BCE invalide (10 chiffres, clé de contrôle modulo 97).",

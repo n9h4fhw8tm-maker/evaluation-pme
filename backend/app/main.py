@@ -18,6 +18,7 @@ from app.api import (
     routes_methodes,
     routes_referentiels,
     routes_synthese,
+    routes_versions,
 )
 from app.core.decimal_utils import CONTEXTE
 from app.core.parametres import charger_parametres
@@ -63,6 +64,7 @@ def creer_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(routes_methodes.router, prefix="/api")
     app.include_router(routes_synthese.router, prefix="/api")
     app.include_router(routes_exports.router, prefix="/api")
+    app.include_router(routes_versions.router, prefix="/api")
     return app
 
 

@@ -502,3 +502,16 @@ export interface SyntheseSortie {
   trame_commentaire: string;
   llm_disponible: boolean;
 }
+
+export interface VersionDossier {
+  id: number;
+  horodatage: string;
+  libelle: string;
+  resume: {
+    basse: MontantStr | null;
+    centrale: MontantStr | null;
+    haute: MontantStr | null;
+    contexte: ContexteSynthese | null;
+    methodes: string[];
+  };
+}

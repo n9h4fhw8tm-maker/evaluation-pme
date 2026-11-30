@@ -1,0 +1,174 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+
+/**
+ * Parcours complet sur un dossier fictif (SPEC §14 et §15, phase 7) : création, import de trois
+ * dépôts CSV, validation, retraitement, analyse, choix des méthodes, paramètres de marché,
+ * synthèse, exports PDF / Excel / JSON, versions, rechargement de la sauvegarde.
+ * Critère : aucune erreur (console, exception, réponse d'API en erreur) sur tout le parcours.
+ * Données : frontend/e2e/donnees/ (fictives, générées par tools/generer_donnees_e2e.py).
+ */
+
+const DONNEES = path.join(import.meta.dirname, "donnees");
+const DEPOTS = ["exemple_2023.csv", "exemple_2024.csv", "exemple_2025.csv"].map((f) =>
+  path.join(DONNEES, f),
+);
+
+function surveiller(page: Page): string[] {
+  const erreurs: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") erreurs.push(`console : ${m.text()}`);
+  });
+  page.on("pageerror", (e) => erreurs.push(`exception : ${e.message}`));
+  page.on("response", (r) => {
+    if (r.url().includes("/api/") && r.status() >= 400)
+      erreurs.push(`API ${r.status()} : ${r.request().method()} ${r.url()}`);
+  });
+  page.on("dialog", (d) => void d.accept());
+  return erreurs;
+}
+
+async function etape(page: Page, libelle: string) {
+  await page.getByRole("link", { name: new RegExp(`^\\d+\\s*${libelle}$`) }).click();
+}
+
+async function telecharger(page: Page, index: number): Promise<Buffer> {
+  const [fichier] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Télécharger" }).nth(index).click(),
+  ]);
+  return readFileSync(await fichier.path());
+}
+
+test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
+  const erreurs = surveiller(page);
+
+  // 1. Nouveau dossier
+  await page.goto("/");
+  await page.getByRole("link", { name: "Nouveau dossier" }).click();
+  await page.getByLabel("Dénomination").fill("Exemple Logistique");
+  await page.getByLabel("Numéro d'entreprise (BCE)").fill("0123.456.749");
+  await page.getByLabel("Forme juridique").fill("SRL");
+  await page.getByLabel("Date d'évaluation").fill("2026-06-30");
+  await page.getByLabel("Objet de l'évaluation").selectOption("cession_100");
+  await page.getByLabel("Profil de la société").selectOption("pme_operationnelle");
+  await page.getByRole("button", { name: "Créer le dossier" }).click();
+  await expect(page).toHaveURL(/\/dossiers\/\d+\/identite$/);
+  const dossier = page.url().replace(/\/identite$/, "");
+
+  // Dossier : secteur de référence et nombre d'actions
+  await page.getByLabel("Secteur de référence (Damodaran Europe)").selectOption("Transportation");
+  await page.getByLabel("Nombre d'actions").fill("1000");
+  await page.getByRole("button", { name: "Enregistrer le contexte" }).click();
+  await expect(page.getByText("Enregistré.")).toBeVisible();
+
+  // 2. Import des trois dépôts ; tableau de bord disponible dès l'import
+  await etape(page, "Import");
+  await page.getByLabel("Choisir des fichiers").setInputFiles(DEPOTS);
+  await expect(page.getByText("Résultat de l'import")).toBeVisible();
+  await expect(page.getByText("Tableau de bord — exercice clôturé le 31/12/2025")).toBeVisible();
+
+  // 3. Validation : chaque exercice est validé et verrouillé
+  await etape(page, "Validation");
+  for (const date of ["31/12/2023", "31/12/2024", "31/12/2025"]) {
+    await page.getByRole("button", { name: date, exact: true }).click();
+    await page.getByRole("button", { name: "Valider et verrouiller l'exercice" }).click();
+    await expect(page.getByRole("button", { name: "Déverrouiller" })).toBeVisible();
+  }
+
+  // 4. Retraitement : rémunération du dirigeant normalisée
+  await etape(page, "Retraitements");
+  await page.getByLabel("Catégorie").selectOption("remuneration_dirigeant");
+  await page.getByLabel(/Effet sur le résultat/).fill("-25.000");
+  await page.getByLabel("Libellé").fill("Rémunération du gérant au prix du marché");
+  await page.getByLabel("Justification (obligatoire)").fill("Gérant rémunéré sous le marché");
+  await page.getByRole("button", { name: "Ajouter" }).click();
+  await expect(
+    page.getByText("Rémunération du gérant au prix du marché", { exact: true }),
+  ).toBeVisible();
+
+  // 5. Analyse et ratios
+  await etape(page, "Analyse et ratios");
+  await expect(page.getByText("Tableau de bord — exercice clôturé le 31/12/2025")).toBeVisible();
+  await expect(page.getByText("Rentabilité", { exact: true }).first()).toBeVisible();
+
+  // 6. Choix des méthodes : préréglage PME, multiples écartés faute de pairs
+  await etape(page, "Choix des méthodes");
+  await page.getByLabel("Préréglage").selectOption("pme_operationnelle");
+  await page.getByRole("button", { name: "Appliquer le préréglage" }).click();
+  await expect(page.getByText(/Sélection enregistrée/)).toBeVisible();
+  for (const [id, nom] of [
+    ["M5", "Multiples de sociétés cotées"],
+    ["M6", "Multiples de transactions"],
+  ]) {
+    const interrupteur = page.getByLabel(`Activer ${nom}`);
+    if (await interrupteur.isChecked()) {
+      await interrupteur.click(); // enregistrement immédiat, état relu depuis l'API
+      await expect(interrupteur).not.toBeChecked();
+    }
+    const justification = page.locator(`#justif-${id}`);
+    await justification.fill("Aucun comparable fiable pour une PME de cette taille.");
+    await justification.blur();
+    await expect(page.getByText(/Sélection enregistrée/)).toBeVisible();
+  }
+
+  // 7. Méthodes : taux sans risque (OLO 10 ans) saisi
+  await etape(page, "Méthodes");
+  await page.getByLabel("Taux sans risque (OLO 10 ans) (%)").fill("3");
+  await page.getByLabel("Source — Taux sans risque (OLO 10 ans)").fill("OLO fictive (test)");
+  await page
+    .getByRole("row", { name: /Taux sans risque/ })
+    .getByRole("button", { name: "Enregistrer" })
+    .click();
+  await expect(page.getByText("Saisi : OLO fictive (test)")).toBeVisible();
+  // DCF : coût de la dette à saisir (pas de charges d'intérêts détaillées en schéma abrégé)
+  const dcf = page.locator("#M4");
+  await dcf.getByRole("button", { name: "Paramètres de la méthode" }).click();
+  await dcf.getByLabel("Coût de la dette Kd").fill("4,5");
+  await dcf.getByRole("button", { name: "Enregistrer et recalculer" }).click();
+  await expect(dcf.getByText("Coût de la dette (Kd) à saisir.")).toBeHidden();
+
+  // 8. Synthèse : contexte confirmé, justification et commentaire
+  await etape(page, "Synthèse");
+  await expect(page.getByRole("img", { name: /Fourchettes par méthode/ })).toBeVisible();
+  await page.getByRole("button", { name: "Confirmer les propositions" }).click();
+  await expect(page.getByRole("button", { name: "Confirmer les propositions" })).toBeHidden();
+  await page.getByLabel(/Justification de la pondération/).fill("PME rentable : rendement et DCF.");
+  await page.getByRole("button", { name: "Proposer la trame" }).click();
+  await expect(page.getByLabel(/Commentaire analytique/)).toHaveValue(/^Facteurs de valeur/);
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await expect(page.getByText("Enregistré.")).toBeVisible();
+  const valeur = await page.locator("p.text-2xl").first().innerText();
+  expect(valeur).toMatch(/^[\d.]+ €$/);
+
+  // 9. Rapport : points avant diffusion tous remplis, exports, versions
+  await etape(page, "Rapport");
+  await expect(page.getByLabel("à compléter")).toHaveCount(0);
+  expect((await telecharger(page, 0)).subarray(0, 4).toString()).toBe("%PDF");
+  expect((await telecharger(page, 1)).subarray(0, 2).toString()).toBe("PK");
+  const sauvegarde = await telecharger(page, 2);
+  expect(JSON.parse(sauvegarde.toString()).format).toBe("evaluation-pme/dossier");
+  await page.getByLabel("Libellé de la version").fill("Version de test");
+  await page.getByRole("button", { name: "Enregistrer une version" }).click();
+  await expect(page.getByRole("cell", { name: "Version de test" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Rapport PDF émis" })).toBeVisible();
+  await page
+    .getByRole("row", { name: /Version de test/ })
+    .getByRole("button", { name: /Restaurer/ })
+    .click();
+  await expect(page.getByText("Version restaurée.")).toBeVisible();
+
+  // 10. Rechargement de la sauvegarde JSON : nouveau dossier, même valeur
+  await page.goto("/");
+  await page.getByLabel("Choisir une sauvegarde JSON").setInputFiles({
+    name: "sauvegarde.json",
+    mimeType: "application/json",
+    buffer: sauvegarde,
+  });
+  await expect(page).toHaveURL(/\/dossiers\/\d+\/synthese$/);
+  expect(page.url()).not.toContain(dossier);
+  await expect(page.locator("p.text-2xl").first()).toHaveText(valeur);
+
+  expect(erreurs).toEqual([]);
+});

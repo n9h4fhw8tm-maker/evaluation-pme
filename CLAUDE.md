@@ -13,8 +13,8 @@
 | 3 — Contrôles, retraitements, ratios (infobulles), balance PCMN | Validée |
 | 4 — Moteur de méthodes, sélection, préréglages, M1 à M4 | Validée |
 | 5 — Méthodes M5 à M10 | Validée |
-| 6 — Synthèse, rapport PDF, exports Excel et JSON | **Livrée, en attente de validation** |
-| 7 | À faire |
+| 6 — Synthèse, rapport PDF, exports Excel et JSON | Validée |
+| 7 — Finitions UX, README, test Playwright de bout en bout | **Livrée, en attente de validation** |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -24,6 +24,8 @@ Livrables de la phase 0 :
 - `docs/PHASE4_DECISIONS.md` — moteur, préréglages, M1 à M4, référentiel sectoriel, hypothèses
 - `docs/PHASE5_DECISIONS.md` — M5 à M10, import CSV, compléments du moteur, hypothèses
 - `docs/PHASE6_DECISIONS.md` — synthèse, rapport PDF, Excel avec formules, sauvegarde JSON
+- `docs/PHASE7_DECISIONS.md` — versions, tableau de bord, finitions, test de bout en bout
+- `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
 (fait / reste / hypothèses prises / questions), puis attente de validation. Ne rien coder d'une phase
@@ -75,7 +77,7 @@ make test     # pytest (avec couverture) + vitest
 make lint     # ruff + ruff format --check + mypy --strict + eslint + tsc --noEmit
 make codes    # régénère les référentiels de backend/app/extraction/data/ (déterministe)
 make fixtures BCE="0442663260 …"  # télécharge des dépôts publics CBSO + JSON attendus
-make e2e      # playwright (phase 7)
+make e2e      # playwright : parcours complet (ports 8010 / 5180, base temporaire)
 ```
 
 Structure : `backend/app/{core,models,extraction,controles,retraitements,ratios,methodes,synthese,
@@ -118,6 +120,12 @@ PDF / Excel) → `synthese/calcul.py` (contexte, facteurs, pondération, écarts
 Jinja2), `rapport/graphique.py` (football field SVG), `rapport/excel.py` + `core/expr.py`
 (formules traduites et vérifiées), `services/json_io.py` (sauvegarde / rechargement). API :
 `/dossiers/{id}/synthese`, `/dossiers/{id}/export.{pdf,xlsx,json}`, `POST /dossiers/import-json`.
+Versions (phase 7) : `services/versions.py` (instantané = sauvegarde JSON sans fichiers + résumé ;
+restauration en place après instantané de l'état courant ; version automatique au rapport PDF),
+API `/dossiers/{id}/versions`. Tableau de bord : `components/TableauDeBord.tsx`. Invalidation des
+données dérivées après toute modification : `frontend/src/api/recalcul.ts`.
+Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
+fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
 `backend/.venv/bin/python tools/generer_analyse_frontend.py` après un changement du modèle `Analyse`.
 
@@ -141,6 +149,9 @@ Pièges connus :
   `MethodeConfig.parametres` vide = paramètres par défaut de l'instance.
 - Rapport PDF : WeasyPrint a besoin de pango (et des polices Inter) ; avertissement HarfBuzz-Subset
   sans conséquence. Test de recalcul Excel : LibreOffice (`soffice`), ignoré s'il est absent.
+- E2E : Vitest n'inclut que `src/**/*.test.*` (sinon il lancerait `e2e/*.spec.ts`) ; Playwright
+  1.63 (même version que le navigateur préinstallé du conteneur). Un formulaire doit se réaligner
+  sur la réponse de l'API après enregistrement (le backend normalise : espaces, décimales).
 - Infobulles : rendues dans un portail en position fixe (sinon rognées par les tableaux
   `overflow-x-auto`). Recharts exige `ResizeObserver` : doublure dans `src/test-setup.ts`.
 

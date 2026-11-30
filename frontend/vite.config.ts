@@ -6,13 +6,20 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
   server: {
     port: 5173,
-    proxy: { "/api": { target: "http://127.0.0.1:8000", changeOrigin: true } },
+    // API_CIBLE : backend du test de bout en bout (port dédié, base temporaire)
+    proxy: {
+      "/api": {
+        target: process.env.API_CIBLE ?? "http://127.0.0.1:8000",
+        changeOrigin: true,
+      },
+    },
   },
   test: {
     environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
     globals: true,
     setupFiles: ["./src/test-setup.ts"],
     css: false,

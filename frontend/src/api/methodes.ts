@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
+import { recalculerDossier } from "./recalcul";
 import { cles } from "./dossiers";
 import type { Dossier, Evaluation, MethodeConfig, Prereglage, ReferentielSecteurs } from "./types";
 
@@ -50,8 +51,7 @@ export function useMettreAJourContexte(did: number) {
     mutationFn: (contexte: Dossier["contexte"]) => api.patch<Dossier>(`/dossiers/${did}`, { contexte }),
     onSuccess: (d) => {
       qc.setQueryData(cles.dossier(did), d);
-      void qc.invalidateQueries({ queryKey: clesMethodes.evaluation(did) });
-      void qc.invalidateQueries({ queryKey: ["analyse", did] });
+      recalculerDossier(qc, did);
     },
   });
 }

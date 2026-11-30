@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
+import { recalculerDossier } from "./recalcul";
 import type { ExerciceVue, FichierImport, PageInfo, ResultatImports } from "./types";
 
 export const clesImport = {
@@ -41,6 +42,7 @@ export function useImporter(did: number) {
       void qc.invalidateQueries({ queryKey: clesImport.exercices(did) });
       void qc.invalidateQueries({ queryKey: ["dossier", did] });
       void qc.invalidateQueries({ queryKey: ["dossiers"] });
+      recalculerDossier(qc, did);
     },
   });
 }
@@ -48,7 +50,10 @@ export function useImporter(did: number) {
 /** Mutations de validation : la réponse est la liste des exercices à jour. */
 export function useValidation(did: number) {
   const qc = useQueryClient();
-  const maj = (exercices: ExerciceVue[]) => qc.setQueryData(clesImport.exercices(did), exercices);
+  const maj = (exercices: ExerciceVue[]) => {
+    qc.setQueryData(clesImport.exercices(did), exercices);
+    recalculerDossier(qc, did);
+  };
   const corriger = useMutation({
     mutationFn: (p: { date: string; code: string; valeur: string | null; commentaire?: string }) =>
       api.patch<ExerciceVue[]>(`/dossiers/${did}/exercices/${p.date}/lignes/${p.code}`, {

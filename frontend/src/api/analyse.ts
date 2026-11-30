@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
+import { recalculerDossier } from "./recalcul";
 import type { Analyse, HypotheseEffective, Retraitement } from "./types";
 
 export const clesAnalyse = {
@@ -21,12 +22,7 @@ export function useRetraitements(did: number) {
 /** Toute modification déclenche le recalcul de l'analyse (SPEC §12 : recalcul instantané). */
 export function useMutationsAnalyse(did: number) {
   const qc = useQueryClient();
-  const recalculer = () => {
-    void qc.invalidateQueries({ queryKey: clesAnalyse.analyse(did) });
-    void qc.invalidateQueries({ queryKey: clesAnalyse.retraitements(did) });
-    void qc.invalidateQueries({ queryKey: ["evaluation", did] });
-    void qc.invalidateQueries({ queryKey: ["synthese", did] });
-  };
+  const recalculer = () => recalculerDossier(qc, did);
   const creer = useMutation({
     mutationFn: (r: Retraitement) => api.post<Retraitement[]>(`/dossiers/${did}/retraitements`, r),
     onSuccess: recalculer,

@@ -74,7 +74,8 @@ function ChoixContexte({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
         disabled={enregistrer.isPending}
         onChange={(e) =>
           enregistrer.mutate({
-            contexte_retenu: (e.target.value || null) as ContexteSynthese | null,
+            contexte_retenu: (e.target.value ||
+              null) as ContexteSynthese | null,
           })
         }
       >
@@ -85,6 +86,42 @@ function ChoixContexte({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
         <option value="minoritaire">{LIBELLES_CONTEXTE.minoritaire}</option>
       </select>
       {!s.contexte_saisi && <Badge ton="attention">à confirmer</Badge>}
+    </div>
+  );
+}
+
+/** Enregistre en une fois les propositions affichées (contexte et cases) comme choix. */
+function ConfirmerPropositions({
+  did,
+  sortie,
+}: {
+  did: number;
+  sortie: SyntheseSortie;
+}) {
+  const { enregistrer } = useMutationsSynthese(did);
+  const s = sortie.synthese;
+  const aConfirmer =
+    !s.contexte_saisi || s.lignes.some((l) => !l.facteur_saisi);
+  if (!aConfirmer) return null;
+  return (
+    <div className="flex items-center gap-3 text-xs text-attenue">
+      <Button
+        variant="secondaire"
+        taille="petit"
+        disabled={enregistrer.isPending}
+        onClick={() =>
+          enregistrer.mutate({
+            contexte_retenu: s.contexte,
+            facteurs_appliques: Object.fromEntries(
+              s.lignes.map((l) => [l.instance, l.facteur_applique]),
+            ),
+          })
+        }
+      >
+        Confirmer les propositions
+      </Button>
+      Enregistre le contexte et la prime / décote affichés comme choix de
+      l'analyste.
     </div>
   );
 }
@@ -267,6 +304,7 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
                 </tr>
               </tbody>
             </table>
+            <ConfirmerPropositions did={did} sortie={sortie} />
             {[
               ...new Set(s.lignes.flatMap((l) => (l.renvoi ? [l.renvoi] : []))),
             ].map((r) => (
@@ -362,10 +400,19 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
             <Button
               disabled={!modifie || enregistrer.isPending}
               onClick={() =>
-                enregistrer.mutate({
-                  justification_ponderation: justification || null,
-                  commentaire: commentaire || null,
-                })
+                enregistrer.mutate(
+                  {
+                    justification_ponderation: justification || null,
+                    commentaire: commentaire || null,
+                  },
+                  {
+                    // textes alignés sur ce qui est enregistré (espaces de fin retirés)
+                    onSuccess: (r) => {
+                      setJustification(r.justification_ponderation ?? "");
+                      setCommentaire(r.commentaire ?? "");
+                    },
+                  },
+                )
               }
             >
               Enregistrer

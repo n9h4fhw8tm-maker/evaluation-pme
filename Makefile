@@ -5,6 +5,7 @@
 #   make lint      ruff + mypy --strict + eslint + tsc
 #   make codes     régénère les référentiels BNB (codes des modèles, correspondance XBRL, listes)
 #   make fixtures  télécharge des dépôts publics de test (BCE=...) et régénère les JSON attendus
+#   make e2e       test Playwright de bout en bout (parcours complet, base temporaire)
 
 SHELL := /bin/bash
 BACKEND := backend
@@ -13,7 +14,7 @@ PY := $(BACKEND)/.venv/bin/python
 PYTHON312 ?= python3.12
 
 .PHONY: install install-backend install-frontend dev dev-backend dev-frontend test test-backend \
-        test-frontend lint lint-backend lint-frontend codes fixtures clean
+        test-frontend lint lint-backend lint-frontend codes fixtures e2e clean
 
 install: install-backend install-frontend
 
@@ -68,5 +69,9 @@ fixtures:
 	@for b in $(BCE); do $(PY) -I tools/telecharger_depots_cbso.py $$b --depuis 2020 --max 6; done
 	$(PY) -I tools/generer_attendus.py
 
+# Navigateur : celui de Playwright (npx playwright install chromium) ou PW_CHROMIUM=/chemin/chrome
+e2e:
+	cd $(FRONTEND) && npx playwright test --trace off
+
 clean:
-	rm -rf $(BACKEND)/.pytest_cache $(BACKEND)/.mypy_cache $(BACKEND)/.ruff_cache $(FRONTEND)/dist
+	rm -rf $(FRONTEND)/test-results $(FRONTEND)/playwright-report $(BACKEND)/.pytest_cache $(BACKEND)/.mypy_cache $(BACKEND)/.ruff_cache $(FRONTEND)/dist

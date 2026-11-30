@@ -17,6 +17,7 @@ from app.models.db import (
     LigneBnbDB,
     MethodeConfigDB,
     RetraitementDB,
+    VersionDB,
 )
 from app.models.dossier import (
     CategorieRetraitement,
@@ -96,14 +97,22 @@ def lister(session: Session, recherche: str | None = None) -> list[tuple[Dossier
     return [(d, int(n)) for d, n in session.exec(requete).all()]
 
 
-def supprimer(session: Session, dossier_id: int) -> None:
-    db = _obtenir(session, dossier_id)
+def vider_contenu(session: Session, dossier_id: int) -> None:
+    """Supprime exercices, lignes, retraitements, hypothèses et méthodes (fichiers conservés)."""
     for ex in session.exec(select(ExerciceDB).where(ExerciceDB.dossier_id == dossier_id)):
         for ligne in session.exec(select(LigneBnbDB).where(LigneBnbDB.exercice_id == ex.id)):
             session.delete(ligne)
         session.delete(ex)
+    for table in (RetraitementDB, HypotheseDB, MethodeConfigDB):
+        for obj in session.exec(select(table).where(table.dossier_id == dossier_id)):
+            session.delete(obj)
     session.flush()
-    for table in (RetraitementDB, HypotheseDB, MethodeConfigDB, FichierImportDB):
+
+
+def supprimer(session: Session, dossier_id: int) -> None:
+    db = _obtenir(session, dossier_id)
+    vider_contenu(session, dossier_id)
+    for table in (FichierImportDB, VersionDB):
         for obj in session.exec(select(table).where(table.dossier_id == dossier_id)):
             session.delete(obj)
     session.delete(db)

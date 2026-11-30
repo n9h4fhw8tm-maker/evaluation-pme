@@ -5,12 +5,17 @@ import {
   FileSpreadsheet,
   FileText,
 } from "lucide-react";
+import { History, RotateCcw } from "lucide-react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 import { useEvaluation } from "@/api/methodes";
 import { useSynthese } from "@/api/synthese";
+import { cleVersions, useMutationsVersions, useVersions } from "@/api/versions";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { formatMontant } from "@/lib/format";
+import { formatDateHeure, formatMontant } from "@/lib/format";
 
 const EXPORTS = [
   {
@@ -36,10 +41,126 @@ const EXPORTS = [
   },
 ] as const;
 
+/** Historique des versions (SPEC §12) : instantanés horodatés, restauration non destructive. */
+function Versions({ did }: { did: number }) {
+  const { data: versions } = useVersions(did);
+  const { creer, restaurer } = useMutationsVersions(did);
+  const [libelle, setLibelle] = useState("");
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <History className="size-4" aria-hidden /> Historique des versions
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3 text-sm">
+        <form
+          className="flex flex-wrap items-end gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            creer.mutate(libelle.trim() || "Version", {
+              onSuccess: () => setLibelle(""),
+            });
+          }}
+        >
+          <div className="flex flex-col">
+            <label htmlFor="libelle-version" className="text-xs text-attenue">
+              Libellé de la version
+            </label>
+            <input
+              id="libelle-version"
+              className="w-80 rounded-md border border-bordure bg-surface px-2 py-1"
+              placeholder="Ex. : avant revue par l'associé"
+              value={libelle}
+              onChange={(e) => setLibelle(e.target.value)}
+            />
+          </div>
+          <Button type="submit" variant="secondaire" disabled={creer.isPending}>
+            Enregistrer une version
+          </Button>
+          {creer.isError && (
+            <span className="text-critique">{creer.error.message}</span>
+          )}
+        </form>
+        <p className="text-xs text-attenue">
+          Une version est aussi enregistrée à chaque téléchargement du rapport
+          PDF. Restaurer une version enregistre d'abord l'état actuel : rien
+          n'est perdu.
+        </p>
+        {versions && versions.length > 0 ? (
+          <table className="w-full">
+            <thead className="border-b border-bordure text-xs text-attenue">
+              <tr>
+                <th className="py-1.5 text-left font-medium">Date</th>
+                <th className="text-left font-medium">Libellé</th>
+                <th className="text-right font-medium">Valeur de 100 %</th>
+                <th className="pl-4 text-left font-medium">Méthodes (poids)</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {versions.map((v) => (
+                <tr
+                  key={v.id}
+                  className="border-b border-bordure last:border-0"
+                >
+                  <td className="chiffres py-1.5 whitespace-nowrap">
+                    {formatDateHeure(v.horodatage)}
+                  </td>
+                  <td>
+                    {v.libelle}
+                    {v.resume.contexte === "minoritaire" && (
+                      <Badge ton="attention" className="ml-2">
+                        minoritaire
+                      </Badge>
+                    )}
+                  </td>
+                  <td className="chiffres text-right">
+                    {formatMontant(v.resume.centrale, 0)}
+                  </td>
+                  <td className="pl-4 text-xs text-attenue">
+                    {v.resume.methodes.join(", ") || "—"}
+                  </td>
+                  <td className="text-right">
+                    <Button
+                      variant="secondaire"
+                      taille="petit"
+                      disabled={restaurer.isPending}
+                      onClick={() => {
+                        if (
+                          window.confirm(
+                            `Restaurer la version « ${v.libelle} » ? L'état actuel sera enregistré comme nouvelle version.`,
+                          )
+                        )
+                          restaurer.mutate(v.id);
+                      }}
+                    >
+                      <RotateCcw className="size-3.5" aria-hidden /> Restaurer
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="text-attenue">Aucune version enregistrée.</p>
+        )}
+        {restaurer.isError && (
+          <p className="text-critique">{restaurer.error.message}</p>
+        )}
+        {restaurer.isSuccess && (
+          <p className="text-succes">Version restaurée.</p>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export function Rapport() {
   const did = Number(useParams().id);
   const { data: synthese } = useSynthese(did);
   const { data: evaluation } = useEvaluation(did);
+  const qc = useQueryClient();
   const points: { ok: boolean; texte: string }[] = [];
   if (synthese) {
     points.push({
@@ -130,7 +251,21 @@ export function Rapport() {
             <CardContent className="flex flex-1 flex-col justify-between gap-4 text-sm text-attenue">
               <p>{texte}</p>
               <Button asChild>
-                <a href={`/api/dossiers/${did}/export.${ext}`} download>
+                <a
+                  href={`/api/dossiers/${did}/export.${ext}`}
+                  download
+                  onClick={() => {
+                    // le rapport PDF enregistre une version côté serveur
+                    if (ext === "pdf")
+                      setTimeout(
+                        () =>
+                          void qc.invalidateQueries({
+                            queryKey: cleVersions(did),
+                          }),
+                        3000,
+                      );
+                  }}
+                >
                   Télécharger
                 </a>
               </Button>
@@ -138,6 +273,7 @@ export function Rapport() {
           </Card>
         ))}
       </div>
+      <Versions did={did} />
     </div>
   );
 }

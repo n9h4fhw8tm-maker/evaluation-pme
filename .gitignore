@@ -1,6 +1,7 @@
 # Données confidentielles et secrets — ne jamais versionner
 .env
 .env.*
+!.env.example
 fixtures/
 /backend/data/
 
@@ -23,3 +24,7 @@ dist/
 
 # Build Python
 *.egg-info/
+
+# Playwright
+/frontend/test-results/
+/frontend/playwright-report/

@@ -1,10 +1,12 @@
 import { FileUp, Loader2 } from "lucide-react";
 import { type DragEvent, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useAnalyse } from "@/api/analyse";
 import { useExercices, useImporter, useImports } from "@/api/imports";
 import type { RapportImport, ResultatImports } from "@/api/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { TableauDeBord } from "@/components/TableauDeBord";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatBce, formatDate, formatMontant, VIDE } from "@/lib/format";
 import { CHIFFRES_CLES, libelleAction, libelleSchema, libelleSource, tonNiveau } from "@/lib/sources";
@@ -16,6 +18,7 @@ export function Import() {
   const did = Number(useParams().id);
   const importer = useImporter(did);
   const imports = useImports(did);
+  const analyse = useAnalyse(did);
   const [resultat, setResultat] = useState<ResultatImports | null>(null);
   const [survol, setSurvol] = useState(false);
   const champ = useRef<HTMLInputElement>(null);
@@ -77,6 +80,7 @@ export function Import() {
       </Card>
 
       {resultat && <ResultatDernierImport resultat={resultat} />}
+      {analyse.data && analyse.data.exercices.length > 0 && <TableauDeBord analyse={analyse.data} />}
       <ChiffresCles did={did} />
 
       {imports.data && imports.data.length > 0 && (

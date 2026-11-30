@@ -66,6 +66,15 @@ export function formatDate(valeur: string | null | undefined): string {
   return `${m[3]}/${m[2]}/${m[1]}`;
 }
 
+/** Horodatage ISO (UTC) → « JJ/MM/AAAA HH:MM » à l'heure locale. */
+export function formatDateHeure(valeur: string | null | undefined): string {
+  if (!valeur) return VIDE;
+  const d = new Date(/[zZ]|[+-]\d{2}:\d{2}$/.test(valeur) ? valeur : `${valeur}Z`);
+  if (Number.isNaN(d.getTime())) throw new Error(`Horodatage illisible : ${valeur}`);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 /** Numéro BCE 0123456749 → 0123.456.749 */
 export function formatBce(valeur: string | null | undefined): string {
   if (!valeur) return VIDE;

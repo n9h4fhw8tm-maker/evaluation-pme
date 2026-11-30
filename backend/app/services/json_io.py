@@ -120,18 +120,7 @@ def importer(session: Session, brut: dict[str, Any], dossier_uploads: Path) -> D
     if nouveau.id is None:  # pragma: no cover — l'insertion attribue toujours un identifiant
         raise ImportJsonInvalideError("Création du dossier impossible.")
     did = nouveau.id
-    depot_dossiers.enregistrer_contenu(session, did, source)
-    depot_dossiers.enregistrer_synthese(
-        session,
-        did,
-        commentaire=source.synthese.commentaire,
-        justification_ponderation=source.synthese.justification_ponderation,
-        contexte_retenu=source.synthese.contexte_retenu,
-        facteurs_appliques=source.synthese.facteurs_appliques,
-    )
-    db = session.get(DossierDB, did)
-    if db is not None:
-        db.prereglage = source.contexte.prereglage
+    ecrire_contenu(session, did, source)
     ids: dict[str, int | None] = {}
     for f in donnees.fichiers:
         chemin = ""
@@ -159,7 +148,34 @@ def importer(session: Session, brut: dict[str, Any], dossier_uploads: Path) -> D
         session.add(ligne)
         session.flush()
         ids[f.sha256] = ligne.id
-    meta = {m.date_cloture: m for m in donnees.exercices_meta}
+    appliquer_metadonnees(session, did, donnees.exercices_meta, ids)
+    session.commit()
+    return depot_dossiers.lire(session, did)
+
+
+def ecrire_contenu(session: Session, did: int, source: Dossier) -> None:
+    """Écrit le contenu d'un dossier (vide) : comptes, retraitements, hypothèses, méthodes,
+    choix de synthèse et préréglage."""
+    depot_dossiers.enregistrer_contenu(session, did, source)
+    depot_dossiers.enregistrer_synthese(
+        session,
+        did,
+        commentaire=source.synthese.commentaire,
+        justification_ponderation=source.synthese.justification_ponderation,
+        contexte_retenu=source.synthese.contexte_retenu,
+        facteurs_appliques=source.synthese.facteurs_appliques,
+    )
+    db = session.get(DossierDB, did)
+    if db is not None:
+        db.prereglage = source.contexte.prereglage
+
+
+def appliquer_metadonnees(
+    session: Session, did: int, metas: list[ExerciceMeta], ids: dict[str, int | None]
+) -> None:
+    """Rang de fiabilité, référence de dépôt, comparatif et fichier source de chaque exercice
+    (fichier retrouvé par son empreinte sha256)."""
+    meta = {m.date_cloture: m for m in metas}
     for e in session.exec(select(ExerciceDB).where(ExerciceDB.dossier_id == did)):
         m = meta.get(e.date_cloture)
         if m is None:
@@ -171,5 +187,3 @@ def importer(session: Session, brut: dict[str, Any], dossier_uploads: Path) -> D
         )
         e.fichier_id = ids.get(m.fichier_sha256) if m.fichier_sha256 else None
         session.add(e)
-    session.commit()
-    return depot_dossiers.lire(session, did)
