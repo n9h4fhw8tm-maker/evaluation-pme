@@ -19,18 +19,28 @@ interface ParametresM3 {
 export function EditeurM3({
   parametres,
   defaut,
+  resultat,
   enCours,
   onEnregistrer,
 }: ProprietesEditeur) {
   const p = (Object.keys(parametres).length
     ? parametres
     : defaut) as unknown as ParametresM3;
+  // poids vides : années de référence du dossier (page Retraitements) ; valeurs affichées
+  // = poids effectivement appliqués (tableau « Résultats nets normatifs retenus »)
+  const appliques = Object.fromEntries(
+    (resultat?.tableaux.find((t) => t.id === "benefices")?.lignes ?? [])
+      .filter((l) => /^\d{4}-\d{2}-\d{2}$/.test(l.libelle))
+      .map((l) => [l.libelle, l.valeurs[1] ?? "0"]),
+  );
+  const [dossier, setDossier] = useState(
+    Object.keys(p.poids_exercices).length === 0,
+  );
   const [poids, setPoids] = useState(
     Object.fromEntries(
-      Object.entries(p.poids_exercices).map(([d, v]) => [
-        d,
-        montantEnSaisie(v),
-      ]),
+      Object.entries(
+        Object.keys(p.poids_exercices).length ? p.poids_exercices : appliques,
+      ).map(([d, v]) => [d, montantEnSaisie(v)]),
     ),
   );
   const [deduire, setDeduire] = useState(p.deduire_croissance);
@@ -39,12 +49,14 @@ export function EditeurM3({
   const envoyer = () => {
     try {
       onEnregistrer({
-        poids_exercices: Object.fromEntries(
-          Object.entries(poids).map(([d, v]) => [
-            d,
-            montant(v, `Poids ${formatDate(d)}`) ?? "0",
-          ]),
-        ),
+        poids_exercices: dossier
+          ? {}
+          : Object.fromEntries(
+              Object.entries(poids).map(([d, v]) => [
+                d,
+                montant(v, `Poids ${formatDate(d)}`) ?? "0",
+              ]),
+            ),
         deduire_croissance: deduire,
         ecart_fourchette_k: taux(ecart, "Écart de fourchette") ?? "0",
       });
@@ -56,6 +68,10 @@ export function EditeurM3({
   };
   return (
     <div className="space-y-3 text-sm">
+      <Option checked={dossier} onChange={(e) => setDossier(e.target.checked)}>
+        Pondérer les exercices comme les années de référence du dossier (page
+        Retraitements)
+      </Option>
       <div className="flex flex-wrap gap-4">
         {Object.keys(poids).map((d) => (
           <label key={d} className="w-28 text-xs text-attenue">
@@ -63,6 +79,7 @@ export function EditeurM3({
             <ChampNombre
               libelle={`Poids ${formatDate(d)}`}
               valeur={poids[d] ?? ""}
+              desactive={dossier}
               onChange={(v) => setPoids({ ...poids, [d]: v })}
             />
           </label>

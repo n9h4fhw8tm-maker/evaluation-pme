@@ -37,7 +37,13 @@ from app.methodes.base import (
     UniteRatio,
     parametres_types,
 )
-from app.methodes.communs import LIEN_RETRAITEMENTS, UN, ZERO, moyenne_ponderee, ratio_cle
+from app.methodes.communs import (
+    LIEN_RETRAITEMENTS,
+    UN,
+    ZERO,
+    agregat_normatif,
+    ratio_cle,
+)
 from app.methodes.m8_rente_goodwill import annuite
 from app.methodes.registry import register
 from app.models.dossier import ObjetEvaluation
@@ -123,16 +129,13 @@ class CapaciteReprise:
     ) -> None:
         prm = parametres_types(params, ParametresM9)
         flux = _flux(ctx)
-        cf = (
-            moyenne_ponderee((v, UN) for _, v in flux)
-            if prm.base_flux == "moyenne"
-            else flux[-1][1]
-        )
+        retenu, base = agregat_normatif(ctx, "fcf")
+        cf = retenu if prm.base_flux == "moyenne" else flux[-1][1]
         resultat.etape(
             "flux",
             "Flux de trésorerie disponible normatif",
             cf,
-            "moyenne (poids égaux) des FCF normatifs"
+            f"FCF normatif retenu ({base})"
             if prm.base_flux == "moyenne"
             else "FCF normatif du dernier exercice",
             codes=dict(flux),
@@ -227,7 +230,7 @@ class CapaciteReprise:
                 "La dette existante absorbe la capacité d'endettement : le prix repose sur "
                 "l'apport.",
             )
-        ebitda = n.ponts[-1].ebitda_normatif.valeur if n and n.ponts else None
+        ebitda, _ = agregat_normatif(ctx, "ebitda")
         resultat.ratios_cles += [
             ratio_cle(
                 "dscr",

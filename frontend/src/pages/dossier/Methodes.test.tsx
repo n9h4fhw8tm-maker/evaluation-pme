@@ -182,7 +182,7 @@ describe("Écran Méthodes", () => {
     expect(
       within(m4).getByText(/Multiple de sortie implicite/),
     ).toBeInTheDocument();
-    expect(within(m4).getAllByText("1.294 €").length).toBeGreaterThan(0); // centrale 1.293,60 €
+    expect(within(m4).getAllByText("1.302 €").length).toBeGreaterThan(0); // centrale 1.301,81 €
     expect(screen.getByText(/Pont ANC → ANCC/)).toBeInTheDocument();
   });
 
@@ -220,6 +220,12 @@ describe("Écran Méthodes", () => {
     ) as HTMLElement;
     await userEvent.click(
       within(m3).getByRole("button", { name: /Paramètres de la méthode/ }),
+    );
+    // par défaut : poids des années de référence du dossier ; décocher pour les saisir
+    await userEvent.click(
+      within(m3).getByLabelText(
+        /Pondérer les exercices comme les années de référence/,
+      ),
     );
     const poids = within(m3).getByLabelText("Poids 31/12/2024");
     await userEvent.clear(poids);

@@ -10,7 +10,9 @@ const source = (page: number | null) => ({
   type: page ? ("pdf" as const) : ("xbrl" as const),
   fichier: "depot.pdf",
   page,
-  bbox: page ? (["437", "172", "466", "180"] as [string, string, string, string]) : null,
+  bbox: page
+    ? (["437", "172", "466", "180"] as [string, string, string, string])
+    : null,
   code_bnb: null,
   exercice: null,
   texte_brut: "161.824",
@@ -18,7 +20,12 @@ const source = (page: number | null) => ({
   detail: "colonne exercice",
 });
 
-const ligne = (code: string, valeur: string | null, page: number | null, douteuse = false): LigneVue => ({
+const ligne = (
+  code: string,
+  valeur: string | null,
+  page: number | null,
+  douteuse = false,
+): LigneVue => ({
   code,
   libelle: code === "20/58" ? "TOTAL DE L'ACTIF" : "ACTIFS IMMOBILISÉS",
   section: "3.1",
@@ -61,7 +68,15 @@ const EXERCICE: ExerciceVue = {
 };
 
 const FICHIERS: FichierImport[] = [
-  { id: 3, nom: "depot.pdf", format: "pdf", taille: 1, importe_le: "2026-11-30", pages: 10, rapport: null },
+  {
+    id: 3,
+    nom: "depot.pdf",
+    format: "pdf",
+    taille: 1,
+    importe_le: "2026-11-30",
+    pages: 10,
+    rapport: null,
+  },
 ];
 
 function repondre(corps: unknown) {
@@ -75,7 +90,8 @@ beforeEach(() => {
       if (init?.method === "PATCH") return repondre([EXERCICE]);
       if (url.endsWith("/exercices")) return repondre([EXERCICE]);
       if (url.endsWith("/imports")) return repondre(FICHIERS);
-      if (url.endsWith("/pages")) return repondre([{ numero: 4, largeur: "595", hauteur: "842" }]);
+      if (url.endsWith("/pages"))
+        return repondre([{ numero: 4, largeur: "595", hauteur: "842" }]);
       return repondre({});
     }),
   );
@@ -83,7 +99,9 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 function rendre() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
   return render(
     <QueryClientProvider client={client}>
       <MemoryRouter initialEntries={["/dossiers/1/validation"]}>
@@ -109,21 +127,32 @@ describe("Écran de validation", () => {
     rendre();
     await userEvent.click(await screen.findByText("ACTIFS IMMOBILISÉS"));
     expect(await screen.findByTestId("zone-source")).toBeInTheDocument();
-    expect(screen.getByAltText("Page 4 du dépôt")).toHaveAttribute("src", "/api/imports/3/pages/4.png");
-    expect(screen.getByText(/montant publié arrondi à l'euro/)).toBeInTheDocument();
+    expect(screen.getByAltText("Page 4 du dépôt")).toHaveAttribute(
+      "src",
+      "/api/imports/3/pages/4.png",
+    );
+    expect(
+      screen.getByText(/montant publié arrondi à l'euro/),
+    ).toBeInTheDocument();
   });
 
   it("filtre les valeurs à vérifier et envoie une correction en chaîne", async () => {
     rendre();
-    await userEvent.click(await screen.findByLabelText("Valeurs à vérifier seulement"));
+    await userEvent.click(
+      await screen.findByLabelText("Valeurs à vérifier seulement"),
+    );
     expect(screen.queryByText("TOTAL DE L'ACTIF")).not.toBeInTheDocument();
     await userEvent.click(screen.getByLabelText("Corriger le code 21/28"));
     const champ = screen.getByLabelText("Nouvelle valeur du code 21/28");
     await userEvent.clear(champ);
     await userEvent.type(champ, "161.825,50{Enter}");
     await waitFor(() => {
-      const appel = vi.mocked(fetch).mock.calls.find(([, init]) => init?.method === "PATCH");
-      expect(appel?.[0]).toBe("/api/dossiers/1/exercices/2025-12-31/lignes/21/28");
+      const appel = vi
+        .mocked(fetch)
+        .mock.calls.find(([, init]) => init?.method === "PATCH");
+      expect(appel?.[0]).toBe(
+        "/api/dossiers/1/exercices/2025-12-31/lignes/21/28",
+      );
       expect(JSON.parse(String(appel?.[1]?.body)).valeur).toBe("161825.50");
     });
   });

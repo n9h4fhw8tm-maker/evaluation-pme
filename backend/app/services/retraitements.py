@@ -46,6 +46,8 @@ def enregistrer(
     db.niveau = r.niveau.value if r.niveau else None
     db.libelle, db.code_bnb, db.montant = r.libelle, r.code_bnb, r.montant
     db.impact_fiscal, db.justification = r.impact_fiscal, r.justification
+    db.nature, db.modele = r.nature, r.modele
+    db.valeur_comptable, db.valeur_normative = r.valeur_comptable, r.valeur_normative
     session.add(db)
     session.commit()
 

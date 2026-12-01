@@ -7,18 +7,21 @@ export function ChampNombre({
   onChange,
   suffixe,
   className,
+  desactive,
 }: {
   libelle: string;
   valeur: string;
   onChange: (v: string) => void;
   suffixe?: string;
   className?: string;
+  desactive?: boolean;
 }) {
   return (
     <span className={className ?? "relative block"}>
       <Input
         aria-label={libelle}
         className="chiffres h-8 pr-6 text-right text-xs"
+        disabled={desactive}
         value={valeur}
         onChange={(e) => onChange(e.target.value)}
       />

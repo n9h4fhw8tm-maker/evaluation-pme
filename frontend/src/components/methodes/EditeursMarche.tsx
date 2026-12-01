@@ -1,3 +1,4 @@
+import { ReperesWallons } from "./ReperesWallons";
 import { FileDown, Plus, Trash2, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -430,6 +431,24 @@ export function EditeurM6({
   );
   return (
     <div className="space-y-3 text-sm">
+      <ReperesWallons
+        vue="multiples"
+        onAjouterSecteur={(secteur, multiple, source) =>
+          setLignes([
+            ...lignes,
+            {
+              date: "2024-12-31",
+              cible: `Moyenne sectorielle wallonne — ${secteur}`,
+              acquereur: "",
+              secteur,
+              pays: "BE",
+              type_multiple: "ev_ebitda",
+              multiple: montantEnSaisie(multiple),
+              source,
+            },
+          ])
+        }
+      />
       <div className="overflow-x-auto">
         <table className="w-full min-w-[56rem] text-xs">
           <thead className="text-attenue">

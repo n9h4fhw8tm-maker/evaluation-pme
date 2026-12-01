@@ -53,7 +53,7 @@ describe("Écran Synthèse", () => {
     expect(
       (await screen.findAllByText("Valeur de 100 % des fonds propres")).length,
     ).toBe(2); // en tête et ligne de total du tableau
-    expect(screen.getAllByText("986 €").length).toBeGreaterThan(0); // centrale 985,63 €
+    expect(screen.getAllByText("1.001 €").length).toBeGreaterThan(0); // centrale 1.001,00 €
     expect(
       screen.getByRole("img", {
         name: /Fourchettes par méthode et fourchette finale/,
@@ -79,7 +79,10 @@ describe("Écran Synthèse", () => {
       const corps = vi
         .mocked(fetch)
         .mock.calls.filter(([, init]) => init?.method === "PUT")
-        .map(([, init]) => JSON.parse(String(init?.body)) as Record<string, unknown>);
+        .map(
+          ([, init]) =>
+            JSON.parse(String(init?.body)) as Record<string, unknown>,
+        );
       expect(corps).toContainEqual({ contexte_retenu: "minoritaire" });
       expect(corps).toContainEqual({
         facteurs_appliques: { [instance]: !caseM.checked },

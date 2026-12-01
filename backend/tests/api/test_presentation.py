@@ -91,3 +91,15 @@ def test_colonnes_ajoutees_a_une_base_existante(tmp_path: Path) -> None:
     with moteur.begin() as c:
         assert c.execute(text("SELECT facteurs_contexte FROM dossier")).scalar() == "{}"
     assert ajouter_colonnes_manquantes(moteur) == []  # idempotent
+
+
+def test_reperes_marche_wallon_et_bibliotheque(client: TestClient) -> None:
+    r = client.get("/api/referentiel/marche-wallon").json()
+    assert r["multiple_moyen"] == "5.7" and len(r["par_secteur"]) == 20
+    secteurs = {s["secteur"]: s["multiple"] for s in r["par_secteur"]}
+    assert secteurs["Production chimie, plastique"] == "9.8"
+    assert secteurs["Production bois"] == "4"
+    modeles = client.get("/api/referentiel/normalisations").json()
+    ids = {m["id"] for m in modeles}
+    assert {"remuneration_dirigeant", "honoraires_non_recurrents", "amortissement_goodwill"} <= ids
+    assert all(m["justification"] and m["aide"] for m in modeles)

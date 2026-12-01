@@ -68,7 +68,7 @@ describe("Écran Rapport", () => {
   it("liste les points avant diffusion et propose les trois exports", async () => {
     rendre();
     expect(
-      await screen.findByText(/Valeur de 100 % des fonds propres : 986 €/),
+      await screen.findByText(/Valeur de 100 % des fonds propres : 1.001 €/),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Justification de la pondération"),

@@ -9,6 +9,7 @@ from fastapi import APIRouter, File, HTTPException, UploadFile, status
 from app.api.deps import ParametresDep, SessionDep
 from app.core.types import Modele
 from app.methodes.import_csv import ResultatImportCsv, importer_comparables, importer_transactions
+from app.methodes.marche_wallon import ReperesMarcheWallon, reperes_marche_wallon
 from app.methodes.moteur import Evaluation, evaluation_dossier
 from app.methodes.presets import LIBELLES, Prereglage
 from app.methodes.secteurs import Referentiel, referentiel_secteurs
@@ -84,6 +85,12 @@ def prereglages() -> list[PrereglageSortie]:
 @router.get("/referentiel/secteurs", response_model=Referentiel)
 def secteurs() -> Referentiel:
     return referentiel_secteurs()
+
+
+@router.get("/referentiel/marche-wallon", response_model=ReperesMarcheWallon)
+def marche_wallon() -> ReperesMarcheWallon:
+    """Repères de transmission de PME wallonnes (Wallonie Entreprendre, 2024)."""
+    return reperes_marche_wallon()
 
 
 @router.post("/methodes/{methode_id}/import-csv", response_model=ResultatImportCsv)

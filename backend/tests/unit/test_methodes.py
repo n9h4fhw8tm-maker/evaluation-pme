@@ -292,11 +292,12 @@ def test_m3_valeur_de_rendement() -> None:
     ctx = ctx_de([COMPTES_2024, COMPTES_2025])
     r = calculer(ctx, "M3", "M3")
     etapes = {e.id: e.valeur for e in r.etapes}
-    # résultats nets normatifs 2024 (65,25) et 2025 (67,50) à poids égaux → 66,375
-    # k = 3 % + 5,75 % + 3 % + 0 %
+    # résultats nets normatifs 2024 (65,25) et 2025 (67,50), poids des années de référence du
+    # dossier (défaut 20/30/50 ramené à deux exercices : 30/50 → 37,5 % / 62,5 %)
+    # → 65,25 × 0,375 + 67,50 × 0,625 = 24,46875 + 42,1875 = 66,65625 ; k = 3 % + 5,75 % + 3 %
     assert etapes["taux"] == D("0.1175")
     b = etapes["benefice_normatif"]
-    assert b == D("66.375")
+    assert b == D("66.65625")
     assert r.centrale == b / D("0.1175")
     assert (r.basse, r.haute) == (b / D("0.1275"), b / D("0.1075"))
     r = calculer(ctx, "M3", "M3", poids_exercices={N1.isoformat(): "1", N.isoformat(): "2"})

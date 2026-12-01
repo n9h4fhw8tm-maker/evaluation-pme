@@ -56,6 +56,7 @@ from app.methodes.communs import (
     LIEN_SECTEUR,
     UN,
     ZERO,
+    agregat_normatif,
     ratio_cle,
 )
 from app.methodes.cout_capital import beta_reendette, cout_fonds_propres, wacc
@@ -147,7 +148,7 @@ def _historique(ctx: ContexteMethode) -> dict[str, list[Decimal | None]]:
 
 def _donnees(ctx: ContexteMethode) -> _Donnees | None:
     n = ctx.analyse.normatif
-    activite = ctx.agregat("base_activite")
+    activite, _ = agregat_normatif(ctx, "activite")
     if n is None or activite is None or activite <= 0:
         return None
     if n.bfr_normatif is None or n.bfr_normatif.valeur is None or n.dette_nette_ajustee is None:
@@ -273,8 +274,7 @@ class FluxActualises:
 
     def pertinence(self, ctx: ContexteMethode) -> Pertinence:
         profil = ctx.dossier.contexte.profil
-        n = ctx.analyse.normatif
-        ebitda = n.ponts[-1].ebitda_normatif.valeur if n and n.ponts else None
+        ebitda, _ = agregat_normatif(ctx, "ebitda")
         if profil is ProfilSociete.DIFFICULTE or (ebitda is not None and ebitda <= 0):
             return Pertinence(
                 niveau=NiveauPertinence.DECONSEILLEE,
@@ -299,9 +299,19 @@ class FluxActualises:
         croissance = tcam.valeurs[-1].calcul.valeur if tcam and tcam.valeurs else None
         if croissance is None:
             notes.append("croissance historique non calculable : 0 % prérempli")
-        marge = _moyenne(hist.get("marge", []))
-        amort = _moyenne(hist.get("amortissements", []))
-        invest = _moyenne(hist.get("investissements", []))
+        # taux normatifs de l'année 0 : agrégats retenus (moyenne pondérée des années de
+        # référence ou dernier exercice, selon la base d'évaluation du dossier)
+        activite, base_normative = agregat_normatif(ctx, "activite")
+        act = activite if activite is not None and activite > 0 else None
+        marge = diviser(agregat_normatif(ctx, "ebitda")[0], act)
+        amort = diviser(agregat_normatif(ctx, "amortissements")[0], act)
+        invest = diviser(agregat_normatif(ctx, "capex")[0], act)
+        if act is None:
+            marge = _moyenne(hist.get("marge", []))
+            amort = _moyenne(hist.get("amortissements", []))
+            invest = _moyenne(hist.get("investissements", []))
+        else:
+            notes.append(f"marge, amortissements et investissements préremplis : {base_normative}")
         for nom, v in (
             ("marge d'EBITDA", marge),
             ("amortissements", amort),
@@ -310,7 +320,6 @@ class FluxActualises:
             if v is None:
                 notes.append(f"{nom} historique non calculable : 0 % prérempli")
         n = ctx.analyse.normatif
-        activite = ctx.agregat("base_activite")
         bfr = n.bfr_normatif.valeur if n and n.bfr_normatif else None
         bfr_jours = diviser(bfr, activite)
         base = Hypotheses(
@@ -625,8 +634,7 @@ class FluxActualises:
     ) -> None:
         roce = next((x for x in ctx.analyse.ratios if x.id == "roce"), None)
         roce_v = roce.valeurs[-1].calcul.valeur if roce and roce.valeurs else None
-        n = ctx.analyse.normatif
-        ebitda0 = n.ponts[-1].ebitda_normatif.valeur if n and n.ponts else None
+        ebitda0, _ = agregat_normatif(ctx, "ebitda")
         sortie = diviser(base.valeur_terminale, base.lignes["ebitda"][-1])
         r.ratios_cles += [
             RatioCle(

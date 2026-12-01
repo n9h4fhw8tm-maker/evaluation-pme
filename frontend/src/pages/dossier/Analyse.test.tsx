@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Analyse, Retraitement } from "@/api/types";
+import type { Analyse, ModeleNormalisation, Retraitement } from "@/api/types";
 // Réponse réelle du backend sur le dossier fictif des tests unitaires (tools/generer_analyse_frontend.py)
 import ANALYSE_JSON from "@/test-fixtures/analyse.json";
 import { AnalyseRatios } from "./AnalyseRatios";
@@ -24,6 +24,22 @@ const RETRAITEMENTS: Retraitement[] = [
   },
 ];
 
+const BIBLIOTHEQUE: ModeleNormalisation[] = [
+  {
+    id: "remuneration_dirigeant",
+    groupe: "Rémunérations et personnel",
+    libelle: "Rémunération du dirigeant au niveau de marché",
+    categorie: "remuneration_dirigeant",
+    niveau: "exploitation",
+    mode: "ecart",
+    nature: "charge",
+    impact_fiscal: true,
+    aide: "Remplace la rémunération comptabilisée par le coût d'un dirigeant de marché.",
+    justification: "Rémunération du management établie à un niveau de marché.",
+    exemple: "Rémunération portée au coût d'un directeur salarié de marché.",
+  },
+];
+
 function repondre(corps: unknown) {
   return Promise.resolve(new Response(JSON.stringify(corps), { status: 200 }));
 }
@@ -35,6 +51,8 @@ beforeEach(() => {
       if (init?.method && init.method !== "GET") return repondre(RETRAITEMENTS);
       if (url.endsWith("/analyse")) return repondre(ANALYSE);
       if (url.endsWith("/retraitements")) return repondre(RETRAITEMENTS);
+      if (url.endsWith("/referentiel/normalisations"))
+        return repondre(BIBLIOTHEQUE);
       return repondre({});
     }),
   );
@@ -42,7 +60,9 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 function rendre(chemin: string, element: React.ReactNode) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
   return render(
     <QueryClientProvider client={client}>
       <MemoryRouter initialEntries={[`/dossiers/1/${chemin}`]}>
@@ -59,15 +79,22 @@ describe("Écran Analyse et ratios", () => {
     rendre("ratios", <AnalyseRatios />);
     expect(await screen.findByText("Rentabilité")).toBeInTheDocument();
     expect(screen.getByText("Risque de défaillance")).toBeInTheDocument();
-    for (const r of ANALYSE.ratios) expect(screen.getAllByText(r.libelle).length).toBeGreaterThan(0);
-    const ligne = screen.getByText(/^Solvabilité \(fonds propres/).closest("tr");
+    for (const r of ANALYSE.ratios)
+      expect(screen.getAllByText(r.libelle).length).toBeGreaterThan(0);
+    const ligne = screen
+      .getByText(/^Solvabilité \(fonds propres/)
+      .closest("tr");
     expect(ligne).not.toBeNull();
-    expect(within(ligne as HTMLElement).getByText("40,0 %")).toBeInTheDocument();
+    expect(
+      within(ligne as HTMLElement).getByText("40,0 %"),
+    ).toBeInTheDocument();
   });
 
   it("l'infobulle d'un ratio donne formule, interprétation, codes BNB et source", async () => {
     rendre("ratios", <AnalyseRatios />);
-    await userEvent.hover(await screen.findByText(/^Solvabilité \(fonds propres/));
+    await userEvent.hover(
+      await screen.findByText(/^Solvabilité \(fonds propres/),
+    );
     const bulle = screen.getByRole("tooltip");
     expect(bulle).toHaveTextContent("Codes BNB");
     expect(bulle).toHaveTextContent("Source");
@@ -75,7 +102,9 @@ describe("Écran Analyse et ratios", () => {
 
   it("l'infobulle d'une valeur détaille le calcul et ses entrées", async () => {
     rendre("ratios", <AnalyseRatios />);
-    const ligne = (await screen.findByText(/^Solvabilité \(fonds propres/)).closest("tr") as HTMLElement;
+    const ligne = (
+      await screen.findByText(/^Solvabilité \(fonds propres/)
+    ).closest("tr") as HTMLElement;
     await userEvent.hover(within(ligne).getByText("40,0 %"));
     const bulle = screen.getByRole("tooltip");
     expect(bulle).toHaveTextContent("10/15 ÷ 10/49");
@@ -84,35 +113,112 @@ describe("Écran Analyse et ratios", () => {
 });
 
 describe("Écran Retraitements", () => {
-  it("affiche le pont comptable → normatif avec les ajustements automatiques et saisis", async () => {
+  it("affiche le compte de résultats normalisé, la moyenne pondérée et la base retenue", async () => {
     rendre("retraitements", <Retraitements />);
-    expect(await screen.findByText("Pont comptable → normatif")).toBeInTheDocument();
-    expect(screen.getByText("Produits d'exploitation non récurrents")).toBeInTheDocument();
-    expect(screen.getAllByText("Rémunération du gérant ramenée au marché").length).toBe(2);
+    expect(
+      await screen.findByText("Compte de résultats normalisé"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Base normative retenue pour l'évaluation"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Produits d'exploitation non récurrents"),
+    ).toBeInTheDocument();
+    // ligne du tableau (cliquable) et détail des retraitements saisis
+    expect(
+      screen.getAllByText("Rémunération du gérant ramenée au marché").length,
+    ).toBe(2);
+    expect(screen.getAllByText("Moyenne pondérée").length).toBe(2); // badge et colonne
+    expect(screen.getAllByText("poids 62,5 %").length).toBeGreaterThan(0);
     expect(screen.getByText("Dette nette ajustée")).toBeInTheDocument();
   });
 
-  it("enregistre un retraitement avec un montant en chaîne et une justification", async () => {
+  it("ajoute une normalisation de la bibliothèque sur plusieurs exercices (écart au marché)", async () => {
     rendre("retraitements", <Retraitements />);
-    await userEvent.type(await screen.findByLabelText("Libellé"), "Loyer de l'immeuble du gérant");
-    await userEvent.type(screen.getByLabelText(/Effet sur le résultat/), "-12.000,50");
-    const bouton = screen.getByRole("button", { name: /Ajouter/ });
-    expect(bouton).toBeDisabled();
-    await userEvent.type(screen.getByLabelText("Justification (obligatoire)"), "Bail au prix du marché");
-    await userEvent.click(bouton);
+    await userEvent.click(
+      await screen.findByRole("button", { name: /Ajouter une normalisation/ }),
+    );
+    await userEvent.click(
+      await screen.findByRole("button", {
+        name: /Rémunération du dirigeant au niveau de marché/,
+      }),
+    );
+    expect(screen.getByLabelText("Libellé")).toHaveValue(
+      "Rémunération du dirigeant au niveau de marché",
+    );
+    await userEvent.type(screen.getByLabelText("Montant 31/12/2024"), "65.000");
+    await userEvent.type(screen.getByLabelText("Montant 31/12/2025"), "70.000");
+    await userEvent.type(
+      screen.getByLabelText(/Montant normatif \(marché\), chaque exercice/),
+      "120.000",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
     await waitFor(() => {
-      const appel = vi.mocked(fetch).mock.calls.find(([, init]) => init?.method === "POST");
-      expect(appel?.[0]).toBe("/api/dossiers/1/retraitements");
-      const corps = JSON.parse(String(appel?.[1]?.body)) as Retraitement;
-      expect(corps.montant).toBe("-12000.50");
-      expect(corps.exercice).toBe("2025-12-31");
+      const corps = vi
+        .mocked(fetch)
+        .mock.calls.filter(([, init]) => init?.method === "POST")
+        .map(([, init]) => JSON.parse(String(init?.body)) as Retraitement);
+      expect(corps).toHaveLength(2);
+      expect(corps[0]).toMatchObject({
+        exercice: "2024-12-31",
+        nature: "charge",
+        valeur_comptable: "65000",
+        valeur_normative: "120000",
+        modele: "remuneration_dirigeant",
+      });
+      expect(corps[1]?.valeur_comptable).toBe("70000");
     });
   });
 
-  it("une piste hors exploitation préremplit le formulaire", async () => {
+  it("les préréglages de poids et la valeur fixée passent par les paramètres de normalisation", async () => {
     rendre("retraitements", <Retraitements />);
-    await userEvent.click(await screen.findByRole("button", { name: /Autres créances/ }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Poids égaux" }),
+    );
+    await userEvent.click(
+      screen.getByLabelText("Fixer Amortissements normatifs"),
+    );
+    await userEvent.type(
+      screen.getByLabelText("Valeur retenue — Amortissements normatifs"),
+      "54.000",
+    );
+    await userEvent.type(
+      screen.getByLabelText("Justification — Amortissements normatifs"),
+      "Investissement annuel moyen",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Fixer" }));
+    await waitFor(() => {
+      const corps = vi
+        .mocked(fetch)
+        .mock.calls.filter(
+          ([url, init]) =>
+            init?.method === "PUT" && String(url).endsWith("/normalisation"),
+        )
+        .map(
+          ([, init]) =>
+            JSON.parse(String(init?.body)) as Record<string, unknown>,
+        );
+      expect(corps[0]).toMatchObject({
+        poids: { "2024-12-31": "1", "2025-12-31": "1" },
+      });
+      expect(corps[1]).toMatchObject({
+        valeurs_retenues: {
+          amortissements: {
+            valeur: "54000",
+            justification: "Investissement annuel moyen",
+          },
+        },
+      });
+    });
+  });
+
+  it("une piste hors exploitation préremplit l'éditeur (élément de bilan)", async () => {
+    rendre("retraitements", <Retraitements />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: /Autres créances/ }),
+    );
     expect(screen.getByLabelText("Catégorie")).toHaveValue("hors_exploitation");
+    expect(screen.getByLabelText("Mode de saisie")).toHaveValue("bilan");
     expect(screen.getByLabelText("Libellé")).toHaveValue(
       "Autres créances (dont comptes courants d'associés débiteurs)",
     );
@@ -127,10 +233,17 @@ describe("Écran Retraitements", () => {
         ...n,
         bfr_saisie_requise: true,
         bfr_proposition: "12193253.4",
-        bfr_normatif: { valeur: null, formule: "saisie de l'analyste requise", entrees: {}, notes: [] },
+        bfr_normatif: {
+          valeur: null,
+          formule: "saisie de l'analyste requise",
+          entrees: {},
+          notes: [],
+        },
         ecart_bfr: null,
         bfr_historique: n.bfr_historique.map((p, i) =>
-          i === n.bfr_historique.length - 1 ? { ...p, anomalie: true, ecart_relatif: "1.857" } : p,
+          i === n.bfr_historique.length - 1
+            ? { ...p, anomalie: true, ecart_relatif: "1.857" }
+            : p,
         ),
       },
     };
@@ -138,7 +251,9 @@ describe("Écran Retraitements", () => {
       repondre(String(url).endsWith("/analyse") ? anormale : RETRAITEMENTS),
     );
     rendre("retraitements", <Retraitements />);
-    expect(await screen.findByText(/BFR normatif : saisie requise/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/BFR normatif : saisie requise/),
+    ).toBeInTheDocument();
     expect(screen.getByText(/12\.193\.253 €/)).toBeInTheDocument();
     expect(screen.getByLabelText("anomalie")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Saisir" }));
@@ -149,7 +264,9 @@ describe("Écran Retraitements", () => {
     rendre("retraitements", <Retraitements />);
     await userEvent.click(await screen.findByLabelText(/taux réduit PME/));
     await waitFor(() => {
-      const appel = vi.mocked(fetch).mock.calls.find(([, init]) => init?.method === "PUT");
+      const appel = vi
+        .mocked(fetch)
+        .mock.calls.find(([, init]) => init?.method === "PUT");
       expect(appel?.[0]).toBe("/api/dossiers/1/hypotheses/isoc_regime_pme");
       expect(JSON.parse(String(appel?.[1]?.body)).valeur).toBe("1");
     });

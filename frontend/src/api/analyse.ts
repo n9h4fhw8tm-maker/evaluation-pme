@@ -1,7 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import { recalculerDossier } from "./recalcul";
-import type { Analyse, HypotheseEffective, Retraitement } from "./types";
+import type {
+  Analyse,
+  HypotheseEffective,
+  ModeleNormalisation,
+  ParametresNormalisation,
+  Retraitement,
+} from "./types";
 
 export const clesAnalyse = {
   analyse: (did: number) => ["analyse", did] as const,
@@ -42,5 +48,36 @@ export function useMutationsAnalyse(did: number) {
     },
     onSuccess: recalculer,
   });
-  return { creer, supprimer, hypothese };
+  const modifier = useMutation({
+    mutationFn: (r: Retraitement & { id: string }) =>
+      api.put<Retraitement[]>(`/dossiers/${did}/retraitements/${r.id}`, r),
+    onSuccess: recalculer,
+  });
+  /** Série : crée, modifie et supprime en une fois les retraitements d'une normalisation. */
+  const serie = useMutation({
+    mutationFn: async (p: { enregistrer: Retraitement[]; supprimer: string[] }) => {
+      for (const id of p.supprimer) await api.delete(`/dossiers/${did}/retraitements/${id}`);
+      for (const r of p.enregistrer)
+        if (r.id) await api.put<Retraitement[]>(`/dossiers/${did}/retraitements/${r.id}`, r);
+        else await api.post<Retraitement[]>(`/dossiers/${did}/retraitements`, r);
+    },
+    onSettled: recalculer,
+  });
+  const normalisation = useMutation({
+    mutationFn: (p: ParametresNormalisation) =>
+      api.put<ParametresNormalisation>(`/dossiers/${did}/normalisation`, p),
+    onSuccess: () => {
+      recalculer();
+      void qc.invalidateQueries({ queryKey: ["dossier", did] });
+    },
+  });
+  return { creer, supprimer, hypothese, modifier, serie, normalisation };
+}
+
+export function useBibliotheque() {
+  return useQuery({
+    queryKey: ["referentiel", "normalisations"],
+    queryFn: () => api.get<ModeleNormalisation[]>("/referentiel/normalisations"),
+    staleTime: Infinity,
+  });
 }

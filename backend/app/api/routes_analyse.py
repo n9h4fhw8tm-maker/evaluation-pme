@@ -9,9 +9,10 @@ from pydantic import ValidationError
 
 from app.api.deps import ParametresDep, SessionDep
 from app.core.types import Modele, MontantOpt
-from app.models.dossier import Retraitement
+from app.models.dossier import ParametresNormalisation, Retraitement
 from app.ratios.analyse import Analyse, analyser
 from app.ratios.base import ratios
+from app.retraitements.bibliotheque import ModeleNormalisation, bibliotheque
 from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives
 from app.services import depot_dossiers
 from app.services import retraitements as service
@@ -95,6 +96,18 @@ def supprimer(session: SessionDep, dossier_id: int, retraitement_id: int) -> Non
         raise _introuvable(exc) from None
 
 
+@router.put("/dossiers/{dossier_id}/normalisation", response_model=ParametresNormalisation)
+def enregistrer_normalisation(
+    session: SessionDep, dossier_id: int, parametres: ParametresNormalisation
+) -> ParametresNormalisation:
+    """Années de référence (poids), base d'évaluation, valeurs normatives fixées."""
+    try:
+        depot_dossiers.enregistrer_normalisation(session, dossier_id, parametres)
+        return depot_dossiers.lire(session, dossier_id).normalisation
+    except DossierIntrouvableError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+
+
 @router.get("/dossiers/{dossier_id}/hypotheses", response_model=dict[str, HypotheseEffective])
 def hypotheses(
     session: SessionDep, parametres: ParametresDep, dossier_id: int
@@ -141,6 +154,12 @@ def retablir(
         return hypotheses_effectives(parametres, depot_dossiers.lire(session, dossier_id))
     except DossierIntrouvableError as exc:
         raise _introuvable(exc) from None
+
+
+@router.get("/referentiel/normalisations", response_model=list[ModeleNormalisation])
+def referentiel_normalisations() -> list[ModeleNormalisation]:
+    """Bibliothèque des normalisations usuelles (modèles préremplis de la page Retraitements)."""
+    return bibliotheque()
 
 
 @router.get("/referentiel/ratios", response_model=list[MetaRatioSortie])

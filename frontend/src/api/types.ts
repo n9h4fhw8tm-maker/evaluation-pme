@@ -38,6 +38,7 @@ export interface Dossier {
   societe: Societe;
   contexte: Contexte;
   exercices: unknown[];
+  normalisation?: ParametresNormalisation;
   cree_le: string | null;
   modifie_le: string | null;
 }
@@ -239,6 +240,80 @@ export interface Retraitement {
   montant: MontantStr;
   impact_fiscal: boolean;
   justification: string;
+  nature?: NatureAjustement | null;
+  valeur_comptable?: MontantStr | null;
+  valeur_normative?: MontantStr | null;
+  modele?: string | null;
+}
+
+export type NatureAjustement = "charge" | "produit";
+export type ModeNormalisation = "ecart" | "neutraliser" | "bilan";
+
+/** Modèle de la bibliothèque des normalisations (GET /referentiel/normalisations). */
+export interface ModeleNormalisation {
+  id: string;
+  groupe: string;
+  libelle: string;
+  categorie: CategorieRetraitement;
+  niveau: NiveauRetraitement;
+  mode: ModeNormalisation;
+  nature: NatureAjustement | null;
+  impact_fiscal: boolean;
+  aide: string;
+  justification: string;
+  exemple: string | null;
+}
+
+export type CleAgregatSaisissable =
+  | "chiffre_affaires"
+  | "activite"
+  | "ebitda"
+  | "amortissements"
+  | "resultat_financier"
+  | "capex"
+  | "variation_bfr";
+
+export interface ValeurRetenue {
+  valeur: MontantStr;
+  justification: string;
+}
+
+export type BaseEvaluation = "moyenne_ponderee" | "dernier_exercice";
+
+/** Paramètres de normalisation pluriannuelle du dossier (PUT /dossiers/{id}/normalisation). */
+export interface ParametresNormalisation {
+  poids: Record<string, MontantStr>;
+  base_evaluation: BaseEvaluation;
+  valeurs_retenues: Partial<Record<CleAgregatSaisissable, ValeurRetenue>>;
+}
+
+export interface LigneNormalisee {
+  cle: string;
+  libelle: string;
+  valeurs: Record<string, MontantStr | null>;
+  moyenne: Calcul;
+  manuelle: ValeurRetenue | null;
+  retenue: Calcul;
+  saisissable: boolean;
+  derivee: boolean;
+}
+
+export interface LigneMoyenne {
+  cle: string;
+  libelle: string;
+  niveau: NiveauRetraitement | null;
+  automatique: boolean;
+  valeurs: Record<string, MontantStr | null>;
+  moyenne: Calcul;
+}
+
+export interface NormalisationRetenue {
+  poids: Record<string, MontantStr>;
+  poids_par_defaut: boolean;
+  base_evaluation: BaseEvaluation;
+  lignes: LigneNormalisee[];
+  detail: LigneMoyenne[];
+  alertes: Alerte[];
 }
 
 export interface LignePont {
@@ -336,6 +411,7 @@ export interface Analyse {
   agregats: Record<string, Record<string, Calcul>>;
   controles: ControlesExercice[];
   normatif: SyntheseNormative | null;
+  normalisation?: NormalisationRetenue | null;
   ratios: SerieRatio[];
   hypotheses: Record<string, HypotheseEffective>;
   alertes: Alerte[];
@@ -523,4 +599,18 @@ export interface Emetteur {
   fonction: string | null;
   email: string | null;
   telephone: string | null;
+}
+
+/** Repères de transmission de PME wallonnes (GET /referentiel/marche-wallon). */
+export interface ReperesMarcheWallon {
+  source: string;
+  annee: number;
+  multiple_moyen: MontantStr;
+  multiple_vlerick_belgique: MontantStr;
+  par_tranche: { tranche: string; m2022: MontantStr; m2023: MontantStr; m2024: MontantStr }[];
+  par_secteur: { secteur: string; multiple: MontantStr }[];
+  effort_propre: { type_acquereur: string; part: MontantStr }[];
+  apport_recommande_banques: string;
+  part_credit_vendeur: MontantStr;
+  part_earn_out: MontantStr;
 }

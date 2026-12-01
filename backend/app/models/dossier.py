@@ -13,6 +13,7 @@ from typing import Literal
 
 from pydantic import Field, field_validator, model_validator
 
+from app.core.decimal_utils import to_decimal
 from app.core.types import Modele, Montant, MontantOpt, Taux, ValeurTracee
 
 
@@ -162,6 +163,12 @@ class Retraitement(Modele):
     normatif (positif = hausse ; ex. rémunération du dirigeant payée 150.000, marché 90.000 →
     +60.000). Pour le niveau « bilan », `montant` est la valeur de l'élément (dette assimilée,
     actif hors exploitation, BFR normatif retenu), toujours positive.
+
+    Écart à une valeur de marché (ex. rémunération du dirigeant établie au niveau de marché) :
+    si `nature`, `valeur_comptable` et `valeur_normative` sont
+    renseignés, le montant est calculé et tracé :
+        charge  → montant = valeur comptable − valeur normative
+        produit → montant = valeur normative − valeur comptable
     """
 
     id: str | None = None
@@ -173,10 +180,77 @@ class Retraitement(Modele):
     montant: Montant
     impact_fiscal: bool = True
     justification: str = Field(min_length=1)
+    nature: Literal["charge", "produit"] | None = None
+    valeur_comptable: MontantOpt = None
+    valeur_normative: MontantOpt = None
+    modele: str | None = None  # identifiant du modèle de la bibliothèque de normalisations
+
+    @model_validator(mode="before")
+    @classmethod
+    def _montant_par_ecart(cls, donnees: object) -> object:
+        if not isinstance(donnees, dict):
+            return donnees
+        nature = donnees.get("nature")
+        comptable, normative = donnees.get("valeur_comptable"), donnees.get("valeur_normative")
+        if nature in ("charge", "produit") and comptable is not None and normative is not None:
+            c, n = to_decimal(comptable), to_decimal(normative)
+            donnees = {**donnees, "montant": c - n if nature == "charge" else n - c}
+        return donnees
 
     @property
     def niveau_effectif(self) -> NiveauRetraitement:
         return self.niveau or NIVEAU_PAR_DEFAUT[self.categorie]
+
+
+#: poids par défaut des années de référence (du plus ancien au plus récent), pratique courante
+POIDS_REFERENCE_DEFAUT = (Decimal("0.2"), Decimal("0.3"), Decimal("0.5"))
+#: agrégats normatifs dont la valeur retenue peut être saisie (les autres en découlent)
+AGREGATS_SAISISSABLES = (
+    "chiffre_affaires",
+    "activite",
+    "ebitda",
+    "amortissements",
+    "resultat_financier",
+    "capex",
+    "variation_bfr",
+)
+
+
+class ValeurRetenue(Modele):
+    """Valeur normative fixée par l'analyste (colonne « manuel » des tableaux de normalisation)."""
+
+    valeur: Montant
+    justification: str = Field(min_length=1)
+
+
+class ParametresNormalisation(Modele):
+    """Années de référence et base de l'évaluation (décision utilisateur du 01/12/2026).
+
+    `poids` : date de clôture → poids (fraction). Vide → poids par défaut 20 / 30 / 50 % sur les
+    trois derniers exercices (renormalisés s'il y en a moins). Un exercice absent d'un
+    dictionnaire non vide pèse 0.
+    `base_evaluation` : les méthodes utilisent la moyenne pondérée retenue (défaut) ou le seul
+    dernier exercice.
+    """
+
+    poids: dict[date, Taux] = Field(default_factory=dict)
+    base_evaluation: Literal["moyenne_ponderee", "dernier_exercice"] = "moyenne_ponderee"
+    valeurs_retenues: dict[str, ValeurRetenue] = Field(default_factory=dict)
+
+    @field_validator("valeurs_retenues")
+    @classmethod
+    def _cles(cls, v: dict[str, ValeurRetenue]) -> dict[str, ValeurRetenue]:
+        inconnues = set(v) - set(AGREGATS_SAISISSABLES)
+        if inconnues:
+            raise ValueError(f"Agrégat non saisissable : {', '.join(sorted(inconnues))}.")
+        return v
+
+    @field_validator("poids")
+    @classmethod
+    def _poids(cls, v: dict[date, Decimal]) -> dict[date, Decimal]:
+        if any(p < 0 for p in v.values()):
+            raise ValueError("Un poids ne peut pas être négatif.")
+        return v
 
 
 class Hypothese(Modele):
@@ -224,6 +298,7 @@ class Dossier(Modele):
     hypotheses: dict[str, Hypothese] = Field(default_factory=dict)
     methodes: list[MethodeConfig] = Field(default_factory=list)
     synthese: Synthese = Field(default_factory=Synthese)
+    normalisation: ParametresNormalisation = Field(default_factory=ParametresNormalisation)
     cree_le: datetime | None = None
     modifie_le: datetime | None = None
 

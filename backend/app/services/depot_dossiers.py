@@ -29,6 +29,7 @@ from app.models.dossier import (
     MethodeConfig,
     NiveauRetraitement,
     ObjetEvaluation,
+    ParametresNormalisation,
     ProfilSociete,
     Region,
     Retraitement,
@@ -196,8 +197,15 @@ def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> 
                 montant=r.montant,
                 impact_fiscal=r.impact_fiscal,
                 justification=r.justification,
+                nature=r.nature,
+                valeur_comptable=r.valeur_comptable,
+                valeur_normative=r.valeur_normative,
+                modele=r.modele,
             )
         )
+    db_dossier = session.get(DossierDB, dossier_id)
+    if db_dossier is not None:
+        db_dossier.normalisation = dossier.normalisation.model_dump(mode="json")
     for h in dossier.hypotheses.values():
         if h.surchargee:
             session.add(
@@ -267,6 +275,10 @@ def lire(session: Session, dossier_id: int) -> Dossier:
             montant=r.montant,
             impact_fiscal=r.impact_fiscal,
             justification=r.justification,
+            nature=r.nature if r.nature in ("charge", "produit") else None,
+            valeur_comptable=r.valeur_comptable,
+            valeur_normative=r.valeur_normative,
+            modele=r.modele,
         )
         for r in session.exec(select(RetraitementDB).where(RetraitementDB.dossier_id == dossier_id))
     ]
@@ -313,6 +325,7 @@ def lire(session: Session, dossier_id: int) -> Dossier:
         ),
         exercices=exercices,
         retraitements=retraitements,
+        normalisation=ParametresNormalisation.model_validate(db.normalisation or {}),
         hypotheses=hypotheses,
         methodes=methodes,
         synthese=Synthese(
@@ -333,6 +346,15 @@ def _obtenir(session: Session, dossier_id: int) -> DossierDB:
     if db is None:
         raise DossierIntrouvableError(dossier_id)
     return db
+
+
+def enregistrer_normalisation(
+    session: Session, dossier_id: int, parametres: ParametresNormalisation
+) -> None:
+    db = _obtenir(session, dossier_id)
+    db.normalisation = parametres.model_dump(mode="json")
+    db.modifie_le = datetime.now(UTC)
+    session.commit()
 
 
 def enregistrer_synthese(

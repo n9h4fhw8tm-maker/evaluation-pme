@@ -18,6 +18,7 @@ from app.models.dossier import Dossier, Schema
 from app.ratios.agregats import calculer_agregats
 from app.ratios.calcul import SerieRatio, calculer_ratios
 from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives, valeur
+from app.retraitements.moyenne import NormalisationRetenue, normalisation_retenue
 from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
 
 FENETRE = 5
@@ -37,6 +38,8 @@ class Analyse(Modele):
     agregats: dict[str, dict[str, Calcul]] = Field(default_factory=dict)
     controles: list[ControlesExercice] = Field(default_factory=list)
     normatif: SyntheseNormative | None = None
+    #: agrégats normatifs retenus (moyenne pondérée des années de référence ou valeurs saisies)
+    normalisation: NormalisationRetenue | None = None
     ratios: list[SerieRatio] = Field(default_factory=list)
     hypotheses: dict[str, HypotheseEffective] = Field(default_factory=dict)
     alertes: list[Alerte] = Field(default_factory=list)
@@ -99,6 +102,10 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         comptes, dossier.retraitements, taux, seuil_bfr=seuil_bfr
     )
     resultat.alertes.extend(resultat.normatif.alertes)
+    resultat.normalisation = normalisation_retenue(
+        comptes, resultat.normatif.ponts, dossier.normalisation, taux
+    )
+    resultat.alertes.extend(resultat.normalisation.alertes)
     tva = valeur(hyp, "tva_taux_normal", Decimal("0.21")) or Decimal("0.21")
     resultat.ratios = calculer_ratios(comptes, tva, taux.normal)
     non_verrouilles = [e.date_cloture for e in retenus if not e.verrouille]

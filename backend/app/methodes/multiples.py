@@ -17,6 +17,7 @@ from enum import StrEnum
 
 from app.core.types import Modele
 from app.methodes.base import ContexteMethode
+from app.methodes.communs import agregat_normatif
 
 ZERO = Decimal(0)
 QUART = Decimal("0.25")
@@ -82,13 +83,17 @@ class Cible(Modele):
     marge_ebitda: Decimal | None
     croissance: Decimal | None
     levier: Decimal | None  # dette financière nette ÷ EBITDA normatif
+    base: str = "dernier exercice"  # base normative des indicateurs
 
 
 def cible(ctx: ContexteMethode) -> Cible:
+    """Indicateurs normatifs de la cible selon la base d'évaluation du dossier (moyenne pondérée
+    des années de référence par défaut, ou dernier exercice)."""
     n = ctx.analyse.normatif
-    p = n.ponts[-1] if n and n.ponts else None
-    ca = ctx.agregat("chiffre_affaires")
-    ebitda = p.ebitda_normatif.valeur if p else None
+    ca, base = agregat_normatif(ctx, "chiffre_affaires")
+    ebitda, _ = agregat_normatif(ctx, "ebitda")
+    ebit, _ = agregat_normatif(ctx, "ebit")
+    rn, _ = agregat_normatif(ctx, "resultat_net")
     dna = n.dette_nette_ajustee.valeur if n and n.dette_nette_ajustee else None
     pont = None
     if dna is not None and n is not None:
@@ -101,14 +106,15 @@ def cible(ctx: ContexteMethode) -> Cible:
         indicateurs={
             TypeMultiple.EV_CA: ca,
             TypeMultiple.EV_EBITDA: ebitda,
-            TypeMultiple.EV_EBIT: p.ebit_normatif.valeur if p else None,
-            TypeMultiple.PE: p.resultat_net_normatif.valeur if p else None,
+            TypeMultiple.EV_EBIT: ebit,
+            TypeMultiple.PE: rn,
         },
         pont_fonds_propres=pont,
         dette_nette_ajustee=dna,
         marge_ebitda=ebitda / ca if ebitda is not None and ca else None,
         croissance=tcam.valeurs[-1].calcul.valeur if tcam and tcam.valeurs else None,
         levier=dfn / ebitda if dfn is not None and ebitda and ebitda > 0 else None,
+        base=base,
     )
 
 

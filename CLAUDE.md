@@ -15,7 +15,8 @@
 | 5 — Méthodes M5 à M10 | Validée |
 | 6 — Synthèse, rapport PDF, exports Excel et JSON | Validée |
 | 7 — Finitions UX, README, test Playwright de bout en bout | Validée |
-| 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | **Livrée, en attente de validation** |
+| 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | Livrée (non validée explicitement) |
+| 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | **Livrée, en attente de validation** |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -27,6 +28,7 @@ Livrables de la phase 0 :
 - `docs/PHASE6_DECISIONS.md` — synthèse, rapport PDF, Excel avec formules, sauvegarde JSON
 - `docs/PHASE7_DECISIONS.md` — versions, tableau de bord, finitions, test de bout en bout
 - `docs/PHASE8_DECISIONS.md` — présentation client (contenu, rendus PowerPoint et PDF, charte)
+- `docs/PHASE9_DECISIONS.md` — normalisation pluriannuelle, bibliothèque, base des méthodes
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -132,6 +134,13 @@ conversion en nombres binaires, pour les données de graphique) et `pdf_rendu.py
 (WeasyPrint, SVG en Decimal via `svg.py`, géométrie commune `charte.py`). API
 `/dossiers/{id}/presentation.{pptx,pdf}`, `/reglages/emetteur` (table `reglage`). Nom de code :
 `Contexte.nom_code`. Bases existantes : colonnes ajoutées au démarrage (`ajouter_colonnes_manquantes`).
+Normalisation pluriannuelle (phase 9) : `retraitements/moyenne.normalisation_retenue()` (poids des
+années de référence, défaut 20/30/50, valeurs fixées, agrégats dérivés recalculés) →
+`Analyse.normalisation` ; `methodes/communs.agregat_normatif(ctx, cle)` = valeur de référence des
+méthodes selon `Dossier.normalisation.base_evaluation` (défaut moyenne pondérée) ;
+`retraitements/bibliotheque.py` (modèles usuels) ; `methodes/marche_wallon.py` (Wallonie Entreprendre
+2024). API `PUT /dossiers/{id}/normalisation`, `/referentiel/normalisations`,
+`/referentiel/marche-wallon`. Écran : `components/retraitements/*`.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -237,5 +246,9 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   « à confirmer » sinon) ; M9 apport à saisir ; M10 net de précompte par défaut, signalé par « * »
   (`MethodResult.renvoi`) ; M5 décote de taille saisie. Détail : docs/PHASE6_DECISIONS.md.
 - Origine de l'export Excel multi-exercices (Q16).
+- Phase 9, décidé : base des méthodes = moyenne pondérée des années de référence (défaut),
+  poids par défaut 20/30/50.
+- Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
+  (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute
   définition souhaitable (fichier actuel 132 × 175 px).

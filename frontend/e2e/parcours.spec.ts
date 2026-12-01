@@ -88,16 +88,39 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
     await expect(page.getByRole("button", { name: "Déverrouiller" })).toBeVisible();
   }
 
-  // 4. Retraitement : rémunération du dirigeant normalisée
+  // 4. Retraitements : normalisation pluriannuelle
   await etape(page, "Retraitements");
-  await page.getByLabel("Catégorie").selectOption("remuneration_dirigeant");
-  await page.getByLabel(/Effet sur le résultat/).fill("-25.000");
-  await page.getByLabel("Libellé").fill("Rémunération du gérant au prix du marché");
-  await page.getByLabel("Justification (obligatoire)").fill("Gérant rémunéré sous le marché");
-  await page.getByRole("button", { name: "Ajouter" }).click();
+  await expect(page.getByText("Compte de résultats normalisé")).toBeVisible();
+  // rémunération du dirigeant ramenée au marché sur trois exercices (bibliothèque, écart)
+  await page.getByRole("button", { name: /Ajouter une normalisation/ }).click();
+  await page
+    .getByRole("button", { name: /Rémunération du dirigeant au niveau de marché/ })
+    .click();
+  for (const [date, montant] of [
+    ["31/12/2023", "60.000"],
+    ["31/12/2024", "62.000"],
+    ["31/12/2025", "65.000"],
+  ] as const)
+    await page.getByLabel(`Montant ${date}`, { exact: true }).fill(montant);
+  await page.getByLabel(/Montant normatif \(marché\), chaque exercice/).fill("90.000");
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
   await expect(
-    page.getByText("Rémunération du gérant au prix du marché", { exact: true }),
+    page.getByRole("cell", { name: /Rémunération du dirigeant au niveau de marché/ }).first(),
   ).toBeVisible();
+  // honoraires non récurrents neutralisés en 2024
+  await page.getByRole("button", { name: /Ajouter une normalisation/ }).click();
+  await page.getByRole("button", { name: /Honoraires non récurrents/ }).click();
+  await page.getByLabel("Montant 31/12/2024", { exact: true }).fill("20.000");
+  await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+  await expect(page.getByRole("cell", { name: /Honoraires non récurrents/ }).first()).toBeVisible();
+  // amortissements normatifs fixés (investissement annuel moyen)
+  await page.getByLabel("Fixer Amortissements normatifs").click();
+  await page.getByLabel("Valeur retenue — Amortissements normatifs").fill("75.000");
+  await page
+    .getByLabel("Justification — Amortissements normatifs")
+    .fill("Investissement annuel moyen");
+  await page.getByRole("button", { name: "Fixer", exact: true }).click();
+  await expect(page.getByLabel("Revenir à la moyenne pour Amortissements normatifs")).toBeVisible();
 
   // 5. Analyse et ratios
   await etape(page, "Analyse et ratios");

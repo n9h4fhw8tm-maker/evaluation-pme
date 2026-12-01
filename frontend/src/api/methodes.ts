@@ -2,7 +2,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import { recalculerDossier } from "./recalcul";
 import { cles } from "./dossiers";
-import type { Dossier, Evaluation, MethodeConfig, Prereglage, ReferentielSecteurs } from "./types";
+import type {
+  Dossier,
+  Evaluation,
+  MethodeConfig,
+  Prereglage,
+  ReferentielSecteurs,
+  ReperesMarcheWallon,
+} from "./types";
 
 export const clesMethodes = {
   evaluation: (did: number) => ["evaluation", did] as const,
@@ -69,5 +76,13 @@ export function useImportCsv(methodeId: "M5" | "M6") {
       formulaire.append("fichier", fichier);
       return api.envoyer<ResultatImportCsv>(`/methodes/${methodeId}/import-csv`, formulaire);
     },
+  });
+}
+
+export function useMarcheWallon() {
+  return useQuery({
+    queryKey: ["referentiel", "marche-wallon"],
+    queryFn: () => api.get<ReperesMarcheWallon>("/referentiel/marche-wallon"),
+    staleTime: Infinity,
   });
 }

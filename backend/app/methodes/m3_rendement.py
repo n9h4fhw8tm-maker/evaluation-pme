@@ -36,6 +36,7 @@ from app.methodes.communs import (
     LIEN_MARCHE,
     ZERO,
     moyenne_ponderee,
+    poids_reference,
     ratio_cle,
     resultats_normatifs,
 )
@@ -113,8 +114,7 @@ class ValeurRendement:
         )
 
     def parametres_defaut(self, ctx: ContexteMethode, instance: str) -> BaseModel:
-        dates = [d for d, _ in _serie(ctx)]
-        return ParametresM3(poids_exercices=dict.fromkeys(dates, Decimal(1)))
+        return ParametresM3()  # poids vides : années de référence du dossier (page Retraitements)
 
     def calculer(
         self,
@@ -125,14 +125,18 @@ class ValeurRendement:
     ) -> None:
         prm = parametres_types(params, ParametresM3)
         serie = _serie(ctx)
-        paires = [(v, prm.poids_exercices.get(d, ZERO)) for d, v in serie]
+        poids = prm.poids_exercices or poids_reference(ctx)
+        origine = (
+            "saisis dans la méthode" if prm.poids_exercices else "années de référence du dossier"
+        )
+        paires = [(v, poids.get(d, ZERO)) for d, v in serie]
         b = moyenne_ponderee(paires)
         resultat.etape(
             "benefice_normatif",
             "Bénéfice net normatif moyen pondéré",
             b,
             "Σ (résultat net normatif × poids) ÷ Σ poids",
-            [f"{d} : poids {prm.poids_exercices.get(d, ZERO)}" for d, _ in serie],
+            [f"poids {origine}"] + [f"{d} : poids {poids.get(d, ZERO):.2f}" for d, _ in serie],
             codes=dict(serie),
         )
         k_calc = taux_capitalisation(ctx, deduire_croissance=prm.deduire_croissance)

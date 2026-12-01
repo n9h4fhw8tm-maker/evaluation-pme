@@ -53,7 +53,13 @@ def test_rapport_complet_sur_brauns(client: TestClient, tmp_path: Path) -> None:
 
     synthese = client.get(f"/api/dossiers/{did}/synthese").json()["synthese"]
     assert synthese["valeur_100"]["centrale"] is not None
-    assert [lg["instance"] for lg in synthese["lignes"]] == ["M2-continuite", "M3"]
+    # base normative 20/30/50 (décision du 01/12/2026) : 2025 pèse 50 % et son résultat net
+    # normatif est très négatif (plus-value non récurrente de 5,5 M€ exclue) → le bénéfice
+    # moyen pondéré de M3 est négatif : M3 n'est pas chiffrée et sort de la pondération
+    assert [lg["instance"] for lg in synthese["lignes"]] == ["M2-continuite"]
+    ev = client.get(f"/api/dossiers/{did}/evaluation").json()
+    m3 = next(r for r in ev["resultats"] if r["instance"] == "M3")
+    assert m3["centrale"] is None and m3["alertes"]
 
     r = client.get(f"/api/dossiers/{did}/export.pdf")
     assert r.status_code == 200

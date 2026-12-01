@@ -57,6 +57,10 @@ class DossierDB(SQLModel, table=True):
     prereglage: str | None = None
     secteur_reference: str | None = None
     nom_code: str | None = None
+    #: paramètres de normalisation pluriannuelle (poids, base, valeurs retenues), JSON validé
+    normalisation: dict[str, Any] = Field(
+        default_factory=dict, sa_column=Column(JSON, nullable=False)
+    )
     commentaire_synthese: str | None = None
     justification_ponderation: str | None = None
     contexte_synthese: str | None = None  # « controle » | « minoritaire » | None (proposé)
@@ -130,6 +134,10 @@ class RetraitementDB(SQLModel, table=True):
     montant: Decimal | None = _col_decimal(nullable=False)
     impact_fiscal: bool = True
     justification: str
+    nature: str | None = None  # « charge » | « produit » (écart à une valeur de marché)
+    valeur_comptable: Decimal | None = _col_decimal()
+    valeur_normative: Decimal | None = _col_decimal()
+    modele: str | None = None
 
 
 class HypotheseDB(SQLModel, table=True):

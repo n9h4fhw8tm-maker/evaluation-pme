@@ -21,6 +21,7 @@ _MODULES_TECHNIQUES = {
     "base",
     "registry",
     "presets",
+    "marche_wallon",
     "moteur",
     "secteurs",
     "cout_capital",

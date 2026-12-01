@@ -75,6 +75,36 @@ def moyenne_ponderee(paires: Iterable[tuple[Decimal | None, Decimal]]) -> Decima
     return sum((v * p for v, p in retenues), ZERO) / total
 
 
+def agregat_normatif(ctx: ContexteMethode, cle: str) -> tuple[Decimal | None, str]:
+    """Valeur de référence d'un agrégat normatif et sa description, selon la base d'évaluation du
+    dossier (décision utilisateur du 01/12/2026) :
+        moyenne pondérée → valeur retenue (moyenne des années de référence ou saisie) ;
+        dernier exercice → valeur normative du dernier exercice.
+    Clés : chiffre_affaires, activite, ebitda, amortissements, ebit, resultat_financier,
+    resultat_avant_impot, impot, resultat_net, capex, variation_bfr, fcf.
+    """
+    n = ctx.analyse.normalisation
+    if n is None:
+        return None, "normalisation indisponible"
+    ligne = n.ligne(cle)
+    if ligne is None:
+        return None, "agrégat inconnu"
+    if n.base_evaluation == "dernier_exercice":
+        if not ligne.valeurs:
+            return None, "aucun exercice"
+        derniere = max(ligne.valeurs)
+        return ligne.valeurs[derniere], f"exercice {derniere[:4]}"
+    if ligne.manuelle is not None:
+        return ligne.retenue.valeur, "valeur fixée par l'analyste"
+    return ligne.retenue.valeur, n.description()
+
+
+def poids_reference(ctx: ContexteMethode) -> dict[str, Decimal]:
+    """Poids des années de référence du dossier (date ISO → poids, somme 1)."""
+    n = ctx.analyse.normalisation
+    return dict(n.poids) if n else {}
+
+
 def resultats_normatifs(ctx: ContexteMethode) -> list[tuple[str, Decimal | None]]:
     """(date ISO, résultat net normatif) des exercices de la fenêtre (pont de la phase 3)."""
     n = ctx.analyse.normatif

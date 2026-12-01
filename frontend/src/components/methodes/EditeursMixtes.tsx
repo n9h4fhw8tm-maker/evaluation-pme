@@ -1,3 +1,4 @@
+import { ReperesWallons } from "./ReperesWallons";
 import { EditeurSimple } from "./EditeurSimple";
 import type { ProprietesEditeur } from "./saisie";
 
@@ -46,52 +47,59 @@ export function EditeurM8(p: ProprietesEditeur) {
 
 export function EditeurM9(p: ProprietesEditeur) {
   return (
-    <EditeurSimple
-      {...p}
-      champs={[
-        {
-          cle: "taux_credit",
-          libelle: "Taux du crédit d'acquisition",
-          type: "taux",
-        },
-        {
-          cle: "duree_annees",
-          libelle: "Durée du crédit",
-          type: "entier",
-          suffixe: "ans",
-          vide: "7 ans (dossier)",
-        },
-        {
-          cle: "dscr_minimum",
-          libelle: "DSCR minimum",
-          type: "nombre",
-          suffixe: "×",
-          vide: "1,25× (dossier)",
-        },
-        { cle: "part_apport", libelle: "Apport (part du prix)", type: "taux" },
-        {
-          cle: "apport_montant",
-          libelle: "ou apport (montant)",
-          type: "nombre",
-          suffixe: "€",
-        },
-        {
-          cle: "base_flux",
-          libelle: "Flux de trésorerie retenu",
-          type: "choix",
-          options: {
-            moyenne: "Moyenne des exercices",
-            dernier: "Dernier exercice",
+    <div className="space-y-3">
+      <ReperesWallons vue="effort" />
+      <EditeurSimple
+        {...p}
+        champs={[
+          {
+            cle: "taux_credit",
+            libelle: "Taux du crédit d'acquisition",
+            type: "taux",
           },
-        },
-        {
-          cle: "ecart_fourchette_taux",
-          libelle: "Écart de fourchette sur le taux",
-          type: "taux",
-        },
-      ]}
-      aide="Saisissez l'apport soit en part du prix, soit en montant (le montant prime)."
-    />
+          {
+            cle: "duree_annees",
+            libelle: "Durée du crédit",
+            type: "entier",
+            suffixe: "ans",
+            vide: "7 ans (dossier)",
+          },
+          {
+            cle: "dscr_minimum",
+            libelle: "DSCR minimum",
+            type: "nombre",
+            suffixe: "×",
+            vide: "1,25× (dossier)",
+          },
+          {
+            cle: "part_apport",
+            libelle: "Apport (part du prix)",
+            type: "taux",
+          },
+          {
+            cle: "apport_montant",
+            libelle: "ou apport (montant)",
+            type: "nombre",
+            suffixe: "€",
+          },
+          {
+            cle: "base_flux",
+            libelle: "Flux de trésorerie retenu",
+            type: "choix",
+            options: {
+              moyenne: "Valeur retenue (années de référence)",
+              dernier: "Dernier exercice",
+            },
+          },
+          {
+            cle: "ecart_fourchette_taux",
+            libelle: "Écart de fourchette sur le taux",
+            type: "taux",
+          },
+        ]}
+        aide="Saisissez l'apport soit en part du prix, soit en montant (le montant prime)."
+      />
+    </div>
   );
 }
 

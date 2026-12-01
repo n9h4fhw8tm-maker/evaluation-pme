@@ -144,6 +144,7 @@ def evaluer_multiples(
             titre="Multiples retenus et valeur des fonds propres (avant décotes)",
             colonnes=["Q1", "Médiane", "Q3", "Indicateur de la cible", "Fonds propres (médiane)"],
             lignes=lignes,
+            note=f"Indicateurs normatifs de la cible : {c.base}.",
             unites=[
                 UniteRatio.MULTIPLE,
                 UniteRatio.MULTIPLE,

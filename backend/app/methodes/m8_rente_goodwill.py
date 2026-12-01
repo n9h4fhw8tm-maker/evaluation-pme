@@ -34,9 +34,9 @@ from app.methodes.base import (
 from app.methodes.communs import (
     UN,
     ZERO,
+    agregat_normatif,
     combiner,
     dependance,
-    moyenne_ponderee,
     ratio_cle,
     resultats_normatifs,
 )
@@ -92,11 +92,12 @@ class RenteGoodwill:
         if m2 is None or m2.centrale is None:
             return
         serie = resultats_normatifs(ctx)
+        retenu, base = agregat_normatif(ctx, "resultat_net")
         b = resultat.etape(
             "benefice_normatif",
-            "Bénéfice net normatif moyen",
-            moyenne_ponderee((v, UN) for _, v in serie),
-            "moyenne (poids égaux) des résultats nets normatifs",
+            "Bénéfice net normatif retenu",
+            retenu,
+            f"résultat net normatif retenu ({base})",
             codes=dict(serie),
         )
         rf = ctx.hypothese("rf_olo_10_ans")

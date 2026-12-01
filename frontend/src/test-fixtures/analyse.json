@@ -1470,6 +1470,484 @@
   "bfr_proposition": "111.1111111111111111111111111",
   "alertes": []
  },
+ "normalisation": {
+  "poids": {
+   "2024-12-31": "0.375",
+   "2025-12-31": "0.625"
+  },
+  "poids_par_defaut": true,
+  "base_evaluation": "moyenne_ponderee",
+  "lignes": [
+   {
+    "cle": "chiffre_affaires",
+    "libelle": "Chiffre d'affaires",
+    "valeurs": {
+     "2024-12-31": null,
+     "2025-12-31": null
+    },
+    "moyenne": {
+     "valeur": null,
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {},
+     "notes": [
+      "exercice(s) 2024, 2025 sans valeur : poids réparti sur les autres"
+     ]
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": null,
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {},
+     "notes": [
+      "exercice(s) 2024, 2025 sans valeur : poids réparti sur les autres"
+     ]
+    },
+    "saisissable": true,
+    "derivee": false
+   },
+   {
+    "cle": "activite",
+    "libelle": "Activité (CA ou marge brute)",
+    "valeurs": {
+     "2024-12-31": "450",
+     "2025-12-31": "500"
+    },
+    "moyenne": {
+     "valeur": "481.25",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "450",
+      "2025 (poids 62,5 %)": "500"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "481.25",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "450",
+      "2025 (poids 62,5 %)": "500"
+     },
+     "notes": []
+    },
+    "saisissable": true,
+    "derivee": false
+   },
+   {
+    "cle": "ebitda",
+    "libelle": "EBITDA normatif",
+    "valeurs": {
+     "2024-12-31": "145",
+     "2025-12-31": "220"
+    },
+    "moyenne": {
+     "valeur": "191.875",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "145",
+      "2025 (poids 62,5 %)": "220"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "191.875",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "145",
+      "2025 (poids 62,5 %)": "220"
+     },
+     "notes": []
+    },
+    "saisissable": true,
+    "derivee": false
+   },
+   {
+    "cle": "amortissements",
+    "libelle": "Amortissements normatifs",
+    "valeurs": {
+     "2024-12-31": "45",
+     "2025-12-31": "60"
+    },
+    "moyenne": {
+     "valeur": "54.375",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "45",
+      "2025 (poids 62,5 %)": "60"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "54.375",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "45",
+      "2025 (poids 62,5 %)": "60"
+     },
+     "notes": []
+    },
+    "saisissable": true,
+    "derivee": false
+   },
+   {
+    "cle": "ebit",
+    "libelle": "EBIT normatif",
+    "valeurs": {
+     "2024-12-31": "100",
+     "2025-12-31": "160"
+    },
+    "moyenne": {
+     "valeur": "137.5",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "100",
+      "2025 (poids 62,5 %)": "160"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "137.500",
+     "formule": "EBITDA normatif retenu − amortissements normatifs retenus",
+     "entrees": {
+      "ebitda": "191.875",
+      "amortissements": "54.375"
+     },
+     "notes": []
+    },
+    "saisissable": false,
+    "derivee": true
+   },
+   {
+    "cle": "resultat_financier",
+    "libelle": "Résultat financier normatif",
+    "valeurs": {
+     "2024-12-31": "-13",
+     "2025-12-31": "-10"
+    },
+    "moyenne": {
+     "valeur": "-11.125",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "-13",
+      "2025 (poids 62,5 %)": "-10"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "-11.125",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "-13",
+      "2025 (poids 62,5 %)": "-10"
+     },
+     "notes": []
+    },
+    "saisissable": true,
+    "derivee": false
+   },
+   {
+    "cle": "resultat_avant_impot",
+    "libelle": "Résultat avant impôt normatif",
+    "valeurs": {
+     "2024-12-31": "87",
+     "2025-12-31": "150"
+    },
+    "moyenne": {
+     "valeur": "126.375",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "87",
+      "2025 (poids 62,5 %)": "150"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "126.375",
+     "formule": "EBIT normatif retenu + résultat financier normatif retenu",
+     "entrees": {
+      "ebit": "137.500",
+      "resultat_financier": "-11.125"
+     },
+     "notes": []
+    },
+    "saisissable": false,
+    "derivee": true
+   },
+   {
+    "cle": "impot",
+    "libelle": "Impôt normatif",
+    "valeurs": {
+     "2024-12-31": "21.75",
+     "2025-12-31": "37.50"
+    },
+    "moyenne": {
+     "valeur": "31.59375",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "21.75",
+      "2025 (poids 62,5 %)": "37.50"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "31.59375",
+     "formule": "ISOC sur (résultat avant impôt retenu − ajustements sans impact fiscal moyens)",
+     "entrees": {
+      "base_imposable": "126.375",
+      "ajustements_sans_impact_fiscal": "0"
+     },
+     "notes": []
+    },
+    "saisissable": false,
+    "derivee": true
+   },
+   {
+    "cle": "resultat_net",
+    "libelle": "Résultat net normatif",
+    "valeurs": {
+     "2024-12-31": "65.25",
+     "2025-12-31": "112.50"
+    },
+    "moyenne": {
+     "valeur": "94.78125",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "65.25",
+      "2025 (poids 62,5 %)": "112.50"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "94.78125",
+     "formule": "résultat avant impôt retenu − impôt normatif retenu",
+     "entrees": {
+      "resultat_avant_impot": "126.375",
+      "impot": "31.59375"
+     },
+     "notes": []
+    },
+    "saisissable": false,
+    "derivee": true
+   },
+   {
+    "cle": "capex",
+    "libelle": "Investissements",
+    "valeurs": {
+     "2024-12-31": "40",
+     "2025-12-31": "60"
+    },
+    "moyenne": {
+     "valeur": "52.5",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "40",
+      "2025 (poids 62,5 %)": "60"
+     },
+     "notes": []
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "52.5",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "40",
+      "2025 (poids 62,5 %)": "60"
+     },
+     "notes": []
+    },
+    "saisissable": true,
+    "derivee": false
+   },
+   {
+    "cle": "variation_bfr",
+    "libelle": "Variation du BFR",
+    "valeurs": {
+     "2024-12-31": null,
+     "2025-12-31": "-10"
+    },
+    "moyenne": {
+     "valeur": "-10",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2025 (poids 62,5 %)": "-10"
+     },
+     "notes": [
+      "exercice(s) 2024 sans valeur : poids réparti sur les autres"
+     ]
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "-10",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2025 (poids 62,5 %)": "-10"
+     },
+     "notes": [
+      "exercice(s) 2024 sans valeur : poids réparti sur les autres"
+     ]
+    },
+    "saisissable": true,
+    "derivee": false
+   },
+   {
+    "cle": "fcf",
+    "libelle": "Flux de trésorerie disponible normatif",
+    "valeurs": {
+     "2024-12-31": null,
+     "2025-12-31": "130.00"
+    },
+    "moyenne": {
+     "valeur": "130.00",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2025 (poids 62,5 %)": "130.00"
+     },
+     "notes": [
+      "exercice(s) 2024 sans valeur : poids réparti sur les autres"
+     ]
+    },
+    "manuelle": null,
+    "retenue": {
+     "valeur": "115.00000",
+     "formule": "EBITDA retenu − ISOC sur EBIT retenu − investissements retenus − variation du BFR retenue",
+     "entrees": {
+      "ebitda": "191.875",
+      "impot_sur_ebit": "34.37500",
+      "capex": "52.5",
+      "variation_bfr": "-10"
+     },
+     "notes": []
+    },
+    "saisissable": false,
+    "derivee": true
+   }
+  ],
+  "detail": [
+   {
+    "cle": "ebitda_comptable",
+    "libelle": "EBITDA comptable",
+    "niveau": null,
+    "automatique": false,
+    "valeurs": {
+     "2024-12-31": "145",
+     "2025-12-31": "175"
+    },
+    "moyenne": {
+     "valeur": "163.75",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "145",
+      "2025 (poids 62,5 %)": "175"
+     },
+     "notes": []
+    }
+   },
+   {
+    "cle": "amortissements_comptables",
+    "libelle": "Amortissements, réductions de valeur, provisions",
+    "niveau": null,
+    "automatique": false,
+    "valeurs": {
+     "2024-12-31": "45",
+     "2025-12-31": "60"
+    },
+    "moyenne": {
+     "valeur": "54.375",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "45",
+      "2025 (poids 62,5 %)": "60"
+     },
+     "notes": []
+    }
+   },
+   {
+    "cle": "resultat_financier_comptable",
+    "libelle": "Résultat financier récurrent (75 − 65)",
+    "niveau": null,
+    "automatique": false,
+    "valeurs": {
+     "2024-12-31": "-13",
+     "2025-12-31": "-10"
+    },
+    "moyenne": {
+     "valeur": "-11.125",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "-13",
+      "2025 (poids 62,5 %)": "-10"
+     },
+     "notes": []
+    }
+   },
+   {
+    "cle": "exploitation|Produits d'exploitation non récurrents",
+    "libelle": "Produits d'exploitation non récurrents",
+    "niveau": "exploitation",
+    "automatique": true,
+    "valeurs": {
+     "2024-12-31": "0",
+     "2025-12-31": "-20"
+    },
+    "moyenne": {
+     "valeur": "-12.5",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "0",
+      "2025 (poids 62,5 %)": "-20"
+     },
+     "notes": []
+    }
+   },
+   {
+    "cle": "exploitation|Charges d'exploitation non récurrentes",
+    "libelle": "Charges d'exploitation non récurrentes",
+    "niveau": "exploitation",
+    "automatique": true,
+    "valeurs": {
+     "2024-12-31": "0",
+     "2025-12-31": "5"
+    },
+    "moyenne": {
+     "valeur": "3.125",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "0",
+      "2025 (poids 62,5 %)": "5"
+     },
+     "notes": []
+    }
+   },
+   {
+    "cle": "exploitation|Rémunération du gérant ramenée au marché",
+    "libelle": "Rémunération du gérant ramenée au marché",
+    "niveau": "exploitation",
+    "automatique": false,
+    "valeurs": {
+     "2024-12-31": "0",
+     "2025-12-31": "60"
+    },
+    "moyenne": {
+     "valeur": "37.5",
+     "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
+     "entrees": {
+      "2024 (poids 37,5 %)": "0",
+      "2025 (poids 62,5 %)": "60"
+     },
+     "notes": []
+    }
+   }
+  ],
+  "alertes": []
+ },
  "ratios": [
   {
    "id": "ooghe_verbaere",

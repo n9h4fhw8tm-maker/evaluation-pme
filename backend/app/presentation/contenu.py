@@ -459,6 +459,102 @@ def _normalisation(c: EvaluationComplete) -> Diapositive | None:
     )
 
 
+LIGNES_PLURIANNUELLES = [
+    ("ebitda", True),
+    ("amortissements", False),
+    ("ebit", True),
+    ("resultat_net", True),
+    ("capex", False),
+    ("fcf", True),
+]
+
+
+def _normalisation_pluriannuelle(c: EvaluationComplete) -> Diapositive | None:
+    """Compte de résultats normalisé par exercice, moyenne pondérée et valeurs retenues."""
+    nr = c.analyse.normalisation
+    if nr is None or not nr.poids:
+        return None
+    dates = [d for d in nr.poids if nr.poids[d] > 0] or list(nr.poids)[-1:]
+    detail = {lg.cle: lg for lg in nr.detail}
+    lignes: list[list[str]] = []
+    totaux: list[int] = []
+    activite = nr.ligne("activite")
+    if activite is not None:
+        lignes.append(
+            [
+                activite.libelle + (" *" if activite.manuelle else ""),
+                *(montant(activite.valeurs.get(d)) for d in dates),
+                montant(activite.moyenne.valeur),
+                montant(activite.retenue.valeur),
+            ]
+        )
+    ebitda_compt = detail.get("ebitda_comptable")
+    if ebitda_compt:
+        lignes.append(
+            [
+                "EBITDA comptable",
+                *(montant(ebitda_compt.valeurs.get(d)) for d in dates),
+                montant(ebitda_compt.moyenne.valeur),
+                "",
+            ]
+        )
+    for lg in nr.detail:
+        if lg.niveau == "exploitation":
+            lignes.append(
+                [
+                    f"   {lg.libelle}",
+                    *(montant(lg.valeurs.get(d)) for d in dates),
+                    montant(lg.moyenne.valeur),
+                    "",
+                ]
+            )
+    for cle, total in LIGNES_PLURIANNUELLES:
+        ligne = nr.ligne(cle)
+        if ligne is None:
+            continue
+        if total:
+            totaux.append(len(lignes))
+        lignes.append(
+            [
+                ligne.libelle + (" *" if ligne.manuelle else ""),
+                *(montant(ligne.valeurs.get(d)) for d in dates),
+                "" if ligne.derivee else montant(ligne.moyenne.valeur),
+                montant(ligne.retenue.valeur),
+            ]
+        )
+    notes = [
+        f"* {lg.libelle} fixé par l'analyste : {lg.manuelle.justification}"
+        for lg in nr.lignes
+        if lg.manuelle
+    ]
+    ebitda = nr.ligne("ebitda")
+    return Diapositive(
+        genre="contenu",
+        titre="Compte de résultats normalisé",
+        message=f"EBITDA normalisé retenu de {montant(ebitda.retenue.valeur if ebitda else None)} "
+        f"({nr.description()})",
+        gauche=[
+            BlocTableau(
+                tableau=TableauDiapo(
+                    colonnes=[
+                        "",
+                        *(f"{_annee(d)} ({taux(nr.poids[d], 0)})" for d in dates),
+                        "Moyenne pondérée",
+                        "Retenu",
+                    ],
+                    lignes=lignes,
+                    totaux=totaux,
+                    largeur_premiere=Decimal("0.34"),
+                    note=" ".join(notes) or None,
+                )
+            )
+        ],
+        proportion=UN,
+        source="Années de référence et poids fixés par l'analyste ; EBIT, résultat net et FCF "
+        "recalculés à partir des valeurs retenues. " + SOURCE_COMPTES,
+    )
+
+
 def _methodologie(c: EvaluationComplete) -> Diapositive:
     s = c.synthese
     retenues = TableauDiapo(
@@ -866,7 +962,16 @@ def construire(
                 pages.append(d)
 
     section(1, [_synthese(dossier, c)])
-    section(2, [_profil(dossier, c), _performance(c), _structure(c), _normalisation(c)])
+    section(
+        2,
+        [
+            _profil(dossier, c),
+            _performance(c),
+            _structure(c),
+            _normalisation(c),
+            _normalisation_pluriannuelle(c),
+        ],
+    )
     section(
         3,
         [

@@ -316,6 +316,15 @@ class Classeur:
                     ],
                     fmt=FORMAT_MONTANT,
                 )
+        nr = self.c.analyse.normalisation
+        if nr is not None:
+            f.ligne += 1
+            f.titre(f"Agrégats normatifs retenus — {nr.description()}")
+            f.ecrire(["Base de l'évaluation", "", nr.base_evaluation])
+            for d, poids in nr.poids.items():
+                f.ecrire([f"Poids {d[:4]}", d, poids], fmt=FORMAT_RATIO)
+            for agregat in nr.lignes:
+                self.bloc_calcul(f, f"{agregat.libelle} (retenu)", None, agregat.retenue)
         f.ligne += 1
         f.titre("Bilan normatif")
         for libelle, calc in (
