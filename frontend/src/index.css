@@ -37,3 +37,17 @@ body {
 .chiffres {
   font-variant-numeric: tabular-nums;
 }
+
+/* Mascotte (components/Canard.tsx) : dandinement au clic */
+@keyframes canard-dandine {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+.canard-dandine {
+  animation: canard-dandine 0.4s ease-in-out 2;
+  transform-origin: 50% 90%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .canard-dandine { animation: none; }
+}

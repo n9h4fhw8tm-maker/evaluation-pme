@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import { Canard } from "@/components/Canard";
 import { Entete } from "@/components/Entete";
 import { DossiersListe } from "@/pages/DossiersListe";
 import { NouveauDossier } from "@/pages/NouveauDossier";
@@ -38,6 +39,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <Canard />
     </div>
   );
 }
