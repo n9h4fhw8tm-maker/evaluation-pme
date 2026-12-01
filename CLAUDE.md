@@ -15,9 +15,9 @@
 | 5 — Méthodes M5 à M10 | Validée |
 | 6 — Synthèse, rapport PDF, exports Excel et JSON | Validée |
 | 7 — Finitions UX, README, test Playwright de bout en bout | Validée |
-| 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | Livrée (non validée explicitement) |
-| 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | Livrée (non validée explicitement) |
-| 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | **Livrée, en attente de validation** |
+| 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | Validée |
+| 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | Validée |
+| 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | Validée |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -258,8 +258,8 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Origine de l'export Excel multi-exercices (Q16).
 - Phase 9, décidé : base des méthodes = moyenne pondérée des années de référence (défaut),
   poids par défaut 20/30/50.
-- Phase 10, à valider : seuils de détection (docs/PHASE10_DECISIONS.md §6) ; question : ajouter la
-  valeur fiscale forfaitaire de l'art. 102 CIR (définition de l'EBITDA fiscal à confirmer) ?
+- Phase 10, décidé : seuils de détection validés (docs/PHASE10_DECISIONS.md §6) ; valeur fiscale
+  forfaitaire de l'art. 102 CIR **non intégrée** (décision utilisateur du 01/12/2026).
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

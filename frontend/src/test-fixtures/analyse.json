@@ -3886,37 +3886,37 @@
   "seuil_piste_ecart": {
    "cle": "seuil_piste_ecart",
    "valeur": "0.5",
-   "source": "Hypothèse de l'outil (phase 10) — à confirmer par l'utilisateur",
+   "source": "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "seuil_piste_materialite": {
    "cle": "seuil_piste_materialite",
    "valeur": "0.01",
-   "source": "Hypothèse de l'outil (phase 10) — seuil de matérialité, à confirmer",
+   "source": "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "seuil_piste_personnel": {
    "cle": "seuil_piste_personnel",
    "valeur": "0.1",
-   "source": "Hypothèse de l'outil (phase 10) — à confirmer",
+   "source": "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "seuil_piste_croissance": {
    "cle": "seuil_piste_croissance",
    "valeur": "0.25",
-   "source": "Hypothèse de l'outil (phase 10) — à confirmer",
+   "source": "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "seuil_piste_immeuble": {
    "cle": "seuil_piste_immeuble",
    "valeur": "0.3",
-   "source": "Hypothèse de l'outil (phase 10) — à confirmer",
+   "source": "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "tva_taux_normal": {
    "cle": "tva_taux_normal",

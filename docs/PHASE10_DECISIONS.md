@@ -40,7 +40,7 @@ Documents (publics) :
 | [IRE] Valeur de liquidation comme minimum | Alerte de synthèse `sous_valeur_liquidative` |
 | [IRE] Phrase obligatoire sur les informations prospectives | Rapport PDF (Limites) et présentation client (Avertissement) |
 | [IRE] Latence fiscale dans l'actif net | Déjà en place (M2, phase 4) |
-| [IRE] Formule forfaitaire de l'art. 102 CIR (fonds propres + 4 × EBITDA fiscal) | **Non intégrée** : valeur fiscale, pas économique ; définition de l'EBITDA de l'art. 275⁹ à confirmer (question ouverte) |
+| [IRE] Formule forfaitaire de l'art. 102 CIR (fonds propres + 4 × EBITDA fiscal) | **Non intégrée** (décision utilisateur du 01/12/2026) : valeur fiscale, pas économique |
 | [IRE] Facteurs ESG, contenu de la lettre de mission | Hors du périmètre calculé (relèvent du rapport rédigé par l'analyste) |
 
 ## 2. Détection (`backend/app/retraitements/detection.py`, fonction pure)
@@ -94,7 +94,7 @@ Documents (publics) :
   (formatage des taux). `NormalisationRetenue.poids` est désormais typé `Taux` (sérialisation en
   notation décimale) ; test de non-régression.
 
-## 6. Hypothèses prises (à valider)
+## 6. Hypothèses prises (validées par l'utilisateur le 01/12/2026)
 
 1. Seuils de détection : écart 50 %, matérialité 1 % de l'activité, personnel 10 %, croissance
    25 %, immeuble 30 % du bilan, périmètre 5 % du bilan.
@@ -102,10 +102,8 @@ Documents (publics) :
 3. Points de contrôle de diligence toujours affichés (6) : ils disparaissent une fois vérifiés.
 4. Les alertes de synthèse IRE-ITAA sont des avertissements, jamais des blocages.
 
-## 7. Questions
+## 7. Décisions de l'utilisateur (01/12/2026)
 
-1. Faut-il ajouter la **valeur fiscale forfaitaire de l'art. 102 CIR** (fonds propres + 4 × EBITDA
-   du dernier exercice clôturé avant le 01/01/2026) comme repère distinct de la valeur
-   économique ? Si oui : quelle définition de l'EBITDA de l'art. 275⁹ §2 al. 3 retenir
-   (calculable depuis les codes BNB ou à saisir) ?
-2. Les seuils par défaut ci-dessus conviennent-ils ?
+1. Valeur fiscale forfaitaire de l'art. 102 CIR : non intégrée.
+2. Seuils par défaut : validés (`a_verifier: false` dans le YAML).
+3. Phases 8, 9 et 10 validées.

@@ -104,41 +104,41 @@ parametres:
   seuil_piste_ecart:
     valeur: "0.5"
     unite: taux
-    source: "Hypothèse de l'outil (phase 10) — à confirmer par l'utilisateur"
+    source: "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026"
     date: "2026-12-01"
-    a_verifier: true
-    description: "Alertes de normalisation : écart relatif d'un poste (autres produits ou charges d'exploitation, réductions de valeur, provisions) à la médiane des autres exercices au-delà duquel le poste est signalé comme inhabituel."
+    a_verifier: false
+    description: "Alertes de normalisation : écart relatif d'un poste (autres produits ou charges d'exploitation, réductions de valeur, provisions) à la médiane des années de référence au-delà duquel le poste est signalé comme inhabituel."
 
   seuil_piste_materialite:
     valeur: "0.01"
     unite: taux
-    source: "Hypothèse de l'outil (phase 10) — seuil de matérialité, à confirmer"
+    source: "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026"
     date: "2026-12-01"
-    a_verifier: true
+    a_verifier: false
     description: "Alertes de normalisation : montant minimal (en part de l'activité moyenne) pour signaler un écart ; en dessous, l'écart est jugé non significatif."
 
   seuil_piste_personnel:
     valeur: "0.1"
     unite: taux
-    source: "Hypothèse de l'outil (phase 10) — à confirmer"
+    source: "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026"
     date: "2026-12-01"
-    a_verifier: true
+    a_verifier: false
     description: "Alertes de normalisation : écart relatif des frais de personnel (62) d'une année de référence au niveau du dernier exercice au-delà duquel un alignement est proposé."
 
   seuil_piste_croissance:
     valeur: "0.25"
     unite: taux
-    source: "Hypothèse de l'outil (phase 10) — à confirmer"
+    source: "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026"
     date: "2026-12-01"
-    a_verifier: true
+    a_verifier: false
     description: "Alertes de normalisation : croissance annuelle de l'activité au-delà de laquelle un revenu exceptionnel est à analyser (si elle dépasse aussi le double de la croissance médiane)."
 
   seuil_piste_immeuble:
     valeur: "0.3"
     unite: taux
-    source: "Hypothèse de l'outil (phase 10) — à confirmer"
+    source: "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026"
     date: "2026-12-01"
-    a_verifier: true
+    a_verifier: false
     description: "Alertes de normalisation : part des terrains et constructions (22) dans le total du bilan au-delà de laquelle l'usage de l'immeuble est à vérifier (actif hors exploitation ou loyer de marché, note technique IRE-ITAA)."
 
   tva_taux_normal:
