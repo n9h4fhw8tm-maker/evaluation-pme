@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, status
-from pydantic import ValidationError
+from pydantic import Field, ValidationError
 
 from app.api.deps import ParametresDep, SessionDep
 from app.core.types import Modele, MontantOpt
-from app.models.dossier import ParametresNormalisation, Retraitement
+from app.models.dossier import DecisionPiste, ParametresNormalisation, Retraitement
 from app.ratios.analyse import Analyse, analyser
 from app.ratios.base import ratios
 from app.retraitements.bibliotheque import ModeleNormalisation, bibliotheque
@@ -106,6 +107,38 @@ def enregistrer_normalisation(
         return depot_dossiers.lire(session, dossier_id).normalisation
     except DossierIntrouvableError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+
+
+class SaisieDecisionPiste(Modele):
+    statut: Literal["ecartee", "verifiee"]
+    justification: str = Field(min_length=1, max_length=2000)
+
+
+@router.put("/dossiers/{dossier_id}/pistes/{piste_id}", response_model=DecisionPiste)
+def decider_piste(
+    session: SessionDep, dossier_id: int, piste_id: str, corps: SaisieDecisionPiste
+) -> DecisionPiste:
+    """Écarte une alerte de normalisation ou la marque vérifiée (justification obligatoire)."""
+    justification = corps.justification.strip()
+    if not justification:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_CONTENT, "La justification est obligatoire."
+        )
+    decision = DecisionPiste(statut=corps.statut, justification=justification, le=datetime.now(UTC))
+    try:
+        depot_dossiers.enregistrer_decision_piste(session, dossier_id, piste_id, decision)
+    except DossierIntrouvableError as exc:
+        raise _introuvable(exc) from None
+    return decision
+
+
+@router.delete("/dossiers/{dossier_id}/pistes/{piste_id}", status_code=status.HTTP_204_NO_CONTENT)
+def rouvrir_piste(session: SessionDep, dossier_id: int, piste_id: str) -> None:
+    """Retire la décision : l'alerte redevient « à traiter »."""
+    try:
+        depot_dossiers.enregistrer_decision_piste(session, dossier_id, piste_id, None)
+    except DossierIntrouvableError as exc:
+        raise _introuvable(exc) from None
 
 
 @router.get("/dossiers/{dossier_id}/hypotheses", response_model=dict[str, HypotheseEffective])

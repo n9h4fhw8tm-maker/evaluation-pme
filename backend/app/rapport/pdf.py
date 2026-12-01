@@ -80,6 +80,15 @@ class DocumentSource(Modele):
     importe_le: date | None = None
 
 
+STATUTS_PISTES = {
+    "a_traiter": "À traiter",
+    "retraitee": "Retraitée",
+    "ecartee": "Écartée",
+    "verifiee": "Vérifiée",
+}
+ALERTES_ANALYSE_EXCLUES = frozenset({"pistes_normalisation"})  # détaillées en section 4
+
+
 def _environnement() -> jinja2.Environment:
     env = jinja2.Environment(
         loader=jinja2.PackageLoader("app.rapport", "templates"),
@@ -113,7 +122,11 @@ def contexte_rapport(
         for ctrl in a.controles
         for al in ctrl.alertes
         if al.niveau.value != "info"
-    ] + [{"niveau": al.niveau.value, "message": al.message, "date": None} for al in a.alertes]
+    ] + [
+        {"niveau": al.niveau.value, "message": al.message, "date": None}
+        for al in a.alertes
+        if al.code not in ALERTES_ANALYSE_EXCLUES
+    ]
     ajustements = list(
         dict.fromkeys(
             lg.libelle for p in (a.normatif.ponts if a.normatif else []) for lg in p.lignes
@@ -155,6 +168,12 @@ def contexte_rapport(
         for r in c.evaluation.resultats
         if r.active and r.centrale is None
     ]
+    ouvertes = [p for p in a.pistes if p.statut == "a_traiter" and p.type == "anomalie"]
+    if ouvertes:
+        limites.append(
+            f"{len(ouvertes)} anomalie(s) de normalisation non traitée(s) "
+            "(voir section 4) : le niveau de résultat récurrent retenu peut en être affecté."
+        )
     if a.normatif and a.normatif.bfr_saisie_requise:
         limites.append(
             "BFR normatif non saisi : les méthodes qui en dépendent ne sont pas chiffrées."
@@ -186,6 +205,7 @@ def contexte_rapport(
         "hypotheses": hypotheses,
         "fichiers": fichiers,
         "limites": limites,
+        "statuts_pistes": STATUTS_PISTES,
     }
 
 

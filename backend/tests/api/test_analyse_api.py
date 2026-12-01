@@ -66,7 +66,7 @@ def test_analyse_complete(client: TestClient) -> None:
     pont = a["normatif"]["ponts"][-1]
     assert pont["ebitda_normatif"]["valeur"] == "100"  # 9901 (rien d'autre publié)
     assert pont["impot_normatif"]["valeur"] == "22.50"  # 25 % × (100 − 10)
-    assert {x["code"] for x in a["alertes"]} == {"exercices_non_valides"}
+    assert {x["code"] for x in a["alertes"]} == {"exercices_non_valides", "pistes_normalisation"}
     assert client.get("/api/dossiers/999/analyse").status_code == 404
 
 

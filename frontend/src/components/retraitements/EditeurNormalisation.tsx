@@ -7,6 +7,8 @@ import type {
   ModeNormalisation,
   NatureAjustement,
   NiveauRetraitement,
+  OrigineAjustement,
+  PisteNormalisation,
   Retraitement,
 } from "@/api/types";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +27,8 @@ export interface Ouverture {
   modele?: ModeleNormalisation;
   existants?: Retraitement[];
   prerempli?: Partial<Retraitement>;
+  /** alerte de normalisation traitée : montants proposés et rattachement */
+  piste?: PisteNormalisation;
 }
 
 const MODES: Record<Mode, { libelle: string; aide: string }> = {
@@ -156,8 +160,14 @@ export function EditeurNormalisation({
     o.modele?.niveau ?? premier?.niveau ?? "",
   );
   const [nature, setNature] = useState<NatureAjustement>(
-    o.modele?.nature ?? premier?.nature ?? "charge",
+    o.piste?.nature ?? o.modele?.nature ?? premier?.nature ?? "charge",
   );
+  const [origine, setOrigine] = useState<OrigineAjustement | "">(
+    premier?.origine ?? "",
+  );
+  const [piece, setPiece] = useState(premier?.piece_justificative ?? "");
+  const proposition = o.piste?.proposition ?? {};
+  const avecProposition = Object.keys(proposition).length > 0;
   const [justification, setJustification] = useState(
     o.modele?.justification ?? premier?.justification ?? "",
   );
@@ -173,9 +183,11 @@ export function EditeurNormalisation({
         const r = parDate[d];
         const v = r
           ? (r.valeur_comptable ?? r.montant)
-          : d === dates.at(-1)
-            ? (o.prerempli?.montant ?? "")
-            : "";
+          : proposition[d]
+            ? (proposition[d].valeur_comptable ?? "")
+            : d === dates.at(-1)
+              ? (o.prerempli?.montant ?? "")
+              : "";
         return [d, montantEnSaisie(v)];
       }),
     ),
@@ -190,12 +202,16 @@ export function EditeurNormalisation({
     Object.fromEntries(
       dates.map((d) => [
         d,
-        montantEnSaisie(parDate[d]?.valeur_normative ?? ""),
+        montantEnSaisie(
+          parDate[d]?.valeur_normative ??
+            proposition[d]?.valeur_normative ??
+            "",
+        ),
       ]),
     ),
   );
   const [parExercice, setParExercice] = useState(
-    new Set(normatifsExistants).size > 1,
+    new Set(normatifsExistants).size > 1 || avecProposition,
   );
   const [erreur, setErreur] = useState<string | null>(null);
   const bilan = mode === "bilan";
@@ -239,6 +255,9 @@ export function EditeurNormalisation({
         valeur_comptable: avecEcart ? v : null,
         valeur_normative: avecEcart ? norm : null,
         modele: o.modele?.id ?? parDate[d]?.modele ?? null,
+        piste: o.piste?.id ?? parDate[d]?.piste ?? premier?.piste ?? null,
+        origine: origine || null,
+        piece_justificative: piece.trim() || null,
       });
     }
     if (aEnregistrer.length === 0) {
@@ -286,6 +305,18 @@ export function EditeurNormalisation({
         </Button>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
+        {o.piste && (
+          <div className="rounded-md border border-attention/40 bg-attention/5 p-3">
+            <p className="font-medium">Alerte : {o.piste.titre}</p>
+            <p className="mt-0.5 text-attenue">{o.piste.constat}</p>
+            {avecProposition && (
+              <p className="mt-1 text-xs text-attenue">
+                Montants proposés : valeur comptabilisée et médiane des années
+                de référence, à ajuster selon les pièces.
+              </p>
+            )}
+          </div>
+        )}
         {o.modele && (
           <p className="rounded-md bg-fond p-3 text-attenue">
             {o.modele.aide}
@@ -473,6 +504,33 @@ export function EditeurNormalisation({
             value={justification}
             onChange={(e) => setJustification(e.target.value)}
           />
+        </div>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div>
+            <Label htmlFor="nz-origine">Origine de l'ajustement</Label>
+            <Select
+              id="nz-origine"
+              value={origine}
+              onChange={(e) =>
+                setOrigine(e.target.value as OrigineAjustement | "")
+              }
+            >
+              <option value="">Non précisée</option>
+              <option value="direction">
+                Proposé par la direction (à vérifier)
+              </option>
+              <option value="analyste">Diligences de l'analyste</option>
+            </Select>
+          </div>
+          <div className="md:col-span-2">
+            <Label htmlFor="nz-piece">Pièce justificative</Label>
+            <Input
+              id="nz-piece"
+              placeholder="Facture, registre du personnel, convention, grand livre…"
+              value={piece}
+              onChange={(e) => setPiece(e.target.value)}
+            />
+          </div>
         </div>
         {!bilan && (
           <label className="flex items-center gap-2">

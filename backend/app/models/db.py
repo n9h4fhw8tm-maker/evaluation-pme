@@ -61,6 +61,10 @@ class DossierDB(SQLModel, table=True):
     normalisation: dict[str, Any] = Field(
         default_factory=dict, sa_column=Column(JSON, nullable=False)
     )
+    #: décisions sur les alertes de normalisation (piste → statut, justification), JSON validé
+    decisions_pistes: dict[str, Any] = Field(
+        default_factory=dict, sa_column=Column(JSON, nullable=False)
+    )
     commentaire_synthese: str | None = None
     justification_ponderation: str | None = None
     contexte_synthese: str | None = None  # « controle » | « minoritaire » | None (proposé)
@@ -138,6 +142,9 @@ class RetraitementDB(SQLModel, table=True):
     valeur_comptable: Decimal | None = _col_decimal()
     valeur_normative: Decimal | None = _col_decimal()
     modele: str | None = None
+    piste: str | None = None  # alerte de normalisation à l'origine du retraitement
+    origine: str | None = None  # « direction » | « analyste »
+    piece_justificative: str | None = None
 
 
 class HypotheseDB(SQLModel, table=True):

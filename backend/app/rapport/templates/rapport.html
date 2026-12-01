@@ -112,9 +112,17 @@
   {% if d.retraitements %}
   <table>
     <thead><tr><th>Exercice</th><th>Libellé</th><th>Catégorie</th><th class="n">Montant</th><th>Justification</th></tr></thead>
-    <tbody>{% for r in d.retraitements %}<tr><td>{{ r.exercice | date_be }}</td><td>{{ r.libelle }}</td><td>{{ r.categorie.value }}</td><td class="n">{{ r.montant | montant }}</td><td>{{ r.justification }}{% if r.nature and r.valeur_comptable is not none %} ({{ r.nature }} comptabilisé(e) {{ r.valeur_comptable | montant }}, normatif {{ r.valeur_normative | montant }}){% endif %}</td></tr>{% endfor %}</tbody>
+    <tbody>{% for r in d.retraitements %}<tr><td>{{ r.exercice | date_be }}</td><td>{{ r.libelle }}</td><td>{{ r.categorie.value }}</td><td class="n">{{ r.montant | montant }}</td><td>{{ r.justification }}{% if r.nature and r.valeur_comptable is not none %} ({{ r.nature }} comptabilisé(e) {{ r.valeur_comptable | montant }}, normatif {{ r.valeur_normative | montant }}){% endif %}{% if r.origine %}<br><span class="petit attenue">{{ "Proposé par la direction" if r.origine == "direction" else "Diligences de l'analyste" }}{% if r.piece_justificative %} — pièce : {{ r.piece_justificative }}{% endif %}</span>{% elif r.piece_justificative %}<br><span class="petit attenue">Pièce : {{ r.piece_justificative }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
   </table>
   {% else %}<p class="attenue">Aucun retraitement saisi : seuls les éléments non récurrents publiés sont neutralisés.</p>{% endif %}
+  {% if c.analyse.pistes %}
+  <h3>Alertes de normalisation et décisions</h3>
+  <table>
+    <thead><tr><th>Alerte</th><th>Constat</th><th>Décision</th></tr></thead>
+    <tbody>{% for p in c.analyse.pistes %}<tr><td>{{ p.titre }}</td><td class="petit">{{ p.constat }}</td><td class="petit">{{ statuts_pistes[p.statut] }}{% if p.decision %} : {{ p.decision.justification }}{% endif %}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="petit attenue">Alertes produites automatiquement à partir des comptes publiés (écarts aux niveaux habituels des années de référence) et points de diligence usuels d'une analyse de la qualité des résultats (quality of earnings).</p>
+  {% endif %}
   {% if n %}
   <h3>Bilan normatif au {{ n.date_reference | date_be }}</h3>
   <table><tbody>
@@ -218,6 +226,7 @@
     <li>L'évaluation repose sur les comptes annuels publiés ou importés, sans audit par l'évaluateur ; leur exactitude n'est pas vérifiée au-delà des contrôles de cohérence de l'outil.</li>
     <li>Les paramètres de marché (taux sans risque, primes, décotes, multiples) sont à confirmer à la date d'évaluation ; ceux restés à leur valeur par défaut sont signalés en section 8.</li>
     <li>Les méthodes reposent sur des hypothèses normatives (retraitements, BFR normatif, plans d'affaires) dont la responsabilité incombe à l'analyste.</li>
+    <li>Les hypothèses retenues sous-jacentes aux informations financières prospectives sont susceptibles de différer des réalisations, puisque des événements anticipés ne se produisent souvent pas comme prévu, et l'écart pourrait être significatif.</li>
     <li>La valeur obtenue est une fourchette indicative ; elle ne constitue pas un prix de transaction, qui dépend de la négociation et des garanties.</li>
     {% for l in limites %}<li>{{ l }}</li>{% endfor %}
   </ul>

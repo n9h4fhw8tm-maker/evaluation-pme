@@ -31,7 +31,7 @@ from pydantic import Field
 
 from app.core.comptes import Calcul, ComptesExercice
 from app.core.decimal_utils import ZERO
-from app.core.types import Alerte, Modele, MontantOpt, NiveauAlerte
+from app.core.types import Alerte, Modele, MontantOpt, NiveauAlerte, Taux
 from app.models.dossier import (
     AGREGATS_SAISISSABLES,
     POIDS_REFERENCE_DEFAUT,
@@ -81,7 +81,7 @@ class LigneMoyenne(Modele):
 
 
 class NormalisationRetenue(Modele):
-    poids: dict[str, Decimal] = Field(default_factory=dict)  # date ISO → poids (somme = 1)
+    poids: dict[str, Taux] = Field(default_factory=dict)  # date ISO → poids (somme = 1)
     poids_par_defaut: bool = True
     base_evaluation: str = "moyenne_ponderee"
     lignes: list[LigneNormalisee] = Field(default_factory=list)

@@ -17,6 +17,12 @@ from app.core.types import Alerte, Modele, NiveauAlerte
 from app.models.dossier import Dossier, Schema
 from app.ratios.agregats import calculer_agregats
 from app.ratios.calcul import SerieRatio, calculer_ratios
+from app.retraitements.detection import (
+    PisteNormalisation,
+    Seuils,
+    alerte_synthese,
+    detecter_pistes,
+)
 from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives, valeur
 from app.retraitements.moyenne import NormalisationRetenue, normalisation_retenue
 from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
@@ -40,6 +46,8 @@ class Analyse(Modele):
     normatif: SyntheseNormative | None = None
     #: agrégats normatifs retenus (moyenne pondérée des années de référence ou valeurs saisies)
     normalisation: NormalisationRetenue | None = None
+    #: alertes de normalisation (retraitements à envisager) et décisions de l'analyste
+    pistes: list[PisteNormalisation] = Field(default_factory=list)
     ratios: list[SerieRatio] = Field(default_factory=list)
     hypotheses: dict[str, HypotheseEffective] = Field(default_factory=dict)
     alertes: list[Alerte] = Field(default_factory=list)
@@ -106,6 +114,18 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         comptes, resultat.normatif.ponts, dossier.normalisation, taux
     )
     resultat.alertes.extend(resultat.normalisation.alertes)
+    resultat.pistes = detecter_pistes(
+        comptes,
+        resultat.normalisation.poids,
+        Seuils.depuis(hyp),
+        normatif=resultat.normatif,
+        profil=dossier.contexte.profil,
+        retraitements=dossier.retraitements,
+        decisions=dossier.decisions_pistes,
+    )
+    synthese_pistes = alerte_synthese(resultat.pistes)
+    if synthese_pistes is not None:
+        resultat.alertes.append(synthese_pistes)
     tva = valeur(hyp, "tva_taux_normal", Decimal("0.21")) or Decimal("0.21")
     resultat.ratios = calculer_ratios(comptes, tva, taux.normal)
     non_verrouilles = [e.date_cloture for e in retenus if not e.verrouille]

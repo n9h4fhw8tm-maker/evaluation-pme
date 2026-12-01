@@ -163,3 +163,31 @@ def test_evaluation_complete_et_trame() -> None:
     assert t.startswith("Facteurs de valeur\n- Valeur de 100 % des fonds propres")
     assert "Points de due diligence" in t and "contrôle." in t
     assert "prime_risque_marche" in t and "rf_olo_10_ans" not in t  # OLO saisie avec sa source
+
+
+def test_gardes_ire_itaa_combinaison_et_valeur_liquidative() -> None:
+    liquidation = resultat("M2-liquidation", "patrimoniale", (1200, 1200, 1200), "0")
+    liquidation = liquidation.model_copy(update={"active": False, "poids_normalise": D(0)})
+    s = synthetiser(
+        [*RESULTATS, liquidation],
+        Contexte(),
+        decote_minoritaire=D("0.2"),
+        prime_controle=D("0.1"),
+        seuil_ecart=D("0.3"),
+        contexte_retenu="controle",
+        facteurs_appliques={"M2-continuite": False, "M6": False, "M10": False},
+    )
+    codes = {a.code for a in s.alertes}
+    # M2 (patrimoniale) pondérée avec M6 (marché) et M10 (rendement) : déconseillé
+    assert "combinaison_patrimoniale_rendement" in codes
+    # centrale 0,5 × 1000 + 0,3 × 1200 + 0,2 × 600 = 980 < valeur liquidative 1.200
+    assert s.valeur_100.centrale == D(980)
+    assert "sous_valeur_liquidative" in codes
+    seule = synthetiser(
+        RESULTATS[1:],
+        Contexte(),
+        decote_minoritaire=D("0.2"),
+        prime_controle=D("0.1"),
+        seuil_ecart=D("0.3"),
+    )
+    assert "combinaison_patrimoniale_rendement" not in {a.code for a in seule.alertes}

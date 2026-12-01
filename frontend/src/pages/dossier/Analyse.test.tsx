@@ -3,7 +3,12 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Analyse, ModeleNormalisation, Retraitement } from "@/api/types";
+import type {
+  Analyse,
+  ModeleNormalisation,
+  PisteNormalisation,
+  Retraitement,
+} from "@/api/types";
 // Réponse réelle du backend sur le dossier fictif des tests unitaires (tools/generer_analyse_frontend.py)
 import ANALYSE_JSON from "@/test-fixtures/analyse.json";
 import { AnalyseRatios } from "./AnalyseRatios";
@@ -258,6 +263,107 @@ describe("Écran Retraitements", () => {
     expect(screen.getByLabelText("anomalie")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Saisir" }));
     expect(screen.getByLabelText("Catégorie")).toHaveValue("bfr_normatif");
+  });
+
+  it("alertes de normalisation : point de contrôle marqué vérifié avec justification", async () => {
+    rendre("retraitements", <Retraitements />);
+    expect(
+      await screen.findByText("Alertes de normalisation"),
+    ).toBeInTheDocument();
+    const ligne = screen
+      .getByText("Dépenses personnelles du propriétaire")
+      .closest("li") as HTMLElement;
+    await userEvent.click(
+      within(ligne).getByRole("button", { name: "Vérifié, rien à retraiter" }),
+    );
+    const confirmer = within(ligne).getByRole("button", { name: "Confirmer" });
+    expect(confirmer).toBeDisabled(); // justification obligatoire
+    await userEvent.type(
+      within(ligne).getByLabelText(/^Justification/),
+      "Grand livre revu",
+    );
+    await userEvent.click(confirmer);
+    await waitFor(() => {
+      const appel = vi
+        .mocked(fetch)
+        .mock.calls.find(([, init]) => init?.method === "PUT");
+      expect(appel?.[0]).toBe("/api/dossiers/1/pistes/frais_prives");
+      expect(JSON.parse(String(appel?.[1]?.body))).toEqual({
+        statut: "verifiee",
+        justification: "Grand livre revu",
+      });
+    });
+  });
+
+  it("alerte chiffrée : « Retraiter » préremplit l'éditeur et rattache le retraitement", async () => {
+    const anomalie: PisteNormalisation = {
+      id: "autres_charges_exploitation:2025",
+      a_verifier: "Détail du compte 64.",
+      codes_bnb: ["640/8"],
+      exercices: ["2025-12-31"],
+      observations: {},
+      reference: "15",
+      source: "Quality of Earnings",
+      detecteur: "autres_charges_exploitation",
+      type: "anomalie" as const,
+      niveau: "attention" as const,
+      titre: "Autres charges d'exploitation inhabituelles (640/8)",
+      constat: "2025 : 60 € contre une médiane de 15 €.",
+      nature: "charge" as const,
+      proposition: {
+        "2025-12-31": {
+          valeur_comptable: "60",
+          valeur_normative: "15",
+          effet: "45",
+        },
+      },
+      modele: "remuneration_dirigeant",
+      modeles_alternatifs: [],
+      lien: null,
+      statut: "a_traiter" as const,
+      decision: null,
+      retraitements: [],
+    };
+    const avecAnomalie: Analyse = { ...ANALYSE, pistes: [anomalie] };
+    vi.mocked(fetch).mockImplementation((url, init) => {
+      if (init?.method && init.method !== "GET") return repondre(RETRAITEMENTS);
+      if (String(url).endsWith("/analyse")) return repondre(avecAnomalie);
+      if (String(url).endsWith("/referentiel/normalisations"))
+        return repondre(BIBLIOTHEQUE);
+      return repondre(RETRAITEMENTS);
+    });
+    rendre("retraitements", <Retraitements />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Retraiter" }),
+    );
+    expect(screen.getByText(/^Alerte : Autres charges/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Montant 31/12/2025")).toHaveValue("60");
+    expect(screen.getByLabelText("Montant normatif 31/12/2025")).toHaveValue(
+      "15",
+    );
+    await userEvent.selectOptions(
+      screen.getByLabelText("Origine de l'ajustement"),
+      "direction",
+    );
+    await userEvent.type(
+      screen.getByLabelText("Pièce justificative"),
+      "Facture",
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
+    await waitFor(() => {
+      const appel = vi
+        .mocked(fetch)
+        .mock.calls.find(([, init]) => init?.method === "POST");
+      const corps = JSON.parse(String(appel?.[1]?.body)) as Retraitement;
+      expect(corps).toMatchObject({
+        exercice: "2025-12-31",
+        piste: "autres_charges_exploitation:2025",
+        origine: "direction",
+        piece_justificative: "Facture",
+        valeur_comptable: "60",
+        valeur_normative: "15",
+      });
+    });
   });
 
   it("le régime PME de l'ISOC passe par une surcharge d'hypothèse", async () => {

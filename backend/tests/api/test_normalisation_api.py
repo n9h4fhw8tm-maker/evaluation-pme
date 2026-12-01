@@ -64,3 +64,13 @@ def test_parametres_de_normalisation_et_sauvegarde(client: TestClient) -> None:
     assert client.get(f"/api/dossiers/{nouveau}").json()["normalisation"] == r.json()
     rt = client.get(f"/api/dossiers/{nouveau}/retraitements").json()[0]
     assert (rt["nature"], rt["valeur_comptable"], rt["montant"]) == ("charge", "30", "-20")
+
+
+def test_poids_nul_serialise_sans_notation_scientifique(client: TestClient) -> None:
+    did = _dossier(client)
+    client.put(
+        f"/api/dossiers/{did}/normalisation",
+        json={"poids": {"2023-12-31": "0", "2024-12-31": "0.4", "2025-12-31": "0.6"}},
+    )
+    texte = client.get(f"/api/dossiers/{did}/analyse").text
+    assert "E+" not in texte and "E-" not in texte  # « 0E+1 » cassait l'interface

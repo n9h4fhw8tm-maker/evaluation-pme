@@ -106,6 +106,9 @@ AVERTISSEMENT = [
     "dépendent d'hypothèses de marché et de projections par nature incertaines ; elles ne "
     "constituent ni une attestation d'équité (fairness opinion), ni un conseil en investissement, "
     "ni une garantie quant au prix qui pourrait être obtenu lors d'une transaction.",
+    "Les hypothèses retenues sous-jacentes aux informations financières prospectives sont "
+    "susceptibles de différer des réalisations, puisque des événements anticipés ne se "
+    "produisent souvent pas comme prévu, et l'écart pourrait être significatif.",
 ]
 
 

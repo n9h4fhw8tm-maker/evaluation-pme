@@ -14,6 +14,7 @@ import type {
   Retraitement,
   SyntheseNormative,
 } from "@/api/types";
+import { AlertesNormalisation } from "@/components/retraitements/AlertesNormalisation";
 import { AnneesReference } from "@/components/retraitements/AnneesReference";
 import {
   CATEGORIES,
@@ -76,6 +77,11 @@ export function Retraitements() {
       0,
     );
   };
+  const defiler = (id: string) =>
+    setTimeout(
+      () => document.getElementById(id)?.scrollIntoView?.({ block: "start" }),
+      0,
+    );
   const description =
     nr.base_evaluation === "dernier_exercice"
       ? `exercice ${dates.at(-1)?.slice(0, 4) ?? ""}`
@@ -83,6 +89,26 @@ export function Retraitements() {
   return (
     <div className="space-y-4">
       <SyntheseRetenue n={nr} description={description} />
+      <AlertesNormalisation
+        did={did}
+        pistes={analyse.pistes ?? []}
+        onRetraiter={(piste, modele) => ouvrir({ modele, piste })}
+        onVoir={(piste) => {
+          if (piste.statut === "retraitee") {
+            const lies = (retraitements ?? []).filter(
+              (r) => r.id !== null && piste.retraitements.includes(r.id),
+            );
+            const premier = lies[0];
+            if (premier)
+              ouvrir({
+                existants: (retraitements ?? []).filter(
+                  (x) => cleSerie(x) === cleSerie(premier),
+                ),
+              });
+          } else if (piste.lien === "bfr") defiler("controle-bfr");
+          else if (piste.lien === "poids") defiler("annees-reference");
+        }}
+      />
       <AnneesReference
         key={JSON.stringify(parametres)}
         did={did}
@@ -212,7 +238,7 @@ function Bilan({
       </div>
     ));
   return (
-    <Card>
+    <Card id="controle-bfr">
       <CardHeader>
         <CardTitle>Bilan normatif au {formatDate(s.date_reference)}</CardTitle>
       </CardHeader>
@@ -436,6 +462,9 @@ function ListeRetraitements({
                     {NIVEAUX[niveauEffectif(r)].split(" (")[0]} ·{" "}
                     {r.justification}
                     {!r.impact_fiscal && " · sans impact fiscal"}
+                    {r.origine &&
+                      ` · ${r.origine === "direction" ? "proposé par la direction" : "diligences de l'analyste"}`}
+                    {r.piece_justificative && ` · pièce : ${r.piece_justificative}`}
                     {r.nature && r.valeur_comptable != null && (
                       <>
                         {" · "}

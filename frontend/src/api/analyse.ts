@@ -3,6 +3,7 @@ import { api } from "./client";
 import { recalculerDossier } from "./recalcul";
 import type {
   Analyse,
+  DecisionPiste,
   HypotheseEffective,
   ModeleNormalisation,
   ParametresNormalisation,
@@ -71,7 +72,19 @@ export function useMutationsAnalyse(did: number) {
       void qc.invalidateQueries({ queryKey: ["dossier", did] });
     },
   });
-  return { creer, supprimer, hypothese, modifier, serie, normalisation };
+  /** Décision sur une alerte de normalisation (écartée / vérifiée), ou réouverture (null). */
+  const decision = useMutation({
+    mutationFn: async (p: {
+      piste: string;
+      decision: { statut: "ecartee" | "verifiee"; justification: string } | null;
+    }) => {
+      const url = `/dossiers/${did}/pistes/${encodeURIComponent(p.piste)}`;
+      if (p.decision) await api.put<DecisionPiste>(url, p.decision);
+      else await api.delete(url);
+    },
+    onSuccess: recalculer,
+  });
+  return { creer, supprimer, hypothese, modifier, serie, normalisation, decision };
 }
 
 export function useBibliotheque() {

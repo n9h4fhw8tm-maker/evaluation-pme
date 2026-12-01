@@ -1948,6 +1948,222 @@
   ],
   "alertes": []
  },
+ "pistes": [
+  {
+   "id": "non_recurrents_76A",
+   "detecteur": "non_recurrents_76A",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Produits d'exploitation non récurrents (76A)",
+   "constat": "2025 : 20 €. Exclus automatiquement de l'EBITDA normatif.",
+   "a_verifier": "Nature des éléments (plus-values de cession, sinistres, restructuration, litiges). S'ils se reproduisent chaque année (cessions régulières de véhicules, indemnités habituelles), réintégrer la part récurrente dans l'EBITDA normatif.",
+   "codes_bnb": [
+    "76A"
+   ],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {
+    "2024-12-31": "0",
+    "2025-12-31": "20"
+   },
+   "reference": null,
+   "nature": "produit",
+   "proposition": {},
+   "modele": "reintegration_non_recurrent",
+   "modeles_alternatifs": [],
+   "lien": null,
+   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "non_recurrents_66A",
+   "detecteur": "non_recurrents_66A",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Charges d'exploitation non récurrentes (66A)",
+   "constat": "2025 : 5 €. Exclus automatiquement de l'EBITDA normatif.",
+   "a_verifier": "Nature des éléments (plus-values de cession, sinistres, restructuration, litiges). S'ils se reproduisent chaque année (cessions régulières de véhicules, indemnités habituelles), réintégrer la part récurrente dans l'EBITDA normatif.",
+   "codes_bnb": [
+    "66A"
+   ],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {
+    "2024-12-31": "0",
+    "2025-12-31": "5"
+   },
+   "reference": null,
+   "nature": "charge",
+   "proposition": {},
+   "modele": "reintegration_non_recurrent",
+   "modeles_alternatifs": [],
+   "lien": null,
+   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "remuneration_dirigeant",
+   "detecteur": "remuneration_dirigeant",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Rémunération du dirigeant au prix du marché",
+   "constat": "Frais de personnel 2025 : 300 € (4 ETP).",
+   "a_verifier": "Coût complet de la direction (salaire, société de management, avantages, pension) comparé au coût d'un dirigeant de remplacement. Membres de la famille non ou sous-rémunérés. Rémunérations variables non récurrentes.",
+   "codes_bnb": [
+    "62",
+    "9087"
+   ],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {},
+   "reference": null,
+   "nature": "charge",
+   "proposition": {},
+   "modele": "remuneration_dirigeant",
+   "modeles_alternatifs": [
+    "aidants_familiaux",
+    "remuneration_variable_exceptionnelle"
+   ],
+   "lien": null,
+   "source": "Pratique des rapports d'évaluation de PME",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "parties_liees",
+   "detecteur": "parties_liees",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Transactions avec des parties liées",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+   "a_verifier": "Loyer payé à l'actionnaire ou à une société liée, frais de gestion facturés par l'actionnaire, biens mis à disposition gratuitement, achats ou ventes intragroupe : ramener chaque flux au prix de marché.",
+   "codes_bnb": [],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {},
+   "reference": null,
+   "nature": "charge",
+   "proposition": {},
+   "modele": "loyer_partie_liee",
+   "modeles_alternatifs": [
+    "frais_intragroupe",
+    "mise_a_disposition"
+   ],
+   "lien": null,
+   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "frais_prives",
+   "detecteur": "frais_prives",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Dépenses personnelles du propriétaire",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+   "a_verifier": "Véhicules, voyages, frais de représentation ou dépenses privées supportés par la société et qui disparaîtront après la cession : neutraliser.",
+   "codes_bnb": [],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {},
+   "reference": null,
+   "nature": null,
+   "proposition": {},
+   "modele": "avantages_nature",
+   "modeles_alternatifs": [],
+   "lien": null,
+   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "litiges_restructuration",
+   "detecteur": "litiges_restructuration",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Litiges, indemnités de licenciement, restructuration",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+   "a_verifier": "Frais de litige, indemnités de rupture, coûts de réorganisation hors charges non récurrentes (66A). Demander les pièces (factures, registre du personnel) et vérifier si les postes supprimés ont été remplacés : dans ce cas, l'ajustement doit être revu.",
+   "codes_bnb": [],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {},
+   "reference": null,
+   "nature": null,
+   "proposition": {},
+   "modele": "indemnites_licenciement",
+   "modeles_alternatifs": [
+    "litiges_sinistres",
+    "honoraires_non_recurrents"
+   ],
+   "lien": null,
+   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "ajustements_audit",
+   "detecteur": "ajustements_audit",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Ajustements d'audit non comptabilisés et écritures de clôture",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+   "a_verifier": "Ajustements proposés par le réviseur mais non comptabilisés (sous le seuil de matérialité), écritures de régularisation de fin d'exercice, écarts aux règles d'évaluation (stocks, amortissements, provisions insuffisantes).",
+   "codes_bnb": [],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {},
+   "reference": null,
+   "nature": null,
+   "proposition": {},
+   "modele": "ajustements_non_comptabilises",
+   "modeles_alternatifs": [],
+   "lien": null,
+   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "reclassements",
+   "detecteur": "reclassements",
+   "type": "controle",
+   "niveau": "info",
+   "titre": "Reclassements entre exploitation et financier",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+   "a_verifier": "Éléments d'exploitation comptabilisés en produits ou charges financiers (escomptes, différences de change commerciales, refacturations), ou l'inverse : les ramener au bon niveau du compte de résultats.",
+   "codes_bnb": [],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {},
+   "reference": null,
+   "nature": null,
+   "proposition": {},
+   "modele": "reclassement_exploitation",
+   "modeles_alternatifs": [],
+   "lien": null,
+   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  }
+ ],
  "ratios": [
   {
    "id": "ooghe_verbaere",
@@ -3667,6 +3883,41 @@
    "surchargee": false,
    "a_verifier": false
   },
+  "seuil_piste_ecart": {
+   "cle": "seuil_piste_ecart",
+   "valeur": "0.5",
+   "source": "Hypothèse de l'outil (phase 10) — à confirmer par l'utilisateur",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_piste_materialite": {
+   "cle": "seuil_piste_materialite",
+   "valeur": "0.01",
+   "source": "Hypothèse de l'outil (phase 10) — seuil de matérialité, à confirmer",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_piste_personnel": {
+   "cle": "seuil_piste_personnel",
+   "valeur": "0.1",
+   "source": "Hypothèse de l'outil (phase 10) — à confirmer",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_piste_croissance": {
+   "cle": "seuil_piste_croissance",
+   "valeur": "0.25",
+   "source": "Hypothèse de l'outil (phase 10) — à confirmer",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_piste_immeuble": {
+   "cle": "seuil_piste_immeuble",
+   "valeur": "0.3",
+   "source": "Hypothèse de l'outil (phase 10) — à confirmer",
+   "surchargee": false,
+   "a_verifier": true
+  },
   "tva_taux_normal": {
    "cle": "tva_taux_normal",
    "valeur": "0.21",
@@ -3764,6 +4015,12 @@
    "code": "exercices_insuffisants",
    "niveau": "attention",
    "message": "2 exercice(s) disponible(s) : au moins 3 sont recommandés (importez les dépôts antérieurs).",
+   "references": []
+  },
+  {
+   "code": "pistes_normalisation",
+   "niveau": "info",
+   "message": "8 alerte(s) de normalisation à traiter (page Retraitements), dont 0 anomalie(s) chiffrée(s) : retraiter, écarter ou marquer vérifié.",
    "references": []
   },
   {

@@ -22,6 +22,7 @@ from app.models.db import (
 from app.models.dossier import (
     CategorieRetraitement,
     Contexte,
+    DecisionPiste,
     Dossier,
     Exercice,
     Hypothese,
@@ -201,11 +202,17 @@ def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> 
                 valeur_comptable=r.valeur_comptable,
                 valeur_normative=r.valeur_normative,
                 modele=r.modele,
+                piste=r.piste,
+                origine=r.origine,
+                piece_justificative=r.piece_justificative,
             )
         )
     db_dossier = session.get(DossierDB, dossier_id)
     if db_dossier is not None:
         db_dossier.normalisation = dossier.normalisation.model_dump(mode="json")
+        db_dossier.decisions_pistes = {
+            k: d.model_dump(mode="json") for k, d in dossier.decisions_pistes.items()
+        }
     for h in dossier.hypotheses.values():
         if h.surchargee:
             session.add(
@@ -279,6 +286,9 @@ def lire(session: Session, dossier_id: int) -> Dossier:
             valeur_comptable=r.valeur_comptable,
             valeur_normative=r.valeur_normative,
             modele=r.modele,
+            piste=r.piste,
+            origine=r.origine if r.origine in ("direction", "analyste") else None,
+            piece_justificative=r.piece_justificative,
         )
         for r in session.exec(select(RetraitementDB).where(RetraitementDB.dossier_id == dossier_id))
     ]
@@ -326,6 +336,9 @@ def lire(session: Session, dossier_id: int) -> Dossier:
         exercices=exercices,
         retraitements=retraitements,
         normalisation=ParametresNormalisation.model_validate(db.normalisation or {}),
+        decisions_pistes={
+            k: DecisionPiste.model_validate(v) for k, v in (db.decisions_pistes or {}).items()
+        },
         hypotheses=hypotheses,
         methodes=methodes,
         synthese=Synthese(
@@ -353,6 +366,21 @@ def enregistrer_normalisation(
 ) -> None:
     db = _obtenir(session, dossier_id)
     db.normalisation = parametres.model_dump(mode="json")
+    db.modifie_le = datetime.now(UTC)
+    session.commit()
+
+
+def enregistrer_decision_piste(
+    session: Session, dossier_id: int, piste: str, decision: DecisionPiste | None
+) -> None:
+    """Enregistre (ou retire si `decision` est None) la décision sur une alerte de normalisation."""
+    db = _obtenir(session, dossier_id)
+    decisions = dict(db.decisions_pistes or {})
+    if decision is None:
+        decisions.pop(piste, None)
+    else:
+        decisions[piste] = decision.model_dump(mode="json")
+    db.decisions_pistes = decisions  # nouvel objet : la colonne JSON est bien marquée modifiée
     db.modifie_le = datetime.now(UTC)
     session.commit()
 

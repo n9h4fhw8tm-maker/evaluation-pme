@@ -184,6 +184,12 @@ class Retraitement(Modele):
     valeur_comptable: MontantOpt = None
     valeur_normative: MontantOpt = None
     modele: str | None = None  # identifiant du modèle de la bibliothèque de normalisations
+    #: alerte de normalisation à l'origine du retraitement (identifiant de la piste détectée)
+    piste: str | None = None
+    #: origine de l'ajustement (analyse « quality of earnings ») : proposé par la direction
+    #: (à vérifier sur pièces) ou ajouté par l'analyste au terme de ses diligences
+    origine: Literal["direction", "analyste"] | None = None
+    piece_justificative: str | None = Field(default=None, max_length=500)
 
     @model_validator(mode="before")
     @classmethod
@@ -253,6 +259,19 @@ class ParametresNormalisation(Modele):
         return v
 
 
+class DecisionPiste(Modele):
+    """Décision de l'analyste sur une alerte de normalisation sans retraitement.
+
+    `ecartee`  : l'élément signalé est jugé normal ou récurrent (pas de normalisation) ;
+    `verifiee` : le point de contrôle a été examiné, aucun ajustement n'est nécessaire.
+    La justification est obligatoire (traçabilité, SPEC §2).
+    """
+
+    statut: Literal["ecartee", "verifiee"]
+    justification: str = Field(min_length=1, max_length=2000)
+    le: datetime | None = None
+
+
 class Hypothese(Modele):
     """Valeur d'un paramètre pour le dossier (défaut YAML ou surcharge), avec sa source."""
 
@@ -299,6 +318,8 @@ class Dossier(Modele):
     methodes: list[MethodeConfig] = Field(default_factory=list)
     synthese: Synthese = Field(default_factory=Synthese)
     normalisation: ParametresNormalisation = Field(default_factory=ParametresNormalisation)
+    #: décisions sur les alertes de normalisation (identifiant de piste → décision)
+    decisions_pistes: dict[str, DecisionPiste] = Field(default_factory=dict)
     cree_le: datetime | None = None
     modifie_le: datetime | None = None
 

@@ -120,6 +120,12 @@
     "references": []
    },
    {
+    "code": "combinaison_patrimoniale_rendement",
+    "niveau": "attention",
+    "message": "Pondération combinant une méthode patrimoniale (M2-continuite) et une méthode de rendement ou de marché (M4, M3) : combinaison jugée exceptionnelle et généralement déconseillée par la note technique IRE-ITAA. Justifier la pondération (holding, société immobilière, rentabilité incertaine).",
+    "references": []
+   },
+   {
     "code": "ecart_methodes",
     "niveau": "attention",
     "message": "M4 et M3 s'écartent de 63 % (seuil 30 %) : le DCF repose sur des hypothèses de croissance et d'investissement, la valeur de rendement sur un bénéfice historique ; comparer k au WACC et le plan à l'historique.",

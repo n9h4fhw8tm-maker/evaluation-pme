@@ -16,7 +16,8 @@
 | 6 — Synthèse, rapport PDF, exports Excel et JSON | Validée |
 | 7 — Finitions UX, README, test Playwright de bout en bout | Validée |
 | 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | Livrée (non validée explicitement) |
-| 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | **Livrée, en attente de validation** |
+| 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | Livrée (non validée explicitement) |
+| 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | **Livrée, en attente de validation** |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -29,6 +30,7 @@ Livrables de la phase 0 :
 - `docs/PHASE7_DECISIONS.md` — versions, tableau de bord, finitions, test de bout en bout
 - `docs/PHASE8_DECISIONS.md` — présentation client (contenu, rendus PowerPoint et PDF, charte)
 - `docs/PHASE9_DECISIONS.md` — normalisation pluriannuelle, bibliothèque, base des méthodes
+- `docs/PHASE10_DECISIONS.md` — alertes de normalisation, couverture des documents QoE et IRE-ITAA
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -141,6 +143,12 @@ méthodes selon `Dossier.normalisation.base_evaluation` (défaut moyenne pondér
 `retraitements/bibliotheque.py` (modèles usuels) ; `methodes/marche_wallon.py` (Wallonie Entreprendre
 2024). API `PUT /dossiers/{id}/normalisation`, `/referentiel/normalisations`,
 `/referentiel/marche-wallon`. Écran : `components/retraitements/*`.
+Alertes de normalisation (phase 10) : `retraitements/detection.detecter_pistes()` (anomalies chiffrées
+sur les années de référence, points de contrôle, statut « à traiter / retraitée / écartée /
+vérifiée ») → `Analyse.pistes` ; `Retraitement.piste|origine|piece_justificative` ;
+`Dossier.decisions_pistes` ; API `PUT|DELETE /dossiers/{id}/pistes/{piste}` ; seuils
+`seuil_piste_*` du YAML ; écran `components/retraitements/AlertesNormalisation.tsx` ; gardes IRE-ITAA
+dans `synthese/calcul._gardes_ire_itaa` et la valeur liquidative.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -170,6 +178,8 @@ Pièges connus :
 - E2E : Vitest n'inclut que `src/**/*.test.*` (sinon il lancerait `e2e/*.spec.ts`) ; Playwright
   1.63 (même version que le navigateur préinstallé du conteneur). Un formulaire doit se réaligner
   sur la réponse de l'API après enregistrement (le backend normalise : espaces, décimales).
+- Taux et poids exposés par l'API : toujours typés `Taux` / `Montant` (sérialisation `format(v, "f")`),
+  jamais `Decimal` brut (« 0E+1 » fait planter le formatage de l'interface).
 - Infobulles : rendues dans un portail en position fixe (sinon rognées par les tableaux
   `overflow-x-auto`). Recharts exige `ResizeObserver` : doublure dans `src/test-setup.ts`.
 
@@ -248,6 +258,8 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Origine de l'export Excel multi-exercices (Q16).
 - Phase 9, décidé : base des méthodes = moyenne pondérée des années de référence (défaut),
   poids par défaut 20/30/50.
+- Phase 10, à valider : seuils de détection (docs/PHASE10_DECISIONS.md §6) ; question : ajouter la
+  valeur fiscale forfaitaire de l'art. 102 CIR (définition de l'EBITDA fiscal à confirmer) ?
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

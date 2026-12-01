@@ -90,7 +90,7 @@ export function AnneesReference({
   const base = (b: BaseEvaluation) => envoyer({ base_evaluation: b });
 
   return (
-    <Card>
+    <Card id="annees-reference">
       <CardHeader>
         <CardTitle>Années de référence et base de l'évaluation</CardTitle>
       </CardHeader>

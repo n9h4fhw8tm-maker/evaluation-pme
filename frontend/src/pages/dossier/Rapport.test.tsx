@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import ANALYSE_JSON from "@/test-fixtures/analyse.json";
 import EVALUATION_JSON from "@/test-fixtures/evaluation.json";
 import SYNTHESE_JSON from "@/test-fixtures/synthese.json";
 import { Rapport } from "./Rapport";
@@ -22,6 +23,7 @@ const VERSION = {
 
 function corps(url: string, init?: RequestInit): unknown {
   if (url.endsWith("/synthese")) return SYNTHESE_JSON;
+  if (url.endsWith("/analyse")) return ANALYSE_JSON;
   if (url.endsWith("/versions"))
     return init?.method === "POST" ? VERSION : [VERSION];
   if (url.endsWith("/restaurer")) return {};
@@ -74,6 +76,9 @@ describe("Écran Rapport", () => {
       screen.getByText("Justification de la pondération"),
     ).toBeInTheDocument();
     expect(screen.getAllByLabelText("à compléter").length).toBeGreaterThan(0);
+    expect(
+      await screen.findByText(/8 alerte\(s\) de normalisation à traiter/),
+    ).toBeInTheDocument();
     const liens = screen
       .getAllByRole("link", { name: "Télécharger" })
       .map((a) => a.getAttribute("href"));

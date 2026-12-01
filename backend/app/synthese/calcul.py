@@ -31,7 +31,7 @@ from typing import Literal
 from pydantic import Field
 
 from app.core.comptes import Calcul
-from app.core.decimal_utils import texte_pourcentage
+from app.core.decimal_utils import texte_entier, texte_pourcentage
 from app.core.types import Alerte, Modele, MontantOpt, NiveauAlerte, Taux
 from app.methodes.base import MethodResult
 from app.models.dossier import Contexte, ObjetEvaluation
@@ -185,6 +185,33 @@ def _alerte(code: str, niveau: NiveauAlerte, message: str) -> Alerte:
     return Alerte(code=code, niveau=niveau, message=message)
 
 
+FAMILLES_RENDEMENT = frozenset({"rendement", "flux", "marche"})
+
+
+def _gardes_ire_itaa(lignes: list[LigneSynthese]) -> list[Alerte]:
+    """Combinaison pondérée d'une méthode patrimoniale et d'une méthode de rendement.
+
+    Source : IRE-ITAA, note technique sur la mission de valorisation (art. 102 CIR 92) : la
+    combinaison d'une approche fondée sur les coûts (actif net) et d'une approche fondée sur
+    les revenus est « tout à fait exceptionnelle » et généralement déconseillée ; elle doit être
+    justifiée (holding, société immobilière, perspectives de rentabilité incertaines).
+    """
+    patrimoniales = [lg.instance for lg in lignes if lg.famille == "patrimoniale" and lg.poids]
+    rendement = [lg.instance for lg in lignes if lg.famille in FAMILLES_RENDEMENT and lg.poids]
+    if not patrimoniales or not rendement:
+        return []
+    return [
+        _alerte(
+            "combinaison_patrimoniale_rendement",
+            NiveauAlerte.ATTENTION,
+            f"Pondération combinant une méthode patrimoniale ({', '.join(patrimoniales)}) et "
+            f"une méthode de rendement ou de marché ({', '.join(rendement)}) : combinaison "
+            "jugée exceptionnelle et généralement déconseillée par la note technique IRE-ITAA. "
+            "Justifier la pondération (holding, société immobilière, rentabilité incertaine).",
+        )
+    ]
+
+
 def synthetiser(
     resultats: list[MethodResult],
     contexte: Contexte,
@@ -261,6 +288,8 @@ def synthetiser(
             )
         )
 
+    s.alertes += _gardes_ire_itaa(s.lignes)
+
     def ponderer(borne: str) -> Decimal:
         total = ZERO
         for lg in s.lignes:
@@ -291,6 +320,25 @@ def synthetiser(
         s.valeur_par_action = Fourchette(
             **{k: v / n for k, v in s.valeur_100.model_dump().items() if v is not None}
         )
+    liquidation = next(
+        (
+            r.centrale
+            for r in resultats
+            if r.instance.endswith("liquidation") and r.centrale is not None and r.centrale > 0
+        ),
+        None,
+    )
+    if liquidation is not None and s.valeur_100.centrale is not None:
+        if s.valeur_100.centrale < liquidation:
+            s.alertes.append(
+                _alerte(
+                    "sous_valeur_liquidative",
+                    NiveauAlerte.ATTENTION,
+                    f"Valeur centrale ({texte_entier(s.valeur_100.centrale)} €) inférieure à la "
+                    f"valeur liquidative ({texte_entier(liquidation)} €), qui constitue en "
+                    "principe un minimum (note technique IRE-ITAA) : justifier ou revoir.",
+                )
+            )
     for a, b in combinations(s.lignes, 2):
         va, vb = a.centrale, b.centrale
         if va is None or vb is None or min(va, vb) <= 0:

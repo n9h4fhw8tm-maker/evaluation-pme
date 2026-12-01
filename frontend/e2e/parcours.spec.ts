@@ -94,6 +94,7 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   // rémunération du dirigeant ramenée au marché sur trois exercices (bibliothèque, écart)
   await page.getByRole("button", { name: /Ajouter une normalisation/ }).click();
   await page
+    .locator("#bibliotheque-normalisations")
     .getByRole("button", { name: /Rémunération du dirigeant au niveau de marché/ })
     .click();
   for (const [date, montant] of [
@@ -109,10 +110,31 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   ).toBeVisible();
   // honoraires non récurrents neutralisés en 2024
   await page.getByRole("button", { name: /Ajouter une normalisation/ }).click();
-  await page.getByRole("button", { name: /Honoraires non récurrents/ }).click();
+  await page
+    .locator("#bibliotheque-normalisations")
+    .getByRole("button", { name: /Honoraires non récurrents/ })
+    .click();
   await page.getByLabel("Montant 31/12/2024", { exact: true }).fill("20.000");
   await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
   await expect(page.getByRole("cell", { name: /Honoraires non récurrents/ }).first()).toBeVisible();
+  // alertes de normalisation : point de contrôle vérifié (justification obligatoire)
+  const alerte = page
+    .locator("#alertes-normalisation li")
+    .filter({ hasText: "Dépenses personnelles du propriétaire" });
+  await alerte.getByRole("button", { name: "Vérifié, rien à retraiter" }).click();
+  await alerte.getByLabel(/^Justification/).fill("Grand livre revu, aucun frais privé");
+  await alerte.getByRole("button", { name: "Confirmer" }).click();
+  await expect(
+    page.locator("#alertes-normalisation li").filter({ hasText: "Dépenses personnelles" }),
+  ).toHaveCount(0); // masquée : alertes traitées non affichées par défaut
+  // la rémunération saisie ci-dessus est rattachée au point de contrôle « dirigeant »
+  await page.getByLabel("Afficher les alertes traitées").check();
+  await expect(
+    page
+      .locator("#alertes-normalisation li")
+      .filter({ hasText: "Rémunération du dirigeant au prix du marché" })
+      .getByText("Retraitée"),
+  ).toBeVisible();
   // amortissements normatifs fixés (investissement annuel moyen)
   await page.getByLabel("Fixer Amortissements normatifs").click();
   await page.getByLabel("Valeur retenue — Amortissements normatifs").fill("75.000");

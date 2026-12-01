@@ -9,6 +9,7 @@ import { History, Presentation, RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
+import { useAnalyse } from "@/api/analyse";
 import { useEvaluation } from "@/api/methodes";
 import { useEmetteur } from "@/api/reglages";
 import { useSynthese } from "@/api/synthese";
@@ -218,6 +219,7 @@ export function Rapport() {
   const did = Number(useParams().id);
   const { data: synthese } = useSynthese(did);
   const { data: evaluation } = useEvaluation(did);
+  const { data: analyse } = useAnalyse(did);
   const qc = useQueryClient();
   const points: { ok: boolean; texte: string }[] = [];
   if (synthese) {
@@ -243,6 +245,16 @@ export function Rapport() {
     points.push({
       ok: !!synthese.commentaire,
       texte: "Commentaire analytique relu et enregistré",
+    });
+  }
+  if (analyse?.pistes) {
+    const ouvertes = analyse.pistes.filter((p) => p.statut === "a_traiter");
+    points.push({
+      ok: ouvertes.length === 0,
+      texte:
+        ouvertes.length === 0
+          ? "Alertes de normalisation traitées (retraitées, écartées ou vérifiées)"
+          : `${ouvertes.length} alerte(s) de normalisation à traiter (écran Retraitements)`,
     });
   }
   if (evaluation) {

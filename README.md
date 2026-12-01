@@ -17,7 +17,7 @@ calcul. Référence fonctionnelle : [`SPEC.md`](SPEC.md).
 | 1. Dossier | Société, date d'évaluation, objet, profil, quote-part, nombre d'actions, secteur de référence |
 | 2. Import | Dépôts XBRL / CSV CBSO (les plus fiables), PDF BNB (OCR si scanné), export Excel multi-exercices, balance PCMN ; tableau de bord dès l'import |
 | 3. Validation | Valeurs par code BNB avec leur source (surlignage dans le PDF), contrôles d'identités, corrections tracées, verrouillage par exercice |
-| 4. Retraitements | Normalisation pluriannuelle : années de référence pondérées (20/30/50 % par défaut), compte de résultats normalisé avec moyenne et valeurs retenues, bibliothèque de normalisations (dirigeant au prix du marché, non récurrents, parties liées, amortissements…), BFR normatif, dette nette ajustée |
+| 4. Retraitements | Normalisation pluriannuelle : années de référence pondérées (20/30/50 % par défaut), compte de résultats normalisé avec moyenne et valeurs retenues, bibliothèque de normalisations (dirigeant au prix du marché, non récurrents, parties liées, amortissements…), **alertes de normalisation** automatiques (postes inhabituels, points de contrôle « quality of earnings ») à retraiter, écarter ou marquer vérifiées, BFR normatif, dette nette ajustée |
 | 5. Analyse et ratios | Tableau de bord, ratios par famille avec infobulles (formule, codes, seuils), défaillance (Ooghe-Verbaere, Altman Z'') |
 | 6. Choix des méthodes | Préréglages par profil, activation, poids, justification des exclusions |
 | 7. Méthodes | M1 ANC, M2 ANCC (continuité / liquidation), M3 rendement, M4 DCF, M5 comparables, M6 transactions, M7 praticiens, M8 rente de goodwill, M9 capacité de reprise (LBO), M10 dividendes ; paramètres de marché |

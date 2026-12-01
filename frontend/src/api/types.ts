@@ -244,6 +244,51 @@ export interface Retraitement {
   valeur_comptable?: MontantStr | null;
   valeur_normative?: MontantStr | null;
   modele?: string | null;
+  /** alerte de normalisation à l'origine du retraitement */
+  piste?: string | null;
+  /** origine (analyse « quality of earnings ») : direction ou analyste */
+  origine?: OrigineAjustement | null;
+  piece_justificative?: string | null;
+}
+
+export type OrigineAjustement = "direction" | "analyste";
+
+export interface DecisionPiste {
+  statut: "ecartee" | "verifiee";
+  justification: string;
+  le: string | null;
+}
+
+export interface PropositionExercice {
+  valeur_comptable: MontantStr | null;
+  valeur_normative: MontantStr | null;
+  effet: MontantStr | null;
+}
+
+export type StatutPiste = "a_traiter" | "retraitee" | "ecartee" | "verifiee";
+
+/** Alerte de normalisation (retraitement à envisager), GET /dossiers/{id}/analyse → pistes. */
+export interface PisteNormalisation {
+  id: string;
+  detecteur: string;
+  type: "anomalie" | "controle";
+  niveau: NiveauAlerte;
+  titre: string;
+  constat: string;
+  a_verifier: string;
+  codes_bnb: string[];
+  exercices: string[];
+  observations: Record<string, MontantStr | null>;
+  reference: MontantStr | null;
+  nature: NatureAjustement | null;
+  proposition: Record<string, PropositionExercice>;
+  modele: string | null;
+  modeles_alternatifs: string[];
+  lien: "bfr" | "poids" | null;
+  source: string;
+  statut: StatutPiste;
+  decision: DecisionPiste | null;
+  retraitements: string[];
 }
 
 export type NatureAjustement = "charge" | "produit";
@@ -412,6 +457,7 @@ export interface Analyse {
   controles: ControlesExercice[];
   normatif: SyntheseNormative | null;
   normalisation?: NormalisationRetenue | null;
+  pistes?: PisteNormalisation[];
   ratios: SerieRatio[];
   hypotheses: Record<string, HypotheseEffective>;
   alertes: Alerte[];
