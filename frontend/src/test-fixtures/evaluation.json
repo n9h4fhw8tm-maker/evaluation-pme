@@ -429,6 +429,30 @@
     "net_de_precompte": true,
     "ecart_fourchette_g": "0.005"
    }
+  },
+  {
+   "methode_id": "M11",
+   "nom": "Valeur fiscale forfaitaire (art. 102 CIR 92)",
+   "famille": "fiscale",
+   "description": "Fonds propres + 4 × EBITDA du dernier exercice clôturé avant le 01/01/2026 (valeur d'acquisition fiscale au 31/12/2025, taxation des plus-values sur actions). Valeur fiscale de référence, pas une valeur économique.",
+   "dependances": [],
+   "implementee": true,
+   "phase": null,
+   "prerequis": {
+    "disponible": true,
+    "donnees_manquantes": [],
+    "lien_champ": null
+   },
+   "pertinence": {
+    "niveau": "possible",
+    "raison": "Valeur fiscale de référence (plus-values sur actions), pas une valeur économique : à afficher sans la pondérer."
+   },
+   "parametres_defaut": {
+    "ebitda_fiscal": null,
+    "fonds_propres": null,
+    "valeur_transaction_2025": null,
+    "valeur_formule_contractuelle": null
+   }
   }
  ],
  "configs": [
@@ -742,6 +766,19 @@
     "ecart_fourchette_g": "0.005"
    },
    "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Pertinente surtout pour une participation minoritaire."
+  },
+  {
+   "instance": "M11",
+   "methode_id": "M11",
+   "active": false,
+   "poids": "0",
+   "parametres": {
+    "ebitda_fiscal": null,
+    "fonds_propres": null,
+    "valeur_transaction_2025": null,
+    "valeur_formule_contractuelle": null
+   },
+   "justification_exclusion": "Non retenue par le préréglage « PME opérationnelle » — Valeur fiscale de référence (plus-values sur actions), pas une valeur économique : à afficher sans la pondérer."
   }
  ],
  "configs_enregistrees": false,

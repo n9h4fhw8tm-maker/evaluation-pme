@@ -40,7 +40,7 @@ Documents (publics) :
 | [IRE] Valeur de liquidation comme minimum | Alerte de synthèse `sous_valeur_liquidative` |
 | [IRE] Phrase obligatoire sur les informations prospectives | Rapport PDF (Limites) et présentation client (Avertissement) |
 | [IRE] Latence fiscale dans l'actif net | Déjà en place (M2, phase 4) |
-| [IRE] Formule forfaitaire de l'art. 102 CIR (fonds propres + 4 × EBITDA fiscal) | **Non intégrée** (décision utilisateur du 01/12/2026) : valeur fiscale, pas économique |
+| [IRE] Formule forfaitaire de l'art. 102 CIR (fonds propres + 4 × EBITDA fiscal) | Non intégrée le 01/12/2026, puis **intégrée en phase 11** (méthode M11, docs/PHASE11_DECISIONS.md) |
 | [IRE] Facteurs ESG, contenu de la lettre de mission | Hors du périmètre calculé (relèvent du rapport rédigé par l'analyste) |
 
 ## 2. Détection (`backend/app/retraitements/detection.py`, fonction pure)
@@ -104,6 +104,7 @@ Documents (publics) :
 
 ## 7. Décisions de l'utilisateur (01/12/2026)
 
-1. Valeur fiscale forfaitaire de l'art. 102 CIR : non intégrée.
+1. Valeur fiscale forfaitaire de l'art. 102 CIR : non intégrée (décision remplacée le 07/12/2026 :
+   méthode M11, phase 11).
 2. Seuils par défaut : validés (`a_verifier: false` dans le YAML).
 3. Phases 8, 9 et 10 validées.

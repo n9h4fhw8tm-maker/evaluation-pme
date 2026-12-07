@@ -15,4 +15,5 @@ export const LIBELLES_FAMILLES: Record<string, string> = {
   marche: "Marché",
   mixte: "Mixte",
   acheteur: "Acheteur",
+  fiscale: "Fiscale (art. 102 CIR)",
 };

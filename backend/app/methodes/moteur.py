@@ -250,7 +250,9 @@ def _ponderer(resultats: list[MethodResult], alertes: list[Alerte]) -> None:
 
 
 def _garde_fous(resultats: list[MethodResult], alertes: list[Alerte]) -> None:
-    actives = [r for r in resultats if r.active and not r.intermediaire]
+    tous = [r for r in resultats if r.active and not r.intermediaire]
+    # la valeur fiscale forfaitaire (M11) n'est pas une approche économique
+    actives = [r for r in tous if r.famille != "fiscale"]
     familles = {r.famille for r in actives}
     if len(actives) > 1 and len(familles) == 1:
         alertes.append(
@@ -259,6 +261,17 @@ def _garde_fous(resultats: list[MethodResult], alertes: list[Alerte]) -> None:
                 niveau=NiveauAlerte.ATTENTION,
                 message=f"Toutes les méthodes actives sont de la famille « {familles.pop()} » : "
                 "retenez au moins deux familles.",
+            )
+        )
+    fiscales = [r.instance for r in tous if r.famille == "fiscale" and (r.poids or ZERO) > 0]
+    if fiscales:
+        alertes.append(
+            Alerte(
+                code="valeur_fiscale_ponderee",
+                niveau=NiveauAlerte.ATTENTION,
+                message=f"{', '.join(fiscales)} : valeur fiscale forfaitaire (art. 102 CIR 92) "
+                "pondérée dans la synthèse ; c'est une valeur de référence fiscale, pas une "
+                "valeur économique. Poids nul recommandé.",
             )
         )
     ids = {r.methode_id for r in actives if (r.poids or ZERO) > 0}

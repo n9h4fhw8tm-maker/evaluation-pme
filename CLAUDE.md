@@ -18,6 +18,7 @@
 | 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | Validée |
 | 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | Validée |
 | 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | Validée |
+| 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | En attente de validation |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -31,6 +32,7 @@ Livrables de la phase 0 :
 - `docs/PHASE8_DECISIONS.md` — présentation client (contenu, rendus PowerPoint et PDF, charte)
 - `docs/PHASE9_DECISIONS.md` — normalisation pluriannuelle, bibliothèque, base des méthodes
 - `docs/PHASE10_DECISIONS.md` — alertes de normalisation, couverture des documents QoE et IRE-ITAA
+- `docs/PHASE11_DECISIONS.md` — méthode M11 (art. 102 CIR 92), règle légale, avertissements, hypothèses
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -149,6 +151,12 @@ vérifiée ») → `Analyse.pistes` ; `Retraitement.piste|origine|piece_justific
 `Dossier.decisions_pistes` ; API `PUT|DELETE /dossiers/{id}/pistes/{piste}` ; seuils
 `seuil_piste_*` du YAML ; écran `components/retraitements/AlertesNormalisation.tsx` ; gardes IRE-ITAA
 dans `synthese/calcul._gardes_ire_itaa` et la valeur liquidative.
+Valeur fiscale forfaitaire (phase 11) : `methodes/m11_forfait_art102.py` (famille « fiscale » :
+fonds propres 10/15 + 4 × EBITDA publié du dernier exercice clôturé avant le 01/01/2026, non
+annualisé ni normalisé ; plus élevée des valeurs transaction 2025 / formule contractuelle /
+forfait ; `diagnostiquer()` = avertissements « limites de la formule ») ; pas de prime / décote
+de contexte (`SANS_PRIME_CONTROLE`), alerte moteur `valeur_fiscale_ponderee` ; carte « Limites
+de la formule » dans `ChoixMethodes.tsx`, éditeur `EditeurM11`.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -258,8 +266,11 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Origine de l'export Excel multi-exercices (Q16).
 - Phase 9, décidé : base des méthodes = moyenne pondérée des années de référence (défaut),
   poids par défaut 20/30/50.
-- Phase 10, décidé : seuils de détection validés (docs/PHASE10_DECISIONS.md §6) ; valeur fiscale
-  forfaitaire de l'art. 102 CIR **non intégrée** (décision utilisateur du 01/12/2026).
+- Phase 10, décidé : seuils de détection validés (docs/PHASE10_DECISIONS.md §6).
+- Phase 11 : valeur forfaitaire de l'art. 102 CIR 92 **intégrée** (M11, demande du 07/12/2026,
+  remplace la décision du 01/12/2026). Hypothèses à valider : fonds propres = 10/15 ; EBITDA
+  comptable comme approximation de l'EBITDA de l'art. 275⁹ (saisie possible) ; seuil patrimonial
+  50 % (docs/PHASE11_DECISIONS.md §4).
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

@@ -472,7 +472,14 @@ export type Prereglage =
   | "difficulte"
   | "minoritaire"
   | "personnalise";
-export type Famille = "patrimoniale" | "rendement" | "flux" | "marche" | "mixte" | "acheteur";
+export type Famille =
+  | "patrimoniale"
+  | "rendement"
+  | "flux"
+  | "marche"
+  | "mixte"
+  | "acheteur"
+  | "fiscale";
 export type NiveauPertinence = "recommandee" | "possible" | "deconseillee";
 export type UniteMethode = "euros" | "pourcentage" | "multiple" | "jours" | "annees";
 

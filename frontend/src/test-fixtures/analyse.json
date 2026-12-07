@@ -3918,6 +3918,13 @@
    "surchargee": false,
    "a_verifier": false
   },
+  "seuil_art102_patrimonial": {
+   "cle": "seuil_art102_patrimonial",
+   "valeur": "0.5",
+   "source": "Hypothèse de l'outil (phase 11), à valider par l'utilisateur",
+   "surchargee": false,
+   "a_verifier": true
+  },
   "tva_taux_normal": {
    "cle": "tva_taux_normal",
    "valeur": "0.21",

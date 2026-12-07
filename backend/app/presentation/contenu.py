@@ -59,6 +59,7 @@ FAMILLES_METHODES = {
     "marche": "Marché",
     "mixte": "Mixte",
     "acheteur": "Vision acheteur",
+    "fiscale": "Fiscale (art. 102 CIR)",
 }
 RATIOS_ANNEXE = [
     "tcam_activite",

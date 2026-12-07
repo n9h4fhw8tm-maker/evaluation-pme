@@ -302,6 +302,7 @@ function CarteMethode({
               />
             </div>
           )}
+          <LimitesFormule r={resultat} />
           <EtatResultat r={resultat} />
           {ajouterLiquidation && (
             <Button
@@ -315,6 +316,30 @@ function CarteMethode({
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+/** Limites de la formule fiscale constatées sur le bilan publié (méthode sélectionnée). */
+function LimitesFormule({ r }: { r: MethodResult | undefined }) {
+  const limites = (r?.alertes ?? []).filter((a) => a.niveau !== "info");
+  if (!r || r.famille !== "fiscale" || !r.active || limites.length === 0)
+    return null;
+  return (
+    <div
+      role="note"
+      aria-label="Limites de la formule"
+      className="rounded-md border border-attention/40 bg-fond p-2 text-xs"
+    >
+      <p className="flex items-center gap-1.5 font-medium text-attention">
+        <AlertTriangle className="size-3.5" aria-hidden /> Limites de la
+        formule sur le bilan publié
+      </p>
+      <ul className="mt-1 list-disc space-y-0.5 pl-5 text-attenue">
+        {limites.map((a) => (
+          <li key={a.code}>{a.message}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

@@ -114,3 +114,27 @@ def test_import_json_refuse(client: TestClient) -> None:
     sauvegarde = client.get(f"/api/dossiers/{did}/export.json").json()
     sauvegarde["fichiers"][0]["sha256"] = "0" * 64
     assert "altéré" in envoyer(json.dumps(sauvegarde).encode()).json()["detail"]
+
+
+def test_exports_avec_valeur_fiscale_art102(client: TestClient) -> None:
+    """M11 active (avec une valeur de transaction 2025) : écran, PDF, Excel et présentation."""
+    did = _preparer(client)
+    configs = client.get(f"/api/dossiers/{did}/evaluation").json()["configs"]
+    for c in configs:
+        if c["instance"] == "M11":
+            c["active"] = True
+            c["poids"] = "0.1"
+            c["parametres"] = {"valeur_transaction_2025": "1"}
+    r = client.put(
+        f"/api/dossiers/{did}/methodes", json={"configs": configs, "prereglage": "personnalise"}
+    )
+    assert r.status_code == 200, r.text
+    ev = client.get(f"/api/dossiers/{did}/evaluation").json()
+    m11 = next(x for x in ev["resultats"] if x["instance"] == "M11")
+    assert m11["famille"] == "fiscale" and m11["centrale"] is not None
+    assert "valeur_fiscale_ponderee" in {a["code"] for a in ev["alertes"]}
+    for chemin in ("export.pdf", "export.xlsx", "presentation.pptx", "presentation.pdf"):
+        r = client.get(f"/api/dossiers/{did}/{chemin}")
+        assert r.status_code == 200, (chemin, r.text[:300])
+    wb = openpyxl.load_workbook(io.BytesIO(client.get(f"/api/dossiers/{did}/export.xlsx").content))
+    assert any("M11" in nom for nom in wb.sheetnames)

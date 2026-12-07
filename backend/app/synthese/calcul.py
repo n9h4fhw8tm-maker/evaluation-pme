@@ -39,8 +39,9 @@ from app.models.dossier import Contexte, ObjetEvaluation
 ZERO = Decimal(0)
 UN = Decimal(1)
 DEMI = Decimal("0.5")
-SANS_PRIME_CONTROLE = {"M6", "M9", "M10"}
-SANS_DECOTE_MINORITAIRE = {"M10"}
+#: M11 : valeur fiscale forfaitaire par action, indépendante du contexte
+SANS_PRIME_CONTROLE = {"M6", "M9", "M10", "M11"}
+SANS_DECOTE_MINORITAIRE = {"M10", "M11"}
 LIBELLES_CONTEXTE = {"controle": "contrôle", "minoritaire": "participation minoritaire"}
 
 #: causes probables d'un écart entre deux familles de méthodes (clé : familles triées)
@@ -65,6 +66,10 @@ CAUSES: dict[tuple[str, str], str] = {
 CAUSE_ACHETEUR = (
     "la capacité de reprise dépend des conditions de financement (taux, durée, DSCR, apport), "
     "pas de la valeur intrinsèque"
+)
+CAUSE_FISCALE = (
+    "la valeur forfaitaire de l'art. 102 CIR 92 applique un multiple légal uniforme (4 × EBITDA "
+    "d'un seul exercice) aux fonds propres, sans dette nette, perspectives ni secteur"
 )
 CAUSE_MEME_FAMILLE = "paramètres différents d'une même approche ; comparer les hypothèses propres"
 CAUSE_DEFAUT = "hypothèses de natures différentes ; comparer les paramètres clés des deux méthodes"
@@ -118,6 +123,8 @@ class ResultatSynthese(Modele):
 
 
 def _cause(f1: str, f2: str) -> str:
+    if "fiscale" in (f1, f2):
+        return CAUSE_FISCALE
     if "acheteur" in (f1, f2):
         return CAUSE_ACHETEUR
     if f1 == f2:

@@ -251,7 +251,7 @@ def test_import_csv_transactions() -> None:
 
 def test_toutes_les_methodes_sont_livrees() -> None:
     ctx = ctx_de([BILAN])
-    assert [e.methode_id for e in catalogue(ctx, [])] == [f"M{i}" for i in range(1, 11)]
+    assert [e.methode_id for e in catalogue(ctx, [])] == [f"M{i}" for i in range(1, 12)]
     assert all(e.implementee for e in catalogue(ctx, []))
     assert date(2025, 12, 31) == ctx.comptes[-1].date
 
@@ -262,7 +262,7 @@ def test_selection_ancienne_completee_par_les_nouvelles_methodes() -> None:
     ctx = ctx_de([BILAN])
     anciennes = [MethodeConfig(instance="M1", methode_id="M1", active=True, poids=D(1))]
     configs = completer_configs(anciennes, ctx)
-    assert [c.methode_id for c in configs] == [f"M{i}" for i in range(1, 11)]
+    assert [c.methode_id for c in configs] == [f"M{i}" for i in range(1, 12)]
     assert configs[0] is anciennes[0] and not any(c.active for c in configs[1:])
     assert configs[1].instance == "M2-continuite"
 

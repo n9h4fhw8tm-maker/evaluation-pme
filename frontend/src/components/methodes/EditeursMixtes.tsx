@@ -143,3 +143,42 @@ export function EditeurM10(p: ProprietesEditeur) {
     />
   );
 }
+
+export function EditeurM11(p: ProprietesEditeur) {
+  return (
+    <EditeurSimple
+      {...p}
+      champs={[
+        {
+          cle: "ebitda_fiscal",
+          libelle: "EBITDA (art. 275⁹ CIR 92)",
+          type: "nombre",
+          suffixe: "€",
+          vide: "EBITDA comptable publié",
+        },
+        {
+          cle: "fonds_propres",
+          libelle: "Fonds propres",
+          type: "nombre",
+          suffixe: "€",
+          vide: "10/15 publié",
+        },
+        {
+          cle: "valeur_transaction_2025",
+          libelle: "Prix d'une transaction en 2025",
+          type: "nombre",
+          suffixe: "€",
+          vide: "aucune",
+        },
+        {
+          cle: "valeur_formule_contractuelle",
+          libelle: "Formule contractuelle au 01/01/2026",
+          type: "nombre",
+          suffixe: "€",
+          vide: "aucune",
+        },
+      ]}
+      aide="Valeur = fonds propres + 4 × EBITDA du dernier exercice clôturé avant le 01/01/2026 (fonds propres seuls si l'EBITDA est négatif). Montants pour 100 % des actions : la loi retient la plus élevée de la formule, du prix d'une cession à des tiers, d'une constitution ou d'une augmentation de capital en 2025, et d'une formule contractuelle en vigueur au 01/01/2026."
+    />
+  );
+}

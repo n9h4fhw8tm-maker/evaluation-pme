@@ -24,7 +24,7 @@ from app.models.dossier import Dossier
 from app.ratios.analyse import Analyse
 from app.retraitements.hypotheses import HypotheseEffective
 
-Famille = Literal["patrimoniale", "rendement", "flux", "marche", "mixte", "acheteur"]
+Famille = Literal["patrimoniale", "rendement", "flux", "marche", "mixte", "acheteur", "fiscale"]
 
 
 class NiveauPertinence(StrEnum):

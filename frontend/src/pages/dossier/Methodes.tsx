@@ -25,6 +25,7 @@ import {
   EditeurM8,
   EditeurM9,
   EditeurM10,
+  EditeurM11,
 } from "@/components/methodes/EditeursMixtes";
 import { EditeurM5, EditeurM6 } from "@/components/methodes/EditeursMarche";
 import type { ProprietesEditeur } from "@/components/methodes/saisie";
@@ -49,6 +50,7 @@ const EDITEURS: Record<string, (p: ProprietesEditeur) => React.ReactNode> = {
   M8: EditeurM8,
   M9: EditeurM9,
   M10: EditeurM10,
+  M11: EditeurM11,
 };
 
 export function Methodes() {

@@ -20,7 +20,7 @@ calcul. Référence fonctionnelle : [`SPEC.md`](SPEC.md).
 | 4. Retraitements | Normalisation pluriannuelle : années de référence pondérées (20/30/50 % par défaut), compte de résultats normalisé avec moyenne et valeurs retenues, bibliothèque de normalisations (dirigeant au prix du marché, non récurrents, parties liées, amortissements…), **alertes de normalisation** automatiques (postes inhabituels, points de contrôle « quality of earnings ») à retraiter, écarter ou marquer vérifiées, BFR normatif, dette nette ajustée |
 | 5. Analyse et ratios | Tableau de bord, ratios par famille avec infobulles (formule, codes, seuils), défaillance (Ooghe-Verbaere, Altman Z'') |
 | 6. Choix des méthodes | Préréglages par profil, activation, poids, justification des exclusions |
-| 7. Méthodes | M1 ANC, M2 ANCC (continuité / liquidation), M3 rendement, M4 DCF, M5 comparables, M6 transactions, M7 praticiens, M8 rente de goodwill, M9 capacité de reprise (LBO), M10 dividendes ; paramètres de marché |
+| 7. Méthodes | M1 ANC, M2 ANCC (continuité / liquidation), M3 rendement, M4 DCF, M5 comparables, M6 transactions, M7 praticiens, M8 rente de goodwill, M9 capacité de reprise (LBO), M10 dividendes, M11 valeur fiscale forfaitaire de l'art. 102 CIR 92 (fonds propres + 4 × EBITDA, avec avertissements sur ses limites) ; paramètres de marché |
 | 8. Synthèse | Football field, pondération, contexte (contrôle / minoritaire) et prime / décote choisis par l'analyste, écarts entre méthodes, commentaire |
 | 9. Rapport | Points à vérifier avant diffusion, **présentation client** (PowerPoint modifiable et PDF, style banque d'affaires), rapport PDF, classeur Excel, sauvegarde JSON, historique des versions |
 

@@ -8,6 +8,7 @@ import type {
   Dossier,
   Evaluation,
   MethodeConfig,
+  MethodResult,
   ReferentielSecteurs,
 } from "@/api/types";
 // Réponses réelles du backend sur le dossier fictif (tools/generer_analyse_frontend.py)
@@ -379,3 +380,86 @@ describe("Écran Méthodes", () => {
     });
   });
 });
+
+describe("M11 — valeur fiscale forfaitaire (art. 102 CIR 92)", () => {
+  it("sélectionnée, la carte affiche les limites constatées sur le bilan publié", async () => {
+    const m11: MethodResult = {
+      ...(EVALUATION.resultats[0] as MethodResult),
+      instance: "M11",
+      methode_id: "M11",
+      nom: "Valeur fiscale forfaitaire (art. 102 CIR 92)",
+      famille: "fiscale",
+      basse: "300",
+      centrale: "300",
+      haute: "300",
+      etapes: [],
+      tableaux: [],
+      ratios_cles: [],
+      active: true,
+      poids: "0",
+      poids_normalise: null,
+      alertes: [
+        {
+          code: "art102_ebitda_negatif",
+          niveau: "attention",
+          message: "EBITDA négatif : la formule se réduit aux fonds propres.",
+        },
+        {
+          code: "art102_valeur_fiscale",
+          niveau: "info",
+          message: "Valeur fiscale forfaitaire, pas une valeur économique.",
+        },
+      ],
+    };
+    const evaluation: Evaluation = {
+      ...EVALUATION,
+      configs: EVALUATION.configs.map((c) =>
+        c.instance === "M11" ? { ...c, active: true, poids: "0" } : c,
+      ),
+      resultats: [...EVALUATION.resultats, m11],
+    };
+    const fetchBase = vi.mocked(fetch).getMockImplementation();
+    vi.mocked(fetch).mockImplementation((url, init) =>
+      String(url).endsWith("/evaluation")
+        ? repondre(evaluation)
+        : fetchBase!(url, init),
+    );
+    rendre("choix-methodes", <ChoixMethodes />);
+    expect(
+      await screen.findByText(/M11 — Valeur fiscale forfaitaire/),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Fiscale (art. 102 CIR)")).toBeInTheDocument();
+    const limites = screen.getByRole("note", {
+      name: "Limites de la formule",
+    });
+    expect(
+      within(limites).getByText(/EBITDA négatif : la formule se réduit/),
+    ).toBeInTheDocument();
+    // l'avertissement d'information reste sur l'écran Méthodes
+    expect(within(limites).queryByText(/pas une valeur économique/)).toBeNull();
+  });
+
+  it("l'éditeur M11 envoie l'EBITDA fiscal saisi en chaîne", async () => {
+    rendre("methodes", <Methodes />);
+    const m11 = (
+      await screen.findByText(/M11 — Valeur fiscale forfaitaire/)
+    ).closest("details") as HTMLElement;
+    await userEvent.click(within(m11).getByText(/M11 — Valeur fiscale/));
+    await userEvent.type(
+      within(m11).getByLabelText("EBITDA (art. 275⁹ CIR 92)"),
+      "150000",
+    );
+    await userEvent.click(
+      within(m11).getByRole("button", { name: "Enregistrer et recalculer" }),
+    );
+    await waitFor(() => {
+      const p = dernierPut().configs.find((c) => c.instance === "M11")
+        ?.parametres as Record<string, unknown>;
+      expect(p).toMatchObject({
+        ebitda_fiscal: "150000",
+        valeur_transaction_2025: null,
+      });
+    });
+  });
+});
+
