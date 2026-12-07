@@ -20,7 +20,7 @@
 | 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | Validée |
 | 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | Validée |
 | 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | Validée |
-| 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | À faire (validé dans son principe) |
+| 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | En attente de validation |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -36,6 +36,7 @@ Livrables de la phase 0 :
 - `docs/PHASE10_DECISIONS.md` — alertes de normalisation, couverture des documents QoE et IRE-ITAA
 - `docs/PHASE11_DECISIONS.md` — méthode M11 (art. 102 CIR 92), règle légale, avertissements, hypothèses
 - `docs/PHASE12_DECISIONS.md` — moteur de retraitement de l'EBITDA (processus OPTIVY), seuils, hypothèses
+- `docs/PHASE13_DECISIONS.md` — questionnaire client, effet des réponses sur les règles, brouillon d'e-mail
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -169,6 +170,12 @@ recommandation, localisation des rubriques, questions, recherches suggérées),
 `Retraitement.option`, `DecisionPiste.option` ; `Contexte.base_valeur|convention_multiples|
 traitement_immobilier`. Écran : `components/retraitements/{AlertesNormalisation,MoteurQoE,
 ResumeRetraitements}.tsx`, libellés `lib/qoe.ts`.
+Questionnaire client (phase 13, non contraignant) : `models/questionnaire.py` → `Dossier.questionnaire`
+(colonne JSON) ; réponses utilisées par `detection.py` (familles A, C, E, F, H, L ; une réponse
+sans pièce = déclaration, défendabilité C au mieux ; `marquer_reponse`) ; brouillon d'e-mail
+`services/courriel.py` ; API `GET|PUT /dossiers/{id}/questionnaire`,
+`GET /dossiers/{id}/questionnaire/courriel` ; étape « Questionnaire client »
+(`pages/dossier/Questionnaire.tsx`, `api/questionnaire.ts`).
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -288,6 +295,10 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   valeurs absolues ; test P3 non concluant avec moins de 3 exercices (vérifié en ligne) ;
   695 / 696 « à valider » (docs/PHASE12_DECISIONS.md §6). Paramètres `a_verifier` : taux ONSS 25 %, rémunération
   minimale ISOC 45.000 € / 51.000 € (loi du 15/07/2026, texte à vérifier).
+- Phase 13 (en attente de validation) : hypothèses — aucun nom demandé ; coût de marché d'un
+  dirigeant = brut × temps × (1 + ONSS) quel que soit son statut ; actionnaire passif : coût nul ;
+  frais de groupe sans service : prix nul ; concentration clients ≥ 50 % ; subsides mixtes =
+  information requise (docs/PHASE13_DECISIONS.md §4).
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

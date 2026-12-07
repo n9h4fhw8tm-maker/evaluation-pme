@@ -5,6 +5,7 @@ export const ETAPES = [
   { chemin: "identite", libelle: t.etapes.identite },
   { chemin: "import", libelle: t.etapes.import },
   { chemin: "validation", libelle: t.etapes.validation },
+  { chemin: "questionnaire", libelle: t.etapes.questionnaire },
   { chemin: "retraitements", libelle: t.etapes.retraitements },
   { chemin: "ratios", libelle: t.etapes.ratios },
   { chemin: "choix-methodes", libelle: t.etapes.choixMethodes },

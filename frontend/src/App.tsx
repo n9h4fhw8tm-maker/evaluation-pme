@@ -12,6 +12,7 @@ import { Import } from "@/pages/dossier/Import";
 import { Methodes } from "@/pages/dossier/Methodes";
 import { Rapport } from "@/pages/dossier/Rapport";
 import { Retraitements } from "@/pages/dossier/Retraitements";
+import { Questionnaire } from "@/pages/dossier/Questionnaire";
 import { Synthese } from "@/pages/dossier/Synthese";
 import { Validation } from "@/pages/dossier/Validation";
 
@@ -29,6 +30,7 @@ export function App() {
             <Route path="identite" element={<Identite />} />
             <Route path="import" element={<Import />} />
             <Route path="validation" element={<Validation />} />
+            <Route path="questionnaire" element={<Questionnaire />} />
             <Route path="retraitements" element={<Retraitements />} />
             <Route path="ratios" element={<AnalyseRatios />} />
             <Route path="choix-methodes" element={<ChoixMethodes />} />

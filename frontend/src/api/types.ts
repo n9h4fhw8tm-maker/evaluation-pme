@@ -335,6 +335,56 @@ export interface QuestionClient {
   document: string;
   impact: "eleve" | "moyen" | "faible";
   recherche: RechercheSuggeree | null;
+  /** identifiant de base (réponses libres du questionnaire) */
+  cle?: string;
+  repondue?: boolean;
+  reponse?: string | null;
+  document_recu?: boolean;
+}
+
+/** Questionnaire client (phase 13), non contraignant. Montants en chaîne. */
+export interface Dirigeant {
+  fonction: string;
+  statut: "salarie" | "mandataire" | "societe_management";
+  temps_consacre: MontantStr | null;
+  actionnaire_passif: boolean;
+  cout_total: Record<string, MontantStr>;
+  remuneration_marche_brute: MontantStr | null;
+  source_marche: string | null;
+  compte: string | null;
+}
+
+export interface ReponseQuestion {
+  texte: string;
+  document_recu: boolean;
+}
+
+export interface Questionnaire {
+  dirigeants: Dirigeant[];
+  dirigeants_piece: boolean;
+  locaux: "proprietaire" | "location_tiers" | "location_partie_liee" | null;
+  surface_m2: MontantStr | null;
+  loyer_partie_liee: Record<string, MontantStr>;
+  loyer_piece: boolean;
+  frais_groupe: Record<string, MontantStr>;
+  frais_groupe_service_reel: boolean | null;
+  frais_groupe_piece: boolean;
+  depenses_privees: Record<string, MontantStr>;
+  depenses_privees_piece: boolean;
+  depenses_non_admises: Record<string, MontantStr>;
+  subsides: "recurrents" | "ponctuels" | "mixtes" | null;
+  part_cinq_clients: MontantStr | null;
+  reponses: Record<string, ReponseQuestion>;
+  contact_email: string | null;
+  mis_a_jour_le?: string | null;
+}
+
+export interface BrouillonCourriel {
+  destinataire: string | null;
+  objet: string;
+  corps: string;
+  questions: number;
+  documents: number;
 }
 
 /** Anomalie ou point de contrôle (GET /dossiers/{id}/analyse → pistes). */

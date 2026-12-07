@@ -6,7 +6,13 @@ import type { QueryClient } from "@tanstack/react-query";
  * les invalide toutes : l'écran affiché se met à jour immédiatement (SPEC §12, recalcul
  * instantané), quel que soit le délai de fraîcheur du cache.
  */
-const DERIVEES = ["analyse", "retraitements", "evaluation", "synthese"] as const;
+const DERIVEES = [
+  "analyse",
+  "retraitements",
+  "evaluation",
+  "synthese",
+  "courriel",
+] as const;
 
 export function recalculerDossier(qc: QueryClient, did: number): void {
   for (const cle of DERIVEES) void qc.invalidateQueries({ queryKey: [cle, did] });

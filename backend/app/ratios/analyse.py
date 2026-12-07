@@ -125,6 +125,7 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         hypotheses=hyp,
         retraitements=dossier.retraitements,
         decisions=dossier.decisions_pistes,
+        questionnaire=dossier.questionnaire,
     )
     resultat.qoe = analyser_qoe(
         comptes,
@@ -135,6 +136,7 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         dossier.contexte,
         seuils,
         [date.fromisoformat(d) for d, p in resultat.normalisation.poids.items() if p > 0],
+        dossier.questionnaire,
     )
     synthese_pistes = alerte_synthese(resultat.pistes)
     if synthese_pistes is not None:

@@ -68,6 +68,10 @@ class DossierDB(SQLModel, table=True):
     decisions_pistes: dict[str, Any] = Field(
         default_factory=dict, sa_column=Column(JSON, nullable=False)
     )
+    #: questionnaire client (phase 13), JSON validé par Pydantic
+    questionnaire: dict[str, Any] = Field(
+        default_factory=dict, sa_column=Column(JSON, nullable=False)
+    )
     commentaire_synthese: str | None = None
     justification_ponderation: str | None = None
     contexte_synthese: str | None = None  # « controle » | « minoritaire » | None (proposé)

@@ -38,6 +38,7 @@ from app.models.dossier import (
     Societe,
     Synthese,
 )
+from app.models.questionnaire import Questionnaire
 
 
 class DossierIntrouvableError(LookupError):
@@ -217,6 +218,7 @@ def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> 
         db_dossier.decisions_pistes = {
             k: d.model_dump(mode="json") for k, d in dossier.decisions_pistes.items()
         }
+        db_dossier.questionnaire = dossier.questionnaire.model_dump(mode="json")
     for h in dossier.hypotheses.values():
         if h.surchargee:
             session.add(
@@ -353,6 +355,7 @@ def lire(session: Session, dossier_id: int) -> Dossier:
         decisions_pistes={
             k: DecisionPiste.model_validate(v) for k, v in (db.decisions_pistes or {}).items()
         },
+        questionnaire=Questionnaire.model_validate(db.questionnaire or {}),
         hypotheses=hypotheses,
         methodes=methodes,
         synthese=Synthese(
@@ -397,6 +400,16 @@ def enregistrer_decision_piste(
     db.decisions_pistes = decisions  # nouvel objet : la colonne JSON est bien marquée modifiée
     db.modifie_le = datetime.now(UTC)
     session.commit()
+
+
+def enregistrer_questionnaire(session: Session, dossier_id: int, q: Questionnaire) -> Questionnaire:
+    """Enregistre le questionnaire client (remplace l'ensemble des réponses)."""
+    db = _obtenir(session, dossier_id)
+    enregistre = q.model_copy(update={"mis_a_jour_le": datetime.now(UTC)})
+    db.questionnaire = enregistre.model_dump(mode="json")
+    db.modifie_le = datetime.now(UTC)
+    session.commit()
+    return enregistre
 
 
 def enregistrer_synthese(

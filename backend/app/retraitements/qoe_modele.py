@@ -155,6 +155,11 @@ class QuestionClient(Modele):
     document: str
     impact: Literal["eleve", "moyen", "faible"] = "moyen"
     recherche: RechercheSuggeree | None = None
+    #: questionnaire client (phase 13)
+    cle: str = ""  # identifiant de base (réponses libres du questionnaire)
+    repondue: bool = False
+    reponse: str | None = None
+    document_recu: bool = False
 
 
 class PisteNormalisation(Modele):

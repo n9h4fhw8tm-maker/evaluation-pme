@@ -137,7 +137,7 @@ export function Retraitements() {
       {analyse.qoe && (
         <>
           <PontFamilles pont={analyse.qoe.pont} />
-          <QuestionsClient qoe={analyse.qoe} />
+          <QuestionsClient qoe={analyse.qoe} did={did} />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <RevueFamilles qoe={analyse.qoe} />
             <ReperesMarche did={did} hypotheses={analyse.hypotheses} />

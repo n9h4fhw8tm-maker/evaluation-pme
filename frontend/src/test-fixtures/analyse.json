@@ -2011,7 +2011,7 @@
      "risques": "Le repère de marché et le coût effectif doivent être documentés ; un dirigeant sous-payé donne un retraitement négatif (P2, symétrie).",
      "contrepartie": null,
      "hypotheses": [
-      "Coût de marché = rémunération brute de marché × (1 + taux ONSS patronal) [benchmark_remuneration_dirigeant_brute : À saisir : rémunération brute annuelle de marché d'un dirigeant exerçant les mêmes fonctions (étude salariale, offre d'emploi comparable) ; onss_taux_patronal_marchand : Taux global de cotisations patronales du secteur marchand (taux de base et modération salariale), environ 25 % : Securex Lex4You ; fichier des taux de l'ONSS (socialsecurity.be) à consulter]",
+      "Coût de marché = rémunération brute de marché × temps consacré × (1 + taux ONSS patronal) [benchmark_remuneration_dirigeant_brute : À saisir : rémunération brute annuelle de marché d'un dirigeant exerçant les mêmes fonctions (étude salariale, offre d'emploi comparable) ; onss_taux_patronal_marchand : Taux global de cotisations patronales du secteur marchand (taux de base et modération salariale), environ 25 % : Securex Lex4You ; fichier des taux de l'ONSS (socialsecurity.be) à consulter]",
       "Plancher de cohérence (jamais un repère de marché) : isoc_remuneration_minimale_dirigeant : Art. 215, al. 3, 4° CIR 92 : rémunération minimale d'un dirigeant pour le taux réduit ISOC, 45.000 € jusqu'à l'exercice d'imposition 2026 (ou égale au revenu imposable s'il est inférieur)"
      ],
      "modele": "remuneration_dirigeant",
@@ -2058,7 +2058,11 @@
        "Offres d'emploi de directeurs de PME comparables"
       ],
       "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
-     }
+     },
+     "cle": "remuneration_dirigeant",
+     "repondue": false,
+     "reponse": null,
+     "document_recu": false
     }
    ],
    "modele": "remuneration_dirigeant",
@@ -2361,7 +2365,11 @@
        "Un agent immobilier local"
       ],
       "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
-     }
+     },
+     "cle": "loyers_parties_liees",
+     "repondue": false,
+     "reponse": null,
+     "document_recu": false
     }
    ],
    "modele": "loyer_partie_liee",
@@ -2469,7 +2477,11 @@
      "question": "Liste des flux avec les sociétés liées, l'actionnaire et les dirigeants (frais de gestion, refacturations, achats, ventes, services gratuits) et leurs conditions.",
      "document": "Conventions de management, contrats intragroupe, factures.",
      "impact": "eleve",
-     "recherche": null
+     "recherche": null,
+     "cle": "parties_liees",
+     "repondue": false,
+     "reponse": null,
+     "document_recu": false
     }
    ],
    "modele": "frais_intragroupe",
@@ -2577,7 +2589,11 @@
      "question": "Dépenses à caractère privé supportées par la société (véhicules, voyages, réceptions, dons) et montant des dépenses non admises de la déclaration ISOC, par exercice.",
      "document": "Grand livre des comptes 61 et 64, déclarations ISOC (relevé des dépenses non admises).",
      "impact": "eleve",
-     "recherche": null
+     "recherche": null,
+     "cle": "frais_prives",
+     "repondue": false,
+     "reponse": null,
+     "document_recu": false
     }
    ],
    "modele": "avantages_nature",
@@ -2664,7 +2680,11 @@
      "question": "Les règles d'évaluation ont-elles changé au cours des exercices analysés ? Des ajustements proposés par le réviseur n'ont-ils pas été comptabilisés ?",
      "document": "Annexe (règles d'évaluation), rapport du commissaire, lettre de recommandations.",
      "impact": "moyen",
-     "recherche": null
+     "recherche": null,
+     "cle": "ajustements_audit",
+     "repondue": false,
+     "reponse": null,
+     "document_recu": false
     }
    ],
    "modele": "ajustements_non_comptabilises",
@@ -2751,7 +2771,11 @@
      "question": "Des produits ou charges d'exploitation sont-ils comptabilisés en financier (escomptes, différences de change commerciales), ou l'inverse ?",
      "document": "Grand livre des comptes 65 et 75.",
      "impact": "moyen",
-     "recherche": null
+     "recherche": null,
+     "cle": "reclassements",
+     "repondue": false,
+     "reponse": null,
+     "document_recu": false
     }
    ],
    "modele": "reclassement_exploitation",
@@ -2859,7 +2883,11 @@
      "question": "Activités arrêtées, cédées ou lancées au cours des exercices analysés ; part des cinq premiers clients dans le chiffre d'affaires ; clients perdus ou gagnés récemment.",
      "document": "Chiffre d'affaires par client et par activité, contrats.",
      "impact": "moyen",
-     "recherche": null
+     "recherche": null,
+     "cle": "perimetre_clients",
+     "repondue": false,
+     "reponse": null,
+     "document_recu": false
     }
    ],
    "modele": "activite_arretee",
@@ -3059,7 +3087,11 @@
       "Offres d'emploi de directeurs de PME comparables"
      ],
      "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
-    }
+    },
+    "cle": "remuneration_dirigeant",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 2,
@@ -3076,7 +3108,11 @@
       "Un agent immobilier local"
      ],
      "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
-    }
+    },
+    "cle": "loyers_parties_liees",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 3,
@@ -3085,7 +3121,11 @@
     "question": "Liste des flux avec les sociétés liées, l'actionnaire et les dirigeants (frais de gestion, refacturations, achats, ventes, services gratuits) et leurs conditions.",
     "document": "Conventions de management, contrats intragroupe, factures.",
     "impact": "eleve",
-    "recherche": null
+    "recherche": null,
+    "cle": "parties_liees",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 4,
@@ -3094,7 +3134,11 @@
     "question": "Dépenses à caractère privé supportées par la société (véhicules, voyages, réceptions, dons) et montant des dépenses non admises de la déclaration ISOC, par exercice.",
     "document": "Grand livre des comptes 61 et 64, déclarations ISOC (relevé des dépenses non admises).",
     "impact": "eleve",
-    "recherche": null
+    "recherche": null,
+    "cle": "frais_prives",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 5,
@@ -3103,7 +3147,11 @@
     "question": "Subsides d'exploitation perçus au cours des exercices analysés : nature, montant, caractère récurrent ou ponctuel.",
     "document": "Décisions d'octroi des aides, grand livre du compte 740.",
     "impact": "moyen",
-    "recherche": null
+    "recherche": null,
+    "cle": "revue_H",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 6,
@@ -3112,7 +3160,11 @@
     "question": "La société a-t-elle produit des immobilisations pour elle-même (production immobilisée) ? Montants et projets concernés.",
     "document": "Tableau des immobilisations produites.",
     "impact": "moyen",
-    "recherche": null
+    "recherche": null,
+    "cle": "revue_J",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 7,
@@ -3121,7 +3173,11 @@
     "question": "Les règles d'évaluation ont-elles changé au cours des exercices analysés ? Des ajustements proposés par le réviseur n'ont-ils pas été comptabilisés ?",
     "document": "Annexe (règles d'évaluation), rapport du commissaire, lettre de recommandations.",
     "impact": "moyen",
-    "recherche": null
+    "recherche": null,
+    "cle": "ajustements_audit",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 8,
@@ -3130,7 +3186,11 @@
     "question": "Des produits ou charges d'exploitation sont-ils comptabilisés en financier (escomptes, différences de change commerciales), ou l'inverse ?",
     "document": "Grand livre des comptes 65 et 75.",
     "impact": "moyen",
-    "recherche": null
+    "recherche": null,
+    "cle": "reclassements",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 9,
@@ -3139,7 +3199,11 @@
     "question": "Activités arrêtées, cédées ou lancées au cours des exercices analysés ; part des cinq premiers clients dans le chiffre d'affaires ; clients perdus ou gagnés récemment.",
     "document": "Chiffre d'affaires par client et par activité, contrats.",
     "impact": "moyen",
-    "recherche": null
+    "recherche": null,
+    "cle": "perimetre_clients",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    },
    {
     "priorite": 10,
@@ -3148,7 +3212,11 @@
     "question": "Détail des autres produits d'exploitation : refacturations, indemnités d'assurance, revenus locatifs, plus-values de cession courantes.",
     "document": "Grand livre des comptes 74.",
     "impact": "moyen",
-    "recherche": null
+    "recherche": null,
+    "cle": "revue_M",
+    "repondue": false,
+    "reponse": null,
+    "document_recu": false
    }
   ],
   "recommandations_en_attente": 0

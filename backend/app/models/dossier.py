@@ -15,6 +15,7 @@ from pydantic import Field, field_validator, model_validator
 
 from app.core.decimal_utils import to_decimal
 from app.core.types import Modele, Montant, MontantOpt, Taux, ValeurTracee
+from app.models.questionnaire import Questionnaire
 
 
 class ObjetEvaluation(StrEnum):
@@ -330,6 +331,8 @@ class Dossier(Modele):
     normalisation: ParametresNormalisation = Field(default_factory=ParametresNormalisation)
     #: décisions sur les alertes de normalisation (identifiant de piste → décision)
     decisions_pistes: dict[str, DecisionPiste] = Field(default_factory=dict)
+    #: questionnaire client (phase 13, non contraignant)
+    questionnaire: Questionnaire = Field(default_factory=Questionnaire)
     cree_le: datetime | None = None
     modifie_le: datetime | None = None
 

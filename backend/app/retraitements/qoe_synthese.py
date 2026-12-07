@@ -23,6 +23,8 @@ from app.core.comptes import ComptesExercice
 from app.core.decimal_utils import ZERO, texte_entier, texte_pourcentage
 from app.core.types import NiveauAlerte
 from app.models.dossier import Contexte, NiveauRetraitement, Retraitement, Schema
+from app.models.questionnaire import Questionnaire
+from app.retraitements.detection import marquer_reponse
 from app.retraitements.normalisation import SyntheseNormative
 from app.retraitements.qoe_modele import (
     LIBELLES_FAMILLES,
@@ -433,7 +435,9 @@ def alertes_globales(
 
 
 def questions_client(
-    pistes: Sequence[PisteNormalisation], revue: Sequence[RevueFamille]
+    pistes: Sequence[PisteNormalisation],
+    revue: Sequence[RevueFamille],
+    questionnaire: Questionnaire | None = None,
 ) -> list[QuestionClient]:
     questions = [q for p in pistes if p.statut == "a_traiter" for q in p.questions]
     for r in revue:
@@ -442,12 +446,15 @@ def questions_client(
                 continue
             question, document = QUESTIONS_NON_VERIFIABLES[r.famille]
             questions.append(
-                QuestionClient(
-                    piste=f"revue_{r.famille}",
-                    code=r.famille,
-                    question=question,
-                    document=document,
-                    impact="moyen",
+                marquer_reponse(
+                    QuestionClient(
+                        piste=f"revue_{r.famille}",
+                        code=r.famille,
+                        question=question,
+                        document=document,
+                        impact="moyen",
+                    ),
+                    questionnaire or Questionnaire(),
                 )
             )
     questions.sort(key=lambda q: (RANG_IMPACT[q.impact], ORDRE.find(q.code[:1]) if q.code else 99))
@@ -481,6 +488,7 @@ def analyser_qoe(  # noqa: PLR0913, PLR0917 — assemble les sorties du moteur
     contexte: Contexte,
     seuils: Seuils,
     references: Sequence[date],
+    questionnaire: Questionnaire | None = None,
 ) -> AnalyseQoE:
     controles = controles_donnees(comptes)
     complet = bool(comptes) and comptes[-1].schema == Schema.COMPLET
@@ -506,6 +514,6 @@ def analyser_qoe(  # noqa: PLR0913, PLR0917 — assemble les sorties du moteur
         points_mineurs=list(mineurs),
         pont=pont,
         alertes=alertes_globales(pont, refs, controles, comptes, seuils),
-        questions=questions_client(pistes, revue),
+        questions=questions_client(pistes, revue, questionnaire),
         recommandations_en_attente=len(attente),
     )

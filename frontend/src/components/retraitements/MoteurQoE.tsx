@@ -1,5 +1,6 @@
 import { HelpCircle, Search } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useMutationsAnalyse } from "@/api/analyse";
 import type {
   AnalyseQoE,
@@ -165,15 +166,24 @@ export function RevueFamilles({ qoe }: { qoe: AnalyseQoE }) {
 }
 
 /** Questions au client, priorisées par impact, avec la recherche en ligne suggérée. */
-export function QuestionsClient({ qoe }: { qoe: AnalyseQoE }) {
+export function QuestionsClient({ qoe, did }: { qoe: AnalyseQoE; did?: number }) {
   if (qoe.questions.length === 0) return null;
+  const ouvertes = qoe.questions.filter((q) => !q.repondue).length;
   return (
     <Card id="questions-client">
-      <CardHeader>
+      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
         <CardTitle className="flex items-center gap-2">
           <HelpCircle className="size-4 text-primaire" aria-hidden />
-          Questions au client ({qoe.questions.length})
+          Questions au client ({qoe.questions.length}, dont {ouvertes} sans réponse)
         </CardTitle>
+        {did !== undefined && (
+          <Link
+            className="text-xs text-primaire underline"
+            to={`/dossiers/${did}/questionnaire`}
+          >
+            Compléter le questionnaire client
+          </Link>
+        )}
       </CardHeader>
       <CardContent className="p-0 pb-2 text-sm">
         <ol>
@@ -190,7 +200,13 @@ export function QuestionsClient({ qoe }: { qoe: AnalyseQoE }) {
                   )}
                   {q.question}{" "}
                   <Badge ton={IMPACTS[q.impact].ton}>{IMPACTS[q.impact].libelle}</Badge>
+                  {q.repondue && (
+                    <Badge ton="succes" className="ml-1">
+                      {q.document_recu ? "Répondue, pièce reçue" : "Répondue"}
+                    </Badge>
+                  )}
                 </p>
+                {q.reponse && <p className="text-xs">Réponse : {q.reponse}</p>}
                 <p className="text-xs text-attenue">Document demandé : {q.document}</p>
                 {q.recherche && (
                   <div className="mt-1 rounded-md bg-fond p-2 text-xs">

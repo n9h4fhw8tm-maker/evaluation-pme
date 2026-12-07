@@ -33,6 +33,7 @@ Sources complémentaires (phase 10) :
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Sequence
+from datetime import date
 from decimal import Decimal
 
 from app.core.comptes import ComptesExercice
@@ -48,6 +49,7 @@ from app.models.dossier import (
     Retraitement,
     Schema,
 )
+from app.models.questionnaire import Questionnaire, piece_structuree, repondue_structuree
 from app.ratios.agregats import calculer_agregats
 from app.retraitements.hypotheses import HypotheseEffective, valeur
 from app.retraitements.normalisation import SyntheseNormative
@@ -94,6 +96,8 @@ SRC_PRATIQUE = "Pratique des rapports d'évaluation de PME"
 
 #: variation des immobilisations financières significative : part du total du bilan
 SEUIL_PERIMETRE = Decimal("0.05")
+#: part des cinq premiers clients au-delà de laquelle la concentration est signalée (hypothèse)
+CONCENTRATION_ELEVEE = Decimal("0.5")
 UN = Decimal(1)
 DEUX = 2
 DIX_POURCENT = Decimal("0.1")
@@ -176,8 +180,10 @@ class _Contexte:
         normatif: SyntheseNormative | None,
         contexte: Contexte,
         hypotheses: dict[str, HypotheseEffective],
+        questionnaire: Questionnaire | None = None,
     ) -> None:
         self.comptes = list(comptes)
+        self.questionnaire = questionnaire or Questionnaire()
         self.dates = [ce.date.isoformat() for ce in self.comptes]
         self.par_date = dict(zip(self.dates, self.comptes, strict=True))
         refs = [d for d in self.dates if poids.get(d, ZERO) > 0]
@@ -437,6 +443,11 @@ def _recommander(p: PisteNormalisation, statut: StatutSuggestion | None = None) 
         )
 
 
+def _preuves_declaration(piece: bool) -> list[Preuve]:
+    """Réponse du questionnaire (déclaration), éventuellement étayée par une pièce reçue."""
+    return ["declaration_dirigeant", "contrat"] if piece else ["declaration_dirigeant"]
+
+
 def _preuve_suffisante(preuves: Sequence[Preuve]) -> bool:
     return any(x in ("comptes_publies", "annexe", "balance", "contrat") for x in preuves)
 
@@ -462,6 +473,40 @@ def _plancher_isoc(ctx: _Contexte, d: str) -> tuple[Decimal | None, str]:
         else "isoc_remuneration_minimale_dirigeant"
     )
     return ctx.hypothese(cle), cle
+
+
+def _couts_dirigeants(
+    ctx: _Contexte, brute: Decimal | None, onss: Decimal
+) -> tuple[dict[str, MontantOpt], dict[str, MontantOpt]]:
+    """Coût effectif déclaré et coût de marché des dirigeants, par exercice de référence.
+
+    Coût de marché d'un dirigeant = rémunération brute de marché (propre à la fonction, sinon
+    repère général) × temps consacré (temps plein par défaut) × (1 + taux ONSS patronal) ;
+    nul pour un actionnaire passif (aucun coût de remplacement). Inconnu si un montant manque.
+    """
+    effectifs: dict[str, MontantOpt] = {}
+    marches: dict[str, MontantOpt] = {}
+    for x in ctx.references:
+        jour = date.fromisoformat(x)
+        couts = [dg.cout_total.get(jour) for dg in ctx.questionnaire.dirigeants]
+        effectifs[x] = (
+            None if any(c is None for c in couts) else sum((c or ZERO for c in couts), ZERO)
+        )
+        total: Decimal | None = ZERO
+        for dg in ctx.questionnaire.dirigeants:
+            if dg.actionnaire_passif:
+                continue
+            base = (
+                dg.remuneration_marche_brute if dg.remuneration_marche_brute is not None else brute
+            )
+            if base is None or total is None:
+                total = None
+                continue
+            total += (
+                base * (dg.temps_consacre if dg.temps_consacre is not None else UN) * (UN + onss)
+            )
+        marches[x] = total
+    return effectifs, marches
 
 
 def _famille_a(ctx: _Contexte) -> list[PisteNormalisation]:  # noqa: PLR0912, PLR0915
@@ -532,26 +577,52 @@ def _famille_a(ctx: _Contexte) -> list[PisteNormalisation]:  # noqa: PLR0912, PL
 
     brute = ctx.hypothese("benchmark_remuneration_dirigeant_brute")
     onss = ctx.hypothese("onss_taux_patronal_marchand") or ZERO
-    cout_marche = brute * (UN + onss) if brute is not None else None
-    montants: dict[str, MontantOpt] = {}
-    proposition: dict[str, PropositionExercice] = {}
-    for x in ctx.references:
-        effectif = remu.get(x) if ctx.complet(x) else None
-        if effectif is not None and cout_marche is not None:
-            proposition[x] = PropositionExercice(
-                valeur_comptable=effectif,
-                valeur_normative=cout_marche,
-                effet=effectif - cout_marche,
-            )
-            montants[x] = effectif - cout_marche
-        else:
-            montants[x] = None
+    q = ctx.questionnaire
     hyp_marche = [
-        f"Coût de marché = rémunération brute de marché × (1 + taux ONSS patronal) "
-        f"[{ctx.source('benchmark_remuneration_dirigeant_brute')} ; "
+        f"Coût de marché = rémunération brute de marché × temps consacré × (1 + taux ONSS "
+        f"patronal) [{ctx.source('benchmark_remuneration_dirigeant_brute')} ; "
         f"{ctx.source('onss_taux_patronal_marchand')}]",
         f"Plancher de cohérence (jamais un repère de marché) : {ctx.source(cle_plancher)}",
     ]
+    preuves_a: list[Preuve] = ["comptes_publies"]
+    defendabilite_a: Defendabilite = "B"
+    if q.dirigeants:
+        effectifs, marches = _couts_dirigeants(ctx, brute, onss)
+        preuves_a = ["declaration_dirigeant"]
+        if q.dirigeants_piece:
+            preuves_a.append("contrat")
+        # P4 : une déclaration seule ne dépasse pas le niveau C
+        defendabilite_a = "B" if q.dirigeants_piece else "C"
+        hyp_marche += [
+            f"{dg.fonction} : repère propre {_euros(dg.remuneration_marche_brute)} "
+            f"({dg.source_marche or 'source non précisée'})"
+            for dg in q.dirigeants
+            if dg.remuneration_marche_brute is not None
+        ]
+        constat += (
+            f" Questionnaire : {len(q.dirigeants)} dirigeant(s) déclaré(s) ("
+            + ", ".join(
+                dg.fonction + (", actionnaire passif" if dg.actionnaire_passif else "")
+                for dg in q.dirigeants
+            )
+            + ")"
+            + (" ; pièces reçues." if q.dirigeants_piece else " ; pièces non reçues.")
+        )
+    else:
+        cout_marche = brute * (UN + onss) if brute is not None else None
+        effectifs = {x: remu.get(x) if ctx.complet(x) else None for x in ctx.references}
+        marches = dict.fromkeys(ctx.references, cout_marche)
+    montants: dict[str, MontantOpt] = {}
+    proposition: dict[str, PropositionExercice] = {}
+    for x in ctx.references:
+        effectif, marche = effectifs.get(x), marches.get(x)
+        if effectif is not None and marche is not None:
+            proposition[x] = PropositionExercice(
+                valeur_comptable=effectif, valeur_normative=marche, effet=effectif - marche
+            )
+            montants[x] = effectif - marche
+        else:
+            montants[x] = None
     options = [
         _option(
             pid,
@@ -563,7 +634,7 @@ def _famille_a(ctx: _Contexte) -> list[PisteNormalisation]:  # noqa: PLR0912, PL
             montants=montants,
             proposition=proposition,
             nature="charge",
-            defendabilite="B",
+            defendabilite=defendabilite_a,
             avantages="Principe incontestable : un acquéreur doit rémunérer la direction au "
             "prix du marché (avis CNC 2016/15 pour la comptabilisation).",
             risques="Le repère de marché et le coût effectif doivent être documentés ; un "
@@ -638,6 +709,7 @@ def _famille_a(ctx: _Contexte) -> list[PisteNormalisation]:  # noqa: PLR0912, PL
         codes_bnb=[c for c in ("62", "9087", "9503", "695", "696") if ctx.publie_quelque_part(c)],
         exercices=ctx.references,
         observations=remu,
+        preuves=preuves_a,
         nature="charge",
         localisations=ctx.localiser(["62", "9503", "695", "696"], ctx.references),
         options=options,
@@ -990,12 +1062,18 @@ def _famille_c(ctx: _Contexte) -> list[PisteNormalisation]:
     terrains = ctx.dernier.valeur("22") or ZERO
     total = ctx.agregat("total_bilan").get(d)
     hors = ctx.contexte.traitement_immobilier == "hors_exploitation"
+    q = ctx.questionnaire
     loyer_m2 = ctx.hypothese("benchmark_loyer_m2")
-    surface = ctx.hypothese("surface_exploitee_m2")
+    surface = q.surface_m2 if q.surface_m2 is not None else ctx.hypothese("surface_exploitee_m2")
     loyer = loyer_m2 * surface if loyer_m2 is not None and surface is not None else None
+    source_surface = (
+        "surface : questionnaire client"
+        if q.surface_m2 is not None
+        else ctx.source("surface_exploitee_m2")
+    )
     hyp_loyer = [
         f"Loyer normatif = loyer de marché par m² × surface exploitée "
-        f"[{ctx.source('benchmark_loyer_m2')} ; {ctx.source('surface_exploitee_m2')}]"
+        f"[{ctx.source('benchmark_loyer_m2')} ; {source_surface}]"
     ]
     recherche = RECHERCHE_LOYER if loyer is None else None
     immobilier_specifique = ctx.profil in (ProfilSociete.IMMOBILIERE, ProfilSociete.HOLDING)
@@ -1074,15 +1152,48 @@ def _famille_c(ctx: _Contexte) -> list[PisteNormalisation]:
         _recommander(p)
         pistes.append(p)
     pid = "loyers_parties_liees"
+    lie = q.locaux == "location_partie_liee"
+    proposition_loyer: dict[str, PropositionExercice] = {}
+    for x in ctx.references:
+        paye = q.loyer_partie_liee.get(date.fromisoformat(x))
+        if lie and paye is not None and loyer is not None:
+            proposition_loyer[x] = PropositionExercice(
+                valeur_comptable=paye, valeur_normative=loyer, effet=paye - loyer
+            )
+    constat_loyer = "Aucun indicateur chiffré dans les comptes publiés (les loyers sont compris "
+    constat_loyer += "dans les services et biens divers) : point de diligence."
+    if q.locaux is not None:
+        constat_loyer = (
+            "Questionnaire : "
+            + {
+                "proprietaire": "la société est propriétaire de ses locaux.",
+                "location_tiers": "locaux loués à un tiers indépendant.",
+                "location_partie_liee": "locaux loués à une partie liée"
+                + (
+                    " ; loyers déclarés : "
+                    + ", ".join(
+                        f"{j.year} : {_euros(v)}" for j, v in sorted(q.loyer_partie_liee.items())
+                    )
+                    if q.loyer_partie_liee
+                    else ""
+                )
+                + (" ; bail reçu." if q.loyer_piece else " ; bail non reçu."),
+            }[q.locaux]
+        )
+    preuves_loyer: list[Preuve] = ["comptes_publies"]
+    if q.locaux is not None:
+        preuves_loyer = ["declaration_dirigeant"]
+        if q.loyer_piece:
+            preuves_loyer.append("contrat")
     p = _piste(
         id=pid,
         detecteur=pid,
-        type="controle",
+        type="anomalie" if lie else "controle",
         famille="C",
-        niveau=NiveauAlerte.INFO,
+        niveau=NiveauAlerte.ATTENTION if lie else NiveauAlerte.INFO,
         titre="Loyers payés à un actionnaire, un dirigeant ou une société liée",
-        constat="Aucun indicateur chiffré dans les comptes publiés (les loyers sont compris "
-        "dans les services et biens divers) : point de diligence.",
+        constat=constat_loyer,
+        preuves=preuves_loyer,
         a_verifier="Bail conclu avec une partie liée : loyer comparé au marché, dans les deux "
         "sens (un loyer inférieur au marché donne un retraitement négatif, P2).",
         exercices=ctx.dates[-1:],
@@ -1093,9 +1204,16 @@ def _famille_c(ctx: _Contexte) -> list[PisteNormalisation]:
                 "Aligner le loyer sur le marché",
                 "Retraitement = loyer payé − loyer de marché (loyer par m² × surface), chaque "
                 "exercice ; positif si le loyer est supérieur au marché.",
-                montants=dict.fromkeys(ctx.references),
+                montants={
+                    x: (pr.effet if (pr := proposition_loyer.get(x)) else None)
+                    for x in ctx.references
+                },  # fmt: skip
+                proposition=proposition_loyer,
                 nature="charge",
-                defendabilite="B",
+                # sans bail lié déclaré, l'alignement n'a pas d'objet (D)
+                defendabilite=(
+                    ("B" if q.loyer_piece else "C") if lie else "D" if q.locaux is not None else "B"
+                ),
                 avantages="Principe de pleine concurrence ; le repreneur paiera un loyer de "
                 "marché.",
                 risques="Bail et repère de marché à documenter.",
@@ -1105,8 +1223,10 @@ def _famille_c(ctx: _Contexte) -> list[PisteNormalisation]:
             _ne_pas(
                 pid,
                 2,
-                "B",
-                "Aucun bail avec une partie liée, ou loyer documenté au prix du marché.",
+                "D" if lie else "C" if q.locaux is not None else "B",
+                "Aucun bail avec une partie liée (déclaration du client, à confirmer)."
+                if q.locaux is not None and not lie
+                else "Aucun bail avec une partie liée, ou loyer documenté au prix du marché.",
                 "Un loyer de complaisance fausse l'EBITDA.",
             ),
         ],
@@ -1121,7 +1241,7 @@ def _famille_c(ctx: _Contexte) -> list[PisteNormalisation]:
             recherche,
         )
     ]
-    _recommander(p, "information_requise")
+    _recommander(p, None if q.locaux is not None else "information_requise")
     pistes.append(p)
     return pistes
 
@@ -1296,6 +1416,46 @@ def _famille_e(ctx: _Contexte) -> list[PisteNormalisation]:
             "Conventions de management, contrats intragroupe, factures.",
         )
     ]
+    q = ctx.questionnaire
+    if q.frais_groupe or q.frais_groupe_service_reel is not None:
+        frais = {x: q.frais_groupe.get(date.fromisoformat(x)) for x in ctx.references}
+        p.constat += (
+            " Questionnaire : frais facturés par une partie liée "
+            + (
+                ", ".join(f"{_annee(x)} : {_euros(v)}" for x, v in frais.items() if v is not None)
+                or "non chiffrés"
+            )
+            + {True: " ; service réel déclaré", False: " ; aucun service réel déclaré", None: ""}[
+                q.frais_groupe_service_reel
+            ]  # fmt: skip
+            + (" ; pièces reçues." if q.frais_groupe_piece else " ; pièces non reçues.")
+        )
+        p.preuves = _preuves_declaration(q.frais_groupe_piece)
+        if q.frais_groupe_service_reel is False:
+            # pleine concurrence : un service inexistant a un prix de marché nul
+            p.type, p.niveau = "anomalie", NiveauAlerte.ATTENTION
+            p.options[0] = _option(
+                pid,
+                1,
+                "Neutraliser les frais facturés sans service réel (pleine concurrence)",
+                "Retraitement = frais facturés par la partie liée − prix de marché (nul : aucun "
+                "service réel), chaque exercice.",
+                montants=dict(frais),
+                nature="charge",
+                defendabilite="B" if q.frais_groupe_piece else "C",
+                avantages="Frais sans contrepartie : un acquéreur ne les supportera pas.",
+                risques="L'absence de service doit être démontrée (conventions, factures).",
+                modele="frais_intragroupe",
+            )
+            ne_pas = p.options[-1]
+            p.options[-1] = ne_pas.model_copy(
+                update={
+                    "defendabilite": "D",
+                    "avantages": "Aucun : le client déclare qu'aucun service réel n'est rendu.",
+                }
+            )
+        _recommander(p)
+        return [p]
     _recommander(p, "information_requise")
     return [p]
 
@@ -1373,6 +1533,47 @@ def _famille_f(ctx: _Contexte) -> list[PisteNormalisation]:
             "admises).",
         )
     ]
+    q = ctx.questionnaire
+    if q.depenses_privees or q.depenses_non_admises:
+        privees = {x: q.depenses_privees.get(date.fromisoformat(x)) for x in ctx.references}
+        if q.depenses_non_admises:
+            p.constat += (
+                " Dépenses non admises déclarées (ISOC) : "
+                + ", ".join(
+                    f"{j.year} : {_euros(v)}" for j, v in sorted(q.depenses_non_admises.items())
+                )
+                + "."
+            )
+        if q.depenses_privees:
+            p.type, p.niveau = "anomalie", NiveauAlerte.ATTENTION
+            p.constat += (
+                " Dépenses privées déclarées : "
+                + ", ".join(
+                    f"{_annee(x)} : {_euros(v)}" for x, v in privees.items() if v is not None
+                )
+                + (" (pièces reçues)." if q.depenses_privees_piece else " (pièces non reçues).")
+            )
+            p.preuves = (
+                ["declaration_dirigeant", "balance"]
+                if q.depenses_privees_piece
+                else ["declaration_dirigeant"]
+            )
+            # P4 : montant prouvé (A) seulement avec les pièces ; sinon estimation (C)
+            cible = p.options[0] if q.depenses_privees_piece else p.options[1]
+            p.options[p.options.index(cible)] = _option(
+                pid,
+                p.options.index(cible) + 1,
+                cible.libelle,
+                cible.methode_calcul,
+                montants=dict(privees),
+                nature="charge",
+                defendabilite=cible.defendabilite,
+                avantages=cible.avantages,
+                risques=cible.risques,
+                modele=cible.modele,
+            )
+        _recommander(p)
+        return [p]
     _recommander(p, "information_requise")
     return [p]
 
@@ -1589,7 +1790,29 @@ def _famille_h(ctx: _Contexte) -> list[PisteNormalisation]:
             "Décisions d'octroi des aides.",
         )
     ]
-    _recommander(p, None if recurrent else "a_valider")
+    nature = ctx.questionnaire.subsides
+    if nature is not None:
+        p.constat += (
+            " Questionnaire : subsides déclarés "
+            + {
+                "recurrents": "récurrents (liés à l'activité).",
+                "ponctuels": "ponctuels.",
+                "mixtes": "en partie ponctuels : montant ponctuel à préciser.",
+            }[nature]
+        )
+        p.preuves = ["comptes_publies", "annexe", "declaration_dirigeant"]
+        if nature == "ponctuels":
+            p.option_recommandee = p.options[0].id
+        elif nature == "recurrents":
+            p.option_recommandee = p.options[1].id
+    _recommander(
+        p,
+        "information_requise"
+        if nature == "mixtes"
+        else "a_valider"
+        if nature is not None or not recurrent
+        else None,
+    )
     return [p]
 
 
@@ -2071,7 +2294,23 @@ def _famille_l(ctx: _Contexte) -> list[PisteNormalisation]:
             "Chiffre d'affaires par client et par activité, contrats.",
         )
     ]
-    _recommander(p, "information_requise")
+    part = ctx.questionnaire.part_cinq_clients
+    if part is not None:
+        p.constat += (
+            f" Questionnaire : les cinq premiers clients représentent "
+            f"{texte_pourcentage(part)} du chiffre d'affaires"
+            + (
+                " (concentration élevée : risque à refléter dans le taux ou la prime, pas dans "
+                "l'EBITDA)."
+                if part >= CONCENTRATION_ELEVEE
+                else "."
+            )
+        )
+        if part >= CONCENTRATION_ELEVEE:
+            p.niveau = NiveauAlerte.ATTENTION
+        if not retenus:
+            p.option_recommandee = next(o.id for o in p.options if o.ne_pas_retraiter)
+    _recommander(p, "a_valider" if part is not None and not retenus else "information_requise")
     pistes.append(p)
     return pistes
 
@@ -2316,6 +2555,7 @@ def detecter(
     hypotheses: dict[str, HypotheseEffective] | None = None,
     retraitements: Sequence[Retraitement] = (),
     decisions: dict[str, DecisionPiste] | None = None,
+    questionnaire: Questionnaire | None = None,
 ) -> tuple[list[PisteNormalisation], list[PointMineur]]:
     """Anomalies et points de contrôle (familles A à M et hors EBITDA), points mineurs."""
     if not comptes:
@@ -2327,6 +2567,7 @@ def detecter(
         normatif=normatif,
         contexte=contexte or Contexte(),
         hypotheses=hypotheses or {},
+        questionnaire=questionnaire,
     )
     pistes = [p for regle in REGLES for p in regle(ctx)]
     pistes, mineurs = _materialite(ctx, pistes)
@@ -2338,9 +2579,31 @@ def detecter(
         compteurs[prefixe] = compteurs.get(prefixe, 0) + 1
         p.code = f"{prefixe}-{compteurs[prefixe]:02d}"
         impact = _impact_question(p)
-        p.questions = [q.model_copy(update={"code": p.code, "impact": impact}) for q in p.questions]
+        p.questions = [
+            marquer_reponse(
+                q.model_copy(update={"code": p.code, "impact": impact}), ctx.questionnaire
+            )
+            for q in p.questions
+        ]
         resultat.append(_statut(p, retraitements, decisions or {}))
     return resultat, mineurs
+
+
+def marquer_reponse(q: QuestionClient, questionnaire: Questionnaire) -> QuestionClient:
+    """Question répondue (champ structuré ou réponse libre) et document reçu."""
+    cle = q.piste.split(":")[0]
+    libre = questionnaire.reponses.get(cle)
+    texte = libre.texte.strip() if libre else ""
+    structuree = repondue_structuree(questionnaire, cle)
+    return q.model_copy(
+        update={
+            "cle": cle,
+            "repondue": structuree or bool(texte),
+            "reponse": texte or None,
+            "document_recu": piece_structuree(questionnaire, cle)
+            or bool(libre and libre.document_recu),
+        }
+    )
 
 
 def detecter_pistes(
@@ -2354,6 +2617,7 @@ def detecter_pistes(
     hypotheses: dict[str, HypotheseEffective] | None = None,
     retraitements: Sequence[Retraitement] = (),
     decisions: dict[str, DecisionPiste] | None = None,
+    questionnaire: Questionnaire | None = None,
 ) -> list[PisteNormalisation]:
     """Pistes seules (sans points mineurs) ; `profil` complète le contexte s'il est fourni."""
     ctx = contexte or Contexte()
@@ -2368,6 +2632,7 @@ def detecter_pistes(
         hypotheses=hypotheses,
         retraitements=retraitements,
         decisions=decisions,
+        questionnaire=questionnaire,
     )[0]
 
 

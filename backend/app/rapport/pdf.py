@@ -231,7 +231,8 @@ def contexte_rapport(
         "resultats_revue": RESULTATS_REVUE,
         "pont_lignes": pont_lignes,
         "pont_montant": pont_montant,
-        "questions_ouvertes": a.qoe.questions if a.qoe else [],
+        "questions_ouvertes": [q for q in (a.qoe.questions if a.qoe else []) if not q.repondue],
+        "questions_repondues": [q for q in (a.qoe.questions if a.qoe else []) if q.repondue],
     }
 
 

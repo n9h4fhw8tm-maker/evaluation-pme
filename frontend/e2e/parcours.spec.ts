@@ -89,6 +89,15 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   }
 
   // 4. Retraitements : normalisation pluriannuelle
+  // 4. Questionnaire client (non contraignant) : un dirigeant, brouillon d'e-mail
+  await etape(page, "Questionnaire client");
+  await page.getByRole("button", { name: /Ajouter un dirigeant/ }).click();
+  await page.getByLabel("Coût total du dirigeant 1 31/12/2025").fill("95.000");
+  await page.getByRole("button", { name: "Enregistrer le questionnaire" }).click();
+  await expect(page.getByText(/Enregistré : les retraitements tiennent compte/)).toBeVisible();
+  await expect(page.getByLabel("Corps de l'e-mail")).toHaveValue(/Madame, Monsieur/);
+  await expect(page.getByLabel("Corps de l'e-mail")).not.toHaveValue(/Pour chaque dirigeant/);
+
   await etape(page, "Retraitements");
   await expect(page.getByText("Compte de résultats normalisé")).toBeVisible();
   // rémunération du dirigeant ramenée au marché sur trois exercices (bibliothèque, écart)

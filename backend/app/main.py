@@ -16,6 +16,7 @@ from app.api import (
     routes_exports,
     routes_import,
     routes_methodes,
+    routes_questionnaire,
     routes_referentiels,
     routes_reglages,
     routes_synthese,
@@ -67,6 +68,7 @@ def creer_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(routes_exports.router, prefix="/api")
     app.include_router(routes_versions.router, prefix="/api")
     app.include_router(routes_reglages.router, prefix="/api")
+    app.include_router(routes_questionnaire.router, prefix="/api")
     return app
 
 

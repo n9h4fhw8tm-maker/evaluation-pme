@@ -144,6 +144,10 @@
     <tbody>{% for r in q.revue %}<tr><td>{{ r.famille }}. {{ r.libelle }}</td><td class="petit">{{ resultats_revue[r.resultat] }}</td><td class="petit">{{ r.commentaire }}</td></tr>{% endfor %}</tbody>
   </table>
   {% endif %}
+  {% if questions_repondues %}
+  <h3>Informations communiquées par le client (questionnaire)</h3>
+  <ol class="petit">{% for x in questions_repondues %}<li>{% if x.code %}{{ x.code }} — {% endif %}{{ x.question }}<br><span class="attenue">{{ x.reponse if x.reponse else "Réponse saisie dans le questionnaire (voir le constat de l'anomalie)." }} — {{ "pièce reçue" if x.document_recu else "déclaration non étayée par une pièce" }}</span></li>{% endfor %}</ol>
+  {% endif %}
   {% if questions_ouvertes %}
   <h3>Informations demandées au client (en suspens)</h3>
   <ol class="petit">{% for x in questions_ouvertes %}<li>{% if x.code %}{{ x.code }} — {% endif %}{{ x.question }} <span class="attenue">(document : {{ x.document }})</span></li>{% endfor %}</ol>

@@ -55,6 +55,7 @@ export const fr = {
     identite: "Dossier",
     import: "Import",
     validation: "Validation",
+    questionnaire: "Questionnaire client",
     retraitements: "Retraitements",
     ratios: "Analyse et ratios",
     choixMethodes: "Choix des méthodes",
