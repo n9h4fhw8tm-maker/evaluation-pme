@@ -18,7 +18,7 @@
 | 8 — Présentation client (PowerPoint natif + PDF), réglages émetteur, nom de code | Validée |
 | 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | Validée |
 | 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | Validée |
-| 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | En attente de validation |
+| 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | Validée |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -267,10 +267,10 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Phase 9, décidé : base des méthodes = moyenne pondérée des années de référence (défaut),
   poids par défaut 20/30/50.
 - Phase 10, décidé : seuils de détection validés (docs/PHASE10_DECISIONS.md §6).
-- Phase 11 : valeur forfaitaire de l'art. 102 CIR 92 **intégrée** (M11, demande du 07/12/2026,
-  remplace la décision du 01/12/2026). Hypothèses à valider : fonds propres = 10/15 ; EBITDA
-  comptable comme approximation de l'EBITDA de l'art. 275⁹ (saisie possible) ; seuil patrimonial
-  50 % (docs/PHASE11_DECISIONS.md §4).
+- Phase 11, décidé : valeur forfaitaire de l'art. 102 CIR 92 **intégrée** (M11, loi du
+  6 avril 2026, demande du 07/12/2026, remplace la décision du 01/12/2026). Hypothèses validées le
+  07/12/2026 : fonds propres = 10/15 ; EBITDA comptable comme approximation de l'EBITDA de
+  l'art. 275⁹ (saisie possible) ; seuil patrimonial 50 % (docs/PHASE11_DECISIONS.md §4).
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

@@ -3921,9 +3921,9 @@
   "seuil_art102_patrimonial": {
    "cle": "seuil_art102_patrimonial",
    "valeur": "0.5",
-   "source": "Hypothèse de l'outil (phase 11), à valider par l'utilisateur",
+   "source": "Hypothèse de l'outil (phase 11), validée par l'utilisateur le 07/12/2026",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "tva_taux_normal": {
    "cle": "tva_taux_normal",

@@ -53,7 +53,7 @@ sélection, et dans les alertes de l'écran Méthodes, du rapport et de l'export
 | `art102_ebitda_comptable` (info) | EBITDA fiscal non saisi | EBITDA comptable utilisé comme approximation |
 | `art102_valeur_fiscale` (info) | Toujours | Valeur fiscale, pas économique (dette nette, perspectives, illiquidité ignorées) ; expertise possible jusqu'au 31/12/2027 |
 
-## 4. Hypothèses prises (à valider)
+## 4. Hypothèses prises (validées par l'utilisateur le 07/12/2026)
 
 1. **Fonds propres = rubrique 10/15** du bilan de clôture (capital, primes, réserves, résultat
    reporté, subsides en capital, moins l'avance aux associés 19) ; modifiables par dossier.
@@ -61,11 +61,19 @@ sélection, et dans les alertes de l'écran Méthodes, du rapport et de l'export
    631/4 + 635/8 (définition de l'outil). Le texte de l'art. 275⁹ n'a pas été trouvé dans les
    sources consultées ; l'EBITDA « fiscal » peut différer (saisie prévue).
 3. Seuil patrimonial **50 %** de l'actif en terrains et constructions (22) et immobilisations
-   financières (28) — `seuil_art102_patrimonial`, `a_verifier: true`.
+   financières (28) — `seuil_art102_patrimonial`, `a_verifier: false`.
 4. Seuils de chute de l'EBITDA et de croissance : ceux des alertes de normalisation (50 %, 25 %).
 5. Valeurs (a) et (b) saisies pour 100 % des actions (la quote-part est appliquée par la synthèse).
 
-## 5. Sources
+## 5. Décisions de l'utilisateur (07/12/2026)
+
+1. Base légale : loi du 6 avril 2026 (Moniteur belge du 21/04/2026) instaurant l'impôt sur les
+   plus-values sur actifs financiers ; date confirmée.
+2. Hypothèses du §4 validées (fonds propres = 10/15, EBITDA comptable comme approximation de
+   l'EBITDA de l'art. 275⁹ avec saisie possible, seuil patrimonial 50 %).
+3. Phase 11 validée.
+
+## 6. Sources
 
 - IRE, « Impôt des plus-values sur actifs financiers : méthodes de valorisation des actifs
   financiers non cotés — enseignements issus des travaux préparatoires » (ibr-ire.be).

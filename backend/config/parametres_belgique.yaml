@@ -144,9 +144,9 @@ parametres:
   seuil_art102_patrimonial:
     valeur: "0.5"
     unite: taux
-    source: "Hypothèse de l'outil (phase 11), à valider par l'utilisateur"
+    source: "Hypothèse de l'outil (phase 11), validée par l'utilisateur le 07/12/2026"
     date: "2026-12-07"
-    a_verifier: true
+    a_verifier: false
     description: "Valeur forfaitaire de l'art. 102 CIR 92 (M11) : part des terrains et constructions (22) et des immobilisations financières (28) dans le total de l'actif au-delà de laquelle la société est signalée comme patrimoniale ou holding (formule pénalisante)."
 
   tva_taux_normal:
