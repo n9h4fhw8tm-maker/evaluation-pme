@@ -2473,6 +2473,8 @@ RUBRIQUE_REPORTEE = {
     "pertes_structurelles": "631/4",
     "production_immobilisee": "72",
     "charges_activees_649": "649",
+    "cut_off_490/1": "490/1",
+    "cut_off_492/3": "492/3",
 }
 LIBELLES_QUESTIONNAIRE = {
     "remuneration_dirigeant": "Coût total des dirigeants déclaré (questionnaire client)",
