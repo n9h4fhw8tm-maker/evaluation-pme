@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { formatMontant, lireSaisieMontant } from "@/lib/format";
 import { lireSaisieTaux, montantEnSaisie, tauxEnSaisie } from "@/lib/taux";
 import { cn } from "@/lib/utils";
+import { ChiffresComptes } from "./ChiffresComptes";
 
 const RESULTATS = {
   anomalie_detectee: { libelle: "Anomalie détectée", ton: "attention" },
@@ -208,6 +209,9 @@ export function QuestionsClient({ qoe, did }: { qoe: AnalyseQoE; did?: number })
                 </p>
                 {q.reponse && <p className="text-xs">Réponse : {q.reponse}</p>}
                 <p className="text-xs text-attenue">Document demandé : {q.document}</p>
+                {q.localisations && q.localisations.length > 0 && (
+                  <ChiffresComptes localisations={q.localisations} />
+                )}
                 {q.recherche && (
                   <div className="mt-1 rounded-md bg-fond p-2 text-xs">
                     <p className="flex items-center gap-1 font-medium">

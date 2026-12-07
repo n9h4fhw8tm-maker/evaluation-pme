@@ -53,7 +53,8 @@ qui manque ; saisie simple des dépenses non admises par exercice ; aucune IA.
 4. Frais de groupe sans service réel : prix de marché nul.
 5. Concentration des clients signalée à partir de 50 % pour les cinq premiers clients.
 6. Subsides « en partie ponctuels » : montant ponctuel à préciser (information requise).
-7. Le brouillon d'e-mail ne contient ni les recherches en ligne ni les montants du dossier.
+7. Le brouillon d'e-mail ne contient pas les recherches en ligne. (Montants : voir §7, décision
+   du 07/12/2026 — les chiffres des comptes du client sont désormais repris, avec leur source.)
 
 ## 5. Décision de l'utilisateur (07/12/2026)
 
@@ -81,4 +82,24 @@ retraiter.
   nécessaire » (exclue de l'acceptation en masse) ; l'en-tête de la carte compte ces alertes,
   les options non chiffrées portent « À chiffrer : retraitement manuel », et le rapport PDF
   reprend la mention pour les alertes encore à traiter.
+
+## 7. Complément (07/12/2026) : explication de chaque retraitement, chiffres et provenance
+
+Demande de l'utilisateur : chaque retraitement est accompagné d'une explication de la raison
+pour laquelle il est suggéré, conformément aux règles de normalisation de l'EBITDA ; tout est
+proposé, l'analyste valide un par un (l'acceptation en masse des recommandations est conservée,
+décision du même jour) ; les questions au client reprennent les chiffres et leur provenance.
+
+- `retraitements/fondements.py` : pour chaque règle, « pourquoi » (raison, rattachée au
+  principe d'un EBITDA récurrent, normatif et transférable) et « fondements » (processus OPTIVY,
+  AR du 18/12/2015, avis CNC 2016/24 et 2016/15, art. 215 CIR 92, principe de pleine
+  concurrence de l'OCDE, droit comptable belge, note IRE-ITAA, analyse « quality of earnings ») ;
+  aucune référence inventée ; un test vérifie que chaque règle a les siens.
+- Écran Retraitements : bloc « Pourquoi ce retraitement est suggéré » et fondements sur chaque
+  alerte ; la justification enregistrée à l'acceptation reprend le pourquoi et les fondements ;
+  rapport PDF : idem dans le tableau des anomalies.
+- Questions au client : constat et chiffres d'origine (exercice, section, rubrique, libellé
+  officiel, montant) dans la page Retraitements, dans le questionnaire (« Pourquoi cette
+  question : ce que montrent les comptes annuels ») et dans le brouillon d'e-mail (« Ce que
+  montrent vos comptes annuels déposés à la BNB »).
 

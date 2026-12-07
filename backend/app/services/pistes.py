@@ -50,6 +50,8 @@ class ResultatAcceptations(Modele):
 
 
 def _justification(p: PisteNormalisation, o: OptionRetraitement, saisie: str | None) -> str:
+    """Justification tracée : saisie de l'analyste, sinon pourquoi le retraitement est suggéré,
+    option retenue, défendabilité et fondements."""
     if saisie and saisie.strip():
         return saisie.strip()
     explicite = (
@@ -60,7 +62,7 @@ def _justification(p: PisteNormalisation, o: OptionRetraitement, saisie: str | N
     motif = p.justification_recommandation if explicite else o.avantages
     return (
         f"{p.code} — option acceptée : {o.libelle} (défendabilité {o.defendabilite}). {motif} "
-        f"Source : {p.source}."
+        f"Pourquoi : {p.pourquoi} Fondements : {' ; '.join(p.fondements) or p.source}."
     )[:2000]
 
 

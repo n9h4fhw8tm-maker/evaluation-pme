@@ -171,6 +171,9 @@ class QuestionClient(Modele):
     recherche: RechercheSuggeree | None = None
     #: questionnaire client (phase 13)
     cle: str = ""  # identifiant de base (réponses libres du questionnaire)
+    #: ce que montrent les comptes (chiffres et rubriques d'origine) pour cette question
+    constat: str | None = None
+    localisations: list[Localisation] = Field(default_factory=list)
     repondue: bool = False
     reponse: str | None = None
     document_recu: bool = False
@@ -196,6 +199,9 @@ class PisteNormalisation(Modele):
     proposition: dict[str, PropositionExercice] = Field(default_factory=dict)
     localisations: list[Localisation] = Field(default_factory=list)
     serie_publiee: SeriePubliee | None = None
+    #: pourquoi le retraitement est suggéré et sur quel fondement (normalisation de l'EBITDA)
+    pourquoi: str = ""
+    fondements: list[str] = Field(default_factory=list)
     preuves: list[Preuve] = Field(default_factory=list)
     recurrence: str | None = None  # résultat du test P3
     options: list[OptionRetraitement] = Field(default_factory=list)

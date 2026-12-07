@@ -346,6 +346,9 @@ export interface QuestionClient {
   recherche: RechercheSuggeree | null;
   /** identifiant de base (réponses libres du questionnaire) */
   cle?: string;
+  /** ce que montrent les comptes (chiffres et rubriques d'origine) */
+  constat?: string | null;
+  localisations?: Localisation[];
   repondue?: boolean;
   reponse?: string | null;
   document_recu?: boolean;
@@ -405,6 +408,9 @@ export interface PisteNormalisation {
   code: string;
   localisations: Localisation[];
   serie_publiee?: SeriePubliee | null;
+  /** pourquoi le retraitement est suggéré, et sur quel fondement */
+  pourquoi?: string;
+  fondements?: string[];
   preuves: string[];
   recurrence: string | null;
   options: OptionRetraitement[];

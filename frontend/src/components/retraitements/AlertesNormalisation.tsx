@@ -273,6 +273,22 @@ function LignePiste({
             )}
           </div>
           <p className="mt-0.5 text-attenue">{p.constat}</p>
+          {p.pourquoi && (
+            <div
+              className="mt-1 rounded-md border border-bordure bg-white px-2 py-1 text-xs"
+              aria-label={`Pourquoi (${p.code})`}
+            >
+              <p>
+                <span className="font-medium">Pourquoi ce retraitement est suggéré :</span>{" "}
+                {p.pourquoi}
+              </p>
+              {p.fondements && p.fondements.length > 0 && (
+                <p className="mt-0.5 text-attenue">
+                  Fondements : {p.fondements.join(" ; ")}.
+                </p>
+              )}
+            </div>
+          )}
           {p.statut === "a_traiter" &&
             actionManuelle(p.statut_suggestion, p.type) && (
               <p

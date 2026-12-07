@@ -71,6 +71,11 @@ describe("Écran Questionnaire client", () => {
   it("saisie facultative d'un dirigeant et d'une réponse libre, montants en chaîne", async () => {
     rendre();
     expect(await screen.findByText("Questionnaire client")).toBeInTheDocument();
+    // chaque question montre ce qui la motive dans les comptes (chiffres et rubriques)
+    expect(
+      screen.getAllByLabelText("Pourquoi cette question : ce que montrent les comptes annuels")
+        .length,
+    ).toBeGreaterThan(0);
     await userEvent.click(screen.getByRole("button", { name: /Ajouter un dirigeant/ }));
     await userEvent.type(
       screen.getByLabelText("Coût total du dirigeant 1 31/12/2025"),

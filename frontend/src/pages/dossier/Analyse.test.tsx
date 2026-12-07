@@ -110,6 +110,8 @@ const ANOMALIE: PisteNormalisation = {
   ],
   option_recommandee: OPTION.id,
   justification_recommandation: "Montant identifiable.",
+  pourquoi: "Une charge ponctuelle n'est pas récurrente.",
+  fondements: ["Avis CNC 2016/24 (produits et charges non récurrents)"],
   statut_suggestion: "recommande",
   materialite: "0.3",
   questions: [],
@@ -453,6 +455,9 @@ describe("Écran Retraitements", () => {
     const ligne = (await screen.findByText(ANOMALIE.titre)).closest("li") as HTMLElement;
     expect(within(ligne).getByText("Recommandé")).toBeInTheDocument();
     expect(within(ligne).queryByLabelText("Action manuelle (B-01)")).toBeNull();
+    const pourquoi = within(ligne).getByLabelText("Pourquoi (B-01)");
+    expect(pourquoi).toHaveTextContent(/Pourquoi ce retraitement est suggéré/);
+    expect(pourquoi).toHaveTextContent(/Fondements : Avis CNC 2016\/24/);
     expect(within(ligne).getByText(/2025 : \+45 €/)).toBeInTheDocument();
     // localisation et options dans le détail
     await userEvent.click(within(ligne).getByRole("button", { name: /Options, localisation/ }));

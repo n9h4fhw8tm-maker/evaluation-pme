@@ -2,13 +2,16 @@
 
 Liste les questions du moteur de retraitement restées sans réponse (par priorité, avec les
 documents demandés) puis les documents encore attendus pour les réponses déjà données. Le
-questionnaire est non contraignant : le courriel le rappelle. Aucun envoi : l'utilisateur copie
-le texte ou l'ouvre dans sa messagerie. Les recherches en ligne suggérées sont destinées à
-l'analyste et n'y figurent pas.
+questionnaire est non contraignant : le courriel le rappelle. Chaque question reprend les
+chiffres des comptes annuels du client qui la motivent, avec leur rubrique et leur section
+(demande de l'utilisateur du 07/12/2026). Aucun envoi : l'utilisateur copie le texte ou l'ouvre
+dans sa messagerie. Les recherches en ligne suggérées sont destinées à l'analyste et n'y
+figurent pas.
 """
 
 from __future__ import annotations
 
+from app.core.decimal_utils import texte_entier
 from app.core.types import Modele
 from app.models.dossier import Dossier
 from app.presentation.modele import Emetteur
@@ -52,6 +55,14 @@ def brouillon(
         ]
         for i, q in enumerate(ouvertes, start=1):
             parties.append(f"{i}. {q.question}")
+            if q.localisations:
+                parties.append("   Ce que montrent vos comptes annuels déposés à la BNB :")
+                parties += [
+                    f"   - {lo.exercice[:4]} : {lo.emplacement}, rubrique {lo.code} "
+                    f"« {lo.libelle} » : "
+                    + (f"{texte_entier(lo.montant)} €" if lo.montant is not None else "non publié")
+                    for lo in q.localisations
+                ]
             parties.append(f"   Document(s) utile(s) : {q.document}")
         parties.append("")
     if attendus:

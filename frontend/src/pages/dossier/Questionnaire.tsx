@@ -8,6 +8,7 @@ import {
   useQuestionnaire,
 } from "@/api/questionnaire";
 import type { Dirigeant, Questionnaire as Q, QuestionClient } from "@/api/types";
+import { ChiffresComptes } from "@/components/retraitements/ChiffresComptes";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -202,6 +203,20 @@ function FormulaireQuestionnaire({
     ).values(),
   ];
   const nonRepondues = questions.filter((x) => !x.repondue).length;
+  const parCle = new Map(questions.map((x) => [x.cle ?? x.piste, x]));
+  /** chiffres des comptes et constat qui motivent la question (section structurée) */
+  const motif = (...cles: string[]) =>
+    cles.map((c) => {
+      const x = parCle.get(c);
+      return x ? (
+        <ChiffresComptes
+          key={c}
+          constat={`${x.code ? `${x.code} — ` : ""}${x.constat ?? ""}`}
+          localisations={x.localisations}
+          titre="Pourquoi cette question : ce que montrent les comptes annuels"
+        />
+      ) : null;
+    });
   return (
     <>
       <Card>
@@ -228,6 +243,7 @@ function FormulaireQuestionnaire({
           <CardTitle>A. Dirigeants et membres de la famille</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
+          {motif("remuneration_dirigeant")}
           {q.dirigeants.map((dg, i) => (
             <fieldset
               key={i}
@@ -371,6 +387,7 @@ function FormulaireQuestionnaire({
             <CardTitle>C. Locaux</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
+            {motif("immeuble", "loyers_parties_liees")}
             <div className="flex flex-wrap items-end gap-3">
               <label className="text-xs text-attenue">
                 Locaux exploités
@@ -424,6 +441,7 @@ function FormulaireQuestionnaire({
             <CardTitle>E. Frais facturés par le groupe ou l'actionnaire</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
+            {motif("parties_liees")}
             <MontantsParExercice
               libelle="Frais facturés par une partie liée"
               dates={dates}
@@ -468,6 +486,7 @@ function FormulaireQuestionnaire({
             <CardTitle>F. Dépenses privées et dépenses non admises</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
+            {motif("frais_prives")}
             <p className="text-xs text-attenue">
               Dépenses à caractère privé supportées par la société (véhicules, voyages,
               réceptions, dons)
@@ -500,6 +519,7 @@ function FormulaireQuestionnaire({
             <CardTitle>H. Subsides — L. Clients</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2 text-sm">
+            {motif("subsides_exploitation", "perimetre_clients")}
             <label className="text-xs text-attenue">
               Nature des subsides d'exploitation perçus
               <Select
@@ -551,6 +571,11 @@ function FormulaireQuestionnaire({
                     {x.question}
                   </p>
                   <p className="text-xs text-attenue">Document demandé : {x.document}</p>
+                  <ChiffresComptes
+                    constat={x.constat}
+                    localisations={x.localisations}
+                    titre="Pourquoi cette question : ce que montrent les comptes annuels"
+                  />
                   <textarea
                     aria-label={`Réponse : ${x.question}`}
                     className="min-h-16 w-full rounded-md border border-bordure p-2 text-sm"

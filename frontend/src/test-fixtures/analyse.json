@@ -1991,6 +1991,13 @@
     }
    ],
    "serie_publiee": null,
+   "pourquoi": "Un repreneur devra rémunérer la direction au prix du marché : le coût effectif du dirigeant (sous- ou sur-rémunéré, payé hors frais de personnel ou en affectation du résultat) est remplacé par le coût de remplacement de marché, dans les deux sens (un dirigeant sous-payé fait baisser l'EBITDA). L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.A, P1 et P2",
+    "Avis CNC 2016/15 (rémunération des administrateurs et gérants)",
+    "Art. 215, al. 3, 4° CIR 92 (rémunération minimale, plancher de cohérence)",
+    "Analyse de la qualité des résultats (quality of earnings), BDO USA"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2061,6 +2068,23 @@
       "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
      },
      "cle": "remuneration_dirigeant",
+     "constat": "Frais de personnel 2025 : 300 € (4 ETP). Schéma abrégé ou micro : la rémunération des dirigeants n'est pas publiée, elle doit être reconstituée (questionnaire) et n'est jamais supposée nulle.",
+     "localisations": [
+      {
+       "exercice": "2024-12-31",
+       "code": "62",
+       "libelle": "Rémunérations, charges sociales et pensions (+)/(-)",
+       "emplacement": "Compte de résultats",
+       "montant": "290"
+      },
+      {
+       "exercice": "2025-12-31",
+       "code": "62",
+       "libelle": "Rémunérations, charges sociales et pensions (+)/(-)",
+       "emplacement": "Compte de résultats",
+       "montant": "300"
+      }
+     ],
      "repondue": false,
      "reponse": null,
      "document_recu": false
@@ -2127,6 +2151,13 @@
      "2025-12-31": "20"
     }
    },
+   "pourquoi": "Les produits d'exploitation déclarés non récurrents par la société ne font pas partie de la rentabilité normale ; s'ils se répètent (test de récurrence), ils ne sont plus exceptionnels et restent dans l'EBITDA. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "AR du 18/12/2015 (transposition de la directive 2013/34/UE) : produits et charges non récurrents d'exploitation classés en 76A / 66A",
+    "Avis CNC 2016/24 (produits et charges non récurrents)",
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.B, P3",
+    "IRE-ITAA, note technique sur la mission de valorisation (EBITDA récurrent)"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2250,6 +2281,13 @@
      "2025-12-31": "5"
     }
    },
+   "pourquoi": "Les charges d'exploitation déclarées non récurrentes par la société ne pèsent pas sur la rentabilité normale ; si elles se répètent (test de récurrence), elles sont un coût ordinaire et restent dans l'EBITDA. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "AR du 18/12/2015 (transposition de la directive 2013/34/UE) : produits et charges non récurrents d'exploitation classés en 76A / 66A",
+    "Avis CNC 2016/24 (produits et charges non récurrents)",
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.B, P3",
+    "IRE-ITAA, note technique sur la mission de valorisation (EBITDA récurrent)"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2340,6 +2378,12 @@
    "proposition": {},
    "localisations": [],
    "serie_publiee": null,
+   "pourquoi": "Un loyer payé à un actionnaire, un dirigeant ou une société liée peut s'écarter du marché ; le repreneur paiera un loyer de marché : l'écart est corrigé dans les deux sens. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.C, P2",
+    "Principe de pleine concurrence (lignes directrices de l'OCDE sur les prix de transfert)",
+    "Analyse de la qualité des résultats (quality of earnings), BDO USA"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2409,6 +2453,8 @@
       "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
      },
      "cle": "loyers_parties_liees",
+     "constat": "Aucun indicateur chiffré dans les comptes publiés (les loyers sont compris dans les services et biens divers) : point de diligence.",
+     "localisations": [],
      "repondue": false,
      "reponse": null,
      "document_recu": false
@@ -2442,6 +2488,12 @@
    "proposition": {},
    "localisations": [],
    "serie_publiee": null,
+   "pourquoi": "Les flux avec le groupe ou l'actionnaire (frais de gestion, refacturations, services gratuits) doivent être ramenés aux conditions de marché : un acquéreur ne paiera pas des frais sans service et devra remplacer les services gratuits. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.E",
+    "Principe de pleine concurrence (lignes directrices de l'OCDE sur les prix de transfert)",
+    "Analyse de la qualité des résultats (quality of earnings), BDO USA"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2522,6 +2574,8 @@
      "impact": "eleve",
      "recherche": null,
      "cle": "parties_liees",
+     "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+     "localisations": [],
      "repondue": false,
      "reponse": null,
      "document_recu": false
@@ -2555,6 +2609,11 @@
    "proposition": {},
    "localisations": [],
    "serie_publiee": null,
+   "pourquoi": "Les dépenses privées supportées par la société disparaîtront après la cession : elles ne font pas partie de la rentabilité transférable et sont rajoutées, sur pièces. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.F, P4",
+    "Analyse de la qualité des résultats (quality of earnings), BDO USA"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2635,6 +2694,8 @@
      "impact": "eleve",
      "recherche": null,
      "cle": "frais_prives",
+     "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+     "localisations": [],
      "repondue": false,
      "reponse": null,
      "document_recu": false
@@ -2668,6 +2729,11 @@
    "proposition": {},
    "localisations": [],
    "serie_publiee": null,
+   "pourquoi": "Un changement de règles d'évaluation ou un ajustement d'audit non comptabilisé rend les exercices non comparables : ils sont retraités sur pièces. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.K",
+    "Analyse de la qualité des résultats (quality of earnings), BDO USA"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2727,6 +2793,8 @@
      "impact": "moyen",
      "recherche": null,
      "cle": "ajustements_audit",
+     "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+     "localisations": [],
      "repondue": false,
      "reponse": null,
      "document_recu": false
@@ -2760,6 +2828,11 @@
    "proposition": {},
    "localisations": [],
    "serie_publiee": null,
+   "pourquoi": "Les éléments d'exploitation comptabilisés en financier (ou l'inverse) faussent l'EBITDA : ils sont ramenés au bon niveau du compte de résultats. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.K",
+    "Analyse de la qualité des résultats (quality of earnings), BDO USA"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2819,6 +2892,8 @@
      "impact": "moyen",
      "recherche": null,
      "cle": "reclassements",
+     "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+     "localisations": [],
      "repondue": false,
      "reponse": null,
      "document_recu": false
@@ -2852,6 +2927,10 @@
    "proposition": {},
    "localisations": [],
    "serie_publiee": null,
+   "pourquoi": "Une activité arrêtée ou un client majeur perdu ne contribuera plus à l'EBITDA ; une forte concentration des clients est un risque à refléter dans le taux, pas dans l'EBITDA. L'EBITDA retenu doit représenter la rentabilité d'exploitation récurrente, normative et transférable à un acquéreur : un élément ponctuel ou hors marché serait multiplié par le multiple d'évaluation.",
+   "fondements": [
+    "Processus de retraitement de l'EBITDA OPTIVY v1.0 §5.L et P7"
+   ],
    "preuves": [
     "comptes_publies"
    ],
@@ -2932,6 +3011,8 @@
      "impact": "moyen",
      "recherche": null,
      "cle": "perimetre_clients",
+     "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+     "localisations": [],
      "repondue": false,
      "reponse": null,
      "document_recu": false
@@ -3136,6 +3217,23 @@
      "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
     },
     "cle": "remuneration_dirigeant",
+    "constat": "Frais de personnel 2025 : 300 € (4 ETP). Schéma abrégé ou micro : la rémunération des dirigeants n'est pas publiée, elle doit être reconstituée (questionnaire) et n'est jamais supposée nulle.",
+    "localisations": [
+     {
+      "exercice": "2024-12-31",
+      "code": "62",
+      "libelle": "Rémunérations, charges sociales et pensions (+)/(-)",
+      "emplacement": "Compte de résultats",
+      "montant": "290"
+     },
+     {
+      "exercice": "2025-12-31",
+      "code": "62",
+      "libelle": "Rémunérations, charges sociales et pensions (+)/(-)",
+      "emplacement": "Compte de résultats",
+      "montant": "300"
+     }
+    ],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3157,6 +3255,8 @@
      "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
     },
     "cle": "loyers_parties_liees",
+    "constat": "Aucun indicateur chiffré dans les comptes publiés (les loyers sont compris dans les services et biens divers) : point de diligence.",
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3170,6 +3270,8 @@
     "impact": "eleve",
     "recherche": null,
     "cle": "parties_liees",
+    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3183,6 +3285,8 @@
     "impact": "eleve",
     "recherche": null,
     "cle": "frais_prives",
+    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3196,6 +3300,8 @@
     "impact": "moyen",
     "recherche": null,
     "cle": "revue_H",
+    "constat": null,
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3209,6 +3315,8 @@
     "impact": "moyen",
     "recherche": null,
     "cle": "revue_J",
+    "constat": null,
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3222,6 +3330,8 @@
     "impact": "moyen",
     "recherche": null,
     "cle": "ajustements_audit",
+    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3235,6 +3345,8 @@
     "impact": "moyen",
     "recherche": null,
     "cle": "reclassements",
+    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3248,6 +3360,8 @@
     "impact": "moyen",
     "recherche": null,
     "cle": "perimetre_clients",
+    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false
@@ -3261,6 +3375,8 @@
     "impact": "moyen",
     "recherche": null,
     "cle": "revue_M",
+    "constat": null,
+    "localisations": [],
     "repondue": false,
     "reponse": null,
     "document_recu": false

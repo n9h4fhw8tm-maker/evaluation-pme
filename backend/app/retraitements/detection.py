@@ -52,6 +52,7 @@ from app.models.dossier import (
 from app.models.questionnaire import Questionnaire, piece_structuree, repondue_structuree
 from app.ratios.agregats import calculer_agregats
 from app.retraitements.bibliotheque import bibliotheque
+from app.retraitements.fondements import fondement
 from app.retraitements.hypotheses import HypotheseEffective, valeur
 from app.retraitements.normalisation import SyntheseNormative
 from app.retraitements.qoe_modele import (
@@ -2697,9 +2698,18 @@ def detecter(
         compteurs[prefixe] = compteurs.get(prefixe, 0) + 1
         p.code = f"{prefixe}-{compteurs[prefixe]:02d}"
         impact = _impact_question(p)
+        p.pourquoi, p.fondements = fondement(p.detecteur)
         p.questions = [
             marquer_reponse(
-                q.model_copy(update={"code": p.code, "impact": impact}), ctx.questionnaire
+                q.model_copy(
+                    update={
+                        "code": p.code,
+                        "impact": impact,
+                        "constat": p.constat,
+                        "localisations": p.localisations,
+                    }
+                ),
+                ctx.questionnaire,
             )
             for q in p.questions
         ]

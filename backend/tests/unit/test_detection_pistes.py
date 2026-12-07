@@ -392,3 +392,19 @@ def test_report_des_montants_publies_sur_tous_les_exercices() -> None:
     # loyer à une partie liée : non publié, pas de montant à reporter sans questionnaire
     c = _par_detecteur(_pistes(), "loyers_parties_liees")
     assert c is not None and c.serie_publiee is None
+
+
+def test_chaque_regle_a_son_explication_et_ses_fondements() -> None:
+    from app.retraitements.fondements import FONDEMENTS  # noqa: PLC0415
+
+    pistes = _pistes(
+        {2023: {"640/8": 60, "631/4": 40, "635/8": 30, "75": 30, "9900": 650, "490/1": 10,
+                "695": 9, "74": 80, "72": 60},
+         2024: {"22": 400, "9149": 75, "649": -30, "490/1": 60, "25": 5, "62": 360,
+                "9087": 6, "76A": 20, "28": 300}},
+        contexte=Contexte(traitement_immobilier="hors_exploitation",
+                          convention_multiples="post_ifrs16"),
+    )  # fmt: skip
+    for p in pistes:
+        assert p.detecteur in FONDEMENTS, p.detecteur
+        assert p.pourquoi and p.fondements, p.detecteur

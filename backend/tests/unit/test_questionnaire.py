@@ -176,3 +176,19 @@ def test_report_des_montants_du_questionnaire() -> None:
     # repère de marché absent : comptable reporté, normatif à saisir
     assert {x.valeur_comptable for x in p.proposition.values()} == {D(300)}
     assert all(x.valeur_normative is None for x in p.proposition.values())
+
+
+def test_pourquoi_fondements_et_chiffres_des_questions() -> None:
+    from tests.unit.test_detection_pistes import _pistes as pistes_base  # noqa: PLC0415
+
+    p = _par_detecteur(pistes_base({2023: {"640/8": 60}}), "autres_charges_exploitation")
+    assert p is not None and "multiple d'évaluation" in p.pourquoi
+    assert any("Avis CNC 2016/24" in f for f in p.fondements)
+    q = p.questions[0]
+    assert q.constat == p.constat
+    assert [(lo.code, lo.montant) for lo in q.localisations] == [("640/8", D(60))]
+    # le brouillon d'e-mail reprend les chiffres et leur provenance
+    dossier = Dossier(societe=Societe(denomination="Société fictive"))
+    b = brouillon(dossier, [q], Emetteur())
+    assert "Ce que montrent vos comptes annuels déposés à la BNB" in b.corps
+    assert "2023 : Compte de résultats, rubrique 640/8" in b.corps and "60 €" in b.corps
