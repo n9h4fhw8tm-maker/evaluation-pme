@@ -207,6 +207,10 @@ class _Contexte:
     def derniers(self) -> list[str]:
         return self.dates[-self.seuils.annees_recurrence :]
 
+    def p3_concluant(self) -> bool:
+        """Le test de récurrence exige le nombre d'exercices paramétré (3 par défaut)."""
+        return len(self.derniers()) >= self.seuils.annees_recurrence
+
     def seuil(self, d: str) -> Decimal:
         """Matérialité P5 de l'exercice : le plus petit des seuils applicables."""
         s = self.seuils
@@ -334,12 +338,21 @@ def _ne_pas(  # noqa: PLR0917 — (piste, rang, défendabilité, avantages, risq
 
 
 def _recurrence(ctx: _Contexte, presents: Iterable[str]) -> tuple[bool, str]:
-    """Test P3 : présent dans au moins 2 des N derniers exercices → présumé récurrent."""
+    """Test P3 : présent dans au moins 2 des N derniers exercices → présumé récurrent.
+
+    Le test exige N exercices (3 par défaut) : la pratique de la due diligence juge la
+    récurrence sur un historique suffisant ; avec moins d'exercices, il est non concluant
+    (aucune présomption, importer les exercices antérieurs) — décision du 07/12/2026.
+    """
     derniers = ctx.derniers()
     p = set(presents)
     k = len([d for d in derniers if d in p])
-    if len(derniers) < DEUX:
-        return False, "Test de récurrence (P3) non concluant : un seul exercice disponible."
+    if not ctx.p3_concluant():
+        return False, (
+            f"Test de récurrence (P3) non concluant : {len(derniers)} exercice(s) disponible(s) "
+            f"sur les {ctx.seuils.annees_recurrence} requis ({k} occurrence(s)) ; importer les "
+            "exercices antérieurs pour l'appliquer."
+        )
     recurrent = k >= DEUX
     return recurrent, (
         f"Présent dans {k} des {len(derniers)} derniers exercices : "
@@ -747,17 +760,24 @@ def _non_recurrents(ctx: _Contexte) -> list[PisteNormalisation]:
             ),
             source=f"{SRC_PROCESSUS} §5.B ; {SRC_CNC_NON_RECURRENT} ; {SRC_QOE}",
         )
-        if recurrent:
+        # historique trop court et élément présent chaque année : à confirmer (P3)
+        douteux = not ctx.p3_concluant() and len(presents) >= DEUX
+        if recurrent or douteux:
             p.questions = [
                 _question(
                     p.id,
                     f"Détail des {libelle.lower()} ({code}) de chaque exercice : s'agit-il "
                     "d'éléments réellement exceptionnels ou d'éléments habituels (cessions "
-                    "régulières de véhicules, indemnités récurrentes) ?",
-                    "Grand livre des comptes 76 / 66, pièces justificatives.",
+                    "régulières de véhicules, indemnités récurrentes) ?"
+                    + (" Comptes des exercices antérieurs à fournir." if douteux else ""),
+                    "Grand livre des comptes 76 / 66, pièces justificatives"
+                    + (", comptes annuels antérieurs." if douteux else "."),
                 )
             ]
-        _recommander(p, None if recurrent else "automatique")
+        if douteux:
+            p.type = "anomalie"
+            p.niveau = NiveauAlerte.ATTENTION
+        _recommander(p, None if recurrent else "a_valider" if douteux else "automatique")
         pistes.append(p)
     return pistes
 

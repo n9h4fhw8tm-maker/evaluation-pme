@@ -169,7 +169,7 @@ parametres:
   qoe_annees_recurrence:
     valeur: "3"
     unite: annees
-    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P3 : présumé récurrent si présent dans au moins 2 des 3 derniers exercices)"
+    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P3 : présumé récurrent si présent dans au moins 2 des 3 derniers exercices) ; test non concluant avec moins de 3 exercices (pratique de due diligence, décision du 07/12/2026)"
     date: "2026-12-07"
     a_verifier: false
     description: "Test de récurrence (P3) : nombre de derniers exercices examinés ; un élément présent dans au moins 2 d'entre eux est présumé récurrent."
@@ -185,9 +185,9 @@ parametres:
   seuil_qoe_production_immobilisee:
     valeur: "0.05"
     unite: taux
-    source: "Hypothèse de l'outil (phase 12) : le processus OPTIVY (§5.J) laisse le seuil « X % de la marge brute » à fixer"
+    source: "Processus OPTIVY §5.J (« X % de la marge brute ») : 5 % retenu par l'outil, validé par l'utilisateur le 07/12/2026 (aucun seuil laissé en blanc)"
     date: "2026-12-07"
-    a_verifier: true
+    a_verifier: false
     description: "Famille J : production immobilisée (72) signalée au-delà de cette part de l'activité (marge brute)."
 
   onss_taux_patronal_marchand:

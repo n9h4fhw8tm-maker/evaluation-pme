@@ -77,7 +77,7 @@ des rubriques) ; 1003, 1013, 1023 (bilan social, `TODO-VERIFIER`) → l'effectif
 | Matérialité P5 | min(3 % de l'EBITDA publié, 0,5 % du CA s'il est publié, 5.000 €) | Valeurs du processus ; le CA n'est utilisé que s'il est publié (jamais extrapolé) |
 | `qoe_annees_recurrence` | 3 (récurrent si présent ≥ 2 fois) | Processus (P3) |
 | `seuil_qoe_alerte_ajustements` | 25 % (somme des valeurs absolues) | Processus (P10) ; valeurs absolues pour ne pas masquer des ajustements de sens contraires |
-| `seuil_qoe_production_immobilisee` | 5 % de l'activité | **Hypothèse** (le processus laisse « X % ») — `a_verifier: true` |
+| `seuil_qoe_production_immobilisee` | 5 % de l'activité | Le processus laisse « X % » : 5 % retenu, validé le 07/12/2026 (aucun blanc) |
 | `seuil_piste_personnel`, `seuil_piste_immeuble` | 10 %, 30 % | Validés en phase 10, conservés |
 | `seuil_piste_materialite` | supprimé | Remplacé par la matérialité P5 |
 | `seuil_piste_ecart`, `seuil_piste_croissance` | 50 %, 25 % | Conservés pour M11 seulement (validée en phase 11) |
@@ -93,13 +93,17 @@ des rubriques) ; 1003, 1013, 1023 (bilan social, `TODO-VERIFIER`) → l'effectif
 - `benchmark_remuneration_dirigeant_brute`, `benchmark_loyer_m2`, `surface_exploitee_m2` :
   aucune valeur par défaut ; saisis avec leur source (page Retraitements, « Repères de marché »).
 
-## 6. Hypothèses prises (à valider)
+## 6. Hypothèses (validées par l'utilisateur le 07/12/2026)
 
-1. Seuil de production immobilisée : 5 % de l'activité.
+1. Seuil de production immobilisée : 5 % de l'activité (aucun seuil laissé en blanc).
 2. Matérialité : le chiffre d'affaires n'entre dans le seuil P5 que s'il est publié.
 3. Alerte P10 calculée sur la somme des valeurs absolues des retraitements acceptés (et de
    l'exclusion automatique des 76A / 66A).
-4. Avec deux exercices seulement, un élément présent dans les deux est présumé récurrent (P3).
+4. **Test P3 non concluant avec moins de 3 exercices** (révisé après vérification en ligne : la
+   pratique de la due diligence juge la récurrence sur un historique suffisant, sans durée
+   standard ; un guide recommande cinq ans). Aucune présomption de récurrence n'est tirée de deux
+   exercices : un non-récurrent publié dans les deux passe « à valider », avec une demande des
+   comptes antérieurs.
 5. 9503 n'est utilisé que s'il est publié (schéma complet) ; il couvre tous les administrateurs.
 6. Rémunération versée en affectation (695 / 696) : portée en charge proposée « à valider »
    (elle peut s'ajouter à une rémunération de marché).
@@ -125,3 +129,7 @@ des rubriques) ; 1003, 1013, 1023 (bilan social, `TODO-VERIFIER`) → l'effectif
   processus.
 - Art. 215 CIR 92 ; OECCBB, « Faut-il porter la rémunération du dirigeant à 51.000 EUR ? ».
 - Securex Lex4You et ONSS (socialsecurity.be) pour le taux de cotisations patronales.
+- Récurrence (P3) : TIKR, « How to Adjust Financial Statements for One-Time Items » (examen des
+  répétitions sur plusieurs années, cinq ans recommandés) ; Windes, « Non-recurring expenses »
+  (charges « non récurrentes » contestées par les acheteurs) ; Crowe, « Assess the Earnings a
+  Buyer Can Reasonably Rely On ».

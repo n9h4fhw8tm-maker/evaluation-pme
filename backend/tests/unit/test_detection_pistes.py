@@ -357,3 +357,15 @@ def test_famille_a_9503_non_publie_jamais_suppose_nul() -> None:
     p = _par_detecteur(_pistes(hypotheses=hyp), "remuneration_dirigeant")
     assert p is not None and p.type == "controle" and "plancher" not in p.constat
     assert "jamais supposée nulle" in p.constat
+
+
+def test_p3_non_concluant_avec_deux_exercices() -> None:
+    # 76A publié dans les deux seuls exercices disponibles : pas de présomption de récurrence,
+    # l'exclusion reste proposée mais « à valider », avec les exercices antérieurs demandés
+    comptes = _comptes({2023: {"76A": 10}, 2024: {"76A": 10}})[-2:]
+    poids = {"2023-12-31": D("0.4"), "2024-12-31": D("0.6")}
+    p = _par_detecteur(detecter_pistes(comptes, poids, Seuils()), "non_recurrents_76A")
+    assert p is not None and p.id == "non_recurrents_76A" and p.statut == "a_traiter"
+    assert p.statut_suggestion == "a_valider" and _rec(p).libelle.startswith("Exclure")
+    assert p.recurrence is not None and "non concluant" in p.recurrence
+    assert "exercices antérieurs" in p.questions[0].question

@@ -2077,7 +2077,7 @@
    "code": "B-01",
    "niveau": "info",
    "titre": "Produits d'exploitation non récurrents (76A)",
-   "constat": "2025 : 20 €. Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3. Exclus automatiquement de l'EBITDA normalisé par le pont normatif.",
+   "constat": "2025 : 20 €. Test de récurrence (P3) non concluant : 2 exercice(s) disponible(s) sur les 3 requis (1 occurrence(s)) ; importer les exercices antérieurs pour l'appliquer. Exclus automatiquement de l'EBITDA normalisé par le pont normatif.",
    "a_verifier": "Nature de chaque élément (plus-values de cession, sinistres, restructuration, litiges, indemnités). Une charge non récurrente qui a généré un produit récurrent (recrutement, lancement) ne se retraite pas si ce produit reste dans l'EBITDA.",
    "codes_bnb": [
     "76A"
@@ -2110,7 +2110,7 @@
    "preuves": [
     "comptes_publies"
    ],
-   "recurrence": "Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3.",
+   "recurrence": "Test de récurrence (P3) non concluant : 2 exercice(s) disponible(s) sur les 3 requis (1 occurrence(s)) ; importer les exercices antérieurs pour l'appliquer.",
    "options": [
     {
      "id": "non_recurrents_76A#1",
@@ -2180,7 +2180,7 @@
    "code": "B-02",
    "niveau": "info",
    "titre": "Charges d'exploitation non récurrentes (66A)",
-   "constat": "2025 : 5 €. Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3. Exclus automatiquement de l'EBITDA normalisé par le pont normatif.",
+   "constat": "2025 : 5 €. Test de récurrence (P3) non concluant : 2 exercice(s) disponible(s) sur les 3 requis (1 occurrence(s)) ; importer les exercices antérieurs pour l'appliquer. Exclus automatiquement de l'EBITDA normalisé par le pont normatif.",
    "a_verifier": "Nature de chaque élément (plus-values de cession, sinistres, restructuration, litiges, indemnités). Une charge non récurrente qui a généré un produit récurrent (recrutement, lancement) ne se retraite pas si ce produit reste dans l'EBITDA.",
    "codes_bnb": [
     "66A"
@@ -2213,7 +2213,7 @@
    "preuves": [
     "comptes_publies"
    ],
-   "recurrence": "Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3.",
+   "recurrence": "Test de récurrence (P3) non concluant : 2 exercice(s) disponible(s) sur les 3 requis (1 occurrence(s)) ; importer les exercices antérieurs pour l'appliquer.",
    "options": [
     {
      "id": "non_recurrents_66A#1",
@@ -4931,7 +4931,7 @@
   "qoe_annees_recurrence": {
    "cle": "qoe_annees_recurrence",
    "valeur": "3",
-   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P3 : présumé récurrent si présent dans au moins 2 des 3 derniers exercices)",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P3 : présumé récurrent si présent dans au moins 2 des 3 derniers exercices) ; test non concluant avec moins de 3 exercices (pratique de due diligence, décision du 07/12/2026)",
    "surchargee": false,
    "a_verifier": false
   },
@@ -4945,9 +4945,9 @@
   "seuil_qoe_production_immobilisee": {
    "cle": "seuil_qoe_production_immobilisee",
    "valeur": "0.05",
-   "source": "Hypothèse de l'outil (phase 12) : le processus OPTIVY (§5.J) laisse le seuil « X % de la marge brute » à fixer",
+   "source": "Processus OPTIVY §5.J (« X % de la marge brute ») : 5 % retenu par l'outil, validé par l'utilisateur le 07/12/2026 (aucun seuil laissé en blanc)",
    "surchargee": false,
-   "a_verifier": true
+   "a_verifier": false
   },
   "onss_taux_patronal_marchand": {
    "cle": "onss_taux_patronal_marchand",

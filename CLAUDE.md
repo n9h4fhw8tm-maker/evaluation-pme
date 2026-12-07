@@ -19,7 +19,7 @@
 | 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | Validée |
 | 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | Validée |
 | 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | Validée |
-| 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | En attente de validation |
+| 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | Validée |
 | 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | À faire (validé dans son principe) |
 
 Livrables de la phase 0 :
@@ -283,10 +283,10 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   6 avril 2026, demande du 07/12/2026, remplace la décision du 01/12/2026). Hypothèses validées le
   07/12/2026 : fonds propres = 10/15 ; EBITDA comptable comme approximation de l'EBITDA de
   l'art. 275⁹ (saisie possible) ; seuil patrimonial 50 % (docs/PHASE11_DECISIONS.md §4).
-- Phase 12 (en attente de validation) : moteur en règles codées, sans IA (décision du 07/12/2026).
-  Hypothèses à valider : production immobilisée 5 % ; CA dans la matérialité seulement s'il est
-  publié ; alerte P10 en valeurs absolues ; P3 avec deux exercices ; 695 / 696 « à valider »
-  (docs/PHASE12_DECISIONS.md §6). Paramètres `a_verifier` : taux ONSS 25 %, rémunération
+- Phase 12, décidé : moteur en règles codées, sans IA (07/12/2026). Hypothèses validées :
+  production immobilisée 5 % ; CA dans la matérialité seulement s'il est publié ; alerte P10 en
+  valeurs absolues ; test P3 non concluant avec moins de 3 exercices (vérifié en ligne) ;
+  695 / 696 « à valider » (docs/PHASE12_DECISIONS.md §6). Paramètres `a_verifier` : taux ONSS 25 %, rémunération
   minimale ISOC 45.000 € / 51.000 € (loi du 15/07/2026, texte à vérifier).
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
