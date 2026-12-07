@@ -196,8 +196,63 @@ function FormulaireContexte({
             onChange={(e) => setC({ ...c, nom_code: e.target.value || null })}
           />
         </div>
+        <div>
+          <Label htmlFor="ctx-base-valeur">Base de valeur</Label>
+          <Select
+            id="ctx-base-valeur"
+            value={c.base_valeur ?? "marche"}
+            onChange={(e) =>
+              setC({
+                ...c,
+                base_valeur: e.target.value as "marche" | "acquereur_determine",
+              })
+            }
+          >
+            <option value="marche">
+              Valeur de marché (acquéreur financier, hors synergies)
+            </option>
+            <option value="acquereur_determine">Acquéreur déterminé</option>
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="ctx-ifrs16">Convention des multiples de référence</Label>
+          <Select
+            id="ctx-ifrs16"
+            value={c.convention_multiples ?? "pre_ifrs16"}
+            onChange={(e) =>
+              setC({
+                ...c,
+                convention_multiples: e.target.value as "pre_ifrs16" | "post_ifrs16",
+              })
+            }
+          >
+            <option value="pre_ifrs16">Pre-IFRS 16 (loyers dans l'EBITDA)</option>
+            <option value="post_ifrs16">Post-IFRS 16 (loyers hors EBITDA)</option>
+          </Select>
+        </div>
+        <div className="col-span-2">
+          <Label htmlFor="ctx-immobilier">Traitement de l'immobilier</Label>
+          <Select
+            id="ctx-immobilier"
+            value={c.traitement_immobilier ?? "exploitation"}
+            onChange={(e) =>
+              setC({
+                ...c,
+                traitement_immobilier: e.target.value as
+                  | "exploitation"
+                  | "hors_exploitation",
+              })
+            }
+          >
+            <option value="exploitation">Dans l'exploitation (aucun loyer notionnel)</option>
+            <option value="hors_exploitation">
+              Hors exploitation, valorisé à part (loyer de marché déduit de l'EBITDA)
+            </option>
+          </Select>
+        </div>
         <p className="col-span-2 text-xs text-attenue">
-          Le nom de code remplace la dénomination sur la couverture et en pied
+          Base de valeur, convention IFRS 16 et traitement de l'immobilier orientent les
+          options proposées à l'écran Retraitements. Le nom de code remplace la dénomination sur la couverture et en pied
           de page de la présentation client. Le profil détermine le préréglage
           de méthodes proposé ; le nombre d'actions donne la valeur par action à
           la synthèse.

@@ -58,6 +58,9 @@ def _appliquer_identite(db: DossierDB, societe: Societe, contexte: Contexte) -> 
     db.nombre_actions = contexte.nombre_actions
     db.secteur_reference = contexte.secteur_reference  # prereglage : géré par services.methodes
     db.nom_code = (contexte.nom_code or "").strip() or None
+    db.base_valeur = contexte.base_valeur
+    db.convention_multiples = contexte.convention_multiples
+    db.traitement_immobilier = contexte.traitement_immobilier
     db.modifie_le = datetime.now(UTC)
 
 
@@ -205,6 +208,7 @@ def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> 
                 piste=r.piste,
                 origine=r.origine,
                 piece_justificative=r.piece_justificative,
+                option=r.option,
             )
         )
     db_dossier = session.get(DossierDB, dossier_id)
@@ -289,6 +293,7 @@ def lire(session: Session, dossier_id: int) -> Dossier:
             piste=r.piste,
             origine=r.origine if r.origine in ("direction", "analyste") else None,
             piece_justificative=r.piece_justificative,
+            option=r.option,
         )
         for r in session.exec(select(RetraitementDB).where(RetraitementDB.dossier_id == dossier_id))
     ]
@@ -332,6 +337,15 @@ def lire(session: Session, dossier_id: int) -> Dossier:
             secteur_reference=db.secteur_reference,
             prereglage=db.prereglage,
             nom_code=db.nom_code,
+            **{
+                k: v
+                for k, v in (
+                    ("base_valeur", db.base_valeur),
+                    ("convention_multiples", db.convention_multiples),
+                    ("traitement_immobilier", db.traitement_immobilier),
+                )
+                if v is not None
+            },
         ),
         exercices=exercices,
         retraitements=retraitements,

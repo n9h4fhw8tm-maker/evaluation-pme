@@ -31,6 +31,12 @@ export interface Contexte {
   secteur_reference?: string | null;
   prereglage?: Prereglage | null;
   nom_code?: string | null;
+  /** base de valeur : marché (acquéreur financier, hors synergies) ou acquéreur déterminé */
+  base_valeur?: "marche" | "acquereur_determine";
+  /** convention des multiples de référence (IFRS 16) */
+  convention_multiples?: "pre_ifrs16" | "post_ifrs16";
+  /** traitement de l'immobilier dans l'évaluation */
+  traitement_immobilier?: "exploitation" | "hors_exploitation";
 }
 
 export interface Dossier {
@@ -249,6 +255,8 @@ export interface Retraitement {
   /** origine (analyse « quality of earnings ») : direction ou analyste */
   origine?: OrigineAjustement | null;
   piece_justificative?: string | null;
+  /** option du moteur de retraitement acceptée (supprimé si l'alerte est rouverte) */
+  option?: string | null;
 }
 
 export type OrigineAjustement = "direction" | "analyste";
@@ -257,6 +265,8 @@ export interface DecisionPiste {
   statut: "ecartee" | "verifiee";
   justification: string;
   le: string | null;
+  /** option « ne pas retraiter » acceptée (moteur de retraitement) */
+  option?: string | null;
 }
 
 export interface PropositionExercice {
@@ -265,13 +275,84 @@ export interface PropositionExercice {
   effet: MontantStr | null;
 }
 
-export type StatutPiste = "a_traiter" | "retraitee" | "ecartee" | "verifiee";
+export type StatutPiste =
+  | "a_traiter"
+  | "retraitee"
+  | "ecartee"
+  | "verifiee"
+  | "automatique";
 
-/** Alerte de normalisation (retraitement à envisager), GET /dossiers/{id}/analyse → pistes. */
+export type FamilleQoE =
+  | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N";
+export type Defendabilite = "A" | "B" | "C" | "D";
+export type StatutSuggestion =
+  | "recommande"
+  | "a_valider"
+  | "information_requise"
+  | "deconseille"
+  | "automatique";
+
+/** Où trouver le chiffre dans les comptes déposés. */
+export interface Localisation {
+  exercice: string;
+  code: string;
+  libelle: string;
+  emplacement: string;
+  montant: MontantStr | null;
+}
+
+/** Option de retraitement proposée par le moteur (au moins deux par anomalie). */
+export interface OptionRetraitement {
+  id: string;
+  libelle: string;
+  methode_calcul: string;
+  montants: Record<string, MontantStr | null>;
+  proposition: Record<string, PropositionExercice>;
+  nature: NatureAjustement | null;
+  sens: "hausse_ebitda" | "baisse_ebitda" | "neutre";
+  defendabilite: Defendabilite;
+  avantages: string;
+  risques: string;
+  contrepartie: string | null;
+  hypotheses: string[];
+  modele: string | null;
+  niveau: NiveauRetraitement;
+  pro_forma: boolean;
+  ne_pas_retraiter: boolean;
+}
+
+export interface RechercheSuggeree {
+  objet: string;
+  sites: string[];
+  consigne: string;
+}
+
+export interface QuestionClient {
+  priorite: number;
+  piste: string;
+  code: string;
+  question: string;
+  document: string;
+  impact: "eleve" | "moyen" | "faible";
+  recherche: RechercheSuggeree | null;
+}
+
+/** Anomalie ou point de contrôle (GET /dossiers/{id}/analyse → pistes). */
 export interface PisteNormalisation {
   id: string;
   detecteur: string;
   type: "anomalie" | "controle";
+  famille: FamilleQoE | null;
+  code: string;
+  localisations: Localisation[];
+  preuves: string[];
+  recurrence: string | null;
+  options: OptionRetraitement[];
+  option_recommandee: string | null;
+  justification_recommandation: string | null;
+  statut_suggestion: StatutSuggestion;
+  materialite: MontantStr | null;
+  questions: QuestionClient[];
   niveau: NiveauAlerte;
   titre: string;
   constat: string;
@@ -289,6 +370,78 @@ export interface PisteNormalisation {
   statut: StatutPiste;
   decision: DecisionPiste | null;
   retraitements: string[];
+}
+
+export interface PointMineur {
+  piste: string;
+  famille: FamilleQoE | null;
+  description: string;
+  montant: MontantStr | null;
+  exercice: string;
+}
+
+export interface RevueFamille {
+  famille: FamilleQoE;
+  libelle: string;
+  resultat: "anomalie_detectee" | "aucune_anomalie" | "non_verifiable";
+  commentaire: string;
+}
+
+export interface ControleDonnees {
+  exercice: string;
+  controle: string;
+  statut: "ok" | "ecart" | "non_verifiable";
+  detail: string;
+}
+
+export interface LigneFamille {
+  famille: string;
+  libelle: string;
+  montant: MontantStr;
+  automatique: boolean;
+}
+
+/** EBITDA publié → retraitements acceptés par famille → EBITDA normalisé (un exercice). */
+export interface PontFamillesExercice {
+  exercice: string;
+  ebitda_publie: MontantStr | null;
+  lignes: LigneFamille[];
+  ebitda_normalise: MontantStr | null;
+  a_valider: LigneFamille[];
+  ebitda_avec_a_valider: MontantStr | null;
+  pro_forma: LigneFamille[];
+  ebitda_avec_pro_forma: MontantStr | null;
+}
+
+export interface AlerteQoE {
+  type:
+    | "ajustements_excessifs"
+    | "ebitda_negatif_devenu_positif"
+    | "donnees_incompletes"
+    | "incoherence";
+  niveau: NiveauAlerte;
+  message: string;
+}
+
+/** Moteur de retraitement de l'EBITDA (GET /dossiers/{id}/analyse → qoe). */
+export interface AnalyseQoE {
+  niveau_confiance: "eleve" | "moyen" | "faible";
+  raison_confiance: string;
+  convention: "pre_ifrs16" | "post_ifrs16";
+  base_valeur: string;
+  controles: ControleDonnees[];
+  revue: RevueFamille[];
+  points_mineurs: PointMineur[];
+  pont: PontFamillesExercice[];
+  alertes: AlerteQoE[];
+  questions: QuestionClient[];
+  recommandations_en_attente: number;
+}
+
+export interface ResultatAcceptations {
+  acceptees: string[];
+  retraitements: number;
+  ignorees: string[];
 }
 
 export type NatureAjustement = "charge" | "produit";
@@ -458,6 +611,7 @@ export interface Analyse {
   normatif: SyntheseNormative | null;
   normalisation?: NormalisationRetenue | null;
   pistes?: PisteNormalisation[];
+  qoe?: AnalyseQoE | null;
   ratios: SerieRatio[];
   hypotheses: Record<string, HypotheseEffective>;
   alertes: Alerte[];

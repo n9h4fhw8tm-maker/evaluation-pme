@@ -107,15 +107,7 @@ parametres:
     source: "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026"
     date: "2026-12-01"
     a_verifier: false
-    description: "Alertes de normalisation : écart relatif d'un poste (autres produits ou charges d'exploitation, réductions de valeur, provisions) à la médiane des années de référence au-delà duquel le poste est signalé comme inhabituel."
-
-  seuil_piste_materialite:
-    valeur: "0.01"
-    unite: taux
-    source: "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026"
-    date: "2026-12-01"
-    a_verifier: false
-    description: "Alertes de normalisation : montant minimal (en part de l'activité moyenne) pour signaler un écart ; en dessous, l'écart est jugé non significatif."
+    description: "M11 (art. 102 CIR 92) : chute de l'EBITDA par rapport à la médiane des exercices précédents au-delà de laquelle la formule est signalée comme pénalisante. Les alertes de retraitement utilisent seuil_qoe_variation depuis la phase 12."
 
   seuil_piste_personnel:
     valeur: "0.1"
@@ -140,6 +132,111 @@ parametres:
     date: "2026-12-01"
     a_verifier: false
     description: "Alertes de normalisation : part des terrains et constructions (22) dans le total du bilan au-delà de laquelle l'usage de l'immeuble est à vérifier (actif hors exploitation ou loyer de marché, note technique IRE-ITAA)."
+
+  # --- Retraitements de l'EBITDA (phase 12, processus « Quality of Earnings ») ------------------
+  seuil_qoe_variation:
+    valeur: "0.3"
+    unite: taux
+    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (§5.B : variation > 30 % hors tendance) ; choix délégué à l'outil par l'utilisateur le 07/12/2026"
+    date: "2026-12-07"
+    a_verifier: false
+    description: "Écart relatif d'un poste à la médiane des autres exercices au-delà duquel il est signalé comme anormal (familles B, I, K, M)."
+
+  seuil_qoe_materialite_ebitda:
+    valeur: "0.03"
+    unite: taux
+    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P5) ; choix délégué à l'outil par l'utilisateur le 07/12/2026"
+    date: "2026-12-07"
+    a_verifier: false
+    description: "Matérialité (P5) : part de l'EBITDA publié de l'exercice. Le seuil retenu est le plus petit des trois seuils (EBITDA, chiffre d'affaires, montant absolu)."
+
+  seuil_qoe_materialite_ca:
+    valeur: "0.005"
+    unite: taux
+    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P5)"
+    date: "2026-12-07"
+    a_verifier: false
+    description: "Matérialité (P5) : part du chiffre d'affaires (70), seulement s'il est publié."
+
+  seuil_qoe_materialite_absolue:
+    valeur: "5000"
+    unite: eur
+    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P5)"
+    date: "2026-12-07"
+    a_verifier: false
+    description: "Matérialité (P5) : montant absolu en euros."
+
+  qoe_annees_recurrence:
+    valeur: "3"
+    unite: annees
+    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P3 : présumé récurrent si présent dans au moins 2 des 3 derniers exercices)"
+    date: "2026-12-07"
+    a_verifier: false
+    description: "Test de récurrence (P3) : nombre de derniers exercices examinés ; un élément présent dans au moins 2 d'entre eux est présumé récurrent."
+
+  seuil_qoe_alerte_ajustements:
+    valeur: "0.25"
+    unite: taux
+    source: "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P10)"
+    date: "2026-12-07"
+    a_verifier: false
+    description: "Alerte globale (P10) si la somme des retraitements (en valeur absolue) dépasse cette part de l'EBITDA publié."
+
+  seuil_qoe_production_immobilisee:
+    valeur: "0.05"
+    unite: taux
+    source: "Hypothèse de l'outil (phase 12) : le processus OPTIVY (§5.J) laisse le seuil « X % de la marge brute » à fixer"
+    date: "2026-12-07"
+    a_verifier: true
+    description: "Famille J : production immobilisée (72) signalée au-delà de cette part de l'activité (marge brute)."
+
+  onss_taux_patronal_marchand:
+    valeur: "0.25"
+    unite: taux
+    source: "Taux global de cotisations patronales du secteur marchand (taux de base et modération salariale), environ 25 % : Securex Lex4You ; fichier des taux de l'ONSS (socialsecurity.be) à consulter"
+    date: "2026-12-07"
+    a_verifier: true
+    description: "Famille A : coût employeur d'un dirigeant salarié = rémunération brute × (1 + taux), hors réductions structurelles et groupes cibles."
+
+  isoc_remuneration_minimale_dirigeant:
+    valeur: "45000"
+    unite: eur
+    source: "Art. 215, al. 3, 4° CIR 92 : rémunération minimale d'un dirigeant pour le taux réduit ISOC, 45.000 € jusqu'à l'exercice d'imposition 2026 (ou égale au revenu imposable s'il est inférieur)"
+    date: "2026-12-07"
+    a_verifier: true
+    description: "Famille A : plancher de cohérence (jamais un repère de marché) pour les exercices clôturés jusqu'en 2025 (exercice d'imposition 2026)."
+
+  isoc_remuneration_minimale_dirigeant_2027:
+    valeur: "51000"
+    unite: eur
+    source: "Loi du 15 juillet 2026 (relèvement de 45.000 € à 51.000 €), selon OECCBB, « Faut-il porter la rémunération du dirigeant à 51.000 EUR ? » ; texte officiel à vérifier"
+    date: "2026-12-07"
+    a_verifier: true
+    description: "Famille A : plancher de cohérence à partir de l'exercice d'imposition 2027 (exercices clôturés à partir de 2026)."
+
+  benchmark_remuneration_dirigeant_brute:
+    valeur: null
+    unite: eur
+    source: "À saisir : rémunération brute annuelle de marché d'un dirigeant exerçant les mêmes fonctions (étude salariale, offre d'emploi comparable)"
+    date: null
+    a_verifier: true
+    description: "Famille A : repère de marché de la rémunération du dirigeant (aucune valeur par défaut)."
+
+  benchmark_loyer_m2:
+    valeur: null
+    unite: eur
+    source: "À saisir : loyer annuel de marché par m² de biens comparables (annonces, agent immobilier, baromètre de marché)"
+    date: null
+    a_verifier: true
+    description: "Famille C : loyer de marché annuel par m² (aucune valeur par défaut)."
+
+  surface_exploitee_m2:
+    valeur: null
+    unite: m2
+    source: "À saisir : surface exploitée (m²), questionnaire client ou bail"
+    date: null
+    a_verifier: true
+    description: "Famille C : surface des locaux exploités, en m²."
 
   seuil_art102_patrimonial:
     valeur: "0.5"

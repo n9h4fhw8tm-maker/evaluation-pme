@@ -52,7 +52,6 @@ from app.methodes.base import (
 from app.methodes.communs import LIEN_IMPORT, ZERO, ratio_cle
 from app.methodes.registry import register
 from app.models.dossier import Exercice, ProfilSociete
-from app.retraitements.detection import Seuils
 from app.retraitements.hypotheses import valeur as valeur_hypothese
 
 #: date de référence légale : dernier exercice clôturé avant le 01/01/2026
@@ -145,7 +144,8 @@ def diagnostiquer(  # noqa: PLR0912, PLR0915 — une règle par limite document�
     """Avertissements « limites de la formule » à partir des comptes publiés."""
     diag = Diagnostic()
     ce = comptes_publies(ex)
-    seuils = Seuils.depuis(ctx.hypotheses)
+    seuil_ecart = valeur_hypothese(ctx.hypotheses, "seuil_piste_ecart") or Decimal("0.5")
+    seuil_croissance = valeur_hypothese(ctx.hypotheses, "seuil_piste_croissance") or Decimal("0.25")
     profil = ctx.dossier.contexte.profil
     cloture = ex.date_cloture
 
@@ -165,13 +165,13 @@ def diagnostiquer(  # noqa: PLR0912, PLR0915 — une règle par limite document�
         ]
         if len(anciens) >= 2:  # noqa: PLR2004 — médiane d'au moins deux exercices
             ref = median(anciens)
-            if ref > 0 and ebitda < ref * (1 - seuils.ecart):
+            if ref > 0 and ebitda < ref * (1 - seuil_ecart):
                 diag.ajouter(
                     "art102_ebitda_faible",
                     NiveauAlerte.ATTENTION,
                     f"EBITDA de l'exercice clôturé le {cloture:%d/%m/%Y} "
                     f"({texte_entier(ebitda)} €) inférieur de plus de "
-                    f"{texte_pourcentage(seuils.ecart)} à la médiane des exercices précédents "
+                    f"{texte_pourcentage(seuil_ecart)} à la médiane des exercices précédents "
                     f"({texte_entier(ref)} €) : une année faible (investissement, élément "
                     "ponctuel) écrase la valeur forfaitaire.",
                 )
@@ -191,11 +191,11 @@ def diagnostiquer(  # noqa: PLR0912, PLR0915 — une règle par limite document�
         if actuel is not None and avant is not None and avant > 0:
             croissance = actuel / avant - 1
     if profil is ProfilSociete.CROISSANCE or (
-        croissance is not None and croissance > seuils.croissance
+        croissance is not None and croissance > seuil_croissance
     ):
         motif = (
             f"marge brute (9900) en hausse de {texte_pourcentage(croissance)} sur l'exercice"
-            if croissance is not None and croissance > seuils.croissance
+            if croissance is not None and croissance > seuil_croissance
             else "profil « croissance » du dossier"
         )
         diag.ajouter(

@@ -120,7 +120,7 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   // alertes de normalisation : point de contrôle vérifié (justification obligatoire)
   const alerte = page
     .locator("#alertes-normalisation li")
-    .filter({ hasText: "Dépenses personnelles du propriétaire" });
+    .filter({ hasText: "Dépenses personnelles ou non opérationnelles" });
   await alerte.getByRole("button", { name: "Vérifié, rien à retraiter" }).click();
   await alerte.getByLabel(/^Justification/).fill("Grand livre revu, aucun frais privé");
   await alerte.getByRole("button", { name: "Confirmer" }).click();
@@ -132,9 +132,16 @@ test("parcours complet d'une évaluation, sans erreur", async ({ page }) => {
   await expect(
     page
       .locator("#alertes-normalisation li")
-      .filter({ hasText: "Rémunération du dirigeant au prix du marché" })
+      .filter({ hasText: "Rémunération des dirigeants et de la famille au prix du marché" })
       .getByText("Retraitée"),
   ).toBeVisible();
+  // moteur de retraitement : pont par famille, revue des familles et questions au client
+  await expect(
+    page.getByRole("table", { name: "Pont de l'EBITDA publié à l'EBITDA normalisé" }),
+  ).toBeVisible();
+  await expect(page.getByText(/^Questions au client/)).toBeVisible();
+  await page.getByRole("button", { name: /Afficher \(\d+ famille/ }).click();
+  await expect(page.locator("#revue-familles").getByText("Contrôles de cohérence des données")).toBeVisible();
   // amortissements normatifs fixés (investissement annuel moyen)
   await page.getByLabel("Fixer Amortissements normatifs").click();
   await page.getByLabel("Valeur retenue — Amortissements normatifs").fill("75.000");

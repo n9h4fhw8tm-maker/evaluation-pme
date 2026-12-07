@@ -26,7 +26,7 @@ def _toucher(session: Session, dossier_id: int) -> None:
 
 def enregistrer(
     session: Session, dossier_id: int, r: Retraitement, retraitement_id: int | None = None
-) -> None:
+) -> int | None:
     _toucher(session, dossier_id)
     if retraitement_id is None:
         db = RetraitementDB(
@@ -48,9 +48,11 @@ def enregistrer(
     db.impact_fiscal, db.justification = r.impact_fiscal, r.justification
     db.nature, db.modele = r.nature, r.modele
     db.piste, db.origine, db.piece_justificative = r.piste, r.origine, r.piece_justificative
+    db.option = r.option
     db.valeur_comptable, db.valeur_normative = r.valeur_comptable, r.valeur_normative
     session.add(db)
     session.commit()
+    return db.id
 
 
 def supprimer(session: Session, dossier_id: int, retraitement_id: int) -> None:

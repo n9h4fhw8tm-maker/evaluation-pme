@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type {
+  OptionRetraitement,
   Analyse,
   ModeleNormalisation,
   PisteNormalisation,
@@ -44,6 +45,81 @@ const BIBLIOTHEQUE: ModeleNormalisation[] = [
     exemple: "Rémunération portée au coût d'un directeur salarié de marché.",
   },
 ];
+
+const OPTION: OptionRetraitement = {
+  id: "autres_charges_exploitation:2025#1",
+  libelle: "Ramener le poste à son niveau habituel (médiane)",
+  methode_calcul: "Retraitement = écart entre 640/8 publié et la médiane.",
+  montants: { "2025-12-31": "45" },
+  proposition: {
+    "2025-12-31": { valeur_comptable: "60", valeur_normative: "15", effet: "45" },
+  },
+  nature: "charge",
+  sens: "hausse_ebitda",
+  defendabilite: "B",
+  avantages: "Montant identifiable dans les comptes publiés.",
+  risques: "Nature à documenter.",
+  contrepartie: null,
+  hypotheses: [],
+  modele: "remuneration_dirigeant",
+  niveau: "exploitation",
+  pro_forma: false,
+  ne_pas_retraiter: false,
+};
+
+const ANOMALIE: PisteNormalisation = {
+  id: "autres_charges_exploitation:2025",
+  a_verifier: "Détail du compte 64.",
+  codes_bnb: ["640/8"],
+  exercices: ["2025-12-31"],
+  observations: {},
+  reference: "15",
+  source: "Quality of Earnings",
+  detecteur: "autres_charges_exploitation",
+  type: "anomalie",
+  famille: "B",
+  code: "B-01",
+  niveau: "attention",
+  titre: "Autres charges d'exploitation inhabituelles (640/8)",
+  constat: "2025 : 60 € contre une médiane de 15 €.",
+  nature: "charge",
+  proposition: OPTION.proposition,
+  localisations: [
+    {
+      exercice: "2025-12-31",
+      code: "640/8",
+      libelle: "Autres charges d'exploitation",
+      emplacement: "Compte de résultats",
+      montant: "60",
+    },
+  ],
+  preuves: ["comptes_publies"],
+  recurrence: "Présent dans 1 des 3 derniers exercices : non récurrent au sens du test P3.",
+  options: [
+    OPTION,
+    {
+      ...OPTION,
+      id: "autres_charges_exploitation:2025#2",
+      libelle: "Ne pas retraiter",
+      montants: {},
+      proposition: {},
+      defendabilite: "C",
+      modele: null,
+      ne_pas_retraiter: true,
+    },
+  ],
+  option_recommandee: OPTION.id,
+  justification_recommandation: "Montant identifiable.",
+  statut_suggestion: "recommande",
+  materialite: "0.3",
+  questions: [],
+  modele: "remuneration_dirigeant",
+  modeles_alternatifs: [],
+  lien: null,
+  statut: "a_traiter",
+  decision: null,
+  retraitements: [],
+};
 
 function repondre(corps: unknown) {
   return Promise.resolve(new Response(JSON.stringify(corps), { status: 200 }));
@@ -268,10 +344,10 @@ describe("Écran Retraitements", () => {
   it("alertes de normalisation : point de contrôle marqué vérifié avec justification", async () => {
     rendre("retraitements", <Retraitements />);
     expect(
-      await screen.findByText("Alertes de normalisation"),
+      await screen.findByText("Retraitements de l'EBITDA : anomalies détectées"),
     ).toBeInTheDocument();
     const ligne = screen
-      .getByText("Dépenses personnelles du propriétaire")
+      .getByText("Dépenses personnelles ou non opérationnelles")
       .closest("li") as HTMLElement;
     await userEvent.click(
       within(ligne).getByRole("button", { name: "Vérifié, rien à retraiter" }),
@@ -296,34 +372,7 @@ describe("Écran Retraitements", () => {
   });
 
   it("alerte chiffrée : « Retraiter » préremplit l'éditeur et rattache le retraitement", async () => {
-    const anomalie: PisteNormalisation = {
-      id: "autres_charges_exploitation:2025",
-      a_verifier: "Détail du compte 64.",
-      codes_bnb: ["640/8"],
-      exercices: ["2025-12-31"],
-      observations: {},
-      reference: "15",
-      source: "Quality of Earnings",
-      detecteur: "autres_charges_exploitation",
-      type: "anomalie" as const,
-      niveau: "attention" as const,
-      titre: "Autres charges d'exploitation inhabituelles (640/8)",
-      constat: "2025 : 60 € contre une médiane de 15 €.",
-      nature: "charge" as const,
-      proposition: {
-        "2025-12-31": {
-          valeur_comptable: "60",
-          valeur_normative: "15",
-          effet: "45",
-        },
-      },
-      modele: "remuneration_dirigeant",
-      modeles_alternatifs: [],
-      lien: null,
-      statut: "a_traiter" as const,
-      decision: null,
-      retraitements: [],
-    };
+    const anomalie = ANOMALIE;
     const avecAnomalie: Analyse = { ...ANALYSE, pistes: [anomalie] };
     vi.mocked(fetch).mockImplementation((url, init) => {
       if (init?.method && init.method !== "GET") return repondre(RETRAITEMENTS);
@@ -376,5 +425,64 @@ describe("Écran Retraitements", () => {
       expect(appel?.[0]).toBe("/api/dossiers/1/hypotheses/isoc_regime_pme");
       expect(JSON.parse(String(appel?.[1]?.body)).valeur).toBe("1");
     });
+  });
+
+  it("moteur : accepter la recommandation, tout accepter, pont et questions", async () => {
+    const avecAnomalie: Analyse = {
+      ...ANALYSE,
+      pistes: [ANOMALIE, ...(ANALYSE.pistes ?? [])],
+      qoe: ANALYSE.qoe ? { ...ANALYSE.qoe, recommandations_en_attente: 1 } : null,
+    };
+    vi.mocked(fetch).mockImplementation((url, init) => {
+      if (String(url).endsWith("/accepter-recommandations"))
+        return repondre({ acceptees: ["B-01"], retraitements: 1, ignorees: [] });
+      if (init?.method && init.method !== "GET") return repondre({});
+      if (String(url).endsWith("/analyse")) return repondre(avecAnomalie);
+      if (String(url).endsWith("/referentiel/normalisations"))
+        return repondre(BIBLIOTHEQUE);
+      return repondre(RETRAITEMENTS);
+    });
+    rendre("retraitements", <Retraitements />);
+    const ligne = (await screen.findByText(ANOMALIE.titre)).closest("li") as HTMLElement;
+    expect(within(ligne).getByText("Recommandé")).toBeInTheDocument();
+    expect(within(ligne).getByText(/2025 : \+45 €/)).toBeInTheDocument();
+    // localisation et options dans le détail
+    await userEvent.click(within(ligne).getByRole("button", { name: /Options, localisation/ }));
+    expect(
+      within(ligne).getByText(/Compte de résultats, rubrique 640\/8/),
+    ).toBeInTheDocument();
+    expect(within(ligne).getAllByText("B — normatif étayé")).toHaveLength(2);
+    await userEvent.click(
+      within(ligne).getByRole("button", { name: "Accepter la recommandation (B-01)" }),
+    );
+    await waitFor(() => {
+      const appel = vi
+        .mocked(fetch)
+        .mock.calls.find(([url]) => String(url).endsWith("/accepter"));
+      expect(appel?.[0]).toBe(
+        "/api/dossiers/1/pistes/autres_charges_exploitation%3A2025/accepter",
+      );
+      expect(JSON.parse(String(appel?.[1]?.body))).toEqual({
+        option: OPTION.id,
+        justification: null,
+      });
+    });
+    await userEvent.click(
+      screen.getByRole("button", { name: /Accepter les 1 recommandation/ }),
+    );
+    expect(
+      await screen.findByText(/1 recommandation\(s\) acceptée\(s\) \(B-01\)/),
+    ).toBeInTheDocument();
+    // pont par famille et questions au client
+    const pont = screen.getByRole("table", {
+      name: "Pont de l'EBITDA publié à l'EBITDA normalisé",
+    });
+    expect(
+      within(pont).getByText(/76A \/ 66A exclus automatiquement/),
+    ).toBeInTheDocument();
+    expect(
+      within(pont).getByText("EBITDA normalisé (retraitements acceptés)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/^Questions au client/)).toBeInTheDocument();
   });
 });

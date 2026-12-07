@@ -17,6 +17,12 @@ import type {
 import { AlertesNormalisation } from "@/components/retraitements/AlertesNormalisation";
 import { AnneesReference } from "@/components/retraitements/AnneesReference";
 import {
+  PontFamilles,
+  QuestionsClient,
+  ReperesMarche,
+  RevueFamilles,
+} from "@/components/retraitements/MoteurQoE";
+import {
   CATEGORIES,
   NIVEAUX,
   cleSerie,
@@ -92,7 +98,26 @@ export function Retraitements() {
       <AlertesNormalisation
         did={did}
         pistes={analyse.pistes ?? []}
-        onRetraiter={(piste, modele) => ouvrir({ modele, piste })}
+        qoe={analyse.qoe}
+        onModifier={(piste, option, modele) =>
+          ouvrir({
+            // option choisie : montants proposés par le serveur, justification de la
+            // recommandation (source et défendabilité) préremplie
+            modele: modele && {
+              ...modele,
+              libelle: `${piste.code} ${piste.titre}`,
+              justification:
+                piste.justification_recommandation ?? modele.justification,
+            },
+            piste: option
+              ? {
+                  ...piste,
+                  proposition: option.proposition,
+                  nature: option.nature ?? piste.nature,
+                }
+              : piste,
+          })
+        }
         onVoir={(piste) => {
           if (piste.statut === "retraitee") {
             const lies = (retraitements ?? []).filter(
@@ -109,6 +134,16 @@ export function Retraitements() {
           else if (piste.lien === "poids") defiler("annees-reference");
         }}
       />
+      {analyse.qoe && (
+        <>
+          <PontFamilles pont={analyse.qoe.pont} />
+          <QuestionsClient qoe={analyse.qoe} />
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <RevueFamilles qoe={analyse.qoe} />
+            <ReperesMarche did={did} hypotheses={analyse.hypotheses} />
+          </div>
+        </>
+      )}
       <AnneesReference
         key={JSON.stringify(parametres)}
         did={did}

@@ -253,8 +253,8 @@ export function Rapport() {
       ok: ouvertes.length === 0,
       texte:
         ouvertes.length === 0
-          ? "Alertes de normalisation traitées (retraitées, écartées ou vérifiées)"
-          : `${ouvertes.length} alerte(s) de normalisation à traiter (écran Retraitements)`,
+          ? "Alertes de retraitement traitées (acceptées, non retraitées ou vérifiées)"
+          : `${ouvertes.length} alerte(s) de retraitement à traiter (écran Retraitements)`,
     });
   }
   if (evaluation) {

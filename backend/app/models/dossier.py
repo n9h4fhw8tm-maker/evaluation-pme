@@ -90,6 +90,11 @@ class Contexte(Modele):
     prereglage: str | None = None  # préréglage de méthodes retenu (SPEC §9.2)
     #: nom de code du projet (confidentialité) : remplace la dénomination dans la présentation
     nom_code: str | None = Field(default=None, max_length=60)
+    #: retraitements de l'EBITDA (phase 12) : base de valeur (marché = acquéreur financier, hors
+    #: synergies), convention des multiples de référence (IFRS 16) et traitement de l'immobilier
+    base_valeur: Literal["marche", "acquereur_determine"] = "marche"
+    convention_multiples: Literal["pre_ifrs16", "post_ifrs16"] = "pre_ifrs16"
+    traitement_immobilier: Literal["exploitation", "hors_exploitation"] = "exploitation"
 
     @field_validator("quote_part_evaluee")
     @classmethod
@@ -190,6 +195,9 @@ class Retraitement(Modele):
     #: (à vérifier sur pièces) ou ajouté par l'analyste au terme de ses diligences
     origine: Literal["direction", "analyste"] | None = None
     piece_justificative: str | None = Field(default=None, max_length=500)
+    #: option du moteur de retraitement acceptée (phase 12) : retraitement créé par
+    #: l'acceptation, supprimé si l'alerte est rouverte
+    option: str | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -270,6 +278,8 @@ class DecisionPiste(Modele):
     statut: Literal["ecartee", "verifiee"]
     justification: str = Field(min_length=1, max_length=2000)
     le: datetime | None = None
+    #: option « ne pas retraiter » acceptée (phase 12), ou None (rejet de la recommandation)
+    option: str | None = None
 
 
 class Hypothese(Modele):

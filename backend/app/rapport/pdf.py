@@ -85,8 +85,14 @@ STATUTS_PISTES = {
     "retraitee": "Retraitée",
     "ecartee": "Écartée",
     "verifiee": "Vérifiée",
+    "automatique": "Exclue automatiquement",
 }
 ALERTES_ANALYSE_EXCLUES = frozenset({"pistes_normalisation"})  # détaillées en section 4
+RESULTATS_REVUE = {
+    "anomalie_detectee": "Anomalie détectée",
+    "aucune_anomalie": "Aucune anomalie",
+    "non_verifiable": "Non vérifiable",
+}
 
 
 def _environnement() -> jinja2.Environment:
@@ -178,6 +184,22 @@ def contexte_rapport(
         limites.append(
             "BFR normatif non saisi : les méthodes qui en dépendent ne sont pas chiffrées."
         )
+    pont_lignes: list[tuple[str, str]] = []
+    if a.qoe:
+        vues: dict[str, str] = {}
+        for p in a.qoe.pont:
+            for lg in p.lignes:
+                cle = f"{lg.famille}|{int(lg.automatique)}"
+                prefixe = f"{lg.famille}. " if lg.famille != "saisi" else ""
+                vues.setdefault(cle, prefixe + lg.libelle)
+        pont_lignes = list(vues.items())
+
+    def pont_montant(p: Any, cle: str) -> Any:  # noqa: ANN401 — ligne du pont (Decimal ou None)
+        return next(
+            (lg.montant for lg in p.lignes if f"{lg.famille}|{int(lg.automatique)}" == cle),
+            None,
+        )
+
     logo = resources.files("app.rapport").joinpath("templates/logo-optivy.png").read_bytes()
     bce = dossier.societe.bce
     return {
@@ -206,6 +228,10 @@ def contexte_rapport(
         "fichiers": fichiers,
         "limites": limites,
         "statuts_pistes": STATUTS_PISTES,
+        "resultats_revue": RESULTATS_REVUE,
+        "pont_lignes": pont_lignes,
+        "pont_montant": pont_montant,
+        "questions_ouvertes": a.qoe.questions if a.qoe else [],
     }
 
 

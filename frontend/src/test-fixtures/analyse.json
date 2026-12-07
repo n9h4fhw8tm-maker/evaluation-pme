@@ -1950,13 +1950,135 @@
  },
  "pistes": [
   {
+   "id": "remuneration_dirigeant",
+   "detecteur": "remuneration_dirigeant",
+   "type": "controle",
+   "famille": "A",
+   "code": "A-01",
+   "niveau": "info",
+   "titre": "Rémunération des dirigeants et de la famille au prix du marché",
+   "constat": "Frais de personnel 2025 : 300 € (4 ETP). Schéma abrégé ou micro : la rémunération des dirigeants n'est pas publiée, elle doit être reconstituée (questionnaire) et n'est jamais supposée nulle.",
+   "a_verifier": "Coût complet de chaque dirigeant (salaire, société de management, avantages, pension) comparé au coût d'un dirigeant de remplacement. Membres de la famille non ou sous-rémunérés. Un dirigeant actionnaire passif n'a pas de coût de remplacement. Avantages en nature et dépenses privées : famille F.",
+   "codes_bnb": [
+    "62",
+    "9087"
+   ],
+   "exercices": [
+    "2024-12-31",
+    "2025-12-31"
+   ],
+   "observations": {
+    "2024-12-31": null,
+    "2025-12-31": null
+   },
+   "reference": null,
+   "nature": "charge",
+   "proposition": {},
+   "localisations": [
+    {
+     "exercice": "2024-12-31",
+     "code": "62",
+     "libelle": "Rémunérations, charges sociales et pensions (+)/(-)",
+     "emplacement": "Compte de résultats",
+     "montant": "290"
+    },
+    {
+     "exercice": "2025-12-31",
+     "code": "62",
+     "libelle": "Rémunérations, charges sociales et pensions (+)/(-)",
+     "emplacement": "Compte de résultats",
+     "montant": "300"
+    }
+   ],
+   "preuves": [
+    "comptes_publies"
+   ],
+   "recurrence": null,
+   "options": [
+    {
+     "id": "remuneration_dirigeant#1",
+     "libelle": "Remplacer le coût effectif par le coût de remplacement de marché",
+     "methode_calcul": "Retraitement = coût effectif du dirigeant (rémunération, charges, avantages, assurance groupe, véhicule) − coût employeur de marché pour les fonctions réellement exercées ; négatif si le dirigeant est sous-payé.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": "charge",
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Principe incontestable : un acquéreur doit rémunérer la direction au prix du marché (avis CNC 2016/15 pour la comptabilisation).",
+     "risques": "Le repère de marché et le coût effectif doivent être documentés ; un dirigeant sous-payé donne un retraitement négatif (P2, symétrie).",
+     "contrepartie": null,
+     "hypotheses": [
+      "Coût de marché = rémunération brute de marché × (1 + taux ONSS patronal) [benchmark_remuneration_dirigeant_brute : À saisir : rémunération brute annuelle de marché d'un dirigeant exerçant les mêmes fonctions (étude salariale, offre d'emploi comparable) ; onss_taux_patronal_marchand : Taux global de cotisations patronales du secteur marchand (taux de base et modération salariale), environ 25 % : Securex Lex4You ; fichier des taux de l'ONSS (socialsecurity.be) à consulter]",
+      "Plancher de cohérence (jamais un repère de marché) : isoc_remuneration_minimale_dirigeant : Art. 215, al. 3, 4° CIR 92 : rémunération minimale d'un dirigeant pour le taux réduit ISOC, 45.000 € jusqu'à l'exercice d'imposition 2026 (ou égale au revenu imposable s'il est inférieur)"
+     ],
+     "modele": "remuneration_dirigeant",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "remuneration_dirigeant#2",
+     "libelle": "Ne pas retraiter",
+     "methode_calcul": "Aucun ajustement : le montant publié est conservé.",
+     "montants": {},
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "C",
+     "avantages": "Seulement si la rémunération est documentée comme conforme au marché.",
+     "risques": "Un acquéreur contestera une rémunération non documentée ; jamais supposée nulle.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": true
+    }
+   ],
+   "option_recommandee": "remuneration_dirigeant#1",
+   "justification_recommandation": "Remplacer le coût effectif par le coût de remplacement de marché (défendabilité B) : Principe incontestable : un acquéreur doit rémunérer la direction au prix du marché (avis CNC 2016/15 pour la comptabilisation).",
+   "statut_suggestion": "information_requise",
+   "materialite": null,
+   "questions": [
+    {
+     "priorite": 0,
+     "piste": "remuneration_dirigeant",
+     "code": "A-01",
+     "question": "Pour chaque dirigeant et membre de la famille actif : fonction, temps consacré, statut (salarié, mandataire, société de management), coût total supporté par la société (rémunération, charges sociales, avantages de toute nature, assurance groupe / EIP, véhicule) et compte utilisé (618, 6201, 613…).",
+     "document": "Fiches de rémunération, factures et convention de la société de management, fiches 281.20 / 281.10.",
+     "impact": "eleve",
+     "recherche": {
+      "objet": "Rémunération brute annuelle de marché d'un dirigeant exerçant les mêmes fonctions (taille de l'entreprise, secteur, temps consacré)",
+      "sites": [
+       "statbel.fgov.be — Salaires et coût de la main-d'œuvre",
+       "Études de rémunération des secrétariats sociaux (SD Worx, Securex, Partena Professional)",
+       "Offres d'emploi de directeurs de PME comparables"
+      ],
+      "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
+     }
+    }
+   ],
+   "modele": "remuneration_dirigeant",
+   "modeles_alternatifs": [],
+   "lien": null,
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.A ; Avis CNC 2016/15 (rémunération des administrateurs et gérants) ; Art. 215, al. 3, 4° CIR 92 (taux réduit ISOC, rémunération minimale du dirigeant)",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
    "id": "non_recurrents_76A",
    "detecteur": "non_recurrents_76A",
    "type": "controle",
+   "famille": "B",
+   "code": "B-01",
    "niveau": "info",
    "titre": "Produits d'exploitation non récurrents (76A)",
-   "constat": "2025 : 20 €. Exclus automatiquement de l'EBITDA normatif.",
-   "a_verifier": "Nature des éléments (plus-values de cession, sinistres, restructuration, litiges). S'ils se reproduisent chaque année (cessions régulières de véhicules, indemnités habituelles), réintégrer la part récurrente dans l'EBITDA normatif.",
+   "constat": "2025 : 20 €. Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3. Exclus automatiquement de l'EBITDA normalisé par le pont normatif.",
+   "a_verifier": "Nature de chaque élément (plus-values de cession, sinistres, restructuration, litiges, indemnités). Une charge non récurrente qui a généré un produit récurrent (recrutement, lancement) ne se retraite pas si ce produit reste dans l'EBITDA.",
    "codes_bnb": [
     "76A"
    ],
@@ -1969,12 +2091,84 @@
    },
    "reference": null,
    "nature": "produit",
-   "proposition": {},
+   "proposition": {
+    "2025-12-31": {
+     "valeur_comptable": "0",
+     "valeur_normative": "20",
+     "effet": "20"
+    }
+   },
+   "localisations": [
+    {
+     "exercice": "2025-12-31",
+     "code": "76A",
+     "libelle": "Produits d’exploitation non récurrents",
+     "emplacement": "Compte de résultats",
+     "montant": "20"
+    }
+   ],
+   "preuves": [
+    "comptes_publies"
+   ],
+   "recurrence": "Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3.",
+   "options": [
+    {
+     "id": "non_recurrents_76A#1",
+     "libelle": "Exclure de l'EBITDA normalisé (appliqué automatiquement)",
+     "methode_calcul": "−76A de chaque exercice (pont normatif).",
+     "montants": {
+      "2025-12-31": "-20"
+     },
+     "proposition": {},
+     "nature": null,
+     "sens": "baisse_ebitda",
+     "defendabilite": "A",
+     "avantages": "Montant identifiable dans les comptes publiés ; nature non récurrente déclarée par la société (avis CNC 2016/24).",
+     "risques": "Un élément qui se répète n'est pas non récurrent (P3) : l'exclusion chaque année sera contestée par l'acquéreur.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "non_recurrents_76A#2",
+     "libelle": "Réintégrer dans l'EBITDA (élément récurrent)",
+     "methode_calcul": "Réintégration de la part récurrente : +76A.",
+     "montants": {
+      "2025-12-31": "20"
+     },
+     "proposition": {
+      "2025-12-31": {
+       "valeur_comptable": "0",
+       "valeur_normative": "20",
+       "effet": "20"
+      }
+     },
+     "nature": "produit",
+     "sens": "hausse_ebitda",
+     "defendabilite": "C",
+     "avantages": "Seulement si l'élément se reproduit malgré sa classification.",
+     "risques": "Contredit la classification publiée sans élément probant.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "reintegration_non_recurrent",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    }
+   ],
+   "option_recommandee": "non_recurrents_76A#1",
+   "justification_recommandation": "Élément publié en non récurrent, non répété : l'exclusion automatique du pont normatif est conservée (avis CNC 2016/24).",
+   "statut_suggestion": "automatique",
+   "materialite": "0.1142857142857142857142857143",
+   "questions": [],
    "modele": "reintegration_non_recurrent",
    "modeles_alternatifs": [],
    "lien": null,
-   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
-   "statut": "a_traiter",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.B ; Avis CNC 2016/24 (produits et charges non récurrents) ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "automatique",
    "decision": null,
    "retraitements": []
   },
@@ -1982,10 +2176,12 @@
    "id": "non_recurrents_66A",
    "detecteur": "non_recurrents_66A",
    "type": "controle",
+   "famille": "B",
+   "code": "B-02",
    "niveau": "info",
    "titre": "Charges d'exploitation non récurrentes (66A)",
-   "constat": "2025 : 5 €. Exclus automatiquement de l'EBITDA normatif.",
-   "a_verifier": "Nature des éléments (plus-values de cession, sinistres, restructuration, litiges). S'ils se reproduisent chaque année (cessions régulières de véhicules, indemnités habituelles), réintégrer la part récurrente dans l'EBITDA normatif.",
+   "constat": "2025 : 5 €. Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3. Exclus automatiquement de l'EBITDA normalisé par le pont normatif.",
+   "a_verifier": "Nature de chaque élément (plus-values de cession, sinistres, restructuration, litiges, indemnités). Une charge non récurrente qui a généré un produit récurrent (recrutement, lancement) ne se retraite pas si ce produit reste dans l'EBITDA.",
    "codes_bnb": [
     "66A"
    ],
@@ -1998,41 +2194,180 @@
    },
    "reference": null,
    "nature": "charge",
-   "proposition": {},
+   "proposition": {
+    "2025-12-31": {
+     "valeur_comptable": "0",
+     "valeur_normative": "5",
+     "effet": "-5"
+    }
+   },
+   "localisations": [
+    {
+     "exercice": "2025-12-31",
+     "code": "66A",
+     "libelle": "Charges d’exploitation non récurrentes",
+     "emplacement": "Compte de résultats",
+     "montant": "5"
+    }
+   ],
+   "preuves": [
+    "comptes_publies"
+   ],
+   "recurrence": "Présent dans 1 des 2 derniers exercices : non récurrent au sens du test P3.",
+   "options": [
+    {
+     "id": "non_recurrents_66A#1",
+     "libelle": "Exclure de l'EBITDA normalisé (appliqué automatiquement)",
+     "methode_calcul": "+66A de chaque exercice (pont normatif).",
+     "montants": {
+      "2025-12-31": "5"
+     },
+     "proposition": {},
+     "nature": null,
+     "sens": "hausse_ebitda",
+     "defendabilite": "A",
+     "avantages": "Montant identifiable dans les comptes publiés ; nature non récurrente déclarée par la société (avis CNC 2016/24).",
+     "risques": "Un élément qui se répète n'est pas non récurrent (P3) : l'exclusion chaque année sera contestée par l'acquéreur.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "non_recurrents_66A#2",
+     "libelle": "Réintégrer dans l'EBITDA (élément récurrent)",
+     "methode_calcul": "Réintégration de la part récurrente : −66A.",
+     "montants": {
+      "2025-12-31": "-5"
+     },
+     "proposition": {
+      "2025-12-31": {
+       "valeur_comptable": "0",
+       "valeur_normative": "5",
+       "effet": "-5"
+      }
+     },
+     "nature": "charge",
+     "sens": "baisse_ebitda",
+     "defendabilite": "C",
+     "avantages": "Seulement si l'élément se reproduit malgré sa classification.",
+     "risques": "Contredit la classification publiée sans élément probant.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "reintegration_non_recurrent",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    }
+   ],
+   "option_recommandee": "non_recurrents_66A#1",
+   "justification_recommandation": "Élément publié en non récurrent, non répété : l'exclusion automatique du pont normatif est conservée (avis CNC 2016/24).",
+   "statut_suggestion": "automatique",
+   "materialite": "0.02857142857142857142857142857",
+   "questions": [],
    "modele": "reintegration_non_recurrent",
    "modeles_alternatifs": [],
    "lien": null,
-   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
-   "statut": "a_traiter",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.B ; Avis CNC 2016/24 (produits et charges non récurrents) ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "automatique",
    "decision": null,
    "retraitements": []
   },
   {
-   "id": "remuneration_dirigeant",
-   "detecteur": "remuneration_dirigeant",
+   "id": "loyers_parties_liees",
+   "detecteur": "loyers_parties_liees",
    "type": "controle",
+   "famille": "C",
+   "code": "C-01",
    "niveau": "info",
-   "titre": "Rémunération du dirigeant au prix du marché",
-   "constat": "Frais de personnel 2025 : 300 € (4 ETP).",
-   "a_verifier": "Coût complet de la direction (salaire, société de management, avantages, pension) comparé au coût d'un dirigeant de remplacement. Membres de la famille non ou sous-rémunérés. Rémunérations variables non récurrentes.",
-   "codes_bnb": [
-    "62",
-    "9087"
-   ],
+   "titre": "Loyers payés à un actionnaire, un dirigeant ou une société liée",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés (les loyers sont compris dans les services et biens divers) : point de diligence.",
+   "a_verifier": "Bail conclu avec une partie liée : loyer comparé au marché, dans les deux sens (un loyer inférieur au marché donne un retraitement négatif, P2).",
+   "codes_bnb": [],
    "exercices": [
     "2025-12-31"
    ],
    "observations": {},
    "reference": null,
-   "nature": "charge",
+   "nature": null,
    "proposition": {},
-   "modele": "remuneration_dirigeant",
-   "modeles_alternatifs": [
-    "aidants_familiaux",
-    "remuneration_variable_exceptionnelle"
+   "localisations": [],
+   "preuves": [
+    "comptes_publies"
    ],
+   "recurrence": null,
+   "options": [
+    {
+     "id": "loyers_parties_liees#1",
+     "libelle": "Aligner le loyer sur le marché",
+     "methode_calcul": "Retraitement = loyer payé − loyer de marché (loyer par m² × surface), chaque exercice ; positif si le loyer est supérieur au marché.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": "charge",
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Principe de pleine concurrence ; le repreneur paiera un loyer de marché.",
+     "risques": "Bail et repère de marché à documenter.",
+     "contrepartie": null,
+     "hypotheses": [
+      "Loyer normatif = loyer de marché par m² × surface exploitée [benchmark_loyer_m2 : À saisir : loyer annuel de marché par m² de biens comparables (annonces, agent immobilier, baromètre de marché) ; surface_exploitee_m2 : À saisir : surface exploitée (m²), questionnaire client ou bail]"
+     ],
+     "modele": "loyer_partie_liee",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "loyers_parties_liees#2",
+     "libelle": "Ne pas retraiter",
+     "methode_calcul": "Aucun ajustement : le montant publié est conservé.",
+     "montants": {},
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Aucun bail avec une partie liée, ou loyer documenté au prix du marché.",
+     "risques": "Un loyer de complaisance fausse l'EBITDA.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": true
+    }
+   ],
+   "option_recommandee": "loyers_parties_liees#1",
+   "justification_recommandation": "Aligner le loyer sur le marché (défendabilité B) : Principe de pleine concurrence ; le repreneur paiera un loyer de marché.",
+   "statut_suggestion": "information_requise",
+   "materialite": null,
+   "questions": [
+    {
+     "priorite": 0,
+     "piste": "loyers_parties_liees",
+     "code": "C-01",
+     "question": "Les locaux sont-ils loués à un actionnaire, un dirigeant ou une société liée ? Si oui : loyer annuel, surface, durée du bail.",
+     "document": "Bail, quittances de loyer.",
+     "impact": "eleve",
+     "recherche": {
+      "objet": "Loyer annuel de marché par m² de locaux comparables (même commune, même type de bien)",
+      "sites": [
+       "immoweb.be ou zimmo.be — biens commerciaux et bureaux à louer",
+       "Baromètres de marché des conseils immobiliers (bureaux, entrepôts, commerces)",
+       "Un agent immobilier local"
+      ],
+      "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
+     }
+    }
+   ],
+   "modele": "loyer_partie_liee",
+   "modeles_alternatifs": [],
    "lien": null,
-   "source": "Pratique des rapports d'évaluation de PME",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.C ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
    "statut": "a_traiter",
    "decision": null,
    "retraitements": []
@@ -2041,25 +2376,106 @@
    "id": "parties_liees",
    "detecteur": "parties_liees",
    "type": "controle",
+   "famille": "E",
+   "code": "E-01",
    "niveau": "info",
-   "titre": "Transactions avec des parties liées",
+   "titre": "Transactions avec des parties liées et intragroupe",
    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
-   "a_verifier": "Loyer payé à l'actionnaire ou à une société liée, frais de gestion facturés par l'actionnaire, biens mis à disposition gratuitement, achats ou ventes intragroupe : ramener chaque flux au prix de marché.",
+   "a_verifier": "Frais de gestion payés ou reçus, refacturations, achats ou ventes intragroupe, services rendus gratuitement par le groupe ou l'actionnaire (comptabilité, informatique, locaux, personnel détaché) : ramener chaque flux au prix de marché, ajouter le coût des services gratuits qui disparaîtront.",
    "codes_bnb": [],
    "exercices": [
     "2025-12-31"
    ],
    "observations": {},
    "reference": null,
-   "nature": "charge",
+   "nature": null,
    "proposition": {},
-   "modele": "loyer_partie_liee",
-   "modeles_alternatifs": [
-    "frais_intragroupe",
-    "mise_a_disposition"
+   "localisations": [],
+   "preuves": [
+    "comptes_publies"
    ],
+   "recurrence": null,
+   "options": [
+    {
+     "id": "parties_liees#1",
+     "libelle": "Retraiter aux conditions de pleine concurrence",
+     "methode_calcul": "Retraitement = montant facturé − prix de marché du service (ou coût de remplacement d'un service gratuit), chaque exercice.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": "charge",
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Principe de pleine concurrence ; neutralise les frais sans service réel.",
+     "risques": "Contrats et prix de marché à documenter.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "frais_intragroupe",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "parties_liees#2",
+     "libelle": "Pro forma autonome (fonctions centralisées)",
+     "methode_calcul": "Coût autonome estimé des fonctions aujourd'hui assurées par le groupe.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": "charge",
+     "sens": "neutre",
+     "defendabilite": "C",
+     "avantages": "Adapté si une séparation du groupe est prévue.",
+     "risques": "Estimation prospective non vérifiable.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "frais_intragroupe",
+     "niveau": "exploitation",
+     "pro_forma": true,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "parties_liees#3",
+     "libelle": "Ne pas retraiter",
+     "methode_calcul": "Aucun ajustement : le montant publié est conservé.",
+     "montants": {},
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Aucune transaction avec une partie liée, ou transactions documentées au prix du marché.",
+     "risques": "Des frais de groupe hors marché faussent l'EBITDA dans les deux sens.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": true
+    }
+   ],
+   "option_recommandee": "parties_liees#1",
+   "justification_recommandation": "Retraiter aux conditions de pleine concurrence (défendabilité B) : Principe de pleine concurrence ; neutralise les frais sans service réel.",
+   "statut_suggestion": "information_requise",
+   "materialite": null,
+   "questions": [
+    {
+     "priorite": 0,
+     "piste": "parties_liees",
+     "code": "E-01",
+     "question": "Liste des flux avec les sociétés liées, l'actionnaire et les dirigeants (frais de gestion, refacturations, achats, ventes, services gratuits) et leurs conditions.",
+     "document": "Conventions de management, contrats intragroupe, factures.",
+     "impact": "eleve",
+     "recherche": null
+    }
+   ],
+   "modele": "frais_intragroupe",
+   "modeles_alternatifs": [],
    "lien": null,
-   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.E ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
    "statut": "a_traiter",
    "decision": null,
    "retraitements": []
@@ -2068,10 +2484,12 @@
    "id": "frais_prives",
    "detecteur": "frais_prives",
    "type": "controle",
+   "famille": "F",
+   "code": "F-01",
    "niveau": "info",
-   "titre": "Dépenses personnelles du propriétaire",
-   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
-   "a_verifier": "Véhicules, voyages, frais de représentation ou dépenses privées supportés par la société et qui disparaîtront après la cession : neutraliser.",
+   "titre": "Dépenses personnelles ou non opérationnelles",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+   "a_verifier": "Véhicules disproportionnés, voyages, réceptions, dons, sponsoring lié à des intérêts privés, dépenses non admises élevées (déclaration ISOC) : rajouter le montant prouvé, net de la part professionnelle.",
    "codes_bnb": [],
    "exercices": [
     "2025-12-31"
@@ -2080,37 +2498,92 @@
    "reference": null,
    "nature": null,
    "proposition": {},
+   "localisations": [],
+   "preuves": [
+    "comptes_publies"
+   ],
+   "recurrence": null,
+   "options": [
+    {
+     "id": "frais_prives#1",
+     "libelle": "Rajouter le montant prouvé des dépenses privées",
+     "methode_calcul": "Retraitement = dépenses privées justifiées (pièces, balance), nettes de la part professionnelle, chaque exercice.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": "charge",
+     "sens": "neutre",
+     "defendabilite": "A",
+     "avantages": "Fondé sur des pièces : incontestable.",
+     "risques": "Exige la balance ou le grand livre détaillé.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "avantages_nature",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "frais_prives#2",
+     "libelle": "Estimation sans pièce justificative",
+     "methode_calcul": "Montant estimé sans pièce : jamais appliqué par défaut, aucun pourcentage forfaitaire.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": "charge",
+     "sens": "neutre",
+     "defendabilite": "C",
+     "avantages": "Aucun, tant qu'aucune pièce n'est produite.",
+     "risques": "Hausse de l'EBITDA sans preuve : premier point attaqué en négociation.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "avantages_nature",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "frais_prives#3",
+     "libelle": "Ne pas retraiter",
+     "methode_calcul": "Aucun ajustement : le montant publié est conservé.",
+     "montants": {},
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Aucune dépense privée identifiée dans le grand livre.",
+     "risques": "À revoir si la déclaration ISOC montre des dépenses non admises élevées.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": true
+    }
+   ],
+   "option_recommandee": "frais_prives#1",
+   "justification_recommandation": "Rajouter le montant prouvé des dépenses privées (défendabilité A) : Fondé sur des pièces : incontestable.",
+   "statut_suggestion": "information_requise",
+   "materialite": null,
+   "questions": [
+    {
+     "priorite": 0,
+     "piste": "frais_prives",
+     "code": "F-01",
+     "question": "Dépenses à caractère privé supportées par la société (véhicules, voyages, réceptions, dons) et montant des dépenses non admises de la déclaration ISOC, par exercice.",
+     "document": "Grand livre des comptes 61 et 64, déclarations ISOC (relevé des dépenses non admises).",
+     "impact": "eleve",
+     "recherche": null
+    }
+   ],
    "modele": "avantages_nature",
    "modeles_alternatifs": [],
    "lien": null,
-   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
-   "statut": "a_traiter",
-   "decision": null,
-   "retraitements": []
-  },
-  {
-   "id": "litiges_restructuration",
-   "detecteur": "litiges_restructuration",
-   "type": "controle",
-   "niveau": "info",
-   "titre": "Litiges, indemnités de licenciement, restructuration",
-   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
-   "a_verifier": "Frais de litige, indemnités de rupture, coûts de réorganisation hors charges non récurrentes (66A). Demander les pièces (factures, registre du personnel) et vérifier si les postes supprimés ont été remplacés : dans ce cas, l'ajustement doit être revu.",
-   "codes_bnb": [],
-   "exercices": [
-    "2025-12-31"
-   ],
-   "observations": {},
-   "reference": null,
-   "nature": null,
-   "proposition": {},
-   "modele": "indemnites_licenciement",
-   "modeles_alternatifs": [
-    "litiges_sinistres",
-    "honoraires_non_recurrents"
-   ],
-   "lien": null,
-   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.F ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
    "statut": "a_traiter",
    "decision": null,
    "retraitements": []
@@ -2119,10 +2592,12 @@
    "id": "ajustements_audit",
    "detecteur": "ajustements_audit",
    "type": "controle",
+   "famille": "K",
+   "code": "K-01",
    "niveau": "info",
-   "titre": "Ajustements d'audit non comptabilisés et écritures de clôture",
+   "titre": "Ajustements d'audit non comptabilisés, changements de règles d'évaluation",
    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
-   "a_verifier": "Ajustements proposés par le réviseur mais non comptabilisés (sous le seuil de matérialité), écritures de régularisation de fin d'exercice, écarts aux règles d'évaluation (stocks, amortissements, provisions insuffisantes).",
+   "a_verifier": "Ajustements proposés par le réviseur mais non comptabilisés, écritures de régularisation de fin d'exercice, changement des règles d'évaluation (stocks, amortissements) ou redressement d'exercices antérieurs : retraiter pour que les exercices soient comparables.",
    "codes_bnb": [],
    "exercices": [
     "2025-12-31"
@@ -2131,10 +2606,71 @@
    "reference": null,
    "nature": null,
    "proposition": {},
+   "localisations": [],
+   "preuves": [
+    "comptes_publies"
+   ],
+   "recurrence": null,
+   "options": [
+    {
+     "id": "ajustements_audit#1",
+     "libelle": "Corriger l'élément documenté",
+     "methode_calcul": "Montant établi sur pièces, rattaché à l'exercice concerné.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "A",
+     "avantages": "Fondé sur des pièces.",
+     "risques": "Exige le détail des écritures.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "ajustements_non_comptabilises",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "ajustements_audit#2",
+     "libelle": "Ne pas retraiter",
+     "methode_calcul": "Aucun ajustement : le montant publié est conservé.",
+     "montants": {},
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Aucun élément identifié.",
+     "risques": "Aucun, si la revue est faite.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": true
+    }
+   ],
+   "option_recommandee": "ajustements_audit#1",
+   "justification_recommandation": "Corriger l'élément documenté (défendabilité A) : Fondé sur des pièces.",
+   "statut_suggestion": "information_requise",
+   "materialite": null,
+   "questions": [
+    {
+     "priorite": 0,
+     "piste": "ajustements_audit",
+     "code": "K-01",
+     "question": "Les règles d'évaluation ont-elles changé au cours des exercices analysés ? Des ajustements proposés par le réviseur n'ont-ils pas été comptabilisés ?",
+     "document": "Annexe (règles d'évaluation), rapport du commissaire, lettre de recommandations.",
+     "impact": "moyen",
+     "recherche": null
+    }
+   ],
    "modele": "ajustements_non_comptabilises",
    "modeles_alternatifs": [],
    "lien": null,
-   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.K ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
    "statut": "a_traiter",
    "decision": null,
    "retraitements": []
@@ -2143,10 +2679,12 @@
    "id": "reclassements",
    "detecteur": "reclassements",
    "type": "controle",
+   "famille": "K",
+   "code": "K-02",
    "niveau": "info",
    "titre": "Reclassements entre exploitation et financier",
    "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence (informations de la direction, grand livre, pièces justificatives).",
-   "a_verifier": "Éléments d'exploitation comptabilisés en produits ou charges financiers (escomptes, différences de change commerciales, refacturations), ou l'inverse : les ramener au bon niveau du compte de résultats.",
+   "a_verifier": "Éléments d'exploitation comptabilisés en produits ou charges financiers (escomptes, différences de change commerciales, refacturations), ou l'inverse : les ramener au bon niveau. Les résultats financiers ne sont jamais retraités dans le pont de l'EBITDA.",
    "codes_bnb": [],
    "exercices": [
     "2025-12-31"
@@ -2155,15 +2693,466 @@
    "reference": null,
    "nature": null,
    "proposition": {},
+   "localisations": [],
+   "preuves": [
+    "comptes_publies"
+   ],
+   "recurrence": null,
+   "options": [
+    {
+     "id": "reclassements#1",
+     "libelle": "Corriger l'élément documenté",
+     "methode_calcul": "Montant établi sur pièces, rattaché à l'exercice concerné.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "A",
+     "avantages": "Fondé sur des pièces.",
+     "risques": "Exige le détail des écritures.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "reclassement_exploitation",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "reclassements#2",
+     "libelle": "Ne pas retraiter",
+     "methode_calcul": "Aucun ajustement : le montant publié est conservé.",
+     "montants": {},
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Aucun élément identifié.",
+     "risques": "Aucun, si la revue est faite.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": true
+    }
+   ],
+   "option_recommandee": "reclassements#1",
+   "justification_recommandation": "Corriger l'élément documenté (défendabilité A) : Fondé sur des pièces.",
+   "statut_suggestion": "information_requise",
+   "materialite": null,
+   "questions": [
+    {
+     "priorite": 0,
+     "piste": "reclassements",
+     "code": "K-02",
+     "question": "Des produits ou charges d'exploitation sont-ils comptabilisés en financier (escomptes, différences de change commerciales), ou l'inverse ?",
+     "document": "Grand livre des comptes 65 et 75.",
+     "impact": "moyen",
+     "recherche": null
+    }
+   ],
    "modele": "reclassement_exploitation",
    "modeles_alternatifs": [],
    "lien": null,
-   "source": "Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.K ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
+   "statut": "a_traiter",
+   "decision": null,
+   "retraitements": []
+  },
+  {
+   "id": "perimetre_clients",
+   "detecteur": "perimetre_clients",
+   "type": "controle",
+   "famille": "L",
+   "code": "L-01",
+   "niveau": "info",
+   "titre": "Périmètre : activités arrêtées ou nouvelles, concentration des clients",
+   "constat": "Aucun indicateur chiffré dans les comptes publiés : point de diligence.",
+   "a_verifier": "Arrêt d'une ligne d'activité, cession d'une branche, acquisition, perte ou gain d'un client majeur : retirer la contribution des activités arrêtées ; pro forma seulement pour un événement survenu et contractualisé (P7).",
+   "codes_bnb": [],
+   "exercices": [
+    "2025-12-31"
+   ],
+   "observations": {},
+   "reference": null,
+   "nature": null,
+   "proposition": {},
+   "localisations": [],
+   "preuves": [
+    "comptes_publies"
+   ],
+   "recurrence": null,
+   "options": [
+    {
+     "id": "perimetre_clients#1",
+     "libelle": "Retirer la contribution des activités arrêtées ou cédées",
+     "methode_calcul": "Contribution à l'EBITDA de l'activité arrêtée, chaque exercice de référence.",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Les exercices de référence correspondent au périmètre actuel.",
+     "risques": "Exige une comptabilité analytique par activité.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "activite_arretee",
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "perimetre_clients#2",
+     "libelle": "Pro forma d'une acquisition ou d'un contrat signé",
+     "methode_calcul": "EBITDA en année pleine de l'activité acquise ou du contrat signé (présenté séparément).",
+     "montants": {
+      "2024-12-31": null,
+      "2025-12-31": null
+     },
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "C",
+     "avantages": "Reflète le périmètre à la date d'évaluation.",
+     "risques": "Pro forma : uniquement pour un événement survenu et contractualisé.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": "variation_perimetre",
+     "niveau": "exploitation",
+     "pro_forma": true,
+     "ne_pas_retraiter": false
+    },
+    {
+     "id": "perimetre_clients#3",
+     "libelle": "Ne pas retraiter",
+     "methode_calcul": "Aucun ajustement : le montant publié est conservé.",
+     "montants": {},
+     "proposition": {},
+     "nature": null,
+     "sens": "neutre",
+     "defendabilite": "B",
+     "avantages": "Périmètre inchangé sur les exercices analysés.",
+     "risques": "Une activité arrêtée fausse les années de référence.",
+     "contrepartie": null,
+     "hypotheses": [],
+     "modele": null,
+     "niveau": "exploitation",
+     "pro_forma": false,
+     "ne_pas_retraiter": true
+    }
+   ],
+   "option_recommandee": "perimetre_clients#1",
+   "justification_recommandation": "Retirer la contribution des activités arrêtées ou cédées (défendabilité B) : Les exercices de référence correspondent au périmètre actuel.",
+   "statut_suggestion": "information_requise",
+   "materialite": null,
+   "questions": [
+    {
+     "priorite": 0,
+     "piste": "perimetre_clients",
+     "code": "L-01",
+     "question": "Activités arrêtées, cédées ou lancées au cours des exercices analysés ; part des cinq premiers clients dans le chiffre d'affaires ; clients perdus ou gagnés récemment.",
+     "document": "Chiffre d'affaires par client et par activité, contrats.",
+     "impact": "moyen",
+     "recherche": null
+    }
+   ],
+   "modele": "activite_arretee",
+   "modeles_alternatifs": [
+    "variation_perimetre"
+   ],
+   "lien": null,
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (décembre 2026) §5.L ; Quality of Earnings — BDO USA, « Purchase Price Wars : EBITDA vs. Adjusted EBITDA »",
    "statut": "a_traiter",
    "decision": null,
    "retraitements": []
   }
  ],
+ "qoe": {
+  "niveau_confiance": "moyen",
+  "raison_confiance": "Schéma abrégé : chiffre d'affaires, rémunération des dirigeants et détail des non-récurrents souvent non publiés.",
+  "convention": "pre_ifrs16",
+  "base_valeur": "marche",
+  "controles": [
+   {
+    "exercice": "2024-12-31",
+    "controle": "recalcul_9901",
+    "statut": "ok",
+    "detail": "9901 = 9900 − 62 − 630 − 631/4 − 635/8 − 640/8 + 649 − 66A (100 €)."
+   },
+   {
+    "exercice": "2024-12-31",
+    "controle": "rubriques_negatives",
+    "statut": "ok",
+    "detail": "Aucune rubrique négative inattendue (70, 62, 9087, 20/58, 22)."
+   },
+   {
+    "exercice": "2025-12-31",
+    "controle": "recalcul_9901",
+    "statut": "ok",
+    "detail": "9901 = 9900 − 62 − 630 − 631/4 − 635/8 − 640/8 + 649 − 66A (115 €)."
+   },
+   {
+    "exercice": "2025-12-31",
+    "controle": "rubriques_negatives",
+    "statut": "ok",
+    "detail": "Aucune rubrique négative inattendue (70, 62, 9087, 20/58, 22)."
+   }
+  ],
+  "revue": [
+   {
+    "famille": "A",
+    "libelle": "Rémunération des dirigeants et de la famille",
+    "resultat": "non_verifiable",
+    "commentaire": "Rémunérations des administrateurs (9503) publiées seulement dans le schéma complet : à reconstituer avec le client."
+   },
+   {
+    "famille": "B",
+    "libelle": "Éléments non récurrents",
+    "resultat": "anomalie_detectee",
+    "commentaire": "B-01 Produits d'exploitation non récurrents (76A); B-02 Charges d'exploitation non récurrentes (66A)."
+   },
+   {
+    "famille": "C",
+    "libelle": "Immobilier et loyers",
+    "resultat": "non_verifiable",
+    "commentaire": "Aucun indicateur chiffré dans les comptes publiés ; point de diligence à confirmer avec le client : loyers payés à un actionnaire, un dirigeant ou une société liée."
+   },
+   {
+    "famille": "D",
+    "libelle": "Location-financement et convention IFRS 16",
+    "resultat": "aucune_anomalie",
+    "commentaire": "Convention pre-IFRS 16 et aucune location-financement publiée."
+   },
+   {
+    "famille": "E",
+    "libelle": "Parties liées et intragroupe",
+    "resultat": "non_verifiable",
+    "commentaire": "Aucun indicateur chiffré dans les comptes publiés ; point de diligence à confirmer avec le client : transactions avec des parties liées et intragroupe."
+   },
+   {
+    "famille": "F",
+    "libelle": "Charges personnelles ou non opérationnelles",
+    "resultat": "non_verifiable",
+    "commentaire": "Aucun indicateur chiffré dans les comptes publiés ; point de diligence à confirmer avec le client : dépenses personnelles ou non opérationnelles."
+   },
+   {
+    "famille": "G",
+    "libelle": "Personnel et run-rate",
+    "resultat": "aucune_anomalie",
+    "commentaire": "Aucune anomalie détectée dans les comptes publiés."
+   },
+   {
+    "famille": "H",
+    "libelle": "Subsides et aides publiques",
+    "resultat": "non_verifiable",
+    "commentaire": "Subsides d'exploitation (740) publiés seulement dans l'annexe du schéma complet."
+   },
+   {
+    "famille": "I",
+    "libelle": "Provisions et réductions de valeur",
+    "resultat": "aucune_anomalie",
+    "commentaire": "Aucune anomalie détectée dans les comptes publiés."
+   },
+   {
+    "famille": "J",
+    "libelle": "Stocks, production immobilisée et activation de charges",
+    "resultat": "non_verifiable",
+    "commentaire": "Production immobilisée (72) publiée seulement dans le schéma complet."
+   },
+   {
+    "famille": "K",
+    "libelle": "Cut-off, erreurs et méthodes comptables",
+    "resultat": "non_verifiable",
+    "commentaire": "Aucun indicateur chiffré dans les comptes publiés ; point de diligence à confirmer avec le client : ajustements d'audit non comptabilisés, changements de règles d'évaluation, reclassements entre exploitation et financier."
+   },
+   {
+    "famille": "L",
+    "libelle": "Périmètre : activités arrêtées, nouvelles ou cédées",
+    "resultat": "non_verifiable",
+    "commentaire": "Aucun indicateur chiffré dans les comptes publiés ; point de diligence à confirmer avec le client : périmètre : activités arrêtées ou nouvelles, concentration des clients."
+   },
+   {
+    "famille": "M",
+    "libelle": "Autres produits d'exploitation (74)",
+    "resultat": "non_verifiable",
+    "commentaire": "Autres produits d'exploitation (74) publiés seulement dans le schéma complet."
+   },
+   {
+    "famille": "N",
+    "libelle": "Contrôles de cohérence des données",
+    "resultat": "aucune_anomalie",
+    "commentaire": "4 contrôle(s) conforme(s) : recalcul de 9901, rubriques négatives, continuité des exercices."
+   }
+  ],
+  "points_mineurs": [],
+  "pont": [
+   {
+    "exercice": "2024-12-31",
+    "ebitda_publie": "145",
+    "lignes": [],
+    "ebitda_normalise": "145",
+    "a_valider": [],
+    "ebitda_avec_a_valider": "145",
+    "pro_forma": [],
+    "ebitda_avec_pro_forma": "145"
+   },
+   {
+    "exercice": "2025-12-31",
+    "ebitda_publie": "175",
+    "lignes": [
+     {
+      "famille": "B",
+      "libelle": "Éléments non récurrents — 76A / 66A exclus automatiquement",
+      "montant": "-15",
+      "automatique": true
+     },
+     {
+      "famille": "saisi",
+      "libelle": "Retraitements saisis sans alerte",
+      "montant": "60",
+      "automatique": false
+     }
+    ],
+    "ebitda_normalise": "220",
+    "a_valider": [],
+    "ebitda_avec_a_valider": "220",
+    "pro_forma": [],
+    "ebitda_avec_pro_forma": "220"
+   }
+  ],
+  "alertes": [
+   {
+    "type": "ajustements_excessifs",
+    "niveau": "attention",
+    "message": "2025 : retraitements de 75 € en valeur absolue, soit 43 % de l'EBITDA publié (seuil 25 %). Une normalisation agressive est le premier point attaqué en négociation : documenter chaque retraitement."
+   },
+   {
+    "type": "donnees_incompletes",
+    "niveau": "info",
+    "message": "2 exercice(s) en schéma abrégé ou micro : chiffre d'affaires, achats, rémunération des dirigeants et détail des non-récurrents souvent non publiés ; plusieurs familles exigent les informations du client."
+   },
+   {
+    "type": "donnees_incompletes",
+    "niveau": "attention",
+    "message": "2 exercice(s) seulement : tests de récurrence et de variation peu fiables (importer au moins 3 exercices)."
+   }
+  ],
+  "questions": [
+   {
+    "priorite": 1,
+    "piste": "remuneration_dirigeant",
+    "code": "A-01",
+    "question": "Pour chaque dirigeant et membre de la famille actif : fonction, temps consacré, statut (salarié, mandataire, société de management), coût total supporté par la société (rémunération, charges sociales, avantages de toute nature, assurance groupe / EIP, véhicule) et compte utilisé (618, 6201, 613…).",
+    "document": "Fiches de rémunération, factures et convention de la société de management, fiches 281.20 / 281.10.",
+    "impact": "eleve",
+    "recherche": {
+     "objet": "Rémunération brute annuelle de marché d'un dirigeant exerçant les mêmes fonctions (taille de l'entreprise, secteur, temps consacré)",
+     "sites": [
+      "statbel.fgov.be — Salaires et coût de la main-d'œuvre",
+      "Études de rémunération des secrétariats sociaux (SD Worx, Securex, Partena Professional)",
+      "Offres d'emploi de directeurs de PME comparables"
+     ],
+     "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
+    }
+   },
+   {
+    "priorite": 2,
+    "piste": "loyers_parties_liees",
+    "code": "C-01",
+    "question": "Les locaux sont-ils loués à un actionnaire, un dirigeant ou une société liée ? Si oui : loyer annuel, surface, durée du bail.",
+    "document": "Bail, quittances de loyer.",
+    "impact": "eleve",
+    "recherche": {
+     "objet": "Loyer annuel de marché par m² de locaux comparables (même commune, même type de bien)",
+     "sites": [
+      "immoweb.be ou zimmo.be — biens commerciaux et bureaux à louer",
+      "Baromètres de marché des conseils immobiliers (bureaux, entrepôts, commerces)",
+      "Un agent immobilier local"
+     ],
+     "consigne": "L'outil n'est pas connecté à internet. Si vous ne disposez pas de cette information, recherchez-la sur l'un de ces sites, puis saisissez-la avec sa source (page Retraitements, « Repères de marché »)."
+    }
+   },
+   {
+    "priorite": 3,
+    "piste": "parties_liees",
+    "code": "E-01",
+    "question": "Liste des flux avec les sociétés liées, l'actionnaire et les dirigeants (frais de gestion, refacturations, achats, ventes, services gratuits) et leurs conditions.",
+    "document": "Conventions de management, contrats intragroupe, factures.",
+    "impact": "eleve",
+    "recherche": null
+   },
+   {
+    "priorite": 4,
+    "piste": "frais_prives",
+    "code": "F-01",
+    "question": "Dépenses à caractère privé supportées par la société (véhicules, voyages, réceptions, dons) et montant des dépenses non admises de la déclaration ISOC, par exercice.",
+    "document": "Grand livre des comptes 61 et 64, déclarations ISOC (relevé des dépenses non admises).",
+    "impact": "eleve",
+    "recherche": null
+   },
+   {
+    "priorite": 5,
+    "piste": "revue_H",
+    "code": "H",
+    "question": "Subsides d'exploitation perçus au cours des exercices analysés : nature, montant, caractère récurrent ou ponctuel.",
+    "document": "Décisions d'octroi des aides, grand livre du compte 740.",
+    "impact": "moyen",
+    "recherche": null
+   },
+   {
+    "priorite": 6,
+    "piste": "revue_J",
+    "code": "J",
+    "question": "La société a-t-elle produit des immobilisations pour elle-même (production immobilisée) ? Montants et projets concernés.",
+    "document": "Tableau des immobilisations produites.",
+    "impact": "moyen",
+    "recherche": null
+   },
+   {
+    "priorite": 7,
+    "piste": "ajustements_audit",
+    "code": "K-01",
+    "question": "Les règles d'évaluation ont-elles changé au cours des exercices analysés ? Des ajustements proposés par le réviseur n'ont-ils pas été comptabilisés ?",
+    "document": "Annexe (règles d'évaluation), rapport du commissaire, lettre de recommandations.",
+    "impact": "moyen",
+    "recherche": null
+   },
+   {
+    "priorite": 8,
+    "piste": "reclassements",
+    "code": "K-02",
+    "question": "Des produits ou charges d'exploitation sont-ils comptabilisés en financier (escomptes, différences de change commerciales), ou l'inverse ?",
+    "document": "Grand livre des comptes 65 et 75.",
+    "impact": "moyen",
+    "recherche": null
+   },
+   {
+    "priorite": 9,
+    "piste": "perimetre_clients",
+    "code": "L-01",
+    "question": "Activités arrêtées, cédées ou lancées au cours des exercices analysés ; part des cinq premiers clients dans le chiffre d'affaires ; clients perdus ou gagnés récemment.",
+    "document": "Chiffre d'affaires par client et par activité, contrats.",
+    "impact": "moyen",
+    "recherche": null
+   },
+   {
+    "priorite": 10,
+    "piste": "revue_M",
+    "code": "M",
+    "question": "Détail des autres produits d'exploitation : refacturations, indemnités d'assurance, revenus locatifs, plus-values de cession courantes.",
+    "document": "Grand livre des comptes 74.",
+    "impact": "moyen",
+    "recherche": null
+   }
+  ],
+  "recommandations_en_attente": 0
+ },
  "ratios": [
   {
    "id": "ooghe_verbaere",
@@ -3865,7 +4854,7 @@
   "isoc_remuneration_minimale_dirigeant": {
    "cle": "isoc_remuneration_minimale_dirigeant",
    "valeur": "45000",
-   "source": "CIR 92, art. 215 (condition de rémunération minimale d'au moins un dirigeant, ou égale au résultat imposable si inférieur)",
+   "source": "Art. 215, al. 3, 4° CIR 92 : rémunération minimale d'un dirigeant pour le taux réduit ISOC, 45.000 € jusqu'à l'exercice d'imposition 2026 (ou égale au revenu imposable s'il est inférieur)",
    "surchargee": false,
    "a_verifier": true
   },
@@ -3890,13 +4879,6 @@
    "surchargee": false,
    "a_verifier": false
   },
-  "seuil_piste_materialite": {
-   "cle": "seuil_piste_materialite",
-   "valeur": "0.01",
-   "source": "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026",
-   "surchargee": false,
-   "a_verifier": false
-  },
   "seuil_piste_personnel": {
    "cle": "seuil_piste_personnel",
    "valeur": "0.1",
@@ -3917,6 +4899,90 @@
    "source": "Hypothèse de l'outil (phase 10), validée par l'utilisateur le 01/12/2026",
    "surchargee": false,
    "a_verifier": false
+  },
+  "seuil_qoe_variation": {
+   "cle": "seuil_qoe_variation",
+   "valeur": "0.3",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (§5.B : variation > 30 % hors tendance) ; choix délégué à l'outil par l'utilisateur le 07/12/2026",
+   "surchargee": false,
+   "a_verifier": false
+  },
+  "seuil_qoe_materialite_ebitda": {
+   "cle": "seuil_qoe_materialite_ebitda",
+   "valeur": "0.03",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P5) ; choix délégué à l'outil par l'utilisateur le 07/12/2026",
+   "surchargee": false,
+   "a_verifier": false
+  },
+  "seuil_qoe_materialite_ca": {
+   "cle": "seuil_qoe_materialite_ca",
+   "valeur": "0.005",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P5)",
+   "surchargee": false,
+   "a_verifier": false
+  },
+  "seuil_qoe_materialite_absolue": {
+   "cle": "seuil_qoe_materialite_absolue",
+   "valeur": "5000",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P5)",
+   "surchargee": false,
+   "a_verifier": false
+  },
+  "qoe_annees_recurrence": {
+   "cle": "qoe_annees_recurrence",
+   "valeur": "3",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P3 : présumé récurrent si présent dans au moins 2 des 3 derniers exercices)",
+   "surchargee": false,
+   "a_verifier": false
+  },
+  "seuil_qoe_alerte_ajustements": {
+   "cle": "seuil_qoe_alerte_ajustements",
+   "valeur": "0.25",
+   "source": "Processus de retraitement de l'EBITDA OPTIVY v1.0 (P10)",
+   "surchargee": false,
+   "a_verifier": false
+  },
+  "seuil_qoe_production_immobilisee": {
+   "cle": "seuil_qoe_production_immobilisee",
+   "valeur": "0.05",
+   "source": "Hypothèse de l'outil (phase 12) : le processus OPTIVY (§5.J) laisse le seuil « X % de la marge brute » à fixer",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "onss_taux_patronal_marchand": {
+   "cle": "onss_taux_patronal_marchand",
+   "valeur": "0.25",
+   "source": "Taux global de cotisations patronales du secteur marchand (taux de base et modération salariale), environ 25 % : Securex Lex4You ; fichier des taux de l'ONSS (socialsecurity.be) à consulter",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "isoc_remuneration_minimale_dirigeant_2027": {
+   "cle": "isoc_remuneration_minimale_dirigeant_2027",
+   "valeur": "51000",
+   "source": "Loi du 15 juillet 2026 (relèvement de 45.000 € à 51.000 €), selon OECCBB, « Faut-il porter la rémunération du dirigeant à 51.000 EUR ? » ; texte officiel à vérifier",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "benchmark_remuneration_dirigeant_brute": {
+   "cle": "benchmark_remuneration_dirigeant_brute",
+   "valeur": null,
+   "source": "À saisir : rémunération brute annuelle de marché d'un dirigeant exerçant les mêmes fonctions (étude salariale, offre d'emploi comparable)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "benchmark_loyer_m2": {
+   "cle": "benchmark_loyer_m2",
+   "valeur": null,
+   "source": "À saisir : loyer annuel de marché par m² de biens comparables (annonces, agent immobilier, baromètre de marché)",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "surface_exploitee_m2": {
+   "cle": "surface_exploitee_m2",
+   "valeur": null,
+   "source": "À saisir : surface exploitée (m²), questionnaire client ou bail",
+   "surchargee": false,
+   "a_verifier": true
   },
   "seuil_art102_patrimonial": {
    "cle": "seuil_art102_patrimonial",
@@ -4027,7 +5093,7 @@
   {
    "code": "pistes_normalisation",
    "niveau": "info",
-   "message": "8 alerte(s) de normalisation à traiter (page Retraitements), dont 0 anomalie(s) chiffrée(s) : retraiter, écarter ou marquer vérifié.",
+   "message": "7 alerte(s) de retraitement à traiter (page Retraitements), dont 0 anomalie(s) chiffrée(s) : accepter une option, rejeter ou marquer vérifié.",
    "references": []
   },
   {

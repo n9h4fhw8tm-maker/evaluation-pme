@@ -426,6 +426,93 @@ BIBLIOTHEQUE: list[ModeleNormalisation] = [
         "engagement d'achat : montant probable à décaisser, assimilé à de la dette.",
         justification="Engagement hors bilan probable, assimilé à de l'endettement.",
     ),
+    # --- Phase 12 : modèles des options du moteur de retraitement --------------------------------
+    ModeleNormalisation(
+        id="tantiemes_remuneration",
+        groupe="Rémunérations et personnel",
+        libelle="Rémunération versée en affectation du résultat (695, 696)",
+        categorie=C.REMUNERATION_DIRIGEANT,
+        niveau=N.EXPLOITATION,
+        mode="ecart",
+        nature="charge",
+        aide="Tantièmes (695) ou rémunérations aux travailleurs (696) qui remplacent une "
+        "rémunération : ils ne passent pas par le compte de résultats et surévaluent "
+        "l'EBITDA. Montant comptabilisé = 0, montant normatif = coût à porter en charge.",
+        justification="Rémunération versée en affectation du résultat, portée en charge.",
+    ),
+    ModeleNormalisation(
+        id="cout_normatif_reductions_valeur",
+        groupe="Charges et produits non récurrents",
+        libelle="Coût normatif des pertes sur créances et dépréciations de stocks",
+        categorie=C.AUTRE,
+        niveau=N.EXPLOITATION,
+        mode="ecart",
+        nature="charge",
+        aide="Les réductions de valeur (631/4) sont exclues de l'EBITDA ; si elles sont "
+        "structurelles (créances irrécouvrables chaque année), réintégrer un coût normatif "
+        "moyen. Montant comptabilisé = 0, montant normatif = coût moyen.",
+        justification="Pertes sur créances structurelles réintégrées à leur niveau moyen.",
+    ),
+    ModeleNormalisation(
+        id="production_immobilisee",
+        groupe="Charges et produits non récurrents",
+        libelle="Production immobilisée non soutenue (72)",
+        categorie=C.AUTRE,
+        niveau=N.EXPLOITATION,
+        mode="neutraliser",
+        nature="produit",
+        aide="Production immobilisée qui ne correspond pas à des projets identifiables et "
+        "rentables : elle gonfle le résultat d'exploitation.",
+        justification="Production immobilisée sans projet identifiable, déduite de l'EBITDA.",
+    ),
+    ModeleNormalisation(
+        id="charges_restructuration_activees",
+        groupe="Charges et produits non récurrents",
+        libelle="Charges de restructuration portées à l'actif (649)",
+        categorie=C.NON_RECURRENT,
+        niveau=N.EXPLOITATION,
+        mode="neutraliser",
+        nature="produit",
+        aide="Le montant négatif de 649 réduit les charges d'exploitation : il est non "
+        "récurrent par nature et se neutralise (baisse de l'EBITDA).",
+        justification="Charges de restructuration activées (649), non récurrentes.",
+    ),
+    ModeleNormalisation(
+        id="locations_post_ifrs16",
+        groupe="Amortissements et investissements",
+        libelle="Loyers de location simple et de renting (convention post-IFRS 16)",
+        categorie=C.AUTRE,
+        niveau=N.EXPLOITATION,
+        mode="neutraliser",
+        nature="charge",
+        aide="Uniquement si les multiples de référence sont post-IFRS 16 : les loyers sont "
+        "rajoutés à l'EBITDA et les engagements de location entrent dans la dette nette.",
+        justification="Loyers rajoutés pour la cohérence avec des multiples post-IFRS 16.",
+    ),
+    ModeleNormalisation(
+        id="cut_off",
+        groupe="Charges et produits non récurrents",
+        libelle="Reclassement dans l'exercice économique (cut-off)",
+        categorie=C.AUTRE,
+        niveau=N.EXPLOITATION,
+        mode="ecart",
+        nature="charge",
+        aide="Produit ou charge comptabilisé dans le mauvais exercice (factures à établir ou à "
+        "recevoir, comptes de régularisation) : reclassé dans l'exercice concerné.",
+        justification="Élément reclassé dans son exercice économique.",
+    ),
+    ModeleNormalisation(
+        id="activite_arretee",
+        groupe="Charges et produits non récurrents",
+        libelle="Contribution d'une activité arrêtée ou cédée",
+        categorie=C.NON_RECURRENT,
+        niveau=N.EXPLOITATION,
+        mode="neutraliser",
+        nature="produit",
+        aide="Retire la contribution à l'EBITDA d'une activité arrêtée ou cédée (positive ou "
+        "négative), pour que les exercices soient comparables au périmètre actuel.",
+        justification="Contribution d'une activité qui ne fait plus partie du périmètre.",
+    ),
     ModeleNormalisation(
         id="immeuble_hors_exploitation",
         groupe="Bilan : actifs hors exploitation",

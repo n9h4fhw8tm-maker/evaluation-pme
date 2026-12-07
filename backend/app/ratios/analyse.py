@@ -6,6 +6,7 @@ récent ; alerte si moins de trois exercices.
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 from pydantic import Field
@@ -17,15 +18,12 @@ from app.core.types import Alerte, Modele, NiveauAlerte
 from app.models.dossier import Dossier, Schema
 from app.ratios.agregats import calculer_agregats
 from app.ratios.calcul import SerieRatio, calculer_ratios
-from app.retraitements.detection import (
-    PisteNormalisation,
-    Seuils,
-    alerte_synthese,
-    detecter_pistes,
-)
+from app.retraitements.detection import PisteNormalisation, alerte_synthese, detecter
 from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives, valeur
 from app.retraitements.moyenne import NormalisationRetenue, normalisation_retenue
 from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
+from app.retraitements.qoe_modele import AnalyseQoE, Seuils
+from app.retraitements.qoe_synthese import analyser_qoe
 
 FENETRE = 5
 MINIMUM = 3
@@ -48,6 +46,9 @@ class Analyse(Modele):
     normalisation: NormalisationRetenue | None = None
     #: alertes de normalisation (retraitements à envisager) et décisions de l'analyste
     pistes: list[PisteNormalisation] = Field(default_factory=list)
+    #: moteur de retraitement de l'EBITDA (phase 12) : revue des familles, pont par famille,
+    #: contrôles de cohérence, alertes globales, questions au client
+    qoe: AnalyseQoE | None = None
     ratios: list[SerieRatio] = Field(default_factory=list)
     hypotheses: dict[str, HypotheseEffective] = Field(default_factory=dict)
     alertes: list[Alerte] = Field(default_factory=list)
@@ -114,14 +115,26 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         comptes, resultat.normatif.ponts, dossier.normalisation, taux
     )
     resultat.alertes.extend(resultat.normalisation.alertes)
-    resultat.pistes = detecter_pistes(
+    seuils = Seuils.depuis(hyp)
+    resultat.pistes, mineurs = detecter(
         comptes,
         resultat.normalisation.poids,
-        Seuils.depuis(hyp),
+        seuils,
         normatif=resultat.normatif,
-        profil=dossier.contexte.profil,
+        contexte=dossier.contexte,
+        hypotheses=hyp,
         retraitements=dossier.retraitements,
         decisions=dossier.decisions_pistes,
+    )
+    resultat.qoe = analyser_qoe(
+        comptes,
+        resultat.pistes,
+        mineurs,
+        resultat.normatif,
+        dossier.retraitements,
+        dossier.contexte,
+        seuils,
+        [date.fromisoformat(d) for d, p in resultat.normalisation.poids.items() if p > 0],
     )
     synthese_pistes = alerte_synthese(resultat.pistes)
     if synthese_pistes is not None:

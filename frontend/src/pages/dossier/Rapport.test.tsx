@@ -77,7 +77,7 @@ describe("Écran Rapport", () => {
     ).toBeInTheDocument();
     expect(screen.getAllByLabelText("à compléter").length).toBeGreaterThan(0);
     expect(
-      await screen.findByText(/8 alerte\(s\) de normalisation à traiter/),
+      await screen.findByText(/7 alerte\(s\) de retraitement à traiter/),
     ).toBeInTheDocument();
     const liens = screen
       .getAllByRole("link", { name: "Télécharger" })

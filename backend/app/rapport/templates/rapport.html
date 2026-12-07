@@ -115,13 +115,38 @@
     <tbody>{% for r in d.retraitements %}<tr><td>{{ r.exercice | date_be }}</td><td>{{ r.libelle }}</td><td>{{ r.categorie.value }}</td><td class="n">{{ r.montant | montant }}</td><td>{{ r.justification }}{% if r.nature and r.valeur_comptable is not none %} ({{ r.nature }} comptabilisé(e) {{ r.valeur_comptable | montant }}, normatif {{ r.valeur_normative | montant }}){% endif %}{% if r.origine %}<br><span class="petit attenue">{{ "Proposé par la direction" if r.origine == "direction" else "Diligences de l'analyste" }}{% if r.piece_justificative %} — pièce : {{ r.piece_justificative }}{% endif %}</span>{% elif r.piece_justificative %}<br><span class="petit attenue">Pièce : {{ r.piece_justificative }}</span>{% endif %}</td></tr>{% endfor %}</tbody>
   </table>
   {% else %}<p class="attenue">Aucun retraitement saisi : seuls les éléments non récurrents publiés sont neutralisés.</p>{% endif %}
-  {% if c.analyse.pistes %}
-  <h3>Alertes de normalisation et décisions</h3>
+  {% set q = c.analyse.qoe %}
+  {% if q and q.pont %}
+  <h3>Pont de l'EBITDA publié à l'EBITDA normalisé, par famille</h3>
   <table>
-    <thead><tr><th>Alerte</th><th>Constat</th><th>Décision</th></tr></thead>
-    <tbody>{% for p in c.analyse.pistes %}<tr><td>{{ p.titre }}</td><td class="petit">{{ p.constat }}</td><td class="petit">{{ statuts_pistes[p.statut] }}{% if p.decision %} : {{ p.decision.justification }}{% endif %}</td></tr>{% endfor %}</tbody>
+    <thead><tr><th>Ligne</th>{% for p in q.pont %}<th class="n">{{ p.exercice[:4] }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      <tr><td><b>EBITDA publié</b> (9901 + 630 + 631/4 + 635/8)</td>{% for p in q.pont %}<td class="n">{{ p.ebitda_publie | montant }}</td>{% endfor %}</tr>
+      {% for cle, libelle in pont_lignes %}<tr><td>{{ libelle }}</td>{% for p in q.pont %}<td class="n">{{ pont_montant(p, cle) | montant }}</td>{% endfor %}</tr>{% endfor %}
+      <tr><td><b>EBITDA normalisé</b> (retraitements acceptés)</td>{% for p in q.pont %}<td class="n"><b>{{ p.ebitda_normalise | montant }}</b></td>{% endfor %}</tr>
+    </tbody>
   </table>
-  <p class="petit attenue">Alertes produites automatiquement à partir des comptes publiés (écarts aux niveaux habituels des années de référence) et points de diligence usuels d'une analyse de la qualité des résultats (quality of earnings).</p>
+  <p class="petit attenue">Seuls les retraitements acceptés par l'analyste et l'exclusion des non-récurrents publiés (76A / 66A) entrent dans l'EBITDA normalisé. Niveau de confiance des données : {{ q.niveau_confiance }} — {{ q.raison_confiance }}</p>
+  {% for al in q.alertes if al.niveau.value != "info" %}<p class="alerte {{ al.niveau.value }}"><b>{{ al.niveau.value }}</b> {{ al.message }}</p>{% endfor %}
+  {% endif %}
+  {% if c.analyse.pistes %}
+  <h3>Anomalies détectées, options et décisions</h3>
+  <table>
+    <thead><tr><th>Code</th><th>Anomalie et constat</th><th>Option recommandée</th><th>Décision et justification</th></tr></thead>
+    <tbody>{% for p in c.analyse.pistes %}{% set rec = p.option(p.option_recommandee) %}<tr><td>{{ p.code }}</td><td><b>{{ p.titre }}</b><br><span class="petit">{{ p.constat }}</span>{% if p.localisations %}<br><span class="petit attenue">Où : {% for l in p.localisations %}{{ l.exercice[:4] }} {{ l.emplacement }}, {{ l.code }} « {{ l.libelle }} »{% if not loop.last %} ; {% endif %}{% endfor %}</span>{% endif %}</td><td class="petit">{% if rec %}{{ rec.libelle }} (défendabilité {{ rec.defendabilite }}){% if rec.contrepartie %}<br><span class="attenue">Contrepartie : {{ rec.contrepartie }}</span>{% endif %}{% endif %}</td><td class="petit">{{ statuts_pistes[p.statut] }}{% if p.decision %} : {{ p.decision.justification }}{% elif p.statut == "retraitee" %} : voir les retraitements ci-dessus{% endif %}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="petit attenue">Anomalies produites par des règles codées à partir des comptes publiés (processus de retraitement de l'EBITDA OPTIVY, familles A à N : défendabilité A factuel, B normatif étayé, C jugement ou pro forma, D non défendable). L'analyste accepte, modifie ou rejette chaque proposition.</p>
+  {% endif %}
+  {% if q and q.revue %}
+  <h3>Revue des familles de retraitements</h3>
+  <table>
+    <thead><tr><th>Famille</th><th>Résultat</th><th>Commentaire</th></tr></thead>
+    <tbody>{% for r in q.revue %}<tr><td>{{ r.famille }}. {{ r.libelle }}</td><td class="petit">{{ resultats_revue[r.resultat] }}</td><td class="petit">{{ r.commentaire }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% if questions_ouvertes %}
+  <h3>Informations demandées au client (en suspens)</h3>
+  <ol class="petit">{% for x in questions_ouvertes %}<li>{% if x.code %}{{ x.code }} — {% endif %}{{ x.question }} <span class="attenue">(document : {{ x.document }})</span></li>{% endfor %}</ol>
   {% endif %}
   {% if n %}
   <h3>Bilan normatif au {{ n.date_reference | date_be }}</h3>

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from decimal import Decimal
 
 from fastapi.testclient import TestClient
@@ -73,4 +74,5 @@ def test_poids_nul_serialise_sans_notation_scientifique(client: TestClient) -> N
         json={"poids": {"2023-12-31": "0", "2024-12-31": "0.4", "2025-12-31": "0.6"}},
     )
     texte = client.get(f"/api/dossiers/{did}/analyse").text
-    assert "E+" not in texte and "E-" not in texte  # « 0E+1 » cassait l'interface
+    # « 0E+1 » cassait l'interface (les codes d'anomalie « E-01 » ne sont pas des nombres)
+    assert re.search(r"\d[eE][+-]\d", texte) is None

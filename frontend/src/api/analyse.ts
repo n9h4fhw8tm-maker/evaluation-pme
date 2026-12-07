@@ -7,6 +7,7 @@ import type {
   HypotheseEffective,
   ModeleNormalisation,
   ParametresNormalisation,
+  ResultatAcceptations,
   Retraitement,
 } from "./types";
 
@@ -84,7 +85,35 @@ export function useMutationsAnalyse(did: number) {
     },
     onSuccess: recalculer,
   });
-  return { creer, supprimer, hypothese, modifier, serie, normalisation, decision };
+  /** Acceptation d'une option du moteur de retraitement (retraitements ou « ne pas retraiter »). */
+  const accepter = useMutation({
+    mutationFn: (p: { piste: string; option: string; justification?: string }) =>
+      api.post<unknown>(
+        `/dossiers/${did}/pistes/${encodeURIComponent(p.piste)}/accepter`,
+        { option: p.option, justification: p.justification ?? null },
+      ),
+    onSuccess: recalculer,
+  });
+  /** Acceptation de toutes les recommandations d'un coup. */
+  const accepterTout = useMutation({
+    mutationFn: () =>
+      api.post<ResultatAcceptations>(
+        `/dossiers/${did}/pistes/accepter-recommandations`,
+        {},
+      ),
+    onSuccess: recalculer,
+  });
+  return {
+    creer,
+    supprimer,
+    hypothese,
+    modifier,
+    serie,
+    normalisation,
+    decision,
+    accepter,
+    accepterTout,
+  };
 }
 
 export function useBibliotheque() {

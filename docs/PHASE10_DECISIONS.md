@@ -102,6 +102,10 @@ Documents (publics) :
 3. Points de contrôle de diligence toujours affichés (6) : ils disparaissent une fois vérifiés.
 4. Les alertes de synthèse IRE-ITAA sont des avertissements, jamais des blocages.
 
+Phase 12 : la détection est reprise par le moteur de retraitement (docs/PHASE12_DECISIONS.md) ;
+l'écart de 50 % et la matérialité de 1 % sont remplacés par la variation de 30 % et la matérialité
+P5 du processus OPTIVY ; les seuils personnel (10 %) et immeuble (30 %) sont conservés.
+
 ## 7. Décisions de l'utilisateur (01/12/2026)
 
 1. Valeur fiscale forfaitaire de l'art. 102 CIR : non intégrée (décision remplacée le 07/12/2026 :

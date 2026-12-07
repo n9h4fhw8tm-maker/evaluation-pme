@@ -19,6 +19,8 @@
 | 9 — Normalisation pluriannuelle, bibliothèque, page Retraitements, repères wallons | Validée |
 | 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | Validée |
 | 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | Validée |
+| 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | En attente de validation |
+| 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | À faire (validé dans son principe) |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -33,6 +35,7 @@ Livrables de la phase 0 :
 - `docs/PHASE9_DECISIONS.md` — normalisation pluriannuelle, bibliothèque, base des méthodes
 - `docs/PHASE10_DECISIONS.md` — alertes de normalisation, couverture des documents QoE et IRE-ITAA
 - `docs/PHASE11_DECISIONS.md` — méthode M11 (art. 102 CIR 92), règle légale, avertissements, hypothèses
+- `docs/PHASE12_DECISIONS.md` — moteur de retraitement de l'EBITDA (processus OPTIVY), seuils, hypothèses
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -157,6 +160,15 @@ annualisé ni normalisé ; plus élevée des valeurs transaction 2025 / formule 
 forfait ; `diagnostiquer()` = avertissements « limites de la formule ») ; pas de prime / décote
 de contexte (`SANS_PRIME_CONTROLE`), alerte moteur `valeur_fiscale_ponderee` ; carte « Limites
 de la formule » dans `ChoixMethodes.tsx`, éditeur `EditeurM11`.
+Moteur de retraitement de l'EBITDA (phase 12, règles codées, aucune IA) : `retraitements/qoe_modele.py`
+(familles, options A à D, `Seuils` `seuil_qoe_*`), `detection.py` (règles par famille, P3, P5,
+recommandation, localisation des rubriques, questions, recherches suggérées),
+`qoe_synthese.py` (contrôles N, revue, pont par famille, alertes P10) → `Analyse.pistes` et
+`Analyse.qoe` ; `services/pistes.py` (acceptation d'une option ou en masse, réouverture) ; API
+`POST /dossiers/{id}/pistes/{piste}/accepter`, `POST /dossiers/{id}/pistes/accepter-recommandations` ;
+`Retraitement.option`, `DecisionPiste.option` ; `Contexte.base_valeur|convention_multiples|
+traitement_immobilier`. Écran : `components/retraitements/{AlertesNormalisation,MoteurQoE,
+ResumeRetraitements}.tsx`, libellés `lib/qoe.ts`.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -271,6 +283,11 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   6 avril 2026, demande du 07/12/2026, remplace la décision du 01/12/2026). Hypothèses validées le
   07/12/2026 : fonds propres = 10/15 ; EBITDA comptable comme approximation de l'EBITDA de
   l'art. 275⁹ (saisie possible) ; seuil patrimonial 50 % (docs/PHASE11_DECISIONS.md §4).
+- Phase 12 (en attente de validation) : moteur en règles codées, sans IA (décision du 07/12/2026).
+  Hypothèses à valider : production immobilisée 5 % ; CA dans la matérialité seulement s'il est
+  publié ; alerte P10 en valeurs absolues ; P3 avec deux exercices ; 695 / 696 « à valider »
+  (docs/PHASE12_DECISIONS.md §6). Paramètres `a_verifier` : taux ONSS 25 %, rémunération
+  minimale ISOC 45.000 € / 51.000 € (loi du 15/07/2026, texte à vérifier).
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

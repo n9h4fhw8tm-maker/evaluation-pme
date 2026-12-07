@@ -57,6 +57,9 @@ class DossierDB(SQLModel, table=True):
     prereglage: str | None = None
     secteur_reference: str | None = None
     nom_code: str | None = None
+    base_valeur: str | None = None
+    convention_multiples: str | None = None
+    traitement_immobilier: str | None = None
     #: paramètres de normalisation pluriannuelle (poids, base, valeurs retenues), JSON validé
     normalisation: dict[str, Any] = Field(
         default_factory=dict, sa_column=Column(JSON, nullable=False)
@@ -145,6 +148,7 @@ class RetraitementDB(SQLModel, table=True):
     piste: str | None = None  # alerte de normalisation à l'origine du retraitement
     origine: str | None = None  # « direction » | « analyste »
     piece_justificative: str | None = None
+    option: str | None = None  # option du moteur de retraitement acceptée (phase 12)
 
 
 class HypotheseDB(SQLModel, table=True):

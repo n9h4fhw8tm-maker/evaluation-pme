@@ -10,6 +10,7 @@ import type {
 } from "@/api/types";
 import { FootballField } from "@/components/FootballField";
 import { DetailCalcul, Infobulle } from "@/components/Infobulle";
+import { ResumeRetraitements } from "@/components/retraitements/ResumeRetraitements";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -315,6 +316,8 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
           </CardContent>
         </Card>
       )}
+
+      <ResumeRetraitements did={did} />
 
       <Card>
         <CardHeader>

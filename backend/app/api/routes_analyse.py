@@ -16,8 +16,14 @@ from app.ratios.base import ratios
 from app.retraitements.bibliotheque import ModeleNormalisation, bibliotheque
 from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives
 from app.services import depot_dossiers
+from app.services import pistes as service_pistes
 from app.services import retraitements as service
 from app.services.depot_dossiers import DossierIntrouvableError
+from app.services.pistes import (
+    DecisionImpossibleError,
+    ResultatAcceptation,
+    ResultatAcceptations,
+)
 from app.services.retraitements import ElementIntrouvableError
 
 router = APIRouter(tags=["analyse"])
@@ -134,11 +140,51 @@ def decider_piste(
 
 @router.delete("/dossiers/{dossier_id}/pistes/{piste_id}", status_code=status.HTTP_204_NO_CONTENT)
 def rouvrir_piste(session: SessionDep, dossier_id: int, piste_id: str) -> None:
-    """Retire la décision : l'alerte redevient « à traiter »."""
+    """Retire la décision et les retraitements créés par l'acceptation d'une option."""
     try:
-        depot_dossiers.enregistrer_decision_piste(session, dossier_id, piste_id, None)
+        service_pistes.rouvrir(session, dossier_id, piste_id)
     except DossierIntrouvableError as exc:
         raise _introuvable(exc) from None
+
+
+class SaisieAcceptation(Modele):
+    option: str = Field(min_length=1)
+    justification: str | None = Field(default=None, max_length=2000)
+
+
+@router.post(
+    "/dossiers/{dossier_id}/pistes/accepter-recommandations",
+    response_model=ResultatAcceptations,
+)
+def accepter_recommandations(
+    session: SessionDep, parametres: ParametresDep, dossier_id: int
+) -> ResultatAcceptations:
+    """Accepte d'un coup toutes les options recommandées (statut « recommandé »)."""
+    try:
+        return service_pistes.accepter_recommandations(session, parametres, dossier_id)
+    except DossierIntrouvableError as exc:
+        raise _introuvable(exc) from None
+
+
+@router.post(
+    "/dossiers/{dossier_id}/pistes/{piste_id}/accepter", response_model=ResultatAcceptation
+)
+def accepter_option(
+    session: SessionDep,
+    parametres: ParametresDep,
+    dossier_id: int,
+    piste_id: str,
+    corps: SaisieAcceptation,
+) -> ResultatAcceptation:
+    """Accepte une option : retraitements par exercice, ou décision « ne pas retraiter »."""
+    try:
+        return service_pistes.accepter_option(
+            session, parametres, dossier_id, piste_id, corps.option, corps.justification
+        )
+    except DossierIntrouvableError as exc:
+        raise _introuvable(exc) from None
+    except DecisionImpossibleError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from None
 
 
 @router.get("/dossiers/{dossier_id}/hypotheses", response_model=dict[str, HypotheseEffective])

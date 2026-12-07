@@ -3,7 +3,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { SyntheseSortie } from "@/api/types";
+import type { Analyse, SyntheseSortie } from "@/api/types";
+import ANALYSE_JSON from "@/test-fixtures/analyse.json";
 // Réponse réelle du backend sur le dossier fictif (tools/generer_analyse_frontend.py)
 import SYNTHESE_JSON from "@/test-fixtures/synthese.json";
 import { Synthese } from "./Synthese";
@@ -119,5 +120,40 @@ describe("Écran Synthèse", () => {
       );
       expect(corps.commentaire).toMatch(/^Facteurs de valeur/);
     });
+  });
+
+  it("résume la normalisation de l'EBITDA et les décisions justifiées", async () => {
+    const analyse = ANALYSE_JSON as unknown as Analyse;
+    const pistes = (analyse.pistes ?? []).map((p) =>
+      p.detecteur === "frais_prives"
+        ? {
+            ...p,
+            statut: "ecartee" as const,
+            decision: {
+              statut: "ecartee" as const,
+              justification: "Grand livre revu, aucune dépense privée",
+              le: null,
+            },
+          }
+        : p,
+    );
+    vi.mocked(fetch).mockImplementation((url) =>
+      String(url).endsWith("/analyse")
+        ? repondre({ ...analyse, pistes })
+        : String(url).endsWith("/retraitements")
+          ? repondre([])
+          : repondre(SYNTHESE),
+    );
+    rendre();
+    expect(
+      await screen.findByText("Normalisation de l'EBITDA (retraitements)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/: Grand livre revu, aucune dépense privée/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Voir les retraitements" })).toHaveAttribute(
+      "href",
+      "/dossiers/1/retraitements",
+    );
   });
 });
