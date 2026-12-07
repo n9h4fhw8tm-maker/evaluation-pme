@@ -105,6 +105,20 @@ class PropositionExercice(Modele):
     effet: MontantOpt = None  # charge : comptable − normatif ; produit : normatif − comptable
 
 
+class SeriePubliee(Modele):
+    """Montants de la rubrique concernée pour chaque exercice (report dans l'éditeur).
+
+    `source` : « comptes » (rubrique des comptes déposés) ou « questionnaire » (montant non
+    publié, déclaré par le client).
+    """
+
+    code: str | None = None
+    libelle: str
+    emplacement: str
+    source: Literal["comptes", "questionnaire"] = "comptes"
+    valeurs: dict[str, MontantOpt] = Field(default_factory=dict)
+
+
 class Localisation(Modele):
     """Où trouver le chiffre dans les comptes déposés (rubrique, libellé officiel, section)."""
 
@@ -181,6 +195,7 @@ class PisteNormalisation(Modele):
     nature: Nature | None = None
     proposition: dict[str, PropositionExercice] = Field(default_factory=dict)
     localisations: list[Localisation] = Field(default_factory=list)
+    serie_publiee: SeriePubliee | None = None
     preuves: list[Preuve] = Field(default_factory=list)
     recurrence: str | None = None  # résultat du test P3
     options: list[OptionRetraitement] = Field(default_factory=list)

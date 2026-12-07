@@ -301,6 +301,15 @@ export interface Localisation {
   montant: MontantStr | null;
 }
 
+/** Montants de la rubrique concernée, reportés dans l'éditeur pour chaque exercice. */
+export interface SeriePubliee {
+  code: string | null;
+  libelle: string;
+  emplacement: string;
+  source: "comptes" | "questionnaire";
+  valeurs: Record<string, MontantStr | null>;
+}
+
 /** Option de retraitement proposée par le moteur (au moins deux par anomalie). */
 export interface OptionRetraitement {
   id: string;
@@ -395,6 +404,7 @@ export interface PisteNormalisation {
   famille: FamilleQoE | null;
   code: string;
   localisations: Localisation[];
+  serie_publiee?: SeriePubliee | null;
   preuves: string[];
   recurrence: string | null;
   options: OptionRetraitement[];

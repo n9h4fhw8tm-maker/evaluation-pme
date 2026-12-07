@@ -51,6 +51,7 @@ from app.models.dossier import (
 )
 from app.models.questionnaire import Questionnaire, piece_structuree, repondue_structuree
 from app.ratios.agregats import calculer_agregats
+from app.retraitements.bibliotheque import bibliotheque
 from app.retraitements.hypotheses import HypotheseEffective, valeur
 from app.retraitements.normalisation import SyntheseNormative
 from app.retraitements.qoe_modele import (
@@ -72,6 +73,7 @@ from app.retraitements.qoe_modele import (
     QuestionClient,
     RechercheSuggeree,
     Sens,
+    SeriePubliee,
     Seuils,
     StatutPiste,
     StatutSuggestion,
@@ -2456,6 +2458,118 @@ REGLES: tuple[Callable[[_Contexte], list[PisteNormalisation]], ...] = (
 TOUJOURS_VISIBLES = ("non_recurrents_76A", "non_recurrents_66A")
 
 
+#: rubrique dont les montants sont reportés dans l'éditeur, par règle
+RUBRIQUE_REPORTEE = {
+    "autres_charges_exploitation": "640/8",
+    "autres_produits_exploitation": "74",
+    "reductions_valeur": "631/4",
+    "provisions": "635/8",
+    "produits_financiers": "75",
+    "non_recurrents_76A": "76A",
+    "non_recurrents_66A": "66A",
+    "frais_personnel": "62",
+    "run_rate_personnel": "62",
+    "subsides_exploitation": "740",
+    "pertes_structurelles": "631/4",
+    "production_immobilisee": "72",
+    "charges_activees_649": "649",
+}
+LIBELLES_QUESTIONNAIRE = {
+    "remuneration_dirigeant": "Coût total des dirigeants déclaré (questionnaire client)",
+    "loyers_parties_liees": "Loyer payé à la partie liée (questionnaire client)",
+    "parties_liees": "Frais facturés par une partie liée (questionnaire client)",
+    "frais_prives": "Dépenses privées déclarées (questionnaire client)",
+}
+
+
+def _serie(ctx: _Contexte, p: PisteNormalisation) -> SeriePubliee | None:
+    """Montants à reporter : rubrique publiée, sinon réponse du questionnaire."""
+    q = ctx.questionnaire
+    code = RUBRIQUE_REPORTEE.get(p.detecteur)
+    if p.detecteur == "activite_exceptionnelle":
+        code = p.codes_bnb[0] if p.codes_bnb else None
+    if p.detecteur == "remuneration_dirigeant" and not q.dirigeants:
+        code = (
+            "9503"
+            if any(ce.schema == Schema.COMPLET and ce.publie("9503") for ce in ctx.comptes)
+            else None
+        )
+    if code is not None:
+        info = referentiel().get(code)
+        if info is None or not ctx.publie_quelque_part(code):
+            return None
+        return SeriePubliee(
+            code=code,
+            libelle=info.libelle,
+            emplacement=emplacement(info.section),
+            valeurs={
+                d: ce.valeur(code) if code != "9503" or ce.publie("9503") else None
+                for d, ce in ctx.par_date.items()
+            },
+        )
+    declarees: dict[date, Decimal] = {}
+    if p.detecteur == "remuneration_dirigeant" and q.dirigeants:
+        for d in ctx.dates:
+            jour = date.fromisoformat(d)
+            couts = [dg.cout_total.get(jour) for dg in q.dirigeants]
+            if all(c is not None for c in couts):
+                declarees[jour] = sum((c or ZERO for c in couts), ZERO)
+    elif p.detecteur == "loyers_parties_liees":
+        declarees = dict(q.loyer_partie_liee)
+    elif p.detecteur == "parties_liees":
+        declarees = dict(q.frais_groupe)
+    elif p.detecteur == "frais_prives":
+        declarees = dict(q.depenses_privees)
+    if not declarees or p.detecteur not in LIBELLES_QUESTIONNAIRE:
+        return None
+    return SeriePubliee(
+        libelle=LIBELLES_QUESTIONNAIRE[p.detecteur],
+        emplacement="Non publié dans les comptes annuels",
+        source="questionnaire",
+        valeurs={d: declarees.get(date.fromisoformat(d)) for d in ctx.dates},
+    )
+
+
+def _completer_propositions(ctx: _Contexte, p: PisteNormalisation) -> None:
+    """Préremplit chaque exercice de la fenêtre (rien n'est laissé vide quand le montant est
+    connu) : exercice non retraité → montant publié en comptable et en normatif (effet nul, non
+    enregistré) ; mode « neutraliser » → 0 à éliminer."""
+    serie = _serie(ctx, p)
+    p.serie_publiee = serie
+    if serie is None:
+        return
+    modes = {m.id: m.mode for m in bibliotheque()}
+    for i, o in enumerate(p.options):
+        # 695 / 696 : série propre (affectation), sans rapport avec la rubrique reportée
+        if o.ne_pas_retraiter or o.modele in (None, "tantiemes_remuneration"):
+            continue
+        prop = dict(o.proposition)
+        for d in ctx.dates:
+            if d in prop:
+                continue
+            v = serie.valeurs.get(d)
+            if modes.get(o.modele) == "neutraliser":
+                prop[d] = PropositionExercice(
+                    valeur_comptable=ZERO, valeur_normative=ZERO, effet=ZERO
+                )
+            elif v is not None:
+                normatif = v if serie.source == "comptes" else None
+                prop[d] = PropositionExercice(
+                    valeur_comptable=v,
+                    valeur_normative=normatif,
+                    effet=ZERO if normatif is not None else None,
+                )
+        p.options[i] = o.model_copy(update={"proposition": dict(sorted(prop.items()))})
+    rec = p.option(p.option_recommandee)
+    source = (
+        rec
+        if rec is not None and rec.proposition
+        else next((o for o in p.options if not o.ne_pas_retraiter and o.proposition), None)
+    )
+    if source is not None:
+        p.proposition = source.proposition
+
+
 def _impact(p: PisteNormalisation) -> tuple[dict[str, Decimal], bool]:
     """Montants de l'option recommandée (ou de la première option chiffrée), chiffrés ?"""
     rec = p.option(p.option_recommandee)
@@ -2571,6 +2685,8 @@ def detecter(
     )
     pistes = [p for regle in REGLES for p in regle(ctx)]
     pistes, mineurs = _materialite(ctx, pistes)
+    for p in pistes:
+        _completer_propositions(ctx, p)
     pistes = sorted(pistes, key=_cle_tri)
     compteurs: dict[str, int] = {}
     resultat: list[PisteNormalisation] = []

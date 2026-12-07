@@ -485,4 +485,52 @@ describe("Écran Retraitements", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/^Questions au client/)).toBeInTheDocument();
   });
+
+  it("l'éditeur reporte les montants publiés de chaque exercice et n'enregistre que l'écart", async () => {
+    const proposition = {
+      "2023-12-31": { valeur_comptable: "15", valeur_normative: "15", effet: "0" },
+      "2024-12-31": { valeur_comptable: "15", valeur_normative: "15", effet: "0" },
+      "2025-12-31": { valeur_comptable: "60", valeur_normative: "15", effet: "45" },
+    };
+    const anomalie: PisteNormalisation = {
+      ...ANOMALIE,
+      proposition,
+      options: [{ ...OPTION, proposition }, ...ANOMALIE.options.slice(1)],
+      serie_publiee: {
+        code: "640/8",
+        libelle: "Autres charges d'exploitation",
+        emplacement: "Compte de résultats",
+        source: "comptes",
+        valeurs: { "2023-12-31": "15", "2024-12-31": "15", "2025-12-31": "60" },
+      },
+    };
+    vi.mocked(fetch).mockImplementation((url, init) => {
+      if (init?.method && init.method !== "GET") return repondre(RETRAITEMENTS);
+      if (String(url).endsWith("/analyse"))
+        return repondre({ ...ANALYSE, pistes: [anomalie] });
+      if (String(url).endsWith("/referentiel/normalisations"))
+        return repondre(BIBLIOTHEQUE);
+      return repondre(RETRAITEMENTS);
+    });
+    rendre("retraitements", <Retraitements />);
+    await userEvent.click(await screen.findByRole("button", { name: "Retraiter" }));
+    expect(
+      screen.getByText(/^Publié — 640\/8 « Autres charges d'exploitation »/),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Montant 31/12/2024")).toHaveValue("15");
+    expect(screen.getByLabelText("Montant normatif 31/12/2024")).toHaveValue("15");
+    expect(screen.getByLabelText("Montant 31/12/2025")).toHaveValue("60");
+    await userEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
+    await waitFor(() => {
+      const posts = vi
+        .mocked(fetch)
+        .mock.calls.filter(([, init]) => init?.method === "POST");
+      expect(posts).toHaveLength(1); // 2023 et 2024 sans écart : non enregistrés
+      expect(JSON.parse(String(posts[0]?.[1]?.body))).toMatchObject({
+        exercice: "2025-12-31",
+        valeur_comptable: "60",
+        valeur_normative: "15",
+      });
+    });
+  });
 });

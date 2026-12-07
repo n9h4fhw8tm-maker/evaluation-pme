@@ -1,5 +1,6 @@
 import { BookOpen, Trash2, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useBibliotheque, useMutationsAnalyse } from "@/api/analyse";
 import type {
   CategorieRetraitement,
@@ -236,10 +237,19 @@ export function EditeurNormalisation({
               (parExercice ? normatifs[d] : normatifCommun) ?? "",
             )
           : "0";
+      if (mode === "ecart" && norm === null) {
+        setErreur(`Saisissez le montant normatif (marché) pour ${formatDate(d)}.`);
+        return;
+      }
       if (typeof v !== "string" || typeof norm !== "string") {
         setErreur(`Montant illisible pour ${formatDate(d)}.`);
         return;
       }
+      // exercice reporté sans écart (publié = normatif, ou rien à neutraliser) : pas de
+      // retraitement à enregistrer
+      const sansEffet =
+        mode === "ecart" ? v === norm : mode !== "bilan" && /^-?0+(\.0+)?$/.test(v);
+      if (sansEffet) continue;
       const avecEcart = mode === "ecart" || mode === "neutraliser";
       aEnregistrer.push({
         id: parDate[d]?.id ?? null,
@@ -311,8 +321,22 @@ export function EditeurNormalisation({
             <p className="mt-0.5 text-attenue">{o.piste.constat}</p>
             {avecProposition && (
               <p className="mt-1 text-xs text-attenue">
-                Montants proposés : valeur comptabilisée et médiane des années
-                de référence, à ajuster selon les pièces.
+                Montants reportés pour chaque exercice ; seuls les exercices
+                dont le montant normatif diffère du montant comptabilisé sont
+                enregistrés. À ajuster selon les pièces.
+              </p>
+            )}
+            {!o.piste.serie_publiee && (
+              <p className="mt-1 text-xs text-attention">
+                Montant non publié dans les comptes annuels : complétez le{" "}
+                <Link
+                  className="underline"
+                  to={`/dossiers/${did}/questionnaire`}
+                >
+                  questionnaire client
+                </Link>{" "}
+                (il sera reporté ici automatiquement) ou saisissez-le à partir
+                des pièces.
               </p>
             )}
           </div>
@@ -417,6 +441,20 @@ export function EditeurNormalisation({
             </tr>
           </thead>
           <tbody>
+            {o.piste?.serie_publiee && (
+              <tr className="text-xs text-attenue">
+                <td className="py-1 pr-4">
+                  {o.piste.serie_publiee.source === "comptes"
+                    ? `Publié — ${o.piste.serie_publiee.code} « ${o.piste.serie_publiee.libelle} » (${o.piste.serie_publiee.emplacement})`
+                    : o.piste.serie_publiee.libelle}
+                </td>
+                {datesSaisie.map((d) => (
+                  <td key={d} className="chiffres px-2 py-1 text-right">
+                    {formatMontant(o.piste?.serie_publiee?.valeurs[d] ?? null, 0)}
+                  </td>
+                ))}
+              </tr>
+            )}
             <tr>
               <td className="py-1 pr-4 text-attenue">
                 {mode === "ecart"

@@ -369,3 +369,26 @@ def test_p3_non_concluant_avec_deux_exercices() -> None:
     assert p.statut_suggestion == "a_valider" and _rec(p).libelle.startswith("Exclure")
     assert p.recurrence is not None and "non concluant" in p.recurrence
     assert "exercices antérieurs" in p.questions[0].question
+
+
+def test_report_des_montants_publies_sur_tous_les_exercices() -> None:
+    # 640/8 = 15 chaque année, 60 en 2023 : chaque exercice est prérempli (rien de vide)
+    p = _par_detecteur(_pistes({2023: {"640/8": 60}}), "autres_charges_exploitation")
+    assert p is not None and p.serie_publiee is not None
+    assert p.serie_publiee.code == "640/8" and p.serie_publiee.source == "comptes"
+    assert p.serie_publiee.valeurs == {
+        "2021-12-31": D(15),
+        "2022-12-31": D(15),
+        "2023-12-31": D(60),
+        "2024-12-31": D(15),
+    }
+    prop = p.proposition
+    assert set(prop) == {"2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31"}
+    # exercice non anormal : publié en comptable et en normatif, effet nul (non enregistré)
+    assert (prop["2022-12-31"].valeur_comptable, prop["2022-12-31"].effet) == (D(15), D(0))
+    assert prop["2023-12-31"].effet == D(45)
+    # seul l'exercice anormal est retraité à l'acceptation
+    assert _rec(p).montants == {"2023-12-31": D(45)}
+    # loyer à une partie liée : non publié, pas de montant à reporter sans questionnaire
+    c = _par_detecteur(_pistes(), "loyers_parties_liees")
+    assert c is not None and c.serie_publiee is None

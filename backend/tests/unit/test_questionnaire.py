@@ -165,3 +165,14 @@ def test_brouillon_courriel() -> None:
     assert "facultatives" in b.corps and b.corps.rstrip().endswith("Analyste\nCabinet")
     vide = brouillon(dossier, [], Emetteur())
     assert "bien reçu l'ensemble" in vide.corps and vide.questions == 0
+
+
+def test_report_des_montants_du_questionnaire() -> None:
+    q = Questionnaire(locaux="location_partie_liee", loyer_partie_liee=_annees(300))
+    p = _par_detecteur(_pistes(q), "loyers_parties_liees")
+    assert p is not None and p.serie_publiee is not None
+    assert p.serie_publiee.source == "questionnaire"
+    assert set(p.serie_publiee.valeurs.values()) == {D(300)}
+    # repère de marché absent : comptable reporté, normatif à saisir
+    assert {x.valeur_comptable for x in p.proposition.values()} == {D(300)}
+    assert all(x.valeur_normative is None for x in p.proposition.values())

@@ -58,3 +58,21 @@ qui manque ; saisie simple des dépenses non admises par exercice ; aucune IA.
 ## 5. Décision de l'utilisateur (07/12/2026)
 
 Phase 13 et hypothèses du §4 validées.
+
+## 6. Complément (07/12/2026) : report des montants dans l'éditeur
+
+Demande de l'utilisateur : ne pas laisser de cases vides à remplir soi-même pour les alertes à
+retraiter.
+
+- Chaque anomalie porte la série de sa rubrique (`PisteNormalisation.serie_publiee`) pour tous
+  les exercices de la fenêtre : rubrique des comptes déposés (640/8, 74, 631/4, 635/8, 75, 76A,
+  66A, 62, 740, 72, 649, 70 ou 9900, 9503 publié), sinon réponse du questionnaire (coût des
+  dirigeants, loyer payé à une partie liée, frais de groupe, dépenses privées).
+- Chaque option préremplit tous les exercices : exercice non retraité → montant publié en
+  comptable et en normatif (effet nul) ; mode « neutraliser » → 0. L'éditeur affiche la ligne
+  « Publié — code « libellé » » et n'enregistre que les exercices dont l'effet n'est pas nul.
+- Montant non publié et questionnaire sans réponse (ex. loyer payé à une partie liée) : la
+  case reste vide, faute de donnée (règle « zéro donnée inventée ») ; l'éditeur renvoie au
+  questionnaire client, dont la réponse est ensuite reportée automatiquement. Repère de marché
+  absent : le montant normatif reste à saisir (recherche en ligne suggérée).
+
