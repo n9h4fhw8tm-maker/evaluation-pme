@@ -56,3 +56,21 @@ export function texteMontants(o: OptionRetraitement): string {
   return parts.length ? parts.join(" ; ") : "aucun montant";
 }
 
+/**
+ * Action manuelle requise pour une alerte à traiter (limites de l'automatisation) :
+ * « information_requise » → montant absent des comptes publiés ; « a_valider » → exclue de
+ * l'acceptation en masse (nature à vérifier sur pièce). `null` : rien de manuel à signaler.
+ */
+export function actionManuelle(
+  statut: StatutSuggestion,
+  type: "anomalie" | "controle",
+): string | null {
+  if (statut === "information_requise")
+    return type === "controle"
+      ? "Retraitement manuel nécessaire si le point est confirmé : le montant n'est pas publié dans les comptes. Répondez au questionnaire client (reporté automatiquement) ou saisissez les montants avec « Retraiter », sinon marquez « Vérifié, rien à retraiter »."
+      : "Retraitement manuel nécessaire : le montant n'est pas disponible dans les comptes publiés. Répondez au questionnaire client ou saisissez le repère de marché (reporté automatiquement), ou saisissez les montants avec « Retraiter »."
+  if (statut === "a_valider")
+    return "Validation manuelle nécessaire : cette alerte n'est pas incluse dans « Accepter les recommandations » (nature à vérifier sur pièce). Après vérification, cliquez « Accepter », ajustez avec « Retraiter » ou rejetez-la."
+  return null;
+}
+

@@ -349,6 +349,13 @@ describe("Écran Retraitements", () => {
     const ligne = screen
       .getByText("Dépenses personnelles ou non opérationnelles")
       .closest("li") as HTMLElement;
+    // montant non publié : retraitement manuel signalé sur l'alerte et dans l'en-tête
+    expect(
+      within(ligne).getByText(/^Retraitement manuel nécessaire si le point est confirmé/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/alerte\(s\) nécessitent un retraitement ou une validation manuelle/),
+    ).toBeInTheDocument();
     await userEvent.click(
       within(ligne).getByRole("button", { name: "Vérifié, rien à retraiter" }),
     );
@@ -445,6 +452,7 @@ describe("Écran Retraitements", () => {
     rendre("retraitements", <Retraitements />);
     const ligne = (await screen.findByText(ANOMALIE.titre)).closest("li") as HTMLElement;
     expect(within(ligne).getByText("Recommandé")).toBeInTheDocument();
+    expect(within(ligne).queryByLabelText("Action manuelle (B-01)")).toBeNull();
     expect(within(ligne).getByText(/2025 : \+45 €/)).toBeInTheDocument();
     // localisation et options dans le détail
     await userEvent.click(within(ligne).getByRole("button", { name: /Options, localisation/ }));

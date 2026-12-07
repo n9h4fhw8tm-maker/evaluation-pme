@@ -23,6 +23,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { formatDate, formatMontant } from "@/lib/format";
 import {
+  actionManuelle,
   CONFIANCE,
   DEFENDABILITE,
   LIBELLES_FAMILLES,
@@ -73,6 +74,9 @@ export function AlertesNormalisation({
   const parId = new Map((modeles ?? []).map((m) => [m.id, m]));
   const familles = [...new Set(visibles.map((p) => p.famille ?? "V"))];
   const enAttente = qoe?.recommandations_en_attente ?? 0;
+  const manuelles = ouvertes.filter(
+    (p) => actionManuelle(p.statut_suggestion, p.type) !== null,
+  ).length;
   return (
     <Card id="alertes-normalisation">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
@@ -140,6 +144,13 @@ export function AlertesNormalisation({
         {bilanMasse && (
           <p role="status" className="px-5 text-xs text-succes">
             {bilanMasse}
+          </p>
+        )}
+        {manuelles > 0 && (
+          <p className="px-5 text-xs font-medium text-attention">
+            {manuelles} alerte(s) nécessitent un retraitement ou une validation manuelle
+            (non couvertes par « Accepter les recommandations ») : voir le message sur
+            chaque alerte.
           </p>
         )}
         {visibles.length === 0 && (
@@ -262,6 +273,15 @@ function LignePiste({
             )}
           </div>
           <p className="mt-0.5 text-attenue">{p.constat}</p>
+          {p.statut === "a_traiter" &&
+            actionManuelle(p.statut_suggestion, p.type) && (
+              <p
+                className="mt-1 rounded-md border border-attention/40 bg-attention/5 px-2 py-1 text-xs text-attention"
+                aria-label={`Action manuelle (${p.code})`}
+              >
+                {actionManuelle(p.statut_suggestion, p.type)}
+              </p>
+            )}
           {rec && (
             <p className="mt-1 text-xs">
               <span className="font-medium">Recommandation :</span> {rec.libelle}{" "}
@@ -354,6 +374,11 @@ function LignePiste({
                         </td>
                         <td className="chiffres py-1 pr-2">
                           {o.ne_pas_retraiter ? "—" : texteMontants(o)}
+                          {!o.ne_pas_retraiter && !acceptable(o) && (
+                            <span className="block text-attention">
+                              À chiffrer : retraitement manuel
+                            </span>
+                          )}
                         </td>
                         <td className="py-1 pr-2">
                           <Badge ton={DEFENDABILITE[o.defendabilite].ton}>

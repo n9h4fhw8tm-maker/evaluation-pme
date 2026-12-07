@@ -75,4 +75,10 @@ retraiter.
   case reste vide, faute de donnée (règle « zéro donnée inventée ») ; l'éditeur renvoie au
   questionnaire client, dont la réponse est ensuite reportée automatiquement. Repère de marché
   absent : le montant normatif reste à saisir (recherche en ligne suggérée).
+- Limites signalées (demande du 07/12/2026) : chaque alerte « Information requise » affiche
+  « Retraitement manuel nécessaire » (montant non publié : questionnaire, repère de marché ou
+  saisie avec « Retraiter ») et chaque alerte « À valider » affiche « Validation manuelle
+  nécessaire » (exclue de l'acceptation en masse) ; l'en-tête de la carte compte ces alertes,
+  les options non chiffrées portent « À chiffrer : retraitement manuel », et le rapport PDF
+  reprend la mention pour les alertes encore à traiter.
 
