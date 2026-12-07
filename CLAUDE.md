@@ -20,7 +20,7 @@
 | 10 — Alertes de normalisation (quality of earnings, note IRE-ITAA), décisions | Validée |
 | 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | Validée |
 | 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | Validée |
-| 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | En attente de validation |
+| 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | Validée |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -295,7 +295,7 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   valeurs absolues ; test P3 non concluant avec moins de 3 exercices (vérifié en ligne) ;
   695 / 696 « à valider » (docs/PHASE12_DECISIONS.md §6). Paramètres `a_verifier` : taux ONSS 25 %, rémunération
   minimale ISOC 45.000 € / 51.000 € (loi du 15/07/2026, texte à vérifier).
-- Phase 13 (en attente de validation) : hypothèses — aucun nom demandé ; coût de marché d'un
+- Phase 13, décidé (hypothèses validées le 07/12/2026) : aucun nom demandé ; coût de marché d'un
   dirigeant = brut × temps × (1 + ONSS) quel que soit son statut ; actionnaire passif : coût nul ;
   frais de groupe sans service : prix nul ; concentration clients ≥ 50 % ; subsides mixtes =
   information requise (docs/PHASE13_DECISIONS.md §4).

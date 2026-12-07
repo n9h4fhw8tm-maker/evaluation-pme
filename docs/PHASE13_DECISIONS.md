@@ -44,7 +44,7 @@ qui manque ; saisie simple des dépenses non admises par exercice ; aucune IA.
 - Écran : `pages/dossier/Questionnaire.tsx`, `api/questionnaire.ts` ; page Retraitements :
   questions marquées « Répondue », lien vers le questionnaire.
 
-## 4. Hypothèses prises (à valider)
+## 4. Hypothèses (validées par l'utilisateur le 07/12/2026)
 
 1. Aucun nom de personne n'est demandé (fonction seulement), par confidentialité.
 2. Coût de marché d'un dirigeant calculé comme celui d'un directeur salarié (× (1 + ONSS)),
@@ -54,3 +54,7 @@ qui manque ; saisie simple des dépenses non admises par exercice ; aucune IA.
 5. Concentration des clients signalée à partir de 50 % pour les cinq premiers clients.
 6. Subsides « en partie ponctuels » : montant ponctuel à préciser (information requise).
 7. Le brouillon d'e-mail ne contient ni les recherches en ligne ni les montants du dossier.
+
+## 5. Décision de l'utilisateur (07/12/2026)
+
+Phase 13 et hypothèses du §4 validées.
