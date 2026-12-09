@@ -1472,11 +1472,19 @@
  },
  "normalisation": {
   "poids": {
-   "2024-12-31": "0.375",
-   "2025-12-31": "0.625"
+   "2024-12-31": "0.4",
+   "2025-12-31": "0.6"
   },
   "poids_par_defaut": true,
   "base_evaluation": "moyenne_ponderee",
+  "base_multiples": "dernier_exercice",
+  "recommandation": {
+   "methode": "moyenne_ponderee",
+   "justification": "Tendance continue à la hausse sur 2024, 2025 : la moyenne pondérée (poids croissants vers le dernier exercice) reflète mieux le niveau actuel de rentabilité.",
+   "ecart_max": "0.2054794520547945205479452055",
+   "seuil": "0.10",
+   "appliquee": true
+  },
   "lignes": [
    {
     "cle": "chiffre_affaires",
@@ -1513,21 +1521,21 @@
      "2025-12-31": "500"
     },
     "moyenne": {
-     "valeur": "481.25",
+     "valeur": "480",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "450",
-      "2025 (poids 62,5 %)": "500"
+      "2024 (poids 40 %)": "450",
+      "2025 (poids 60 %)": "500"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "481.25",
+     "valeur": "480",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "450",
-      "2025 (poids 62,5 %)": "500"
+      "2024 (poids 40 %)": "450",
+      "2025 (poids 60 %)": "500"
      },
      "notes": []
     },
@@ -1542,21 +1550,21 @@
      "2025-12-31": "220"
     },
     "moyenne": {
-     "valeur": "191.875",
+     "valeur": "190",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "145",
-      "2025 (poids 62,5 %)": "220"
+      "2024 (poids 40 %)": "145",
+      "2025 (poids 60 %)": "220"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "191.875",
+     "valeur": "190",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "145",
-      "2025 (poids 62,5 %)": "220"
+      "2024 (poids 40 %)": "145",
+      "2025 (poids 60 %)": "220"
      },
      "notes": []
     },
@@ -1571,21 +1579,21 @@
      "2025-12-31": "60"
     },
     "moyenne": {
-     "valeur": "54.375",
+     "valeur": "54",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "45",
-      "2025 (poids 62,5 %)": "60"
+      "2024 (poids 40 %)": "45",
+      "2025 (poids 60 %)": "60"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "54.375",
+     "valeur": "54",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "45",
-      "2025 (poids 62,5 %)": "60"
+      "2024 (poids 40 %)": "45",
+      "2025 (poids 60 %)": "60"
      },
      "notes": []
     },
@@ -1600,21 +1608,21 @@
      "2025-12-31": "160"
     },
     "moyenne": {
-     "valeur": "137.5",
+     "valeur": "136",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "100",
-      "2025 (poids 62,5 %)": "160"
+      "2024 (poids 40 %)": "100",
+      "2025 (poids 60 %)": "160"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "137.500",
+     "valeur": "136",
      "formule": "EBITDA normatif retenu − amortissements normatifs retenus",
      "entrees": {
-      "ebitda": "191.875",
-      "amortissements": "54.375"
+      "ebitda": "190",
+      "amortissements": "54"
      },
      "notes": []
     },
@@ -1629,21 +1637,21 @@
      "2025-12-31": "-10"
     },
     "moyenne": {
-     "valeur": "-11.125",
+     "valeur": "-11.2",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "-13",
-      "2025 (poids 62,5 %)": "-10"
+      "2024 (poids 40 %)": "-13",
+      "2025 (poids 60 %)": "-10"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "-11.125",
+     "valeur": "-11.2",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "-13",
-      "2025 (poids 62,5 %)": "-10"
+      "2024 (poids 40 %)": "-13",
+      "2025 (poids 60 %)": "-10"
      },
      "notes": []
     },
@@ -1658,21 +1666,21 @@
      "2025-12-31": "150"
     },
     "moyenne": {
-     "valeur": "126.375",
+     "valeur": "124.8",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "87",
-      "2025 (poids 62,5 %)": "150"
+      "2024 (poids 40 %)": "87",
+      "2025 (poids 60 %)": "150"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "126.375",
+     "valeur": "124.8",
      "formule": "EBIT normatif retenu + résultat financier normatif retenu",
      "entrees": {
-      "ebit": "137.500",
-      "resultat_financier": "-11.125"
+      "ebit": "136",
+      "resultat_financier": "-11.2"
      },
      "notes": []
     },
@@ -1687,20 +1695,20 @@
      "2025-12-31": "37.50"
     },
     "moyenne": {
-     "valeur": "31.59375",
+     "valeur": "31.20",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "21.75",
-      "2025 (poids 62,5 %)": "37.50"
+      "2024 (poids 40 %)": "21.75",
+      "2025 (poids 60 %)": "37.50"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "31.59375",
+     "valeur": "31.200",
      "formule": "ISOC sur (résultat avant impôt retenu − ajustements sans impact fiscal moyens)",
      "entrees": {
-      "base_imposable": "126.375",
+      "base_imposable": "124.8",
       "ajustements_sans_impact_fiscal": "0"
      },
      "notes": []
@@ -1716,21 +1724,21 @@
      "2025-12-31": "112.50"
     },
     "moyenne": {
-     "valeur": "94.78125",
+     "valeur": "93.60",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "65.25",
-      "2025 (poids 62,5 %)": "112.50"
+      "2024 (poids 40 %)": "65.25",
+      "2025 (poids 60 %)": "112.50"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "94.78125",
+     "valeur": "93.600",
      "formule": "résultat avant impôt retenu − impôt normatif retenu",
      "entrees": {
-      "resultat_avant_impot": "126.375",
-      "impot": "31.59375"
+      "resultat_avant_impot": "124.8",
+      "impot": "31.200"
      },
      "notes": []
     },
@@ -1745,21 +1753,21 @@
      "2025-12-31": "60"
     },
     "moyenne": {
-     "valeur": "52.5",
+     "valeur": "52",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "40",
-      "2025 (poids 62,5 %)": "60"
+      "2024 (poids 40 %)": "40",
+      "2025 (poids 60 %)": "60"
      },
      "notes": []
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "52.5",
+     "valeur": "52",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "40",
-      "2025 (poids 62,5 %)": "60"
+      "2024 (poids 40 %)": "40",
+      "2025 (poids 60 %)": "60"
      },
      "notes": []
     },
@@ -1777,7 +1785,7 @@
      "valeur": "-10",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2025 (poids 62,5 %)": "-10"
+      "2025 (poids 60 %)": "-10"
      },
      "notes": [
       "exercice(s) 2024 sans valeur : poids réparti sur les autres"
@@ -1788,7 +1796,7 @@
      "valeur": "-10",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2025 (poids 62,5 %)": "-10"
+      "2025 (poids 60 %)": "-10"
      },
      "notes": [
       "exercice(s) 2024 sans valeur : poids réparti sur les autres"
@@ -1808,7 +1816,7 @@
      "valeur": "130.00",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2025 (poids 62,5 %)": "130.00"
+      "2025 (poids 60 %)": "130.00"
      },
      "notes": [
       "exercice(s) 2024 sans valeur : poids réparti sur les autres"
@@ -1816,12 +1824,12 @@
     },
     "manuelle": null,
     "retenue": {
-     "valeur": "115.00000",
+     "valeur": "114.00",
      "formule": "EBITDA retenu − ISOC sur EBIT retenu − investissements retenus − variation du BFR retenue",
      "entrees": {
-      "ebitda": "191.875",
-      "impot_sur_ebit": "34.37500",
-      "capex": "52.5",
+      "ebitda": "190",
+      "impot_sur_ebit": "34.00",
+      "capex": "52",
       "variation_bfr": "-10"
      },
      "notes": []
@@ -1841,11 +1849,11 @@
      "2025-12-31": "175"
     },
     "moyenne": {
-     "valeur": "163.75",
+     "valeur": "163",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "145",
-      "2025 (poids 62,5 %)": "175"
+      "2024 (poids 40 %)": "145",
+      "2025 (poids 60 %)": "175"
      },
      "notes": []
     }
@@ -1860,11 +1868,11 @@
      "2025-12-31": "60"
     },
     "moyenne": {
-     "valeur": "54.375",
+     "valeur": "54",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "45",
-      "2025 (poids 62,5 %)": "60"
+      "2024 (poids 40 %)": "45",
+      "2025 (poids 60 %)": "60"
      },
      "notes": []
     }
@@ -1879,11 +1887,11 @@
      "2025-12-31": "-10"
     },
     "moyenne": {
-     "valeur": "-11.125",
+     "valeur": "-11.2",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "-13",
-      "2025 (poids 62,5 %)": "-10"
+      "2024 (poids 40 %)": "-13",
+      "2025 (poids 60 %)": "-10"
      },
      "notes": []
     }
@@ -1898,11 +1906,11 @@
      "2025-12-31": "-20"
     },
     "moyenne": {
-     "valeur": "-12.5",
+     "valeur": "-12",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "0",
-      "2025 (poids 62,5 %)": "-20"
+      "2024 (poids 40 %)": "0",
+      "2025 (poids 60 %)": "-20"
      },
      "notes": []
     }
@@ -1917,11 +1925,11 @@
      "2025-12-31": "5"
     },
     "moyenne": {
-     "valeur": "3.125",
+     "valeur": "3",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "0",
-      "2025 (poids 62,5 %)": "5"
+      "2024 (poids 40 %)": "0",
+      "2025 (poids 60 %)": "5"
      },
      "notes": []
     }
@@ -1936,11 +1944,11 @@
      "2025-12-31": "60"
     },
     "moyenne": {
-     "valeur": "37.5",
+     "valeur": "36",
      "formule": "Σ (poids × valeur normative de l'exercice) ÷ Σ poids",
      "entrees": {
-      "2024 (poids 37,5 %)": "0",
-      "2025 (poids 62,5 %)": "60"
+      "2024 (poids 40 %)": "0",
+      "2025 (poids 60 %)": "60"
      },
      "notes": []
     }
@@ -3392,10 +3400,10 @@
     "2024-12-31",
     "2025-12-31"
    ],
-   "libelle": "2 exercice(s) disponible(s) : il en manque 1 pour atteindre le minimum de 3.",
+   "libelle": "2 exercice(s) disponible(s) : moins que le minimum de 3, 5 sont recommandés (il en manque 3).",
    "impact": "Moyenne pondérée des années de référence, test de récurrence des éléments non récurrents (P3) et tendances peu fiables.",
-   "document": "Comptes annuels des 1 exercice(s) clôturé(s) avant le 31/12/2024 (bilan et compte de résultats).",
-   "question": "Pouvez-vous nous transmettre les comptes annuels (bilan et compte de résultats) des 1 exercice(s) précédant celui clôturé le 31/12/2024 ?",
+   "document": "Comptes annuels des 3 exercice(s) clôturé(s) avant le 31/12/2024 (bilan et compte de résultats).",
+   "question": "Pouvez-vous nous transmettre les comptes annuels (bilan et compte de résultats) des 3 exercice(s) précédant celui clôturé le 31/12/2024 ?",
    "priorite": "eleve",
    "localisations": [],
    "incluse": false,
@@ -5151,6 +5159,13 @@
    "source": "Décision utilisateur du 30/11/2026 (saisie du BFR normatif exigée si l'écart à l'historique est trop grand ; seuil de 25 % validé)",
    "surchargee": false,
    "a_verifier": false
+  },
+  "seuil_stabilite_ebitda": {
+   "cle": "seuil_stabilite_ebitda",
+   "valeur": "0.10",
+   "source": "Décision utilisateur du 09/12/2026 (moyenne simple proposée si les résultats sont stables, pondérée sinon ; seuil de l'outil)",
+   "surchargee": false,
+   "a_verifier": true
   },
   "seuil_piste_ecart": {
    "cle": "seuil_piste_ecart",

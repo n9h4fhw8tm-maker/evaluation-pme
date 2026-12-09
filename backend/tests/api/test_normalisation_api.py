@@ -21,11 +21,15 @@ def _retenu(client: TestClient, did: int, cle: str) -> Decimal:
 def test_parametres_de_normalisation_et_sauvegarde(client: TestClient) -> None:
     did = _dossier(client)  # 2023, 2024, 2025 : EBITDA normatif 100 chaque année
     a = client.get(f"/api/dossiers/{did}/analyse").json()
-    assert a["normalisation"]["poids"] == {
-        "2023-12-31": "0.2",
-        "2024-12-31": "0.3",
-        "2025-12-31": "0.5",
+    # défaut 1 / 2 / 3 (décision du 09/12/2026)
+    assert {d: Decimal(p) for d, p in a["normalisation"]["poids"].items()} == {
+        "2023-12-31": Decimal(1) / 6,
+        "2024-12-31": Decimal(2) / 6,
+        "2025-12-31": Decimal(3) / 6,
     }
+    assert a["normalisation"]["base_multiples"] == "dernier_exercice"
+    # EBITDA normatif identique chaque année : moyenne simple recommandée
+    assert a["normalisation"]["recommandation"]["methode"] == "moyenne_simple"
     # rémunération : 30 comptabilisés en 2025, marché 50 → effet −20 (calculé par le serveur)
     r = client.post(
         f"/api/dossiers/{did}/retraitements",
@@ -41,7 +45,8 @@ def test_parametres_de_normalisation_et_sauvegarde(client: TestClient) -> None:
         },
     )
     assert r.status_code == 201 and r.json()[0]["montant"] == "-20"
-    assert _retenu(client, did, "ebitda") == Decimal(90)  # 0,2 × 100 + 0,3 × 100 + 0,5 × 80
+    # (1 × 100 + 2 × 100 + 3 × 80) ÷ 6 = 540 ÷ 6 = 90
+    assert _retenu(client, did, "ebitda") == Decimal(90)
     parametres = {
         "poids": {"2024-12-31": "1", "2025-12-31": "1"},
         "base_evaluation": "dernier_exercice",

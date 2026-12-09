@@ -33,6 +33,8 @@ from app.models.questionnaire import Questionnaire
 from app.retraitements.qoe_modele import Localisation, QuestionClient
 
 MINIMUM_EXERCICES = 3
+#: exercices recommandés (tendance, cycle, test de récurrence ; décision du 09/12/2026)
+EXERCICES_RECOMMANDES = 5
 #: écart toléré (jours) entre la clôture précédente et le début supposé de l'exercice suivant
 TOLERANCE_JOURS = 5
 ANCIENNETE_MAX_JOURS = 365
@@ -101,23 +103,35 @@ def _exercices(comptes: Sequence[ComptesExercice]) -> list[DonneeManquante]:
                 priorite="eleve",
             )
         ]
-    if len(comptes) < MINIMUM_EXERCICES:
+    if len(comptes) < EXERCICES_RECOMMANDES:
         premier = comptes[0].date
-        manque = MINIMUM_EXERCICES - len(comptes)
+        manque = EXERCICES_RECOMMANDES - len(comptes)
+        insuffisant = len(comptes) < MINIMUM_EXERCICES
         resultat.append(
             DonneeManquante(
                 id=f"{PREFIXE}exercices_anterieurs",
                 categorie="exercices",
                 exercices=[ce.date.isoformat() for ce in comptes],
-                libelle=f"{len(comptes)} exercice(s) disponible(s) : il en manque {manque} pour "
-                f"atteindre le minimum de {MINIMUM_EXERCICES}.",
-                impact="Moyenne pondérée des années de référence, test de récurrence des "
-                "éléments non récurrents (P3) et tendances peu fiables.",
+                libelle=f"{len(comptes)} exercice(s) disponible(s) : "
+                + (
+                    f"moins que le minimum de {MINIMUM_EXERCICES}, "
+                    if insuffisant
+                    else f"le minimum de {MINIMUM_EXERCICES} est atteint, "
+                )
+                + f"{EXERCICES_RECOMMANDES} sont recommandés (il en manque {manque}).",
+                impact=(
+                    "Moyenne pondérée des années de référence, test de récurrence des "
+                    "éléments non récurrents (P3) et tendances peu fiables."
+                    if insuffisant
+                    else "Tendance, cycle d'activité et test de récurrence des éléments non "
+                    "récurrents mieux étayés sur cinq exercices (activité cyclique ou "
+                    "irrégulière en particulier)."
+                ),
                 document=f"Comptes annuels des {manque} exercice(s) clôturé(s) avant le "
                 f"{_jj(premier)} (bilan et compte de résultats).",
                 question=f"Pouvez-vous nous transmettre les comptes annuels (bilan et compte de "
                 f"résultats) des {manque} exercice(s) précédant celui clôturé le {_jj(premier)} ?",
-                priorite="eleve",
+                priorite="eleve" if insuffisant else "moyen",
             )
         )
     for prec, suiv in zip(comptes, comptes[1:], strict=False):

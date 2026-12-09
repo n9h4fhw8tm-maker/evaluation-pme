@@ -101,6 +101,14 @@ parametres:
     a_verifier: false
     description: "Écart relatif maximal entre le BFR d'un exercice (en jours d'activité) et la médiane historique ; au-delà, l'exercice est signalé comme anormal et, s'il s'agit du dernier, le BFR normatif doit être saisi."
 
+  seuil_stabilite_ebitda:
+    valeur: "0.10"
+    unite: taux
+    source: "Décision utilisateur du 09/12/2026 (moyenne simple proposée si les résultats sont stables, pondérée sinon ; seuil de l'outil)"
+    date: "2026-12-09"
+    a_verifier: true
+    description: "Écart relatif maximal entre l'EBITDA normatif d'une année de référence et leur moyenne en deçà duquel la moyenne simple est recommandée (sinon moyenne pondérée 1 / 2 / 3)."
+
   seuil_piste_ecart:
     valeur: "0.5"
     unite: taux

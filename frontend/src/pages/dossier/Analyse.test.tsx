@@ -52,7 +52,11 @@ const OPTION: OptionRetraitement = {
   methode_calcul: "Retraitement = écart entre 640/8 publié et la médiane.",
   montants: { "2025-12-31": "45" },
   proposition: {
-    "2025-12-31": { valeur_comptable: "60", valeur_normative: "15", effet: "45" },
+    "2025-12-31": {
+      valeur_comptable: "60",
+      valeur_normative: "15",
+      effet: "45",
+    },
   },
   nature: "charge",
   sens: "hausse_ebitda",
@@ -94,7 +98,8 @@ const ANOMALIE: PisteNormalisation = {
     },
   ],
   preuves: ["comptes_publies"],
-  recurrence: "Présent dans 1 des 3 derniers exercices : non récurrent au sens du test P3.",
+  recurrence:
+    "Présent dans 1 des 3 derniers exercices : non récurrent au sens du test P3.",
   options: [
     OPTION,
     {
@@ -212,7 +217,7 @@ describe("Écran Retraitements", () => {
       screen.getAllByText("Rémunération du gérant ramenée au marché").length,
     ).toBe(2);
     expect(screen.getAllByText("Moyenne pondérée").length).toBe(2); // badge et colonne
-    expect(screen.getAllByText("poids 62,5 %").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/^poids 60(,0)? %$/).length).toBeGreaterThan(0); // 1 / 2 / 3 sur 2 exercices
     expect(screen.getByText("Dette nette ajustée")).toBeInTheDocument();
   });
 
@@ -250,6 +255,36 @@ describe("Écran Retraitements", () => {
         modele: "remuneration_dirigeant",
       });
       expect(corps[1]?.valeur_comptable).toBe("70000");
+    });
+  });
+
+  it("base recommandée justifiée et base distincte pour les méthodes de multiples", async () => {
+    rendre("retraitements", <Retraitements />);
+    const encadre = await screen.findByLabelText("Base recommandée");
+    expect(encadre).toHaveTextContent(
+      "Base recommandée : moyenne pondérée (1 / 2 / 3)",
+    );
+    expect(encadre).toHaveTextContent("appliquée");
+    expect(encadre).toHaveTextContent(/Tendance continue à la hausse/);
+    expect(
+      screen.getByRole("radio", { name: /Dernier exercice normalisé/ }),
+    ).toBeChecked();
+    const multiples = screen.getAllByRole("radio", {
+      name: /Moyenne pondérée des années de référence/,
+    })[1]!;
+    await userEvent.click(multiples);
+    await waitFor(() => {
+      const corps = vi
+        .mocked(fetch)
+        .mock.calls.filter(
+          ([url, init]) =>
+            init?.method === "PUT" && String(url).endsWith("/normalisation"),
+        )
+        .map(
+          ([, init]) =>
+            JSON.parse(String(init?.body)) as Record<string, unknown>,
+        );
+      expect(corps[0]).toMatchObject({ base_multiples: "moyenne_ponderee" });
     });
   });
 
@@ -346,17 +381,23 @@ describe("Écran Retraitements", () => {
   it("alertes de normalisation : point de contrôle marqué vérifié avec justification", async () => {
     rendre("retraitements", <Retraitements />);
     expect(
-      await screen.findByText("Retraitements de l'EBITDA : anomalies détectées"),
+      await screen.findByText(
+        "Retraitements de l'EBITDA : anomalies détectées",
+      ),
     ).toBeInTheDocument();
     const ligne = screen
       .getByText("Dépenses personnelles ou non opérationnelles")
       .closest("li") as HTMLElement;
     // montant non publié : retraitement manuel signalé sur l'alerte et dans l'en-tête
     expect(
-      within(ligne).getByText(/^Retraitement manuel nécessaire si le point est confirmé/),
+      within(ligne).getByText(
+        /^Retraitement manuel nécessaire si le point est confirmé/,
+      ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/alerte\(s\) nécessitent un retraitement ou une validation manuelle/),
+      screen.getByText(
+        /alerte\(s\) nécessitent un retraitement ou une validation manuelle/,
+      ),
     ).toBeInTheDocument();
     await userEvent.click(
       within(ligne).getByRole("button", { name: "Vérifié, rien à retraiter" }),
@@ -440,11 +481,17 @@ describe("Écran Retraitements", () => {
     const avecAnomalie: Analyse = {
       ...ANALYSE,
       pistes: [ANOMALIE, ...(ANALYSE.pistes ?? [])],
-      qoe: ANALYSE.qoe ? { ...ANALYSE.qoe, recommandations_en_attente: 1 } : null,
+      qoe: ANALYSE.qoe
+        ? { ...ANALYSE.qoe, recommandations_en_attente: 1 }
+        : null,
     };
     vi.mocked(fetch).mockImplementation((url, init) => {
       if (String(url).endsWith("/accepter-recommandations"))
-        return repondre({ acceptees: ["B-01"], retraitements: 1, ignorees: [] });
+        return repondre({
+          acceptees: ["B-01"],
+          retraitements: 1,
+          ignorees: [],
+        });
       if (init?.method && init.method !== "GET") return repondre({});
       if (String(url).endsWith("/analyse")) return repondre(avecAnomalie);
       if (String(url).endsWith("/referentiel/normalisations"))
@@ -452,7 +499,9 @@ describe("Écran Retraitements", () => {
       return repondre(RETRAITEMENTS);
     });
     rendre("retraitements", <Retraitements />);
-    const ligne = (await screen.findByText(ANOMALIE.titre)).closest("li") as HTMLElement;
+    const ligne = (await screen.findByText(ANOMALIE.titre)).closest(
+      "li",
+    ) as HTMLElement;
     expect(within(ligne).getByText("Recommandé")).toBeInTheDocument();
     expect(within(ligne).queryByLabelText("Action manuelle (B-01)")).toBeNull();
     const pourquoi = within(ligne).getByLabelText("Pourquoi (B-01)");
@@ -460,13 +509,17 @@ describe("Écran Retraitements", () => {
     expect(pourquoi).toHaveTextContent(/Fondements : Avis CNC 2016\/24/);
     expect(within(ligne).getByText(/2025 : \+45 €/)).toBeInTheDocument();
     // localisation et options dans le détail
-    await userEvent.click(within(ligne).getByRole("button", { name: /Options, localisation/ }));
+    await userEvent.click(
+      within(ligne).getByRole("button", { name: /Options, localisation/ }),
+    );
     expect(
       within(ligne).getByText(/Compte de résultats, rubrique 640\/8/),
     ).toBeInTheDocument();
     expect(within(ligne).getAllByText("B — normatif étayé")).toHaveLength(2);
     await userEvent.click(
-      within(ligne).getByRole("button", { name: "Accepter la recommandation (B-01)" }),
+      within(ligne).getByRole("button", {
+        name: "Accepter la recommandation (B-01)",
+      }),
     );
     await waitFor(() => {
       const appel = vi
@@ -501,9 +554,21 @@ describe("Écran Retraitements", () => {
 
   it("l'éditeur reporte les montants publiés de chaque exercice et n'enregistre que l'écart", async () => {
     const proposition = {
-      "2023-12-31": { valeur_comptable: "15", valeur_normative: "15", effet: "0" },
-      "2024-12-31": { valeur_comptable: "15", valeur_normative: "15", effet: "0" },
-      "2025-12-31": { valeur_comptable: "60", valeur_normative: "15", effet: "45" },
+      "2023-12-31": {
+        valeur_comptable: "15",
+        valeur_normative: "15",
+        effet: "0",
+      },
+      "2024-12-31": {
+        valeur_comptable: "15",
+        valeur_normative: "15",
+        effet: "0",
+      },
+      "2025-12-31": {
+        valeur_comptable: "60",
+        valeur_normative: "15",
+        effet: "45",
+      },
     };
     const anomalie: PisteNormalisation = {
       ...ANOMALIE,
@@ -526,12 +591,16 @@ describe("Écran Retraitements", () => {
       return repondre(RETRAITEMENTS);
     });
     rendre("retraitements", <Retraitements />);
-    await userEvent.click(await screen.findByRole("button", { name: "Retraiter" }));
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Retraiter" }),
+    );
     expect(
       screen.getByText(/^Publié — 640\/8 « Autres charges d'exploitation »/),
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Montant 31/12/2024")).toHaveValue("15");
-    expect(screen.getByLabelText("Montant normatif 31/12/2024")).toHaveValue("15");
+    expect(screen.getByLabelText("Montant normatif 31/12/2024")).toHaveValue(
+      "15",
+    );
     expect(screen.getByLabelText("Montant 31/12/2025")).toHaveValue("60");
     await userEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
     await waitFor(() => {

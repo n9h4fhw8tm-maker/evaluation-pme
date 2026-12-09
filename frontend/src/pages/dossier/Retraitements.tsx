@@ -70,6 +70,7 @@ export function Retraitements() {
   const parametres = dossier?.normalisation ?? {
     poids: {},
     base_evaluation: "moyenne_ponderee" as const,
+    base_multiples: "dernier_exercice" as const,
     valeurs_retenues: {},
   };
   const ouvrir = (o: Ouverture) => {

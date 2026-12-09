@@ -218,7 +218,9 @@ class Retraitement(Modele):
 
 
 #: poids par défaut des années de référence (du plus ancien au plus récent), pratique courante
-POIDS_REFERENCE_DEFAUT = (Decimal("0.2"), Decimal("0.3"), Decimal("0.5"))
+#: poids 1 / 2 / 3 des trois derniers exercices (≈ 16,7 / 33,3 / 50 %), pondération la plus
+#: citée pour la méthode de rendement (décision utilisateur du 09/12/2026, remplace 20/30/50)
+POIDS_REFERENCE_DEFAUT = (Decimal(1), Decimal(2), Decimal(3))
 #: agrégats normatifs dont la valeur retenue peut être saisie (les autres en découlent)
 AGREGATS_SAISISSABLES = (
     "chiffre_affaires",
@@ -241,15 +243,19 @@ class ValeurRetenue(Modele):
 class ParametresNormalisation(Modele):
     """Années de référence et base de l'évaluation (décision utilisateur du 01/12/2026).
 
-    `poids` : date de clôture → poids (fraction). Vide → poids par défaut 20 / 30 / 50 % sur les
+    `poids` : date de clôture → poids (fraction). Vide → poids par défaut 1 / 2 / 3 sur les
     trois derniers exercices (renormalisés s'il y en a moins). Un exercice absent d'un
     dictionnaire non vide pèse 0.
-    `base_evaluation` : les méthodes utilisent la moyenne pondérée retenue (défaut) ou le seul
-    dernier exercice.
+    `base_evaluation` : méthodes de rendement (rendement, praticiens, rente de goodwill, DCF) :
+    moyenne pondérée retenue (défaut) ou le seul dernier exercice.
+    `base_multiples` : méthodes de multiples (comparables, transactions, capacité de reprise) :
+    EBITDA normalisé du dernier exercice (défaut, pratique des transactions : le multiple
+    s'applique à l'EBITDA récent) ou moyenne pondérée (décision utilisateur du 09/12/2026).
     """
 
     poids: dict[date, Taux] = Field(default_factory=dict)
     base_evaluation: Literal["moyenne_ponderee", "dernier_exercice"] = "moyenne_ponderee"
+    base_multiples: Literal["moyenne_ponderee", "dernier_exercice"] = "dernier_exercice"
     valeurs_retenues: dict[str, ValeurRetenue] = Field(default_factory=dict)
 
     @field_validator("valeurs_retenues")

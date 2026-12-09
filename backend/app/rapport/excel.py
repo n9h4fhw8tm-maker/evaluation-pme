@@ -320,7 +320,12 @@ class Classeur:
         if nr is not None:
             f.ligne += 1
             f.titre(f"Agrégats normatifs retenus — {nr.description()}")
-            f.ecrire(["Base de l'évaluation", "", nr.base_evaluation])
+            f.ecrire(["Base des méthodes de rendement", "", nr.base_evaluation])
+            f.ecrire(["Base des méthodes de multiples", "", nr.base_multiples])
+            if nr.recommandation is not None:
+                f.ecrire(
+                    ["Base recommandée", nr.recommandation.methode, nr.recommandation.justification]
+                )
             for d, poids in nr.poids.items():
                 f.ecrire([f"Poids {d[:4]}", d, poids], fmt=FORMAT_RATIO)
             for agregat in nr.lignes:

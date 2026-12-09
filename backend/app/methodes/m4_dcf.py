@@ -595,7 +595,12 @@ class FluxActualises:
             ).fonds_propres
 
         def selon_plan(dc: Decimal, dm: Decimal) -> Decimal | None:
-            plan = _decaler(prm.plan[Scenario.BASE], dc, dm)
+            # cellule centrale : plan base tel quel (identique au scénario base au dernier chiffre)
+            plan = (
+                prm.plan[Scenario.BASE]
+                if dc == dm == 0
+                else _decaler(prm.plan[Scenario.BASE], dc, dm)
+            )
             return projeter(donnees, plan, taux, g, mi_annee=prm.convention_mi_annee).fonds_propres
 
         r.tableaux.append(

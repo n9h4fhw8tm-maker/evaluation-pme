@@ -104,3 +104,29 @@ normalisations ; ses repères de marché (multiples, effort propre) sont intégr
    réparti sur les autres, ce qui est signalé dans le détail du calcul.
 3. Les multiples sectoriels Wallonie Entreprendre ne sont jamais ajoutés automatiquement. Ce sont
    des moyennes déclaratives : c'est l'analyste qui choisit de les reprendre.
+
+## Révision du 09/12/2026 — base d'EBITDA selon la méthode (décision de l'utilisateur)
+
+Recherche des pratiques (sources : guide d'évaluation de l'administration fiscale française,
+édition 2026, exemple pondéré 1-2-3 ; Rev. Rul. 68-609, au moins cinq ans ; pratique des
+transactions : multiple appliqué à l'EBITDA normalisé récent) :
+
+1. **Poids par défaut 1 / 2 / 3** (≈ 16,7 / 33,3 / 50 %) sur les trois derniers exercices,
+   au lieu de 20 / 30 / 50 % ; préréglage « 1 / 2 / 3 » à l'écran.
+2. **Deux bases** (`ParametresNormalisation`) :
+   - `base_evaluation` (méthodes de rendement : rendement, praticiens, rente de goodwill, DCF) :
+     moyenne pondérée par défaut ;
+   - `base_multiples` (comparables, transactions, capacité de reprise) : **EBITDA normalisé du
+     dernier exercice** par défaut, moyenne pondérée au choix (activité cyclique, dernier
+     exercice atypique). `methodes/communs.agregat_normatif(ctx, cle, multiples=True)`.
+3. **Cinq exercices recommandés** : l'écran Import les demande (information « utile ») tant que
+   moins de 5 exercices sont importés ; le minimum bloquant reste 3.
+4. **Base recommandée** (`moyenne.recommander_base`, `NormalisationRetenue.recommandation`) :
+   EBITDA normatif des années de référence stable (écart maximal à la moyenne ≤
+   `seuil_stabilite_ebitda`, 10 %, à vérifier) → moyenne simple ; tendance continue ou
+   résultats irréguliers → moyenne pondérée. Proposition justifiée, affichée à l'écran
+   Retraitements (bouton « Appliquer »), dans le rapport PDF et le classeur Excel ; appliquée
+   seulement par l'analyste.
+
+Les valeurs des dossiers existants changent : poids par défaut 1 / 2 / 3 et multiples sur le
+dernier exercice normalisé.

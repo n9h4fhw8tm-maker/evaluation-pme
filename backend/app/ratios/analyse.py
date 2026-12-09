@@ -21,7 +21,11 @@ from app.ratios.calcul import SerieRatio, calculer_ratios
 from app.retraitements.detection import PisteNormalisation, alerte_synthese, detecter
 from app.retraitements.donnees_manquantes import DonneeManquante, donnees_manquantes, en_question
 from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives, valeur
-from app.retraitements.moyenne import NormalisationRetenue, normalisation_retenue
+from app.retraitements.moyenne import (
+    SEUIL_STABILITE_DEFAUT,
+    NormalisationRetenue,
+    normalisation_retenue,
+)
 from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
 from app.retraitements.qoe_modele import AnalyseQoE, Seuils
 from app.retraitements.qoe_synthese import analyser_qoe
@@ -120,7 +124,11 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
     )
     resultat.alertes.extend(resultat.normatif.alertes)
     resultat.normalisation = normalisation_retenue(
-        comptes, resultat.normatif.ponts, dossier.normalisation, taux
+        comptes,
+        resultat.normatif.ponts,
+        dossier.normalisation,
+        taux,
+        valeur(hyp, "seuil_stabilite_ebitda", SEUIL_STABILITE_DEFAUT) or SEUIL_STABILITE_DEFAUT,
     )
     resultat.alertes.extend(resultat.normalisation.alertes)
     seuils = Seuils.depuis(hyp)

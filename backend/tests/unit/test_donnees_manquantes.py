@@ -31,11 +31,15 @@ def test_etat_non_fourni_inconnu_jamais_nul() -> None:
 
 def test_exercices_insuffisants_et_trou() -> None:
     comptes = [_ce(date(2021, 12, 31)), _ce(date(2023, 12, 31)), _ce(date(2024, 12, 31))]
-    ids = _ids(comptes)
-    assert "comptes_exercice_manquant_2021-12-31" in ids
-    assert "comptes_exercices_anterieurs" not in ids
-    ids = _ids(comptes[1:])
-    assert "comptes_exercices_anterieurs" in ids
+    elements = {d.id: d for d in donnees_manquantes(comptes)}
+    assert "comptes_exercice_manquant_2021-12-31" in elements
+    # 3 exercices : minimum atteint, 5 recommandés (priorité « utile »)
+    assert elements["comptes_exercices_anterieurs"].priorite == "moyen"
+    assert "5 sont recommandés (il en manque 2)" in elements["comptes_exercices_anterieurs"].libelle
+    deux = {d.id: d for d in donnees_manquantes(comptes[1:])}
+    assert deux["comptes_exercices_anterieurs"].priorite == "eleve"
+    cinq = [_ce(date(a, 12, 31)) for a in range(2020, 2025)]
+    assert "comptes_exercices_anterieurs" not in _ids(cinq)
     assert _ids([]) == {"comptes_aucun_exercice"}
 
 

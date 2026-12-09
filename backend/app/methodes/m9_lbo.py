@@ -129,7 +129,7 @@ class CapaciteReprise:
     ) -> None:
         prm = parametres_types(params, ParametresM9)
         flux = _flux(ctx)
-        retenu, base = agregat_normatif(ctx, "fcf")
+        retenu, base = agregat_normatif(ctx, "fcf", multiples=True)
         cf = retenu if prm.base_flux == "moyenne" else flux[-1][1]
         resultat.etape(
             "flux",
@@ -230,7 +230,7 @@ class CapaciteReprise:
                 "La dette existante absorbe la capacité d'endettement : le prix repose sur "
                 "l'apport.",
             )
-        ebitda, _ = agregat_normatif(ctx, "ebitda")
+        ebitda, _ = agregat_normatif(ctx, "ebitda", multiples=True)
         resultat.ratios_cles += [
             ratio_cle(
                 "dscr",

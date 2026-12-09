@@ -75,9 +75,14 @@ def moyenne_ponderee(paires: Iterable[tuple[Decimal | None, Decimal]]) -> Decima
     return sum((v * p for v, p in retenues), ZERO) / total
 
 
-def agregat_normatif(ctx: ContexteMethode, cle: str) -> tuple[Decimal | None, str]:
-    """Valeur de référence d'un agrégat normatif et sa description, selon la base d'évaluation du
-    dossier (décision utilisateur du 01/12/2026) :
+def agregat_normatif(
+    ctx: ContexteMethode, cle: str, *, multiples: bool = False
+) -> tuple[Decimal | None, str]:
+    """Valeur de référence d'un agrégat normatif et sa description, selon la base du dossier
+    (décisions utilisateur du 01/12/2026 et du 09/12/2026) :
+        méthodes de rendement (défaut) : `base_evaluation` (moyenne pondérée par défaut) ;
+        méthodes de multiples (`multiples=True` : comparables, transactions, capacité de
+        reprise) : `base_multiples` (dernier exercice normalisé par défaut) ;
         moyenne pondérée → valeur retenue (moyenne des années de référence ou saisie) ;
         dernier exercice → valeur normative du dernier exercice.
     Clés : chiffre_affaires, activite, ebitda, amortissements, ebit, resultat_financier,
@@ -89,11 +94,12 @@ def agregat_normatif(ctx: ContexteMethode, cle: str) -> tuple[Decimal | None, st
     ligne = n.ligne(cle)
     if ligne is None:
         return None, "agrégat inconnu"
-    if n.base_evaluation == "dernier_exercice":
+    base = n.base_multiples if multiples else n.base_evaluation
+    if base == "dernier_exercice":
         if not ligne.valeurs:
             return None, "aucun exercice"
         derniere = max(ligne.valeurs)
-        return ligne.valeurs[derniere], f"exercice {derniere[:4]}"
+        return ligne.valeurs[derniere], f"exercice {derniere[:4]} normalisé"
     if ligne.manuelle is not None:
         return ligne.retenue.valeur, "valeur fixée par l'analyste"
     return ligne.retenue.valeur, n.description()

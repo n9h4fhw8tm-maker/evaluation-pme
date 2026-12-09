@@ -572,7 +572,10 @@ export type BaseEvaluation = "moyenne_ponderee" | "dernier_exercice";
 /** Paramètres de normalisation pluriannuelle du dossier (PUT /dossiers/{id}/normalisation). */
 export interface ParametresNormalisation {
   poids: Record<string, MontantStr>;
+  /** méthodes de rendement (rendement, praticiens, rente de goodwill, DCF) */
   base_evaluation: BaseEvaluation;
+  /** méthodes de multiples (comparables, transactions, capacité de reprise) */
+  base_multiples?: BaseEvaluation;
   valeurs_retenues: Partial<Record<CleAgregatSaisissable, ValeurRetenue>>;
 }
 
@@ -596,10 +599,21 @@ export interface LigneMoyenne {
   moyenne: Calcul;
 }
 
+/** Base d'EBITDA recommandée (moyenne simple si stable, pondérée sinon) et sa justification. */
+export interface RecommandationBase {
+  methode: "moyenne_simple" | "moyenne_ponderee";
+  justification: string;
+  ecart_max: MontantStr | null;
+  seuil: MontantStr;
+  appliquee: boolean;
+}
+
 export interface NormalisationRetenue {
   poids: Record<string, MontantStr>;
   poids_par_defaut: boolean;
   base_evaluation: BaseEvaluation;
+  base_multiples?: BaseEvaluation;
+  recommandation?: RecommandationBase | null;
   lignes: LigneNormalisee[];
   detail: LigneMoyenne[];
   alertes: Alerte[];

@@ -159,13 +159,13 @@ def test_double_ponderation_signalee() -> None:
 def test_m9_capacite_de_reprise() -> None:
     ctx = ctx_de([COMPTES_2024, COMPTES_2025])
     r = calculer(ctx, "M9", "M9", taux_credit="0.05", part_apport="0.3")
-    # FCF normatif retenu (moyenne pondérée 37,5 % / 62,5 %) : EBITDA 154,375 − ISOC sur EBIT
-    # (100 × 25 % = 25) − investissements 52,5 − ΔBFR (−10, seul 2025 connu) = 86,875 ;
-    # annuité 86,875 ÷ 1,25 = 69,5 ; dette = 69,5 × a(5 %, 7 ans)
+    # base des multiples = dernier exercice normalisé (décision du 09/12/2026) : FCF 2025 =
+    # EBITDA 160 − ISOC sur EBIT (100 × 25 % = 25) − investissements 60 − ΔBFR (−10) = 85 ;
+    # annuité 85 ÷ 1,25 = 68 ; dette = 68 × a(5 %, 7 ans)
     # dette d'acquisition = dette − dette nette ajustée 140 ; prix = ÷ (1 − 30 %)
-    assert _etapes(r)["flux"] == D("86.875")
-    dette = D("69.5") * annuite(D("0.05"), 7)
-    assert _etapes(r)["annuite"] == D("69.5")
+    assert _etapes(r)["flux"] == D(85)
+    dette = D(68) * annuite(D("0.05"), 7)
+    assert _etapes(r)["annuite"] == D(68)
     assert r.centrale == (dette - D(140)) / D("0.7")
     assert r.basse is not None and r.basse < r.centrale  # taux + 1 point
     r = calculer(ctx, "M9", "M9", taux_credit="0.05", apport_montant="100")

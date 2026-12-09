@@ -10,7 +10,7 @@ from app.methodes.communs import agregat_normatif
 from app.methodes.moteur import contexte
 from app.models.dossier import ParametresNormalisation, Retraitement, ValeurRetenue
 from app.ratios.analyse import analyser
-from app.retraitements.moyenne import poids_effectifs
+from app.retraitements.moyenne import poids_effectifs, recommander_base
 from tests.unit.test_analyse import COMPTES_2024, COMPTES_2025
 from tests.unit.test_methodes import PARAMETRES, ctx_de
 
@@ -18,10 +18,12 @@ D = Decimal
 DATES = ["2021-12-31", "2022-12-31", "2023-12-31", "2024-12-31"]
 
 
-def test_poids_par_defaut_20_30_50() -> None:
+def test_poids_par_defaut_1_2_3() -> None:
     poids, defaut, alertes = poids_effectifs(DATES, ParametresNormalisation())
     assert defaut and not alertes
-    assert list(poids.values()) == [D(0), D("0.2"), D("0.3"), D("0.5")]  # défaut 20 / 30 / 50 %
+    # défaut 1 / 2 / 3 sur les trois derniers exercices (décision du 09/12/2026)
+    assert list(poids.values()) == [D(0), D(1) / 6, D(2) / 6, D(3) / 6]
+    assert sum(poids.values()) == 1
     poids, _, _ = poids_effectifs(DATES[:1], ParametresNormalisation())
     assert poids == {"2021-12-31": D(1)}
 
@@ -50,11 +52,13 @@ def test_moyenne_valeur_fixee_et_base_dernier_exercice() -> None:
     ctx = _ctx(ParametresNormalisation())
     n = ctx.analyse.normalisation
     assert n is not None
-    # EBITDA normatif 145 (2024) et 160 (2025), poids 37,5 % / 62,5 % → 154,375
-    assert n.valeur("ebitda") == D("154.375")
-    assert agregat_normatif(ctx, "ebitda") == (D("154.375"), n.description())
-    assert n.description() == "moyenne pondérée 2024 (37,5\u00a0%), 2025 (62,5\u00a0%)"
-    # amortissements fixés à 50 (statu quo) : EBIT = 154,375 − 50 ; dérivés cohérents
+    # EBITDA normatif 145 (2024) et 160 (2025), poids 2 / 3 → 40 % / 60 % → 58 + 96 = 154
+    assert n.valeur("ebitda") == D(154)
+    assert agregat_normatif(ctx, "ebitda") == (D(154), n.description())
+    assert n.description() == "moyenne pondérée 2024 (40\u00a0%), 2025 (60\u00a0%)"
+    # méthodes de multiples : dernier exercice normalisé par défaut
+    assert agregat_normatif(ctx, "ebitda", multiples=True) == (D(160), "exercice 2025 normalisé")
+    # amortissements fixés à 50 (statu quo) : EBIT = 154 − 50 ; dérivés cohérents
     ctx = _ctx(
         ParametresNormalisation(
             valeurs_retenues={
@@ -64,12 +68,40 @@ def test_moyenne_valeur_fixee_et_base_dernier_exercice() -> None:
     )
     n = ctx.analyse.normalisation
     assert n is not None
-    assert n.valeur("ebit") == D("104.375")
-    assert n.valeur("resultat_avant_impot") == D("104.375") + D("-11.125")
-    assert n.valeur("impot") == (D("104.375") - D("11.125")) * D("0.25")
+    # résultat financier −13 × 40 % + −10 × 60 % = −11,2
+    assert n.valeur("ebit") == D(104)
+    assert n.valeur("resultat_avant_impot") == D(104) + D("-11.2")
+    assert n.valeur("impot") == (D(104) - D("11.2")) * D("0.25")
     # base « dernier exercice » : valeurs du dernier pont, sans moyenne
     ctx = _ctx(ParametresNormalisation(base_evaluation="dernier_exercice"))
-    assert agregat_normatif(ctx, "ebitda") == (D(160), "exercice 2025")
+    assert agregat_normatif(ctx, "ebitda") == (D(160), "exercice 2025 normalisé")
+    # multiples sur la moyenne pondérée si l'analyste le choisit
+    ctx = _ctx(ParametresNormalisation(base_multiples="moyenne_ponderee"))
+    assert agregat_normatif(ctx, "ebitda", multiples=True)[0] == D(154)
+
+
+def test_base_recommandee() -> None:
+    poids = {"2023-12-31": D(1) / 6, "2024-12-31": D(2) / 6, "2025-12-31": D(3) / 6}
+    stable = recommander_base(
+        {"2023-12-31": D(100), "2024-12-31": D(105), "2025-12-31": D(98)}, poids, D("0.10")
+    )
+    # moyenne 101 ; écart maximal |105 − 101| ÷ 101 = 3,96 % ≤ 10 %
+    assert stable is not None and stable.methode == "moyenne_simple" and not stable.appliquee
+    assert "stable sur 2023, 2024, 2025" in stable.justification
+    egaux = dict.fromkeys(poids, D(1) / 3)
+    assert recommander_base(
+        {"2023-12-31": D(100), "2024-12-31": D(105), "2025-12-31": D(98)}, egaux, D("0.10")
+    ).appliquee  # type: ignore[union-attr]
+    hausse = recommander_base(
+        {"2023-12-31": D(100), "2024-12-31": D(130), "2025-12-31": D(170)}, poids, D("0.10")
+    )
+    assert hausse is not None and hausse.methode == "moyenne_ponderee" and hausse.appliquee
+    assert hausse.justification.startswith("Tendance continue à la hausse")
+    irregulier = recommander_base(
+        {"2023-12-31": D(100), "2024-12-31": D(60), "2025-12-31": D(140)}, poids, D("0.10")
+    )
+    assert irregulier is not None and irregulier.justification.startswith("Résultats irréguliers")
+    assert recommander_base({"2025-12-31": D(100)}, {"2025-12-31": D(1)}, D("0.10")) is None
 
 
 def test_retraitement_par_ecart_a_la_valeur_de_marche() -> None:

@@ -106,7 +106,8 @@
     <tbody>{% for lg in nr.lignes if lg.cle != "chiffre_affaires" or lg.retenue.valeur is not none %}<tr class="{{ 'total' if lg.cle in ('ebitda', 'ebit', 'resultat_net', 'fcf') }}"><td>{{ lg.libelle }}{% if lg.manuelle %} *{% endif %}</td>{% for d in nr.poids %}<td class="n">{{ lg.valeurs.get(d) | montant }}</td>{% endfor %}<td class="n">{{ (none if lg.derivee else lg.moyenne.valeur) | montant }}</td><td class="n">{{ lg.retenue.valeur | montant }}</td></tr>{% endfor %}</tbody>
   </table>
   {% for lg in nr.lignes if lg.manuelle %}<p class="petit attenue">* {{ lg.libelle }} fixé par l'analyste : {{ lg.manuelle.justification }}</p>{% endfor %}
-  <p class="petit attenue">Agrégats dérivés (EBIT, résultat avant impôt, impôt, résultat net, FCF) recalculés à partir des valeurs retenues. Les méthodes utilisent {{ "le dernier exercice" if nr.base_evaluation == "dernier_exercice" else "ces valeurs retenues" }}.</p>
+  <p class="petit attenue">Agrégats dérivés (EBIT, résultat avant impôt, impôt, résultat net, FCF) recalculés à partir des valeurs retenues. Les méthodes de rendement (rendement, praticiens, rente de goodwill, DCF) utilisent {{ "le dernier exercice normalisé" if nr.base_evaluation == "dernier_exercice" else "ces valeurs retenues" }} ; les méthodes de multiples (comparables, transactions, capacité de reprise) utilisent {{ "l'EBITDA normalisé du dernier exercice, base usuelle des multiples de transaction" if nr.base_multiples == "dernier_exercice" else "ces valeurs retenues" }}.</p>
+  {% if nr.recommandation %}<p class="petit">Base recommandée : {{ "moyenne simple" if nr.recommandation.methode == "moyenne_simple" else "moyenne pondérée 1 / 2 / 3" }}{{ " (appliquée)" if nr.recommandation.appliquee else " (non appliquée par l'analyste)" }}. {{ nr.recommandation.justification }}</p>{% endif %}
   {% endif %}
   <h3>Retraitements saisis par l'analyste</h3>
   {% if d.retraitements %}

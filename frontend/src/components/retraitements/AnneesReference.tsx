@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 const PREREGLAGES = [
   {
     id: "bdo",
-    libelle: "20 / 30 / 50 %",
-    aide: "Trois derniers exercices, le plus récent pèse le plus (pratique courante).",
+    libelle: "1 / 2 / 3",
+    aide: "Trois derniers exercices (≈ 17 / 33 / 50 %), le plus récent pèse le plus (pratique la plus citée).",
   },
   { id: "egaux", libelle: "Poids égaux", aide: "Tous les exercices analysés." },
   {
@@ -88,6 +88,16 @@ export function AnneesReference({
     envoyer({ poids: Object.fromEntries(lus) as Record<string, string> });
   };
   const base = (b: BaseEvaluation) => envoyer({ base_evaluation: b });
+  const baseMultiples = (b: BaseEvaluation) => envoyer({ base_multiples: b });
+  const reco = retenue.recommandation;
+  /** années de référence actuelles (poids non nul) */
+  const references = dates.filter((d) => (retenue.poids[d] ?? "0") !== "0");
+  const appliquerRecommandation = () => {
+    if (!reco) return;
+    if (reco.methode === "moyenne_simple")
+      envoyer({ poids: Object.fromEntries(references.map((d) => [d, "1"])) });
+    else envoyer({ poids: {} });
+  };
 
   return (
     <Card id="annees-reference">
@@ -110,10 +120,45 @@ export function AnneesReference({
                 {p.libelle}
               </Button>
             ))}
-            {retenue.poids_par_defaut && (
-              <Badge>par défaut : 20 / 30 / 50 %</Badge>
-            )}
+            {retenue.poids_par_defaut && <Badge>par défaut : 1 / 2 / 3</Badge>}
           </div>
+          {reco && (
+            <div
+              className={cn(
+                "rounded-md border p-3 text-xs",
+                reco.appliquee
+                  ? "border-bordure bg-fond"
+                  : "border-attention/40 bg-attention/5",
+              )}
+              aria-label="Base recommandée"
+            >
+              <p className="font-medium">
+                Base recommandée :{" "}
+                {reco.methode === "moyenne_simple"
+                  ? "moyenne simple des années de référence"
+                  : "moyenne pondérée (1 / 2 / 3)"}
+                {reco.appliquee && (
+                  <Badge ton="succes" className="ml-2">
+                    appliquée
+                  </Badge>
+                )}
+              </p>
+              <p className="mt-1 text-attenue">{reco.justification}</p>
+              {!reco.appliquee && (
+                <Button
+                  variant="secondaire"
+                  taille="petit"
+                  className="mt-2"
+                  disabled={normalisation.isPending}
+                  onClick={appliquerRecommandation}
+                >
+                  {reco.methode === "moyenne_simple"
+                    ? "Appliquer la moyenne simple"
+                    : "Appliquer la pondération 1 / 2 / 3"}
+                </Button>
+              )}
+            </div>
+          )}
           <table className="w-full">
             <thead className="text-xs text-attenue">
               <tr>
@@ -176,43 +221,83 @@ export function AnneesReference({
             {erreur && <span className="text-critique">{erreur}</span>}
           </div>
         </div>
-        <fieldset className="space-y-2">
-          <legend className="text-xs font-medium text-attenue">
-            Base utilisée par les méthodes (DCF, multiples, rendement, reprise)
-          </legend>
-          {(
-            [
+        <div className="space-y-4">
+          <fieldset className="space-y-2">
+            <legend className="text-xs font-medium text-attenue">
+              Méthodes de rendement (rendement, praticiens, rente de goodwill,
+              DCF)
+            </legend>
+            {(
               [
-                "moyenne_ponderee",
-                "Moyenne pondérée des années de référence",
-                "Niveau récurrent « soutenable » ; lisse une année atypique (recommandé).",
-              ],
+                [
+                  "moyenne_ponderee",
+                  "Moyenne pondérée des années de référence",
+                  "Niveau récurrent « soutenable » ; lisse une année atypique (recommandé).",
+                ],
+                [
+                  "dernier_exercice",
+                  "Dernier exercice",
+                  "Agrégats normatifs du seul dernier exercice.",
+                ],
+              ] as const
+            ).map(([v, libelle, aide]) => (
+              <label key={v} className="flex cursor-pointer items-start gap-2">
+                <input
+                  type="radio"
+                  name="base-evaluation"
+                  className="mt-1"
+                  checked={parametres.base_evaluation === v}
+                  disabled={normalisation.isPending}
+                  onChange={() => base(v)}
+                />
+                <span>
+                  {libelle}
+                  <span className="block text-xs text-attenue">{aide}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <fieldset className="space-y-2">
+            <legend className="text-xs font-medium text-attenue">
+              Méthodes de multiples (comparables, transactions, capacité de
+              reprise)
+            </legend>
+            {(
               [
-                "dernier_exercice",
-                "Dernier exercice",
-                "Agrégats normatifs du seul dernier exercice.",
-              ],
-            ] as const
-          ).map(([v, libelle, aide]) => (
-            <label key={v} className="flex cursor-pointer items-start gap-2">
-              <input
-                type="radio"
-                name="base-evaluation"
-                className="mt-1"
-                checked={parametres.base_evaluation === v}
-                disabled={normalisation.isPending}
-                onChange={() => base(v)}
-              />
-              <span>
-                {libelle}
-                <span className="block text-xs text-attenue">{aide}</span>
-              </span>
-            </label>
-          ))}
+                [
+                  "dernier_exercice",
+                  "Dernier exercice normalisé",
+                  "Le multiple s'applique à l'EBITDA récent, normalisé (pratique des transactions ; recommandé).",
+                ],
+                [
+                  "moyenne_ponderee",
+                  "Moyenne pondérée des années de référence",
+                  "À réserver aux activités cycliques ou à un dernier exercice atypique, justification à l'appui.",
+                ],
+              ] as const
+            ).map(([v, libelle, aide]) => (
+              <label key={v} className="flex cursor-pointer items-start gap-2">
+                <input
+                  type="radio"
+                  name="base-multiples"
+                  className="mt-1"
+                  checked={
+                    (parametres.base_multiples ?? "dernier_exercice") === v
+                  }
+                  disabled={normalisation.isPending}
+                  onChange={() => baseMultiples(v)}
+                />
+                <span>
+                  {libelle}
+                  <span className="block text-xs text-attenue">{aide}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
           {normalisation.isError && (
             <p className="text-critique">{normalisation.error.message}</p>
           )}
-        </fieldset>
+        </div>
       </CardContent>
     </Card>
   );

@@ -90,10 +90,10 @@ def cible(ctx: ContexteMethode) -> Cible:
     """Indicateurs normatifs de la cible selon la base d'évaluation du dossier (moyenne pondérée
     des années de référence par défaut, ou dernier exercice)."""
     n = ctx.analyse.normatif
-    ca, base = agregat_normatif(ctx, "chiffre_affaires")
-    ebitda, _ = agregat_normatif(ctx, "ebitda")
-    ebit, _ = agregat_normatif(ctx, "ebit")
-    rn, _ = agregat_normatif(ctx, "resultat_net")
+    ca, base = agregat_normatif(ctx, "chiffre_affaires", multiples=True)
+    ebitda, _ = agregat_normatif(ctx, "ebitda", multiples=True)
+    ebit, _ = agregat_normatif(ctx, "ebit", multiples=True)
+    rn, _ = agregat_normatif(ctx, "resultat_net", multiples=True)
     dna = n.dette_nette_ajustee.valeur if n and n.dette_nette_ajustee else None
     pont = None
     if dna is not None and n is not None:

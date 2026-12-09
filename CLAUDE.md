@@ -145,7 +145,7 @@ conversion en nombres binaires, pour les données de graphique) et `pdf_rendu.py
 `/dossiers/{id}/presentation.{pptx,pdf}`, `/reglages/emetteur` (table `reglage`). Nom de code :
 `Contexte.nom_code`. Bases existantes : colonnes ajoutées au démarrage (`ajouter_colonnes_manquantes`).
 Normalisation pluriannuelle (phase 9) : `retraitements/moyenne.normalisation_retenue()` (poids des
-années de référence, défaut 20/30/50, valeurs fixées, agrégats dérivés recalculés) →
+années de référence, défaut 1/2/3 ; `base_multiples` = dernier exercice normalisé pour M5, M6, M9 ; base recommandée `recommandation`, valeurs fixées, agrégats dérivés recalculés) →
 `Analyse.normalisation` ; `methodes/communs.agregat_normatif(ctx, cle)` = valeur de référence des
 méthodes selon `Dossier.normalisation.base_evaluation` (défaut moyenne pondérée) ;
 `retraitements/bibliotheque.py` (modèles usuels) ; `methodes/marche_wallon.py` (Wallonie Entreprendre
@@ -294,8 +294,11 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   « à confirmer » sinon) ; M9 apport à saisir ; M10 net de précompte par défaut, signalé par « * »
   (`MethodResult.renvoi`) ; M5 décote de taille saisie. Détail : docs/PHASE6_DECISIONS.md.
 - Origine de l'export Excel multi-exercices (Q16).
-- Phase 9, décidé : base des méthodes = moyenne pondérée des années de référence (défaut),
-  poids par défaut 20/30/50.
+- Phase 9, décidé : base des méthodes = moyenne pondérée des années de référence (défaut).
+  Révisé le 09/12/2026 : poids par défaut 1/2/3 ; méthodes de multiples (M5, M6, M9) sur
+  l'EBITDA normalisé du dernier exercice (`base_multiples`) ; 5 exercices recommandés (3
+  minimum) ; moyenne simple recommandée si l'EBITDA est stable (`seuil_stabilite_ebitda` 10 %,
+  à vérifier) — docs/PHASE9_DECISIONS.md, révision du 09/12/2026.
 - Phase 10, décidé : seuils de détection validés (docs/PHASE10_DECISIONS.md §6).
 - Phase 11, décidé : valeur forfaitaire de l'art. 102 CIR 92 **intégrée** (M11, loi du
   6 avril 2026, demande du 07/12/2026, remplace la décision du 01/12/2026). Hypothèses validées le

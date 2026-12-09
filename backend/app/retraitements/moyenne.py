@@ -1,11 +1,16 @@
 """Normalisation pluriannuelle : agrégats normatifs retenus (moyenne pondérée), fonction pure.
 
 Méthode (pratique courante des rapports d'évaluation de PME : années de référence pondérées, par
-exemple 20 / 30 / 50 % sur les trois derniers exercices ; colonne « normalisé » = moyenne pondérée
+exemple 1 / 2 / 3 sur les trois derniers exercices ; colonne « normalisé » = moyenne pondérée
 ligne à ligne, colonne « manuel » = valeur fixée par l'analyste) :
 
     Poids effectifs : poids saisis par exercice (0 = exclu), ramenés à une somme de 100 % ;
-        à défaut, 20 / 30 / 50 % sur les trois derniers exercices (renormalisés s'il y en a moins).
+        à défaut, 1 / 2 / 3 sur les trois derniers exercices (renormalisés s'il y en a moins).
+    Base recommandée (processus OPTIVY, étape 9) : EBITDA normatif des années de référence
+        stable (écart maximal à la moyenne ≤ `seuil_stabilite_ebitda`) → moyenne simple ;
+        tendance continue (hausse ou baisse chaque année) → moyenne pondérée (poids croissants) ;
+        résultats irréguliers → moyenne pondérée (lissage, poids sur le récent). Proposition
+        justifiée, appliquée seulement par l'analyste.
     Agrégats saisissables (chiffre d'affaires, activité, EBITDA normatif, amortissements normatifs,
         résultat financier normatif, investissements, variation du BFR) :
         retenu = valeur saisie par l'analyste (justifiée) sinon Σ poids × valeur ÷ Σ poids des
@@ -26,12 +31,13 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import Field
 
 from app.core.comptes import Calcul, ComptesExercice
 from app.core.decimal_utils import ZERO
-from app.core.types import Alerte, Modele, MontantOpt, NiveauAlerte, Taux
+from app.core.types import Alerte, Modele, MontantOpt, NiveauAlerte, Taux, TauxOpt
 from app.models.dossier import (
     AGREGATS_SAISISSABLES,
     POIDS_REFERENCE_DEFAUT,
@@ -80,10 +86,24 @@ class LigneMoyenne(Modele):
     moyenne: Calcul
 
 
+class RecommandationBase(Modele):
+    """Base d'EBITDA recommandée pour les méthodes de rendement, avec sa justification."""
+
+    methode: Literal["moyenne_simple", "moyenne_ponderee"]
+    justification: str
+    #: écart maximal (relatif) de l'EBITDA normatif d'une année de référence à leur moyenne
+    ecart_max: TauxOpt = None
+    seuil: Taux
+    #: la pondération en vigueur correspond déjà à la recommandation
+    appliquee: bool
+
+
 class NormalisationRetenue(Modele):
     poids: dict[str, Taux] = Field(default_factory=dict)  # date ISO → poids (somme = 1)
     poids_par_defaut: bool = True
     base_evaluation: str = "moyenne_ponderee"
+    base_multiples: str = "dernier_exercice"
+    recommandation: RecommandationBase | None = None
     lignes: list[LigneNormalisee] = Field(default_factory=list)
     detail: list[LigneMoyenne] = Field(default_factory=list)
     alertes: list[Alerte] = Field(default_factory=list)
@@ -121,7 +141,7 @@ def poids_effectifs(
             Alerte(
                 code="poids_nuls",
                 niveau=NiveauAlerte.ATTENTION,
-                message="Aucun exercice de référence pondéré : poids par défaut 20 / 30 / 50 % "
+                message="Aucun exercice de référence pondéré : poids par défaut 1 / 2 / 3 "
                 "appliqués.",
             )
         )
@@ -230,11 +250,63 @@ def _detail(ponts: Sequence[PontExercice], poids: dict[str, Decimal]) -> list[Li
     return list(lignes.values())
 
 
+SEUIL_STABILITE_DEFAUT = Decimal("0.10")
+
+
+def recommander_base(
+    valeurs: dict[str, MontantOpt], poids: dict[str, Decimal], seuil: Decimal
+) -> RecommandationBase | None:
+    """Moyenne simple si l'EBITDA normatif des années de référence est stable, sinon pondérée.
+
+    Années de référence = exercices de poids non nul dont l'EBITDA normatif est connu (au moins
+    deux). Écart = max |EBITDA de l'année − moyenne| ÷ |moyenne|.
+    """
+    refs = sorted(d for d, p in poids.items() if p > 0 and valeurs.get(d) is not None)
+    if len(refs) < 2:  # noqa: PLR2004
+        return None
+    serie = [valeurs[d] or ZERO for d in refs]
+    moyenne = sum(serie, ZERO) / len(serie)
+    egaux = len({poids[d] for d in refs}) == 1
+    annees = ", ".join(d[:4] for d in refs)
+    ecart = max(abs(v - moyenne) for v in serie) / abs(moyenne) if moyenne != 0 else None
+    if moyenne > 0 and ecart is not None and ecart <= seuil:
+        return RecommandationBase(
+            methode="moyenne_simple",
+            justification=f"EBITDA normatif stable sur {annees} (écart maximal à la moyenne "
+            f"{texte_poids(ecart)}, seuil {texte_poids(seuil)}) : la moyenne simple suffit ; "
+            "pondérer davantage une année n'apporterait pas d'information.",
+            ecart_max=ecart,
+            seuil=seuil,
+            appliquee=egaux,
+        )
+    hausses = [b > a for a, b in zip(serie, serie[1:], strict=False)]
+    if all(hausses) or not any(b >= a for a, b in zip(serie, serie[1:], strict=False)):
+        sens = "hausse" if all(hausses) else "baisse"
+        motif = (
+            f"tendance continue à la {sens} sur {annees} : la moyenne pondérée (poids croissants "
+            "vers le dernier exercice) reflète mieux le niveau actuel de rentabilité."
+        )
+    else:
+        motif = (
+            f"résultats irréguliers sur {annees}"
+            + (f" (écart maximal à la moyenne {texte_poids(ecart)})" if ecart is not None else "")
+            + " : la moyenne pondérée lisse les écarts en donnant plus de poids au récent."
+        )
+    return RecommandationBase(
+        methode="moyenne_ponderee",
+        justification=motif[0].upper() + motif[1:],
+        ecart_max=ecart,
+        seuil=seuil,
+        appliquee=not egaux,
+    )
+
+
 def normalisation_retenue(
     exercices: Sequence[ComptesExercice],
     ponts: Sequence[PontExercice],
     parametres: ParametresNormalisation,
     taux: TauxImpot,
+    seuil_stabilite: Decimal = SEUIL_STABILITE_DEFAUT,
 ) -> NormalisationRetenue:
     """Agrégats normatifs retenus ; `exercices` et `ponts` du plus ancien au plus récent."""
     dates = [ce.date.isoformat() for ce in exercices]
@@ -243,12 +315,14 @@ def normalisation_retenue(
         poids=poids,
         poids_par_defaut=par_defaut,
         base_evaluation=parametres.base_evaluation,
+        base_multiples=parametres.base_multiples,
         alertes=alertes,
     )
     if not dates:
         return n
     valeurs = _par_exercice(exercices, ponts)
     n.detail = _detail(ponts, poids)
+    n.recommandation = recommander_base(valeurs["ebitda"], poids, seuil_stabilite)
     moyennes = {c: _moyenne(valeurs[c], poids) for c in valeurs}
     retenu: dict[str, Calcul] = {}
     for cle in AGREGATS_SAISISSABLES:
