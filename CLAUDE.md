@@ -23,6 +23,7 @@
 | 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | Validée |
 | 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | Validée |
 | 15 — Passage valeur d'entreprise → titres (trésorerie minimale, dettes assimilées), sensibilité | Validée |
+| 16 — Paramètres de marché en un clic, patrimoine important (détection, préréglage), preuve M2 | En attente de validation |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -41,6 +42,7 @@ Livrables de la phase 0 :
 - `docs/PHASE13_DECISIONS.md` — questionnaire client, effet des réponses sur les règles, brouillon d'e-mail
 - `docs/PHASE14_DECISIONS.md` — PDF de logiciel comptable, état non fourni = inconnu, informations manquantes
 - `docs/PHASE15_DECISIONS.md` — trésorerie minimale, dettes assimilées proposées, sensibilité
+- `docs/PHASE16_DECISIONS.md` — paramètres de marché téléchargés, patrimoine important, preuve M2
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -201,6 +203,14 @@ API `PUT /dossiers/{id}/pont-titres`, carte `components/retraitements/PontTitres
 Sensibilité : `synthese/sensibilite.sensibilite()` (un paramètre à la fois), API
 `GET /dossiers/{id}/sensibilite`, carte `components/SensibiliteValeur.tsx`, rapport PDF section 7.
 Test des méthodes : `tests/unit/test_methodes.ctx_de(jours_tresorerie=0)` neutralise la trésorerie minimale.
+Paramètres de marché (phase 16) : `services/marche.py` (BCE : OLO, coût du crédit ; Damodaran : ERP ;
+lecture pure + `telecharger_http`, remplaçable par `app.state.telecharger_marche` dans les tests),
+API `GET /dossiers/{id}/parametres-marche`, `POST …/parametres-marche/appliquer` (hypothèses du
+dossier sourcées) ; taux légaux « à vérifier » avec lien officiel ; carte
+`components/methodes/MiseAJourMarche.tsx`. Patrimoine important : `retraitements/patrimoine.py` →
+`Analyse.patrimoine`, préréglage `patrimonial`, bandeau `components/ProfilPatrimonial.tsx` ;
+8199 / 8329 reconstitués des comptes 22 à 27 (bilan PDF) ; annexe inconnue sans dépôt BNB
+(`ComptesExercice.depot_publie`). M2 : `PosteActif.preuve`, alerte `preuve_reevaluations`.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -334,6 +344,9 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Phase 15, validé le 09/12/2026 (docs/PHASE15_DECISIONS.md §3) : trésorerie minimale 18 jours de
   charges décaissées (≈ 5 %) ; impôts dus = min(450/3 ; 67/77) ; montants à saisir pour pécules, comptes
   courants, fiscalité latente ; pas de sensibilité.
+- Phase 16, hypothèses à valider (docs/PHASE16_DECISIONS.md §5) : ERP = marché mature Damodaran
+  (prime pays non ajoutée) ; OLO et crédit au mois de la date d'évaluation ; crédit BCE par défaut
+  de M9 / Kd de M4 ; seuil d'amortissement 70 % ; préréglage patrimonial M2 100 %.
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

@@ -40,7 +40,7 @@ TOLERANCE_JOURS = 5
 ANCIENNETE_MAX_JOURS = 365
 PREFIXE = "comptes_"
 
-Categorie = Literal["exercices", "etats", "rubriques", "actualite"]
+Categorie = Literal["exercices", "etats", "rubriques", "actualite", "documents"]
 Impact = Literal["eleve", "moyen", "faible"]
 
 EMPLACEMENTS = {"3.1": "Bilan — actif", "3.2": "Bilan — passif", "4": "Compte de résultats"}
@@ -291,11 +291,34 @@ def _actualite(
     ]
 
 
+def _expertise(comptes: Sequence[ComptesExercice]) -> list[DonneeManquante]:
+    """Patrimoine important détecté (immeuble détenu) : expertise immobilière à obtenir."""
+    dernier = comptes[-1]
+    return [
+        DonneeManquante(
+            id=f"{PREFIXE}expertise_immobiliere",
+            categorie="documents",
+            exercices=[dernier.date.isoformat()],
+            libelle="Expertise du bien immobilier : la société détient des terrains et "
+            "constructions dont la valeur comptable sous-estime probablement la valeur de marché.",
+            impact="Actif net corrigé (valeur de l'immeuble et fiscalité latente sur la "
+            "plus-value) : méthode de référence d'une société à patrimoine important.",
+            document="Rapport d'expertise immobilière récent (valeur vénale), établi par un "
+            "expert indépendant.",
+            question="Disposez-vous d'un rapport d'expertise récent des terrains et constructions "
+            "de la société (valeur vénale) ? Si oui, pouvez-vous nous le transmettre ?",
+            priorite="eleve",
+            localisations=_localiser(dernier, "22"),
+        )
+    ]
+
+
 def donnees_manquantes(
     comptes: Sequence[ComptesExercice],
     *,
     date_evaluation: date | None = None,
     questionnaire: Questionnaire | None = None,
+    expertise_immobiliere: bool = False,
 ) -> list[DonneeManquante]:
     """Informations comptables manquantes, de la plus à la moins importante."""
     q = questionnaire or Questionnaire()
@@ -304,6 +327,7 @@ def donnees_manquantes(
         + _etats(comptes)
         + _actualite(comptes, date_evaluation)
         + _rubriques(comptes)
+        + (_expertise(comptes) if expertise_immobiliere else [])
     )
     rang = {"eleve": 0, "moyen": 1, "faible": 2}
     elements.sort(key=lambda e: rang[e.priorite])

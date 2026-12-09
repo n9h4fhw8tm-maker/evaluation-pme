@@ -27,6 +27,7 @@ from app.retraitements.moyenne import (
     normalisation_retenue,
 )
 from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
+from app.retraitements.patrimoine import ProfilPatrimonial, profil_patrimonial
 from app.retraitements.qoe_modele import AnalyseQoE, Seuils
 from app.retraitements.qoe_synthese import analyser_qoe
 
@@ -56,6 +57,8 @@ class Analyse(Modele):
     qoe: AnalyseQoE | None = None
     #: informations comptables manquantes (phase 14), affichées à l'écran Import
     donnees_manquantes: list[DonneeManquante] = Field(default_factory=list)
+    #: société à patrimoine important (phase 16) : signaux, préréglage et expertise proposés
+    patrimoine: ProfilPatrimonial = Field(default_factory=ProfilPatrimonial)
     ratios: list[SerieRatio] = Field(default_factory=list)
     hypotheses: dict[str, HypotheseEffective] = Field(default_factory=dict)
     alertes: list[Alerte] = Field(default_factory=list)
@@ -91,10 +94,18 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
             )
         )
     comptes = [ComptesExercice(e) for e in retenus]
+    resultat.patrimoine = profil_patrimonial(
+        comptes[-1] if comptes else None,
+        seuil_part=valeur(hyp, "seuil_art102_patrimonial", Decimal("0.5")) or Decimal("0.5"),
+        seuil_immeuble=valeur(hyp, "seuil_piste_immeuble", Decimal("0.3")) or Decimal("0.3"),
+        seuil_amortissement=valeur(hyp, "seuil_patrimoine_amortissement", Decimal("0.7"))
+        or Decimal("0.7"),
+    )
     resultat.donnees_manquantes = donnees_manquantes(
         comptes,
         date_evaluation=dossier.contexte.date_evaluation,
         questionnaire=dossier.questionnaire,
+        expertise_immobiliere=resultat.patrimoine.expertise_recommandee,
     )
     if not retenus:
         return resultat

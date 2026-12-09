@@ -1,6 +1,7 @@
 import type { Prereglage } from "@/api/types";
 
 export const LIBELLES_PREREGLAGES: Record<Prereglage, string> = {
+  patrimonial: "Évaluation patrimoniale (patrimoine important)",
   holding_immobiliere: "Holding / immobilière",
   pme_operationnelle: "PME opérationnelle",
   croissance: "Croissance",

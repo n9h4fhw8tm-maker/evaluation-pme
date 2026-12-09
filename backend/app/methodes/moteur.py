@@ -358,7 +358,9 @@ def completer_configs(configs: list[MethodeConfig], ctx: ContexteMethode) -> lis
 def evaluation_dossier(dossier: Dossier, analyse: Analyse) -> Evaluation:
     """Catalogue, configuration (enregistrée ou proposée) et résultats d'un dossier."""
     ctx = contexte(dossier, analyse)
-    propose = prereglage_propose(dossier.contexte.profil, dossier.contexte.objet)
+    propose = prereglage_propose(
+        dossier.contexte.profil, dossier.contexte.objet, analyse.patrimoine.detecte
+    )
     enregistrees = bool(dossier.methodes)
     if enregistrees:
         configs = completer_configs(dossier.methodes, ctx)

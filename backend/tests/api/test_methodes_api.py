@@ -94,7 +94,7 @@ def test_referentiels(client: TestClient) -> None:
     machinery = next(s for s in secteurs["secteurs"] if s["secteur"] == "Machinery")
     assert isinstance(machinery["beta_desendette"], str)
     prereglages = client.get("/api/referentiel/prereglages").json()
-    assert [p["id"] for p in prereglages][0] == "holding_immobiliere"
+    assert [p["id"] for p in prereglages][:2] == ["patrimonial", "holding_immobiliere"]
 
 
 def test_import_csv_comparables(client: TestClient) -> None:

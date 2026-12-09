@@ -424,6 +424,46 @@ export interface ReponseQuestion {
   document_recu: boolean;
 }
 
+/** Paramètre de marché publié par une source (phase 16). */
+export interface PropositionMarche {
+  cle: string;
+  libelle: string;
+  valeur_actuelle: MontantStr | null;
+  source_actuelle: string | null;
+  valeur_proposee: MontantStr | null;
+  periode: string | null;
+  date_source: string | null;
+  source: string | null;
+  lien: string | null;
+  avertissement: string | null;
+  erreur: string | null;
+}
+
+export interface ParametreAVerifier {
+  cle: string;
+  description: string;
+  valeur: MontantStr | null;
+  date_valeur: string | null;
+  source: string;
+  lien: string;
+  motif: string;
+}
+
+export interface PropositionsMarche {
+  date_reference: string;
+  date_evaluation: boolean;
+  propositions: PropositionMarche[];
+  a_verifier: ParametreAVerifier[];
+}
+
+/** Société à patrimoine important (phase 16). */
+export interface ProfilPatrimonial {
+  detecte: boolean;
+  signaux: { code: string; constat: string }[];
+  expertise_recommandee: boolean;
+  recommandation: string | null;
+}
+
 /** Résultat de la suppression d'un fichier importé. */
 export interface SuppressionImport {
   fichier: string;
@@ -435,7 +475,7 @@ export interface SuppressionImport {
 /** Information comptable absente des documents importés (phase 14). */
 export interface DonneeManquante {
   id: string;
-  categorie: "exercices" | "etats" | "rubriques" | "actualite";
+  categorie: "exercices" | "etats" | "rubriques" | "actualite" | "documents";
   exercices: string[];
   libelle: string;
   impact: string;
@@ -820,6 +860,7 @@ export interface Analyse {
   pistes?: PisteNormalisation[];
   qoe?: AnalyseQoE | null;
   donnees_manquantes?: DonneeManquante[];
+  patrimoine?: ProfilPatrimonial;
   ratios: SerieRatio[];
   hypotheses: Record<string, HypotheseEffective>;
   alertes: Alerte[];
@@ -828,6 +869,7 @@ export interface Analyse {
 // --- Phase 4 : moteur de méthodes ----------------------------------------------------------
 
 export type Prereglage =
+  | "patrimonial"
   | "holding_immobiliere"
   | "pme_operationnelle"
   | "croissance"

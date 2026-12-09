@@ -25,7 +25,17 @@ interface PosteApi {
   latence: Latence;
   horizon_annees: number | null;
   decote_liquidation: string | null;
+  preuve?: Preuve | null;
 }
+type Preuve =
+  | "expertise_independante"
+  | "estimation_societe"
+  | "estimation_analyste";
+const PREUVES: Record<Preuve, string> = {
+  expertise_independante: "Expertise indépendante",
+  estimation_societe: "Estimation de la société",
+  estimation_analyste: "Estimation de l'analyste",
+};
 interface AjustementApi {
   nature: Nature;
   libelle: string;
@@ -122,6 +132,7 @@ export function EditeurM2({
           justification: p.justif.trim() || null,
           latence: p.latence,
           horizon_annees: p.horizon ? Number.parseInt(p.horizon, 10) : null,
+          preuve: p.preuve ?? null,
           decote_liquidation: liquidation
             ? taux(p.decote, `${p.code} décote`)
             : null,
@@ -162,6 +173,7 @@ export function EditeurM2({
               <th className="w-24 px-1 font-medium">Haute</th>
               <th className="w-32 px-1 font-medium">Latence</th>
               {liquidation && <th className="w-20 px-1 font-medium">Décote</th>}
+              <th className="w-36 px-1 font-medium">Preuve</th>
               <th className="px-1 text-left font-medium">Justification</th>
             </tr>
           </thead>
@@ -238,6 +250,25 @@ export function EditeurM2({
                   </td>
                 )}
                 <td className="px-1">
+                  <Select
+                    aria-label={`${p.code} preuve`}
+                    className="h-8 text-xs"
+                    value={p.preuve ?? ""}
+                    onChange={(e) =>
+                      majPoste(i, {
+                        preuve: (e.target.value || null) as Preuve | null,
+                      })
+                    }
+                  >
+                    <option value="">—</option>
+                    {Object.entries(PREUVES).map(([v, l]) => (
+                      <option key={v} value={v}>
+                        {l}
+                      </option>
+                    ))}
+                  </Select>
+                </td>
+                <td className="px-1">
                   <Input
                     aria-label={`${p.code} justification`}
                     className="h-8 text-xs"
@@ -252,7 +283,9 @@ export function EditeurM2({
         <p className="mt-1 text-xs text-attenue">
           Valeur corrigée vide = valeur comptable conservée. Basse / haute :
           fourchette d'expertise (à défaut, la valeur corrigée). Justification
-          obligatoire pour toute correction ou latence nulle.
+          obligatoire pour toute correction ou latence nulle. Preuve : origine
+          de la valeur corrigée (une réévaluation sans expertise indépendante
+          est signalée dans le rapport).
         </p>
       </div>
 

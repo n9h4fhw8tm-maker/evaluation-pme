@@ -53,6 +53,14 @@ parametres:
     description: "Prime de risque spécifique à la société."
 
   # --- Fiscalité -------------------------------------------------------------------------------
+  taux_credit_entreprises:
+    valeur: null
+    unite: taux
+    source: "À télécharger (bouton « Mettre à jour les paramètres de marché ») : BCE, série MIR.M.BE.B.A2I.AM.R.A.2240.EUR.N, coût composite des nouveaux crédits aux sociétés non financières en Belgique"
+    date: null
+    a_verifier: true
+    description: "Coût du crédit bancaire aux entreprises belges : taux par défaut du crédit d'acquisition (M9) et du coût de la dette (M4) quand ils ne sont pas saisis."
+
   isoc_taux_normal:
     valeur: "0.25"
     unite: taux
@@ -108,6 +116,14 @@ parametres:
     date: "2026-12-09"
     a_verifier: true
     description: "Trésorerie minimale d'exploitation = jours ÷ 365 × (activité − EBITDA), plafonnée à la trésorerie ; ajoutée à la dette nette (non distribuable). 0 = aucune."
+
+  seuil_patrimoine_amortissement:
+    valeur: "0.70"
+    unite: taux
+    source: "Phase 16 (09/12/2026) : immobilisations corporelles amorties à 70 % ou plus alors que la société détient un immeuble → plus-value latente probable, expertise recommandée (seuil de l'outil, à valider)"
+    date: "2026-12-09"
+    a_verifier: true
+    description: "Part amortie des immobilisations corporelles (8329 ÷ 8199) au-delà de laquelle un immeuble détenu signale un patrimoine sous-évalué en comptabilité."
 
   seuil_stabilite_ebitda:
     valeur: "0.10"

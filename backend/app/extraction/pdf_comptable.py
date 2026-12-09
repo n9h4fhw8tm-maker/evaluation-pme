@@ -465,6 +465,25 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
         rubriques_detaillees.add(code)
 
     if lecture.type_document == "bilan":
+        # annexe 6.1.2 reconstituée par numéro de compte : valeur d'acquisition (soldes
+        # débiteurs des comptes 22 à 27) et amortissements (soldes créditeurs : comptes x9)
+        brut = amorti = ZERO
+        premiere: Ligne | None = None
+        for compte, ligne in comptes:
+            if compte.numero[:2] in {"22", "23", "24", "25", "26", "27"}:
+                premiere = premiere or ligne
+                if compte.solde > 0:
+                    brut += compte.solde
+                else:
+                    amorti -= compte.solde
+        if brut > 0 and premiere is not None:
+            for code, montant, libelle in (
+                ("8199", brut, "soldes débiteurs des comptes 22 à 27"),
+                ("8329", amorti, "soldes créditeurs (amortissements) des comptes 22 à 27"),
+            ):
+                rubriques[code] = Rubrique(
+                    valeur=montant, origines=[libelle], page=premiere.page, bbox=premiere.bbox
+                )
         for depuis, vers, motif in RECLASSEMENTS_NETS:
             r_depuis = rubriques.get(depuis)
             if r_depuis is not None and r_depuis.valeur < 0:

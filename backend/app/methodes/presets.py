@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 
 
 class Prereglage(StrEnum):
+    PATRIMONIAL = "patrimonial"
     HOLDING_IMMOBILIERE = "holding_immobiliere"
     PME_OPERATIONNELLE = "pme_operationnelle"
     CROISSANCE = "croissance"
@@ -29,6 +30,7 @@ class Prereglage(StrEnum):
 D = Decimal
 
 LIBELLES = {
+    Prereglage.PATRIMONIAL: "Évaluation patrimoniale (patrimoine important)",
     Prereglage.HOLDING_IMMOBILIERE: "Holding / immobilière",
     Prereglage.PME_OPERATIONNELLE: "PME opérationnelle",
     Prereglage.CROISSANCE: "Croissance",
@@ -42,6 +44,13 @@ METHODES_A_VENIR: dict[str, tuple[str, str, str]] = {}
 
 #: préréglage → {instance: (methode_id, poids)}
 PREREGLAGES: dict[Prereglage, dict[str, tuple[str, Decimal]]] = {
+    # patrimoine important (phase 16) : actif net corrigé seul ; ANC comptable et forfait
+    # fiscal art. 102 affichés pour comparaison, hors pondération
+    Prereglage.PATRIMONIAL: {
+        "M2-continuite": ("M2", D("1")),
+        "M1": ("M1", D("0")),
+        "M11": ("M11", D("0")),
+    },
     Prereglage.HOLDING_IMMOBILIERE: {
         "M2-continuite": ("M2", D("0.70")),
         "M3": ("M3", D("0.30")),
@@ -72,10 +81,28 @@ PREREGLAGES: dict[Prereglage, dict[str, tuple[str, Decimal]]] = {
 }
 
 
-def prereglage_propose(profil: ProfilSociete | None, objet: ObjetEvaluation | None) -> Prereglage:
-    """Préréglage proposé automatiquement à partir du profil et de l'objet du dossier."""
+#: motifs d'exclusion propres au préréglage patrimonial (repris dans le rapport)
+EXCLUSIONS: dict[Prereglage, dict[str, str]] = {
+    Prereglage.PATRIMONIAL: {
+        "M4": "La valeur repose avant tout sur le patrimoine ; les flux futurs d'une PME "
+        "dépendent fortement de son dirigeant et les projections seraient peu fiables.",
+        "M5": "Société à patrimoine important : des multiples de résultats ne traduisent pas "
+        "la valeur des actifs détenus.",
+        "M6": "Société à patrimoine important : des multiples de transactions ne traduisent "
+        "pas la valeur des actifs détenus.",
+    }
+}
+
+
+def prereglage_propose(
+    profil: ProfilSociete | None, objet: ObjetEvaluation | None, patrimonial: bool = False
+) -> Prereglage:
+    """Préréglage proposé à partir de l'objet, du profil du dossier et, à défaut de profil, de
+    la détection d'un patrimoine important (phase 16)."""
     if objet is ObjetEvaluation.MINORITAIRE:
         return Prereglage.MINORITAIRE
+    if profil is None and patrimonial:
+        return Prereglage.PATRIMONIAL
     correspondance = {
         ProfilSociete.HOLDING: Prereglage.HOLDING_IMMOBILIERE,
         ProfilSociete.IMMOBILIERE: Prereglage.HOLDING_IMMOBILIERE,
@@ -122,7 +149,7 @@ def configs_prereglage(prereglage: Prereglage, ctx: ContexteMethode) -> list[Met
                 parametres=m.parametres_defaut(ctx, instance).model_dump(mode="json"),
                 justification_exclusion=(
                     f"Non retenue par le préréglage « {LIBELLES[prereglage]} » — "
-                    f"{m.pertinence(ctx).raison}"
+                    + EXCLUSIONS.get(prereglage, {}).get(mid, m.pertinence(ctx).raison)
                 ),
             )
         )

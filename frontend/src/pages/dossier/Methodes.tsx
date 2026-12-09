@@ -18,6 +18,7 @@ import type {
 } from "@/api/types";
 import { DetailCalcul, Infobulle } from "@/components/Infobulle";
 import { EditeurM2 } from "@/components/methodes/EditeurM2";
+import { MiseAJourMarche } from "@/components/methodes/MiseAJourMarche";
 import { EditeurM3 } from "@/components/methodes/EditeurM3";
 import { EditeurM4 } from "@/components/methodes/EditeurM4";
 import {
@@ -74,6 +75,7 @@ export function Methodes() {
   return (
     <div className="space-y-4">
       <ParametresMarche did={did} />
+      <MiseAJourMarche did={did} />
       {actives.length === 0 ? (
         <Card>
           <CardContent className="py-8 text-center text-attenue">

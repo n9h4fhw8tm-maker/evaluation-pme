@@ -144,10 +144,21 @@ class CapaciteReprise:
         dscr = prm.dscr_minimum or ctx.hypothese("dscr_minimum") or Decimal("1.25")
         n = ctx.analyse.normatif
         dna = n.dette_nette_ajustee.valeur if n and n.dette_nette_ajustee else None
+        # taux saisi, sinon coût du crédit aux entreprises belges (BCE, paramètre du dossier)
+        taux_credit = prm.taux_credit
+        if taux_credit is None and (defaut := ctx.hypothese("taux_credit_entreprises")):
+            taux_credit = defaut
+            resultat.etape(
+                "taux_credit",
+                "Taux du crédit d'acquisition",
+                defaut,
+                "coût du crédit aux entreprises (paramètre taux_credit_entreprises, BCE)",
+                unite=UniteRatio.POURCENTAGE,
+            )
         manquants = [
             libelle
             for libelle, v in (
-                ("taux du crédit d'acquisition", prm.taux_credit),
+                ("taux du crédit d'acquisition", taux_credit),
                 (
                     "apport du repreneur (montant ou part du prix)",
                     prm.part_apport if prm.apport_montant is None else prm.apport_montant,
@@ -162,7 +173,7 @@ class CapaciteReprise:
                 "parametres_m9", NiveauAlerte.CRITIQUE, "À saisir : " + ", ".join(manquants) + "."
             )
             return
-        flux_v, dna_v, taux = cf or ZERO, dna or ZERO, prm.taux_credit or ZERO
+        flux_v, dna_v, taux = cf or ZERO, dna or ZERO, taux_credit or ZERO
         if flux_v <= 0:
             resultat.alerter(
                 "flux_negatif",

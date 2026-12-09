@@ -3479,6 +3479,12 @@
    "repondue": false
   }
  ],
+ "patrimoine": {
+  "detecte": false,
+  "signaux": [],
+  "expertise_recommandee": false,
+  "recommandation": null
+ },
  "ratios": [
   {
    "id": "ooghe_verbaere",
@@ -5156,6 +5162,13 @@
    "surchargee": false,
    "a_verifier": true
   },
+  "taux_credit_entreprises": {
+   "cle": "taux_credit_entreprises",
+   "valeur": null,
+   "source": "À télécharger (bouton « Mettre à jour les paramètres de marché ») : BCE, série MIR.M.BE.B.A2I.AM.R.A.2240.EUR.N, coût composite des nouveaux crédits aux sociétés non financières en Belgique",
+   "surchargee": false,
+   "a_verifier": true
+  },
   "isoc_taux_normal": {
    "cle": "isoc_taux_normal",
    "valeur": "0.25",
@@ -5202,6 +5215,13 @@
    "cle": "jours_tresorerie_minimale",
    "valeur": "18",
    "source": "Phase 15 (09/12/2026) : 18 jours de charges d'exploitation décaissées ≈ 5 % de ces charges, repère usuel de trésorerie d'exploitation (environ 5 % du chiffre d'affaires selon New Constructs et Valens Research) ; seuil de l'outil, à valider",
+   "surchargee": false,
+   "a_verifier": true
+  },
+  "seuil_patrimoine_amortissement": {
+   "cle": "seuil_patrimoine_amortissement",
+   "valeur": "0.70",
+   "source": "Phase 16 (09/12/2026) : immobilisations corporelles amorties à 70 % ou plus alors que la société détient un immeuble → plus-value latente probable, expertise recommandée (seuil de l'outil, à valider)",
    "surchargee": false,
    "a_verifier": true
   },

@@ -30,6 +30,7 @@ from typing import ClassVar, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.core.comptes import ComptesExercice
+from app.core.decimal_utils import texte_entier, texte_pourcentage
 from app.core.types import Montant, MontantOpt, NiveauAlerte, Taux
 from app.methodes.base import (
     ContexteMethode,
@@ -78,6 +79,21 @@ class Latence(StrEnum):
     NULLE = "nulle"
 
 
+class Preuve(StrEnum):
+    """Origine de la valeur corrigée d'un poste, de la plus à la moins probante."""
+
+    EXPERTISE_INDEPENDANTE = "expertise_independante"
+    ESTIMATION_SOCIETE = "estimation_societe"
+    ESTIMATION_ANALYSTE = "estimation_analyste"
+
+
+LIBELLES_PREUVE = {
+    Preuve.EXPERTISE_INDEPENDANTE: "expertise indépendante",
+    Preuve.ESTIMATION_SOCIETE: "estimation de la société",
+    Preuve.ESTIMATION_ANALYSTE: "estimation de l'analyste",
+}
+
+
 class PosteActif(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -89,6 +105,8 @@ class PosteActif(BaseModel):
     justification: str | None = None
     latence: Latence = Latence.PLEINE
     horizon_annees: int | None = Field(default=None, ge=1, le=50)
+    #: niveau de preuve de la valeur corrigée (phase 16), affiché dans le rapport
+    preuve: Preuve | None = None
     decote_liquidation: Taux | None = None  # variante liquidation : décote de vente forcée
 
     @model_validator(mode="after")
@@ -372,15 +390,45 @@ class ActifNetCorrige:
             )
 
         lignes = []
+        par_preuve: dict[Preuve | None, Decimal] = {}
         for poste in prm.postes:
             vc, v = calc.valeur_poste(poste, "centrale")
             lat, motif = calc.latence(poste, v - vc)
+            preuve = LIBELLES_PREUVE[poste.preuve] if poste.preuve else None
+            if v != vc:
+                par_preuve[poste.preuve] = par_preuve.get(poste.preuve, ZERO) + (v - vc)
             lignes.append(
                 LigneTableau(
                     libelle=f"{poste.code} {poste.libelle}",
                     valeurs=[vc, v, v - vc, lat],
-                    detail="; ".join(x for x in (poste.justification, motif) if x) or None,
+                    detail="; ".join(
+                        x
+                        for x in (
+                            poste.justification,
+                            f"preuve : {preuve}" if preuve else None,
+                            motif,
+                        )
+                        if x
+                    )
+                    or None,  # fmt: skip
                 )
+            )
+        fragiles = {
+            p: m for p, m in par_preuve.items() if p is not Preuve.EXPERTISE_INDEPENDANTE and m
+        }
+        if fragiles:
+            total = sum(fragiles.values(), ZERO)
+            detail = " ; ".join(
+                f"{LIBELLES_PREUVE[p] if p else 'origine non précisée'} {texte_entier(m)} €"
+                for p, m in fragiles.items()
+            )
+            part = f" ({texte_pourcentage(total / c['ancc'])} de l'ANCC)" if c["ancc"] > 0 else ""
+            resultat.alerter(
+                "preuve_reevaluations",
+                NiveauAlerte.ATTENTION,
+                f"Réévaluations sans expertise indépendante : {texte_entier(total)} €{part} — "
+                f"{detail}. À corroborer (expertise, offres, cotes de marché) ou à justifier "
+                "dans le rapport.",
             )
         for a in prm.ajustements_passif:
             lignes.append(

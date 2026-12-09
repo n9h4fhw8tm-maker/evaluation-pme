@@ -408,12 +408,22 @@ class FluxActualises:
             unite=UniteRatio.POURCENTAGE,
             codes=ke_c.entrees,
         )
-        if prm.cout_dette_avant_impot is None:
+        kd = prm.cout_dette_avant_impot
+        if kd is None and (defaut := ctx.hypothese("taux_credit_entreprises")):
+            kd = defaut
+            resultat.etape(
+                "kd",
+                "Coût de la dette (Kd)",
+                defaut,
+                "coût du crédit aux entreprises (paramètre taux_credit_entreprises, BCE)",
+                unite=UniteRatio.POURCENTAGE,
+            )
+        if kd is None:
             resultat.alerter(
                 "kd_manquant", NiveauAlerte.CRITIQUE, "Coût de la dette (Kd) à saisir."
             )
             return
-        w_c = wacc(ke, prm.cout_dette_avant_impot, t, s_eff.dette_sur_fonds_propres)
+        w_c = wacc(ke, kd, t, s_eff.dette_sur_fonds_propres)
         taux = resultat.etape(
             "wacc",
             "Coût moyen pondéré du capital (WACC)",

@@ -5,6 +5,8 @@ import { cles } from "./dossiers";
 import type {
   Dossier,
   Evaluation,
+  HypotheseEffective,
+  PropositionsMarche,
   MethodeConfig,
   Prereglage,
   ReferentielSecteurs,
@@ -92,5 +94,31 @@ export function useMarcheWallon() {
     queryKey: ["referentiel", "marche-wallon"],
     queryFn: () => api.get<ReperesMarcheWallon>("/referentiel/marche-wallon"),
     staleTime: Infinity,
+  });
+}
+
+/** Paramètres de marché publiés (BCE, Damodaran) : chargés à la demande (accès internet). */
+export function useParametresMarche(did: number, actif: boolean) {
+  return useQuery({
+    queryKey: ["parametres-marche", did],
+    queryFn: () =>
+      api.get<PropositionsMarche>(`/dossiers/${did}/parametres-marche`),
+    enabled: actif,
+    staleTime: 10 * 60 * 1000,
+  });
+}
+
+export function useAppliquerParametresMarche(did: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (cles: string[]) =>
+      api.post<Record<string, HypotheseEffective>>(
+        `/dossiers/${did}/parametres-marche/appliquer`,
+        { cles },
+      ),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["parametres-marche", did] });
+      recalculerDossier(qc, did);
+    },
   });
 }
