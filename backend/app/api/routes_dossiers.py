@@ -47,6 +47,7 @@ class DossierResume(Modele):
     profil: str | None
     nombre_exercices: int
     modifie_le: datetime
+    archive_le: datetime | None = None
 
 
 def _introuvable(dossier_id: int) -> HTTPException:
@@ -55,8 +56,11 @@ def _introuvable(dossier_id: int) -> HTTPException:
 
 @router.get("", response_model=list[DossierResume])
 def lister(
-    session: SessionDep, q: str | None = Query(default=None, max_length=200)
+    session: SessionDep,
+    q: str | None = Query(default=None, max_length=200),
+    archives: bool = False,
 ) -> list[DossierResume]:
+    """Dossiers en cours ; `archives=true` : dossiers archivés."""
     return [
         DossierResume(
             id=d.id or 0,
@@ -68,9 +72,15 @@ def lister(
             profil=d.profil,
             nombre_exercices=n,
             modifie_le=d.modifie_le,
+            archive_le=d.archive_le,
         )
-        for d, n in depot_dossiers.lister(session, q)
+        for d, n in depot_dossiers.lister(session, q, archives=archives)
     ]
+
+
+@router.get("/archives/nombre")
+def nombre_archives(session: SessionDep) -> dict[str, int]:
+    return {"nombre": depot_dossiers.nombre_archives(session)}
 
 
 @router.post("", response_model=Dossier, status_code=status.HTTP_201_CREATED)
@@ -98,6 +108,22 @@ def mettre_a_jour(session: SessionDep, dossier_id: int, corps: DossierMiseAJour)
 def dupliquer(session: SessionDep, dossier_id: int) -> Dossier:
     try:
         return depot_dossiers.dupliquer(session, dossier_id)
+    except DossierIntrouvableError:
+        raise _introuvable(dossier_id) from None
+
+
+@router.post("/{dossier_id}/archiver", status_code=status.HTTP_204_NO_CONTENT)
+def archiver(session: SessionDep, dossier_id: int) -> None:
+    try:
+        depot_dossiers.archiver(session, dossier_id, archive=True)
+    except DossierIntrouvableError:
+        raise _introuvable(dossier_id) from None
+
+
+@router.post("/{dossier_id}/desarchiver", status_code=status.HTTP_204_NO_CONTENT)
+def desarchiver(session: SessionDep, dossier_id: int) -> None:
+    try:
+        depot_dossiers.archiver(session, dossier_id, archive=False)
     except DossierIntrouvableError:
         raise _introuvable(dossier_id) from None
 

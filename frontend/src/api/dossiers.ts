@@ -3,7 +3,8 @@ import { api } from "./client";
 import type { Dossier, DossierCreation, DossierResume, Sante } from "./types";
 
 export const cles = {
-  dossiers: (q?: string) => ["dossiers", q ?? ""] as const,
+  dossiers: (q?: string, archives = false) =>
+    ["dossiers", q ?? "", archives] as const,
   dossier: (id: number) => ["dossier", id] as const,
   sante: ["sante"] as const,
 };
@@ -15,14 +16,43 @@ export function useSante() {
   });
 }
 
-export function useDossiers(recherche: string) {
+export function useDossiers(recherche: string, archives = false) {
   const q = recherche.trim();
   return useQuery({
-    queryKey: cles.dossiers(q),
-    queryFn: () =>
-      api.get<DossierResume[]>(
-        `/dossiers${q ? `?q=${encodeURIComponent(q)}` : ""}`,
-      ),
+    queryKey: cles.dossiers(q, archives),
+    queryFn: () => {
+      const p = new URLSearchParams();
+      if (q) p.set("q", q);
+      if (archives) p.set("archives", "true");
+      const s = p.toString();
+      return api.get<DossierResume[]>(`/dossiers${s ? `?${s}` : ""}`);
+    },
+  });
+}
+
+export function useNombreArchives() {
+  return useQuery({
+    queryKey: ["dossiers", "archives-nombre"],
+    queryFn: () => api.get<{ nombre: number }>("/dossiers/archives/nombre"),
+  });
+}
+
+/** Archive (masque de l'accueil) ou restaure une valorisation ; son contenu est conservé. */
+export function useArchiverDossier() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, archiver }: { id: number; archiver: boolean }) =>
+      api.post(`/dossiers/${id}/${archiver ? "archiver" : "desarchiver"}`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["dossiers"] }),
+  });
+}
+
+/** Suppression définitive (exercices, fichiers importés, versions, paramètres). */
+export function useSupprimerDossier() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: number) => api.delete(`/dossiers/${id}`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["dossiers"] }),
   });
 }
 

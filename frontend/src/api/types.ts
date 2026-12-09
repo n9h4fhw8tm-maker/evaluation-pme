@@ -65,6 +65,7 @@ export interface DossierResume {
   profil: Profil | null;
   nombre_exercices: number;
   modifie_le: string;
+  archive_le?: string | null;
 }
 
 export interface DossierCreation {

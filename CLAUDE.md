@@ -219,6 +219,9 @@ toutes les instances M2), API `GET|PUT /dossiers/{id}/valeurs-marche`, carte
 `comptes_expertise_{immobiliere,mobilier}` ; alerte M2 `valeurs_marche`. Cahiers de mission : `rapport/mission_expertise.py` (`construire_mission` pur,
 `generer_docx` avec python-docx), API `GET /dossiers/{id}/mission-expertise-{immobilier|mobilier}.docx`,
 liens `components/MissionExpertise.tsx`.
+Accueil : archivage (`DossierDB.archive_le`, `POST /dossiers/{id}/archiver|desarchiver`, liste
+`GET /dossiers?archives=true`, `GET /dossiers/archives/nombre`, bouton « Archives » de
+`pages/DossiersListe.tsx`) et suppression définitive (`DELETE /dossiers/{id}`, confirmation).
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par

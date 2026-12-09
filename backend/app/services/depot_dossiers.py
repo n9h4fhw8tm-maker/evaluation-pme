@@ -88,14 +88,19 @@ def mettre_a_jour(
     return lire(session, dossier_id)
 
 
-def lister(session: Session, recherche: str | None = None) -> list[tuple[DossierDB, int]]:
-    """Dossiers avec leur nombre d'exercices, les plus récemment modifiés d'abord."""
+def lister(
+    session: Session, recherche: str | None = None, *, archives: bool = False
+) -> list[tuple[DossierDB, int]]:
+    """Dossiers en cours (ou archivés) avec leur nombre d'exercices, les plus récemment
+    modifiés d'abord."""
     nb_exercices = (
         select(func.count(col(ExerciceDB.id)))
         .where(ExerciceDB.dossier_id == DossierDB.id)
         .scalar_subquery()
     )
     requete = select(DossierDB, nb_exercices).order_by(col(DossierDB.modifie_le).desc())
+    archive = col(DossierDB.archive_le)
+    requete = requete.where(archive.is_not(None) if archives else archive.is_(None))
     if recherche:
         motif = f"%{recherche.strip()}%"
         chiffres = "".join(c for c in recherche if c.isdigit())
@@ -116,6 +121,19 @@ def vider_contenu(session: Session, dossier_id: int) -> None:
         for obj in session.exec(select(table).where(table.dossier_id == dossier_id)):
             session.delete(obj)
     session.flush()
+
+
+def archiver(session: Session, dossier_id: int, archive: bool) -> None:
+    """Archive (masque de l'accueil) ou restaure un dossier ; son contenu est inchangé."""
+    db = _obtenir(session, dossier_id)
+    db.archive_le = datetime.now(UTC) if archive else None
+    session.add(db)
+    session.commit()
+
+
+def nombre_archives(session: Session) -> int:
+    requete = select(func.count(col(DossierDB.id))).where(col(DossierDB.archive_le).is_not(None))
+    return int(session.exec(requete).one())
 
 
 def supprimer(session: Session, dossier_id: int) -> None:

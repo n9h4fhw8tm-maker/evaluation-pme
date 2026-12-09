@@ -88,6 +88,8 @@ class DossierDB(SQLModel, table=True):
     )
     cree_le: datetime = Field(default_factory=_maintenant)
     modifie_le: datetime = Field(default_factory=_maintenant)
+    #: archivé : masqué de l'écran d'accueil, consultable dans les archives
+    archive_le: datetime | None = None
 
 
 class FichierImportDB(SQLModel, table=True):

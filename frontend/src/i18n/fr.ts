@@ -18,6 +18,17 @@ export const fr = {
     },
     dupliquer: "Dupliquer",
     ouvrir: "Ouvrir",
+    archiver: "Archiver",
+    restaurer: "Restaurer",
+    supprimer: "Supprimer",
+    archives: "Archives",
+    titreArchives: "Valorisations archivées",
+    retourEnCours: "Retour aux valorisations en cours",
+    aucuneArchive: "Aucune valorisation archivée.",
+    archivee: "Archivée le",
+    confirmerSuppression: (nom: string) =>
+      `Supprimer définitivement « ${nom} » ? Les exercices, les fichiers importés, les ` +
+      "versions et tous les paramètres seront effacés. Cette action est irréversible.",
   },
   formulaire: {
     denomination: "Dénomination",

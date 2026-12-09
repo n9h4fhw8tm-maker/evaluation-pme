@@ -97,3 +97,21 @@ def test_dossier_introuvable(client: TestClient) -> None:
     assert client.patch("/api/dossiers/999", json={}).status_code == 404
     assert client.post("/api/dossiers/999/dupliquer").status_code == 404
     assert client.delete("/api/dossiers/999").status_code == 404
+
+
+def test_archiver_puis_restaurer(client: TestClient) -> None:
+    a = client.post("/api/dossiers", json={"societe": {"denomination": "Archivée SRL"}}).json()
+    b = client.post("/api/dossiers", json={"societe": {"denomination": "En cours SA"}}).json()
+    assert client.post(f"/api/dossiers/{a['id']}/archiver").status_code == 204
+    # l'accueil n'affiche plus le dossier archivé ; la liste des archives, oui
+    assert [d["id"] for d in client.get("/api/dossiers").json()] == [b["id"]]
+    archives = client.get("/api/dossiers?archives=true").json()
+    assert [d["id"] for d in archives] == [a["id"]] and archives[0]["archive_le"]
+    assert client.get("/api/dossiers/archives/nombre").json() == {"nombre": 1}
+    assert [d["id"] for d in client.get("/api/dossiers?archives=true&q=archiv").json()] == [a["id"]]
+    # le dossier archivé reste consultable
+    assert client.get(f"/api/dossiers/{a['id']}").status_code == 200
+    assert client.post(f"/api/dossiers/{a['id']}/desarchiver").status_code == 204
+    assert {d["id"] for d in client.get("/api/dossiers").json()} == {a["id"], b["id"]}
+    assert client.get("/api/dossiers/archives/nombre").json() == {"nombre": 0}
+    assert client.post("/api/dossiers/999/archiver").status_code == 404
