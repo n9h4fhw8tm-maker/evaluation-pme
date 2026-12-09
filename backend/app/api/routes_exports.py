@@ -18,6 +18,7 @@ from app.presentation.modele import Presentation
 from app.presentation.pdf_rendu import generer_pdf_presentation
 from app.presentation.pptx_rendu import generer_pptx
 from app.rapport.excel import exporter_excel
+from app.rapport.mission_expertise import TypeMission, construire_mission, generer_docx
 from app.rapport.pdf import DocumentSource, generer_pdf
 from app.services import depot_dossiers, import_depots, json_io, reglages, versions
 from app.services.depot_dossiers import DossierIntrouvableError
@@ -31,6 +32,7 @@ TYPES = {
     "pdf": "application/pdf",
     "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     "json": "application/json",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 }
 
 
@@ -94,6 +96,16 @@ def presentation_pdf(session: SessionDep, parametres: ParametresDep, dossier_id:
     contenu = generer_pdf_presentation(p)
     versions.creer(session, dossier_id, "Présentation client émise", versions.resume(complete))
     return _reponse(contenu, dossier, "pdf", "presentation")
+
+
+@router.get("/dossiers/{dossier_id}/mission-expertise-{type_}.docx")
+def mission_expertise(session: SessionDep, dossier_id: int, type_: TypeMission) -> Response:
+    """Cahier de mission d'expertise prérempli (immobilier ou matériel), Word modifiable."""
+    dossier = _lire(session, dossier_id)
+    e = reglages.lire_emetteur(session)
+    emetteur = ", ".join(x for x in (e.nom, e.societe) if x) or None
+    contenu = generer_docx(construire_mission(dossier, type_), emetteur=emetteur)
+    return _reponse(contenu, dossier, "docx", f"mission_expertise_{type_}")
 
 
 @router.get("/dossiers/{dossier_id}/export.pdf")

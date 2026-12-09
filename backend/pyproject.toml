@@ -19,6 +19,7 @@ dependencies = [
     "weasyprint>=62",  # rapport PDF (nécessite pango, présent sur la plupart des systèmes)
     "jinja2>=3.1",
     "python-pptx>=1.0",  # présentation client PowerPoint (graphiques natifs)
+    "python-docx>=1.1",  # cahiers de mission d'expertise (Word modifiable)
 ]
 
 [project.optional-dependencies]

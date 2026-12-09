@@ -2,6 +2,7 @@ import { ClipboardList } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDemandesComptables } from "@/api/questionnaire";
 import type { DonneeManquante } from "@/api/types";
+import { LiensMissionExpertise } from "@/components/MissionExpertise";
 import { ChiffresComptes } from "@/components/retraitements/ChiffresComptes";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -58,6 +59,7 @@ export function DonneesManquantes({ did, elements }: { did: number; elements: Do
               <p className="text-xs text-attenue">Effet sur les calculs : {e.impact}</p>
               <p className="text-xs text-attenue">Document à obtenir : {e.document}</p>
               <ChiffresComptes localisations={e.localisations} titre="Ce que montrent les comptes importés" />
+              {e.id === "comptes_expertise_immobiliere" && <LiensMissionExpertise did={did} />}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <label className="flex items-center gap-2 text-xs">
                   <input

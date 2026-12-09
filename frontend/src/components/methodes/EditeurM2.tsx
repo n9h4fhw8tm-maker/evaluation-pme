@@ -1,3 +1,5 @@
+import { useParams } from "react-router-dom";
+import { LiensMissionExpertise } from "@/components/MissionExpertise";
 import { Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -75,6 +77,7 @@ export function EditeurM2({
   const brut = (parametres.postes
     ? parametres
     : defaut) as unknown as ParametresM2;
+  const did = Number(useParams().id);
   const liquidation =
     resultat.instance.endsWith("liquidation") ||
     brut.variante === "liquidation";
@@ -162,6 +165,16 @@ export function EditeurM2({
 
   return (
     <div className="space-y-4 text-sm">
+      {Number.isFinite(did) && did > 0 && (
+        <div className="space-y-1">
+          <p className="text-xs text-attenue">
+            Valeurs corrigées : une expertise indépendante datée à la date
+            d'évaluation est la preuve la plus solide. Cahiers de mission
+            préremplis :
+          </p>
+          <LiensMissionExpertise did={did} />
+        </div>
+      )}
       <div className="overflow-x-auto">
         <table className="w-full min-w-[56rem] text-xs">
           <thead className="text-attenue">

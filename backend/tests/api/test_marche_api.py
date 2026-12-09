@@ -43,3 +43,14 @@ def test_mise_a_jour_en_un_clic(client: TestClient) -> None:
     assert "téléchargé le" in h["rf_olo_10_ans"]["source"]
     assert h["prime_risque_marche"]["valeur"] == "0.0423"
     del client.app.state.telecharger_marche  # type: ignore[attr-defined]
+
+
+def test_telecharger_mission_expertise(client: TestClient) -> None:
+    did = _dossier(client)
+    for type_ in ("immobilier", "mobilier"):
+        r = client.get(f"/api/dossiers/{did}/mission-expertise-{type_}.docx")
+        assert r.status_code == 200
+        assert r.headers["content-type"].startswith("application/vnd.openxmlformats")
+        assert f"mission_expertise_{type_}_" in r.headers["content-disposition"]
+        assert r.content[:2] == b"PK"
+    assert client.get(f"/api/dossiers/{did}/mission-expertise-autre.docx").status_code == 422

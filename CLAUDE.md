@@ -24,6 +24,7 @@
 | 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | Validée |
 | 15 — Passage valeur d'entreprise → titres (trésorerie minimale, dettes assimilées), sensibilité | Validée |
 | 16 — Paramètres de marché en un clic, patrimoine important (détection, préréglage), preuve M2 | En attente de validation |
+| 17 — Cahiers de mission d'expertise préremplis (immobilier, matériel et mobilier) | En attente de validation |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -43,6 +44,7 @@ Livrables de la phase 0 :
 - `docs/PHASE14_DECISIONS.md` — PDF de logiciel comptable, état non fourni = inconnu, informations manquantes
 - `docs/PHASE15_DECISIONS.md` — trésorerie minimale, dettes assimilées proposées, sensibilité
 - `docs/PHASE16_DECISIONS.md` — paramètres de marché téléchargés, patrimoine important, preuve M2
+- `docs/PHASE17_DECISIONS.md` — cahiers de mission d'expertise (normes EVS / IVS, contrôle à la réception)
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -211,6 +213,9 @@ dossier sourcées) ; taux légaux « à vérifier » avec lien officiel ; carte
 `Analyse.patrimoine`, préréglage `patrimonial`, bandeau `components/ProfilPatrimonial.tsx` ;
 8199 / 8329 reconstitués des comptes 22 à 27 (bilan PDF) ; annexe inconnue sans dépôt BNB
 (`ComptesExercice.depot_publie`). M2 : `PosteActif.preuve`, alerte `preuve_reevaluations`.
+Cahiers de mission d'expertise (phase 17) : `rapport/mission_expertise.py` (`construire_mission` pur,
+`generer_docx` avec python-docx), API `GET /dossiers/{id}/mission-expertise-{immobilier|mobilier}.docx`,
+boutons `components/MissionExpertise.tsx` (Import, éditeur M2).
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -347,6 +352,8 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Phase 16, hypothèses à valider (docs/PHASE16_DECISIONS.md §5) : ERP = marché mature Damodaran
   (prime pays non ajoutée) ; OLO et crédit au mois de la date d'évaluation ; crédit BCE par défaut
   de M9 / Kd de M4 ; seuil d'amortissement 70 % ; préréglage patrimonial M2 100 %.
+- Phase 17, hypothèses à valider (docs/PHASE17_DECISIONS.md §3) : Word modifiable ; 3 derniers
+  exercices ; qualifications attendues des experts.
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

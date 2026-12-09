@@ -3,6 +3,7 @@ import { useMutationsMethodes } from "@/api/methodes";
 import type { ProfilPatrimonial as Profil } from "@/api/types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LiensMissionExpertise } from "@/components/MissionExpertise";
 
 /**
  * Société à patrimoine important détectée à l'import (phase 16) : signaux chiffrés, préréglage
@@ -52,6 +53,16 @@ export function ProfilPatrimonial({
             </span>
           )}
         </div>
+        {profil.expertise_recommandee && (
+          <div className="space-y-1 pt-1">
+            <p className="text-xs text-attenue">
+              Cahiers de mission préremplis (date de valeur, valeurs comptables,
+              contenu attendu du rapport et grille de contrôle) à transmettre à
+              l'expert :
+            </p>
+            <LiensMissionExpertise did={did} />
+          </div>
+        )}
       </CardContent>
     </Card>
   );
