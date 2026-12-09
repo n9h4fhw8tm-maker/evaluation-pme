@@ -1,3 +1,4 @@
+import { SensibiliteValeur } from "@/components/SensibiliteValeur";
 import { ImmeubleDirigeant } from "@/components/ImmeubleDirigeant";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -225,6 +226,8 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
           </div>
         </CardContent>
       </Card>
+
+      <SensibiliteValeur did={did} />
 
       <ImmeubleDirigeant
         did={did}

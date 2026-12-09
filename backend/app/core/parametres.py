@@ -25,6 +25,7 @@ class Unite(StrEnum):
     ANNEES = "annees"
     INDICATEUR = "indicateur"  # 0 = non, 1 = oui
     M2 = "m2"  # surface en mètres carrés
+    JOURS = "jours"
 
 
 class ParametreDefaut(Modele):

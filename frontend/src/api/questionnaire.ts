@@ -37,7 +37,10 @@ export function useDemandesComptables(did: number) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (ids: string[]) =>
-      api.put<Questionnaire>(`/dossiers/${did}/questionnaire/demandes-comptables`, { ids }),
+      api.put<Questionnaire>(
+        `/dossiers/${did}/questionnaire/demandes-comptables`,
+        { ids },
+      ),
     onSuccess: (q) => {
       qc.setQueryData(["questionnaire", did], q);
       recalculerDossier(qc, did);

@@ -72,6 +72,10 @@ class DossierDB(SQLModel, table=True):
     questionnaire: dict[str, Any] = Field(
         default_factory=dict, sa_column=Column(JSON, nullable=False)
     )
+    #: passage valeur d'entreprise → titres (phase 15), JSON validé par Pydantic
+    pont_titres: dict[str, Any] = Field(
+        default_factory=dict, sa_column=Column(JSON, nullable=False)
+    )
     #: immeuble du dirigeant valorisé à part, JSON validé par Pydantic
     immeuble_dirigeant: dict[str, Any] = Field(
         default_factory=dict, sa_column=Column(JSON, nullable=False)

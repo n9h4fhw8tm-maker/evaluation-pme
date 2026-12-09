@@ -10,7 +10,12 @@ from pydantic import Field, ValidationError
 
 from app.api.deps import ParametresDep, SessionDep
 from app.core.types import Modele, MontantOpt
-from app.models.dossier import DecisionPiste, ParametresNormalisation, Retraitement
+from app.models.dossier import (
+    DecisionPiste,
+    ParametresNormalisation,
+    ParametresPont,
+    Retraitement,
+)
 from app.ratios.analyse import Analyse, analyser
 from app.ratios.base import ratios
 from app.retraitements.bibliotheque import ModeleNormalisation, bibliotheque
@@ -111,6 +116,17 @@ def enregistrer_normalisation(
     try:
         depot_dossiers.enregistrer_normalisation(session, dossier_id, parametres)
         return depot_dossiers.lire(session, dossier_id).normalisation
+    except DossierIntrouvableError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+
+
+@router.put("/dossiers/{dossier_id}/pont-titres", response_model=ParametresPont)
+def enregistrer_pont(
+    session: SessionDep, dossier_id: int, parametres: ParametresPont
+) -> ParametresPont:
+    """Trésorerie minimale d'exploitation et décisions sur les dettes assimilées proposées."""
+    try:
+        return depot_dossiers.enregistrer_pont(session, dossier_id, parametres)
     except DossierIntrouvableError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
 

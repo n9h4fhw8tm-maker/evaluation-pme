@@ -157,6 +157,7 @@
   <h3>Bilan normatif au {{ n.date_reference | date_be }}</h3>
   <table><tbody>
     <tr><td>Dette financière nette</td><td class="n">{{ n.dette_financiere_nette.valeur | montant }}</td></tr>
+    {% if n.tresorerie_minimale %}<tr><td class="attenue">&nbsp;&nbsp;Trésorerie minimale d'exploitation ({{ n.tresorerie_minimale.notes | join(" ; ") }})</td><td class="n attenue">{{ n.tresorerie_minimale.valeur | montant }}</td></tr>{% endif %}
     {% for el in n.dettes_assimilees %}<tr><td class="attenue">&nbsp;&nbsp;{{ el.libelle }}</td><td class="n attenue">{{ el.montant | montant }}</td></tr>{% endfor %}
     <tr class="total"><td>Dette nette ajustée</td><td class="n">{{ n.dette_nette_ajustee.valeur | montant }}</td></tr>
     <tr><td>Actifs hors exploitation retenus</td><td class="n">{{ n.total_hors_exploitation.valeur | montant }}</td></tr>
@@ -164,6 +165,12 @@
     <tr><td>BFR normatif</td><td class="n">{{ (n.bfr_normatif.valeur if n.bfr_normatif else none) | montant }}{% if n.bfr_saisie_requise %} (saisie requise){% endif %}</td></tr>
     <tr class="total"><td>Écart de BFR</td><td class="n">{{ (n.ecart_bfr.valeur if n.ecart_bfr else none) | montant }}</td></tr>
   </tbody></table>
+  {% if n.propositions_pont %}
+  <p class="petit">Dettes assimilées examinées (passage de la valeur d'entreprise à la valeur des titres) :</p>
+  <table class="petit"><thead><tr><th>Élément</th><th class="n">Proposé</th><th class="n">Retenu</th><th>Décision</th></tr></thead><tbody>
+    {% for p in n.propositions_pont %}<tr><td>{{ p.libelle }}{% if p.code_bnb %} ({{ p.code_bnb }}){% endif %}<br><span class="attenue">{{ p.motif }}</span></td><td class="n">{{ p.montant_propose | montant }}</td><td class="n">{{ p.montant_retenu | montant }}</td><td>{{ {"a_verifier": "à vérifier", "inclus": "incluse", "ecarte": "écartée"}[p.statut] }}{% if p.justification %} — {{ p.justification }}{% endif %}</td></tr>{% endfor %}
+  </tbody></table>
+  {% endif %}
   {% endif %}
 </section>
 
@@ -226,6 +233,13 @@
   {% for a in im.alertes %}<p class="petit attenue">⚠ {{ a.message }}</p>{% endfor %}
   {% endif %}
   {{ graphique | safe }}
+  {% if sensibilite and sensibilite.lignes %}
+  <h3>Sensibilité de la valeur des titres (un paramètre à la fois)</h3>
+  <table class="petit"><thead><tr><th>Paramètre</th><th>Référence</th><th>Variation</th><th class="n">Paramètre diminué</th><th class="n">Paramètre augmenté</th><th class="n">Amplitude</th></tr></thead><tbody>
+    {% for l in sensibilite.lignes %}<tr><td>{{ l.libelle }}</td><td>{{ l.parametre or "—" }}</td><td>{{ l.variation }}</td>{% if l.motif and l.amplitude is none %}<td colspan="3" class="attenue">{{ l.motif }}</td>{% else %}<td class="n">{{ l.valeur_moins | montant }}</td><td class="n">{{ l.valeur_plus | montant }}</td><td class="n">{{ l.amplitude | montant }}{% if l.motif %} <span class="attenue">({{ l.motif }})</span>{% endif %}</td>{% endif %}</tr>{% endfor %}
+  </tbody></table>
+  <p class="petit attenue">Valeur de référence : {{ sensibilite.reference | montant }}. Les paramètres du haut du tableau sont ceux dont la justification pèse le plus sur la valeur.</p>
+  {% endif %}
   <p class="petit attenue">Barres : valeurs basse à haute de chaque méthode (pastille : valeur centrale). Bande : fourchette finale pondérée ; trait : valeur centrale retenue.</p>
   <table>
     <thead><tr><th>Méthode</th><th class="n">Basse</th><th class="n">Centrale</th><th class="n">Haute</th><th class="n">Poids</th><th>Ajustement de contexte</th></tr></thead>

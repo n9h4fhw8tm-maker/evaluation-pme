@@ -4,6 +4,7 @@ import { recalculerDossier } from "./recalcul";
 import type {
   ContexteSynthese,
   ImmeubleDirigeant,
+  Sensibilite,
   SyntheseSortie,
 } from "./types";
 
@@ -54,5 +55,13 @@ export function useEnregistrerImmeuble(did: number) {
       qc.setQueryData(["immeuble", did], r);
       recalculerDossier(qc, did);
     },
+  });
+}
+
+/** Sensibilité de la valeur des titres (un paramètre à la fois), calculée à la demande. */
+export function useSensibilite(did: number) {
+  return useQuery({
+    queryKey: ["sensibilite", did],
+    queryFn: () => api.get<Sensibilite>(`/dossiers/${did}/sensibilite`),
   });
 }

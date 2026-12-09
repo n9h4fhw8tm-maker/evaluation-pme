@@ -12,8 +12,10 @@ const DERIVEES = [
   "evaluation",
   "synthese",
   "courriel",
+  "sensibilite",
 ] as const;
 
 export function recalculerDossier(qc: QueryClient, did: number): void {
-  for (const cle of DERIVEES) void qc.invalidateQueries({ queryKey: [cle, did] });
+  for (const cle of DERIVEES)
+    void qc.invalidateQueries({ queryKey: [cle, did] });
 }

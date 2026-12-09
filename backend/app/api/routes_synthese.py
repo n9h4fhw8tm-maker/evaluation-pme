@@ -17,6 +17,7 @@ from app.synthese.calcul import ResultatSynthese
 from app.synthese.commentaire import rediger_llm
 from app.synthese.dossier import evaluer_dossier
 from app.synthese.immeuble import EnsembleCede, ValeurImmeuble
+from app.synthese.sensibilite import Sensibilite, sensibilite
 
 router = APIRouter(tags=["synthese"])
 
@@ -144,3 +145,11 @@ def enregistrer_immeuble(
     """Immeuble utilisé par la société, propriété du dirigeant : valorisé à part."""
     _lire(session, dossier_id)
     return depot_dossiers.enregistrer_immeuble(session, dossier_id, corps)
+
+
+@router.get("/dossiers/{dossier_id}/sensibilite", response_model=Sensibilite)
+def lire_sensibilite(
+    session: SessionDep, parametres: ParametresDep, dossier_id: int
+) -> Sensibilite:
+    """Valeur des titres recalculée en faisant varier un paramètre clé à la fois."""
+    return sensibilite(_lire(session, dossier_id), parametres)

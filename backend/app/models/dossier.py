@@ -275,6 +275,31 @@ class ParametresNormalisation(Modele):
         return v
 
 
+class DecisionPont(Modele):
+    """Décision de l'analyste sur une dette assimilée proposée (phase 15).
+
+    `inclus` : l'élément entre dans la dette nette ajustée (montant retenu = `montant` saisi,
+    sinon montant proposé) ; `ecarte` : il n'y entre pas. Justification obligatoire (SPEC §2).
+    """
+
+    statut: Literal["inclus", "ecarte"]
+    montant: MontantOpt = None
+    justification: str = Field(min_length=1, max_length=2000)
+
+
+class ParametresPont(Modele):
+    """Passage de la valeur d'entreprise à la valeur des titres (phase 15).
+
+    `jours_tresorerie_minimale` : jours de charges d'exploitation décaissées laissés dans la
+    société (trésorerie d'exploitation, non distribuable) ; None → paramètre du dossier
+    (`jours_tresorerie_minimale`), 0 → aucune trésorerie minimale.
+    """
+
+    jours_tresorerie_minimale: MontantOpt = Field(default=None, ge=0, le=365)
+    justification_tresorerie: str | None = Field(default=None, max_length=2000)
+    decisions: dict[str, DecisionPont] = Field(default_factory=dict)
+
+
 class DecisionPiste(Modele):
     """Décision de l'analyste sur une alerte de normalisation sans retraitement.
 
@@ -342,6 +367,8 @@ class Dossier(Modele):
     questionnaire: Questionnaire = Field(default_factory=Questionnaire)
     #: immeuble utilisé par la société, propriété du dirigeant (valorisé à part)
     immeuble_dirigeant: ImmeubleDirigeant = Field(default_factory=ImmeubleDirigeant)
+    #: passage de la valeur d'entreprise à la valeur des titres (phase 15)
+    pont_titres: ParametresPont = Field(default_factory=ParametresPont)
     cree_le: datetime | None = None
     modifie_le: datetime | None = None
 

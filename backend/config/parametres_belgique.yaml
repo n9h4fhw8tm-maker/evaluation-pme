@@ -101,6 +101,14 @@ parametres:
     a_verifier: false
     description: "Écart relatif maximal entre le BFR d'un exercice (en jours d'activité) et la médiane historique ; au-delà, l'exercice est signalé comme anormal et, s'il s'agit du dernier, le BFR normatif doit être saisi."
 
+  jours_tresorerie_minimale:
+    valeur: "18"
+    unite: jours
+    source: "Phase 15 (09/12/2026) : 18 jours de charges d'exploitation décaissées ≈ 5 % de ces charges, repère usuel de trésorerie d'exploitation (environ 5 % du chiffre d'affaires selon New Constructs et Valens Research) ; seuil de l'outil, à valider"
+    date: "2026-12-09"
+    a_verifier: true
+    description: "Trésorerie minimale d'exploitation = jours ÷ 365 × (activité − EBITDA), plafonnée à la trésorerie ; ajoutée à la dette nette (non distribuable). 0 = aucune."
+
   seuil_stabilite_ebitda:
     valeur: "0.10"
     unite: taux

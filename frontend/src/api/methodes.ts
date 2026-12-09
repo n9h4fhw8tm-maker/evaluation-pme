@@ -40,13 +40,17 @@ export function useMutationsMethodes(did: number) {
     void qc.invalidateQueries({ queryKey: ["synthese", did] });
   };
   const enregistrer = useMutation({
-    mutationFn: (corps: { configs: MethodeConfig[]; prereglage: Prereglage | null }) =>
-      api.put<Evaluation>(`/dossiers/${did}/methodes`, corps),
+    mutationFn: (corps: {
+      configs: MethodeConfig[];
+      prereglage: Prereglage | null;
+    }) => api.put<Evaluation>(`/dossiers/${did}/methodes`, corps),
     onSuccess: maj,
   });
   const prereglage = useMutation({
     mutationFn: (p: Prereglage) =>
-      api.post<Evaluation>(`/dossiers/${did}/methodes/prereglage`, { prereglage: p }),
+      api.post<Evaluation>(`/dossiers/${did}/methodes/prereglage`, {
+        prereglage: p,
+      }),
     onSuccess: maj,
   });
   return { enregistrer, prereglage };
@@ -55,7 +59,8 @@ export function useMutationsMethodes(did: number) {
 export function useMettreAJourContexte(did: number) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (contexte: Dossier["contexte"]) => api.patch<Dossier>(`/dossiers/${did}`, { contexte }),
+    mutationFn: (contexte: Dossier["contexte"]) =>
+      api.patch<Dossier>(`/dossiers/${did}`, { contexte }),
     onSuccess: (d) => {
       qc.setQueryData(cles.dossier(did), d);
       recalculerDossier(qc, did);
@@ -74,7 +79,10 @@ export function useImportCsv(methodeId: "M5" | "M6") {
     mutationFn: (fichier: File) => {
       const formulaire = new FormData();
       formulaire.append("fichier", fichier);
-      return api.envoyer<ResultatImportCsv>(`/methodes/${methodeId}/import-csv`, formulaire);
+      return api.envoyer<ResultatImportCsv>(
+        `/methodes/${methodeId}/import-csv`,
+        formulaire,
+      );
     },
   });
 }

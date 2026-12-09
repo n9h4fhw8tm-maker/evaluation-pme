@@ -18,7 +18,15 @@ from app.methodes.m4_dcf import Hypotheses, _Donnees, projeter
 from app.methodes.moteur import calculer_instance, contexte, evaluation_dossier, evaluer
 from app.methodes.presets import Prereglage, configs_prereglage
 from app.methodes.secteurs import Secteur, referentiel_secteurs
-from app.models.dossier import Contexte, Dossier, Hypothese, MethodeConfig, ProfilSociete, Societe
+from app.models.dossier import (
+    Contexte,
+    Dossier,
+    Hypothese,
+    MethodeConfig,
+    ParametresPont,
+    ProfilSociete,
+    Societe,
+)
 from app.ratios.analyse import analyser
 from tests.unit.test_analyse import COMPTES_2024, COMPTES_2025, N1, N, exercice
 
@@ -81,7 +89,10 @@ def ctx_de(
     profil: ProfilSociete | None = None,
     rf: bool = True,
     secteur: str | None = SECTEUR,
+    jours_tresorerie: int = 0,
 ) -> ContexteMethode:
+    # trésorerie minimale d'exploitation (phase 15) neutralisée par défaut : les tests des
+    # méthodes isolent leur mécanique ; elle est testée dans tests/unit/test_pont_titres.py
     dossier = Dossier(
         id=1,
         societe=Societe(denomination="Fictive SRL"),
@@ -91,6 +102,7 @@ def ctx_de(
             for i, c in enumerate(exercices)
         ],
         hypotheses={"rf_olo_10_ans": RF} if rf else {},
+        pont_titres=ParametresPont(jours_tresorerie_minimale=Decimal(jours_tresorerie)),
     )
     return contexte(dossier, analyser(dossier, PARAMETRES))
 

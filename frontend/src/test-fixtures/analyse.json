@@ -1336,6 +1336,21 @@
     "50/53 non publié : 0"
    ]
   },
+  "tresorerie_minimale": {
+   "valeur": "16.02739726027397260273972603",
+   "formule": "min(trésorerie ; jours ÷ 365 × (activité − EBITDA))",
+   "entrees": {
+    "jours": "18",
+    "activite": "500",
+    "ebitda": "175",
+    "charges_decaissees": "325",
+    "tresorerie": "200"
+   },
+   "notes": [
+    "18 jours de charges décaissées (paramètre jours_tresorerie_minimale)",
+    "chiffre d'affaires non publié : marge brute − EBITDA (achats non compris)"
+   ]
+  },
   "dettes_assimilees": [
    {
     "libelle": "Dettes fiscales échues",
@@ -1362,11 +1377,34 @@
     "justification": "avocat"
    }
   ],
+  "propositions_pont": [
+   {
+    "id": "comptes_courants_crediteurs",
+    "libelle": "Comptes courants créditeurs d'associés ou d'administrateurs",
+    "code_bnb": "47/48",
+    "montant_propose": null,
+    "motif": "Bilan, rubrique 47/48 (autres dettes) : 50 €, dont dividendes de l'exercice (694) 30 € déjà retenus. Les comptes courants d'associés créditeurs sont à rembourser : montant à saisir.",
+    "statut": "a_verifier",
+    "montant_retenu": null,
+    "justification": null
+   },
+   {
+    "id": "fiscalite_latente_hors_exploitation",
+    "libelle": "Fiscalité latente sur les actifs hors exploitation",
+    "code_bnb": null,
+    "montant_propose": null,
+    "motif": "Des actifs hors exploitation sont ajoutés à la valeur : l'impôt dû sur leurs plus-values latentes (valeur retenue − valeur comptable) en réduit la valeur pour l'acquéreur. Montant à saisir.",
+    "statut": "a_verifier",
+    "montant_retenu": null,
+    "justification": null
+   }
+  ],
   "dette_nette_ajustee": {
-   "valeur": "145",
-   "formule": "dette financière nette + dettes assimilées",
+   "valeur": "161.0273972602739726027397260",
+   "formule": "dette financière nette + trésorerie minimale d'exploitation + dettes assimilées",
    "entrees": {
     "dette_financiere_nette": "100",
+    "tresorerie_minimale": "16.02739726027397260273972603",
     "dettes_assimilees": "45"
    },
    "notes": [
@@ -5159,6 +5197,13 @@
    "source": "Décision utilisateur du 30/11/2026 (saisie du BFR normatif exigée si l'écart à l'historique est trop grand ; seuil de 25 % validé)",
    "surchargee": false,
    "a_verifier": false
+  },
+  "jours_tresorerie_minimale": {
+   "cle": "jours_tresorerie_minimale",
+   "valeur": "18",
+   "source": "Phase 15 (09/12/2026) : 18 jours de charges d'exploitation décaissées ≈ 5 % de ces charges, repère usuel de trésorerie d'exploitation (environ 5 % du chiffre d'affaires selon New Constructs et Valens Research) ; seuil de l'outil, à valider",
+   "surchargee": false,
+   "a_verifier": true
   },
   "seuil_stabilite_ebitda": {
    "cle": "seuil_stabilite_ebitda",

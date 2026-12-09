@@ -1,7 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import { recalculerDossier } from "./recalcul";
-import type { ExerciceVue, FichierImport, PageInfo, ResultatImports, SuppressionImport } from "./types";
+import type {
+  ExerciceVue,
+  FichierImport,
+  PageInfo,
+  ResultatImports,
+  SuppressionImport,
+} from "./types";
 
 export const clesImport = {
   imports: (did: number) => ["imports", did] as const,
@@ -10,7 +16,10 @@ export const clesImport = {
 };
 
 export function useImports(did: number) {
-  return useQuery({ queryKey: clesImport.imports(did), queryFn: () => api.get<FichierImport[]>(`/dossiers/${did}/imports`) });
+  return useQuery({
+    queryKey: clesImport.imports(did),
+    queryFn: () => api.get<FichierImport[]>(`/dossiers/${did}/imports`),
+  });
 }
 
 export function useExercices(did: number) {
@@ -51,7 +60,8 @@ export function useImporter(did: number) {
 export function useSupprimerImport(did: number) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (fid: number) => api.delete<SuppressionImport>(`/dossiers/${did}/imports/${fid}`),
+    mutationFn: (fid: number) =>
+      api.delete<SuppressionImport>(`/dossiers/${did}/imports/${fid}`),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: clesImport.imports(did) });
       void qc.invalidateQueries({ queryKey: clesImport.exercices(did) });
@@ -70,16 +80,26 @@ export function useValidation(did: number) {
     recalculerDossier(qc, did);
   };
   const corriger = useMutation({
-    mutationFn: (p: { date: string; code: string; valeur: string | null; commentaire?: string }) =>
-      api.patch<ExerciceVue[]>(`/dossiers/${did}/exercices/${p.date}/lignes/${p.code}`, {
-        valeur: p.valeur,
-        commentaire: p.commentaire ?? null,
-      }),
+    mutationFn: (p: {
+      date: string;
+      code: string;
+      valeur: string | null;
+      commentaire?: string;
+    }) =>
+      api.patch<ExerciceVue[]>(
+        `/dossiers/${did}/exercices/${p.date}/lignes/${p.code}`,
+        {
+          valeur: p.valeur,
+          commentaire: p.commentaire ?? null,
+        },
+      ),
     onSuccess: maj,
   });
   const verrouiller = useMutation({
     mutationFn: (p: { date: string; etat: boolean }) =>
-      api.post<ExerciceVue[]>(`/dossiers/${did}/exercices/${p.date}/verrouiller?etat=${p.etat}`),
+      api.post<ExerciceVue[]>(
+        `/dossiers/${did}/exercices/${p.date}/verrouiller?etat=${p.etat}`,
+      ),
     onSuccess: maj,
   });
   return { corriger, verrouiller };

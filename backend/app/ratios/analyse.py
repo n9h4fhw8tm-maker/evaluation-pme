@@ -120,7 +120,12 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
     )
     seuil_bfr = valeur(hyp, "seuil_anomalie_bfr", Decimal("0.25")) or Decimal("0.25")
     resultat.normatif = synthese_normative(
-        comptes, dossier.retraitements, taux, seuil_bfr=seuil_bfr
+        comptes,
+        dossier.retraitements,
+        taux,
+        seuil_bfr=seuil_bfr,
+        pont=dossier.pont_titres,
+        jours_tresorerie=valeur(hyp, "jours_tresorerie_minimale"),
     )
     resultat.alertes.extend(resultat.normatif.alertes)
     resultat.normalisation = normalisation_retenue(

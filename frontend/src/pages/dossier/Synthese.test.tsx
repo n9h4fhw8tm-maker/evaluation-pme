@@ -54,7 +54,7 @@ describe("Écran Synthèse", () => {
     expect(
       (await screen.findAllByText("Valeur de 100 % des fonds propres")).length,
     ).toBe(2); // en tête et ligne de total du tableau
-    expect(screen.getAllByText("990 €").length).toBeGreaterThan(0); // centrale 990,42 €
+    expect(screen.getAllByText("981 €").length).toBeGreaterThan(0); // centrale 981,26 €
     expect(
       screen.getByRole("img", {
         name: /Fourchettes par méthode et fourchette finale/,

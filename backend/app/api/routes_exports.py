@@ -23,6 +23,7 @@ from app.services import depot_dossiers, import_depots, json_io, reglages, versi
 from app.services.depot_dossiers import DossierIntrouvableError
 from app.settings import Settings
 from app.synthese.dossier import EvaluationComplete, evaluer_dossier
+from app.synthese.sensibilite import sensibilite
 
 router = APIRouter(tags=["exports"])
 TYPES = {
@@ -106,6 +107,7 @@ def export_pdf(session: SessionDep, parametres: ParametresDep, dossier_id: int) 
         fichiers=fichiers,
         version_parametres=parametres.version,
         date_secteurs=referentiel_secteurs().date_mise_a_jour,
+        sensibilite=sensibilite(dossier, parametres),
     )
     # trace de ce qui a été émis : instantané du dossier au moment du rapport
     versions.creer(session, dossier_id, "Rapport PDF émis", versions.resume(complete))

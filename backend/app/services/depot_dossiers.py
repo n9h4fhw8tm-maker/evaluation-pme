@@ -31,6 +31,7 @@ from app.models.dossier import (
     NiveauRetraitement,
     ObjetEvaluation,
     ParametresNormalisation,
+    ParametresPont,
     ProfilSociete,
     Region,
     Retraitement,
@@ -221,6 +222,7 @@ def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> 
         }
         db_dossier.questionnaire = dossier.questionnaire.model_dump(mode="json")
         db_dossier.immeuble_dirigeant = dossier.immeuble_dirigeant.model_dump(mode="json")
+        db_dossier.pont_titres = dossier.pont_titres.model_dump(mode="json")
     for h in dossier.hypotheses.values():
         if h.surchargee:
             session.add(
@@ -359,6 +361,7 @@ def lire(session: Session, dossier_id: int) -> Dossier:
         },
         questionnaire=Questionnaire.model_validate(db.questionnaire or {}),
         immeuble_dirigeant=ImmeubleDirigeant.model_validate(db.immeuble_dirigeant or {}),
+        pont_titres=ParametresPont.model_validate(db.pont_titres or {}),
         hypotheses=hypotheses,
         methodes=methodes,
         synthese=Synthese(
@@ -413,6 +416,15 @@ def enregistrer_questionnaire(session: Session, dossier_id: int, q: Questionnair
     db.modifie_le = datetime.now(UTC)
     session.commit()
     return enregistre
+
+
+def enregistrer_pont(session: Session, dossier_id: int, pont: ParametresPont) -> ParametresPont:
+    """Enregistre les paramètres du passage valeur d'entreprise → titres (remplacement)."""
+    db = _obtenir(session, dossier_id)
+    db.pont_titres = pont.model_dump(mode="json")
+    db.modifie_le = datetime.now(UTC)
+    session.commit()
+    return pont
 
 
 def enregistrer_immeuble(

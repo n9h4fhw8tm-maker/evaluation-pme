@@ -1,3 +1,4 @@
+import { PontTitres } from "@/components/retraitements/PontTitres";
 import { AlertTriangle, CheckCircle2, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
@@ -208,6 +209,11 @@ export function Retraitements() {
           }
         />
         <div className="space-y-4">
+          <PontTitres
+            did={did}
+            synthese={n}
+            parametres={dossier?.pont_titres}
+          />
           <ControleBfr synthese={n} />
           <RegimeImpot did={did} pme={n.taux_impot.regime_pme} />
         </div>
@@ -280,6 +286,18 @@ function Bilan({
       </CardHeader>
       <CardContent className="text-sm">
         {ligne("Dette financière nette", s.dette_financiere_nette)}
+        {s.tresorerie_minimale && (
+          <div className="flex justify-between py-0.5 pl-4 text-attenue">
+            <span>Trésorerie minimale d'exploitation</span>
+            <span className="chiffres">
+              <Infobulle
+                contenu={<DetailCalcul calcul={s.tresorerie_minimale} />}
+              >
+                {formatMontant(s.tresorerie_minimale.valeur, 0)}
+              </Infobulle>
+            </span>
+          </div>
+        )}
         <p className="pt-1 text-xs text-attenue">Dettes assimilées</p>
         {elements(s.dettes_assimilees)}
         {ligne("Dette nette ajustée", s.dette_nette_ajustee, true)}
@@ -500,7 +518,8 @@ function ListeRetraitements({
                     {!r.impact_fiscal && " · sans impact fiscal"}
                     {r.origine &&
                       ` · ${r.origine === "direction" ? "proposé par la direction" : "diligences de l'analyste"}`}
-                    {r.piece_justificative && ` · pièce : ${r.piece_justificative}`}
+                    {r.piece_justificative &&
+                      ` · pièce : ${r.piece_justificative}`}
                     {r.nature && r.valeur_comptable != null && (
                       <>
                         {" · "}

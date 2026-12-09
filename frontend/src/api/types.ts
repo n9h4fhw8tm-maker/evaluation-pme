@@ -10,7 +10,12 @@ export type Objet =
   | "litige"
   | "levee_de_fonds"
   | "restructuration";
-export type Profil = "holding" | "immobiliere" | "pme_operationnelle" | "croissance" | "difficulte";
+export type Profil =
+  | "holding"
+  | "immobiliere"
+  | "pme_operationnelle"
+  | "croissance"
+  | "difficulte";
 export type Region = "bruxelles" | "wallonie" | "flandre";
 
 export interface Societe {
@@ -45,6 +50,7 @@ export interface Dossier {
   contexte: Contexte;
   exercices: unknown[];
   normalisation?: ParametresNormalisation;
+  pont_titres?: ParametresPont;
   cree_le: string | null;
   modifie_le: string | null;
 }
@@ -83,7 +89,18 @@ export interface Alerte {
   message: string;
 }
 
-export type TypeSource = "xbrl" | "csv" | "excel" | "pdf" | "ocr" | "llm" | "balance" | "document_comptable" | "saisie" | "hypothese" | "calcul";
+export type TypeSource =
+  | "xbrl"
+  | "csv"
+  | "excel"
+  | "pdf"
+  | "ocr"
+  | "llm"
+  | "balance"
+  | "document_comptable"
+  | "saisie"
+  | "hypothese"
+  | "calcul";
 
 export interface Source {
   type: TypeSource;
@@ -111,7 +128,12 @@ export interface MetadonneesDepot {
 
 export interface ActionExercice {
   date_cloture: string;
-  action: "cree" | "remplace" | "complete" | "ignore_verrouille" | "ignore_moins_fiable";
+  action:
+    | "cree"
+    | "remplace"
+    | "complete"
+    | "ignore_verrouille"
+    | "ignore_moins_fiable";
   comparatif: boolean;
   lignes: number;
   duree_mois: number | null;
@@ -128,7 +150,14 @@ export interface EcartComparatif {
 export interface RapportImport {
   fichier_id: number;
   nom: string;
-  format: "xbrl" | "csv" | "excel" | "pdf" | "pdf_comptable" | "balance" | "inconnu";
+  format:
+    | "xbrl"
+    | "csv"
+    | "excel"
+    | "pdf"
+    | "pdf_comptable"
+    | "balance"
+    | "inconnu";
   deja_importe: boolean;
   metadonnees: MetadonneesDepot;
   exercices: ActionExercice[];
@@ -218,13 +247,24 @@ export interface SerieRatio {
   interpretation: string;
   seuil: string | null;
   source: string;
-  unite: "pourcentage" | "multiple" | "jours" | "euros" | "annees" | "score" | "euros_etp";
+  unite:
+    | "pourcentage"
+    | "multiple"
+    | "jours"
+    | "euros"
+    | "annees"
+    | "score"
+    | "euros_etp";
   sens: string | null;
   valeurs: { date_cloture: string; calcul: Calcul; couleur: Couleur | null }[];
   tendance: "hausse" | "baisse" | "stable" | null;
 }
 
-export type NiveauRetraitement = "exploitation" | "amortissements" | "financier" | "bilan";
+export type NiveauRetraitement =
+  | "exploitation"
+  | "amortissements"
+  | "financier"
+  | "bilan";
 export type CategorieRetraitement =
   | "remuneration_dirigeant"
   | "avantages_nature"
@@ -283,7 +323,20 @@ export type StatutPiste =
   | "automatique";
 
 export type FamilleQoE =
-  | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J" | "K" | "L" | "M" | "N";
+  | "A"
+  | "B"
+  | "C"
+  | "D"
+  | "E"
+  | "F"
+  | "G"
+  | "H"
+  | "I"
+  | "J"
+  | "K"
+  | "L"
+  | "M"
+  | "N";
 export type Defendabilite = "A" | "B" | "C" | "D";
 export type StatutSuggestion =
   | "recommande"
@@ -655,12 +708,61 @@ export interface ElementBilan {
   justification: string | null;
 }
 
+/** Dette assimilée proposée (phase 15) : à vérifier, incluse ou écartée par l'analyste. */
+export interface PropositionPont {
+  id: string;
+  libelle: string;
+  code_bnb: string | null;
+  montant_propose: MontantStr | null;
+  motif: string;
+  statut: "a_verifier" | "inclus" | "ecarte";
+  montant_retenu: MontantStr | null;
+  justification: string | null;
+}
+
+export interface DecisionPont {
+  statut: "inclus" | "ecarte";
+  montant?: MontantStr | null;
+  justification: string;
+}
+
+export interface ParametresPont {
+  jours_tresorerie_minimale: MontantStr | null;
+  justification_tresorerie: string | null;
+  decisions: Record<string, DecisionPont>;
+}
+
+/** Sensibilité de la valeur des titres, un paramètre à la fois. */
+export interface LigneSensibilite {
+  id: string;
+  libelle: string;
+  variation: string;
+  parametre: string | null;
+  valeur_moins: MontantStr | null;
+  valeur_plus: MontantStr | null;
+  amplitude: MontantStr | null;
+  motif: string | null;
+}
+
+export interface Sensibilite {
+  reference: MontantStr | null;
+  lignes: LigneSensibilite[];
+}
+
 export interface SyntheseNormative {
-  taux_impot: { normal: MontantStr; reduit: MontantStr; tranche: MontantStr; regime_pme: boolean };
+  taux_impot: {
+    normal: MontantStr;
+    reduit: MontantStr;
+    tranche: MontantStr;
+    regime_pme: boolean;
+  };
   ponts: PontExercice[];
   date_reference: string | null;
   dette_financiere_nette: Calcul | null;
+  /** trésorerie d'exploitation laissée dans la société (phase 15) */
+  tresorerie_minimale?: Calcul | null;
   dettes_assimilees: ElementBilan[];
+  propositions_pont?: PropositionPont[];
   dette_nette_ajustee: Calcul | null;
   actifs_hors_exploitation: ElementBilan[];
   pistes_hors_exploitation: ElementBilan[];
@@ -741,7 +843,12 @@ export type Famille =
   | "acheteur"
   | "fiscale";
 export type NiveauPertinence = "recommandee" | "possible" | "deconseillee";
-export type UniteMethode = "euros" | "pourcentage" | "multiple" | "jours" | "annees";
+export type UniteMethode =
+  | "euros"
+  | "pourcentage"
+  | "multiple"
+  | "jours"
+  | "annees";
 
 export interface MethodeConfig {
   instance: string;
@@ -760,7 +867,11 @@ export interface EntreeCatalogue {
   dependances: string[];
   implementee: boolean;
   phase: number | null;
-  prerequis: { disponible: boolean; donnees_manquantes: string[]; lien_champ: string | null } | null;
+  prerequis: {
+    disponible: boolean;
+    donnees_manquantes: string[];
+    lien_champ: string | null;
+  } | null;
   pertinence: { niveau: NiveauPertinence; raison: string } | null;
   parametres_defaut: Record<string, unknown>;
 }
@@ -878,7 +989,12 @@ export interface ResultatSynthese {
   valeur_quote_part: FourchetteValeur;
   valeur_par_action: FourchetteValeur;
   etapes: Calcul[];
-  ecarts: { instance_a: string; instance_b: string; ecart: MontantStr; causes: string }[];
+  ecarts: {
+    instance_a: string;
+    instance_b: string;
+    ecart: MontantStr;
+    causes: string;
+  }[];
   seuil_ecart: MontantStr;
   alertes: Alerte[];
 }
@@ -900,7 +1016,11 @@ export interface ImmeubleDirigeant {
 }
 
 export interface ValeurImmeuble {
-  methode: "expertise" | "capitalisation" | "expertise_et_capitalisation" | null;
+  methode:
+    | "expertise"
+    | "capitalisation"
+    | "expertise_et_capitalisation"
+    | null;
   valeur: FourchetteValeur;
   loyer_marche: Calcul | null;
   etapes: Calcul[];
@@ -954,7 +1074,12 @@ export interface ReperesMarcheWallon {
   annee: number;
   multiple_moyen: MontantStr;
   multiple_vlerick_belgique: MontantStr;
-  par_tranche: { tranche: string; m2022: MontantStr; m2023: MontantStr; m2024: MontantStr }[];
+  par_tranche: {
+    tranche: string;
+    m2022: MontantStr;
+    m2023: MontantStr;
+    m2024: MontantStr;
+  }[];
   par_secteur: { secteur: string; multiple: MontantStr }[];
   effort_propre: { type_acquereur: string; part: MontantStr }[];
   apport_recommande_banques: string;

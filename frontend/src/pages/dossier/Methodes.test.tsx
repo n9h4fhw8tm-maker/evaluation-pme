@@ -183,7 +183,7 @@ describe("Écran Méthodes", () => {
     expect(
       within(m4).getByText(/Multiple de sortie implicite/),
     ).toBeInTheDocument();
-    expect(within(m4).getAllByText("1.287 €").length).toBeGreaterThan(0); // centrale 1.287,03 €
+    expect(within(m4).getAllByText("1.271 €").length).toBeGreaterThan(0); // centrale 1.271,00 €
     expect(screen.getByText(/Pont ANC → ANCC/)).toBeInTheDocument();
   });
 

@@ -39,6 +39,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import date
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import Field
 
@@ -48,6 +49,7 @@ from app.core.types import Alerte, Modele, MontantOpt, NiveauAlerte
 from app.models.dossier import (
     CategorieRetraitement,
     NiveauRetraitement,
+    ParametresPont,
     Retraitement,
 )
 from app.ratios.agregats import calculer_agregats
@@ -127,12 +129,29 @@ class PointBfr(Modele):
     anomalie: bool = False
 
 
+class PropositionPont(Modele):
+    """Dette assimilée proposée par l'outil, retenue seulement sur décision de l'analyste."""
+
+    id: str
+    libelle: str
+    code_bnb: str | None = None
+    montant_propose: MontantOpt = None  # None : montant à saisir (non publié)
+    motif: str  # pourquoi l'élément est proposé et où trouver le chiffre
+    statut: Literal["a_verifier", "inclus", "ecarte"] = "a_verifier"
+    montant_retenu: MontantOpt = None
+    justification: str | None = None
+
+
 class SyntheseNormative(Modele):
     taux_impot: TauxImpot
     ponts: list[PontExercice]
     date_reference: date | None = None
     dette_financiere_nette: Calcul | None = None
+    #: trésorerie d'exploitation laissée dans la société (phase 15), ajoutée à la dette nette
+    tresorerie_minimale: Calcul | None = None
     dettes_assimilees: list[ElementBilan] = Field(default_factory=list)
+    #: dettes assimilées proposées (phase 15) : à vérifier, incluses ou écartées
+    propositions_pont: list[PropositionPont] = Field(default_factory=list)
     dette_nette_ajustee: Calcul | None = None
     actifs_hors_exploitation: list[ElementBilan] = Field(default_factory=list)
     pistes_hors_exploitation: list[ElementBilan] = Field(default_factory=list)
@@ -333,12 +352,155 @@ def _formule_impot(t: TauxImpot) -> str:
     return f"ISOC au taux normal ({_pct(t.normal)})"
 
 
+def tresorerie_minimale(
+    a: dict[str, Calcul], pont: ParametresPont, jours_defaut: Decimal | None
+) -> Calcul | None:
+    """Trésorerie d'exploitation à laisser dans la société (non distribuable).
+
+    Formule : min(trésorerie, jours ÷ 365 × charges d'exploitation décaissées), avec charges
+    décaissées = activité (chiffre d'affaires, sinon marge brute) − EBITDA du dernier exercice.
+    Source : pratique des transactions (la trésorerie nécessaire au fonctionnement n'est pas
+    excédentaire et ne s'ajoute pas au prix) ; nombre de jours = paramètre du dossier.
+    Interprétation : réduit la trésorerie déduite de la dette, donc la valeur des titres.
+    """
+    jours = pont.jours_tresorerie_minimale
+    origine = (
+        "saisi pour le dossier" if jours is not None else "paramètre jours_tresorerie_minimale"
+    )
+    if jours is None:
+        jours = jours_defaut
+    if jours is None or jours == 0:
+        return None
+    tresorerie = a["tresorerie"].valeur
+    activite, ebitda = a["base_activite"].valeur, a["ebitda"].valeur
+    if tresorerie is None or activite is None or ebitda is None:
+        return _calc(
+            None,
+            "trésorerie minimale : trésorerie, activité ou EBITDA inconnus",
+            [f"{jours} jours ({origine})"],
+        )
+    charges = max(activite - ebitda, ZERO)
+    besoin = jours / JOURS * charges
+    notes = [f"{jours} jours de charges décaissées ({origine})"]
+    if pont.justification_tresorerie:
+        notes.append(pont.justification_tresorerie)
+    if a["chiffre_affaires"].valeur is None:
+        notes.append("chiffre d'affaires non publié : marge brute − EBITDA (achats non compris)")
+    if besoin > tresorerie:
+        notes.append("limitée à la trésorerie disponible")
+    return _calc(
+        max(min(besoin, tresorerie), ZERO),
+        "min(trésorerie ; jours ÷ 365 × (activité − EBITDA))",
+        notes,
+        jours=jours,
+        activite=activite,
+        ebitda=ebitda,
+        charges_decaissees=charges,
+        tresorerie=tresorerie,
+    )
+
+
+def propositions_pont(
+    dernier: ComptesExercice,
+    a: dict[str, Calcul],
+    s: SyntheseNormative,
+    pont: ParametresPont,
+) -> list[PropositionPont]:
+    """Dettes assimilées à examiner, avec la décision de l'analyste (statut, montant retenu).
+
+    Règles (données du dernier exercice ; une rubrique nulle ou absente ne propose rien) :
+    - 178/9 « autres dettes à plus d'un an » : souvent des prêts d'associés ou d'administrateurs ;
+    - impôts sur le résultat dus : min(450/3, 67/77) — 450/3 contient aussi TVA et précomptes ;
+    - pécules de vacances provisionnés : compris dans 454/9, montant à saisir (compte 456) ;
+    - comptes courants créditeurs d'associés : compris dans 47/48 hors dividendes (694),
+      montant à saisir ;
+    - fiscalité latente sur les actifs hors exploitation retenus : montant à saisir.
+    """
+    v = dernier.valeur
+    propositions: list[PropositionPont] = []
+
+    def proposer(
+        id_: str, libelle: str, code: str | None, montant: Decimal | None, motif: str
+    ) -> None:
+        propositions.append(
+            PropositionPont(
+                id=id_, libelle=libelle, code_bnb=code, montant_propose=montant, motif=motif
+            )
+        )
+
+    if (m := v("178/9")) and m > 0:
+        proposer(
+            "autres_dettes_long_terme",
+            "Autres dettes à plus d'un an",
+            "178/9",
+            m,
+            f"Bilan, rubrique 178/9 : {texte_entier(m)} €. Souvent des prêts d'associés ou "
+            "d'administrateurs, remboursables à la cession : à traiter comme une dette.",
+        )
+    impots, charge = v("450/3"), v("67/77")
+    if impots and impots > 0 and charge and charge > 0:
+        proposer(
+            "impots_resultat_dus",
+            "Impôts sur le résultat dus",
+            "450/3",
+            min(impots, charge),
+            f"Bilan, rubrique 450/3 (dettes fiscales) : {texte_entier(impots)} € ; impôts sur le "
+            f"résultat de l'exercice (67/77) : {texte_entier(charge)} €. Proposition mécanique "
+            "= le plus petit des deux ; la TVA et les précomptes relèvent du BFR.",
+        )
+    if (m := v("454/9")) and m > 0:
+        proposer(
+            "pecules_vacances",
+            "Pécules de vacances provisionnés",
+            "454/9",
+            None,
+            f"Bilan, rubrique 454/9 (rémunérations et charges sociales) : {texte_entier(m)} €, "
+            "dont les pécules de vacances (compte 456 de la balance). Montant à saisir ; à "
+            "traiter en dette si le BFR normatif ne les couvre pas.",
+        )
+    autres, dividendes = v("47/48"), v("694") or ZERO
+    if autres and autres - dividendes > 0:
+        proposer(
+            "comptes_courants_crediteurs",
+            "Comptes courants créditeurs d'associés ou d'administrateurs",
+            "47/48",
+            None,
+            f"Bilan, rubrique 47/48 (autres dettes) : {texte_entier(autres)} €, dont dividendes "
+            f"de l'exercice (694) {texte_entier(dividendes)} € déjà retenus. Les comptes "
+            "courants d'associés créditeurs sont à rembourser : montant à saisir.",
+        )
+    if s.actifs_hors_exploitation:
+        proposer(
+            "fiscalite_latente_hors_exploitation",
+            "Fiscalité latente sur les actifs hors exploitation",
+            None,
+            None,
+            "Des actifs hors exploitation sont ajoutés à la valeur : l'impôt dû sur leurs "
+            "plus-values latentes (valeur retenue − valeur comptable) en réduit la valeur pour "
+            "l'acquéreur. Montant à saisir.",
+        )
+    for p in propositions:
+        d = pont.decisions.get(p.id)
+        if d is None:
+            continue
+        p.statut = d.statut
+        p.justification = d.justification
+        p.montant_retenu = (
+            (d.montant if d.montant is not None else p.montant_propose)
+            if (d.statut == "inclus")
+            else None
+        )
+    return propositions
+
+
 def synthese_normative(
     exercices: Sequence[ComptesExercice],
     retraitements: Sequence[Retraitement],
     taux: TauxImpot,
     *,
     seuil_bfr: Decimal,
+    pont: ParametresPont | None = None,
+    jours_tresorerie: Decimal | None = None,
 ) -> SyntheseNormative:
     """`exercices` triés du plus ancien au plus récent ; `seuil_bfr` : écart relatif au-delà
     duquel le BFR d'un exercice est jugé anormal par rapport à l'historique."""
@@ -377,14 +539,30 @@ def synthese_normative(
             s.dettes_assimilees.append(el)
         elif r.categorie is CategorieRetraitement.HORS_EXPLOITATION:
             s.actifs_hors_exploitation.append(el)
+    pont = pont or ParametresPont()
+    s.tresorerie_minimale = tresorerie_minimale(a, pont, jours_tresorerie)
+    s.propositions_pont = propositions_pont(dernier, a, s, pont)
+    for p in s.propositions_pont:
+        if p.statut == "inclus" and p.montant_retenu is not None:
+            s.dettes_assimilees.append(
+                ElementBilan(
+                    libelle=p.libelle,
+                    montant=p.montant_retenu,
+                    code_bnb=p.code_bnb,
+                    automatique=False,
+                    justification=p.justification,
+                )
+            )
     total_da = sum((d.montant or ZERO for d in s.dettes_assimilees), ZERO)
+    tmin = s.tresorerie_minimale.valeur if s.tresorerie_minimale else None
     s.dette_nette_ajustee = _calc(
         None
         if s.dette_financiere_nette.valeur is None
-        else s.dette_financiere_nette.valeur + total_da,
-        "dette financière nette + dettes assimilées",
+        else s.dette_financiere_nette.valeur + (tmin or ZERO) + total_da,
+        "dette financière nette + trésorerie minimale d'exploitation + dettes assimilées",
         s.dette_financiere_nette.notes,
         dette_financiere_nette=s.dette_financiere_nette.valeur,
+        tresorerie_minimale=tmin,
         dettes_assimilees=total_da,
     )
     s.total_hors_exploitation = _calc(

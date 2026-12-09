@@ -22,6 +22,7 @@
 | 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | Validée |
 | 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | Validée |
 | 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | Validée |
+| 15 — Passage valeur d'entreprise → titres (trésorerie minimale, dettes assimilées), sensibilité | En attente de validation |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -39,6 +40,7 @@ Livrables de la phase 0 :
 - `docs/PHASE12_DECISIONS.md` — moteur de retraitement de l'EBITDA (processus OPTIVY), seuils, hypothèses
 - `docs/PHASE13_DECISIONS.md` — questionnaire client, effet des réponses sur les règles, brouillon d'e-mail
 - `docs/PHASE14_DECISIONS.md` — PDF de logiciel comptable, état non fourni = inconnu, informations manquantes
+- `docs/PHASE15_DECISIONS.md` — trésorerie minimale, dettes assimilées proposées, sensibilité
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -192,6 +194,13 @@ importé `import_depots.supprimer_import` (exercices reconstitués par réimport
 restants, lignes manuelles conservées ; API `DELETE /dossiers/{id}/imports/{fichier}`) ; `Questionnaire.demandes_comptables`
 (API `PUT /dossiers/{id}/questionnaire/demandes-comptables`) ; écran `components/DonneesManquantes.tsx`.
 PDF fictif de test : `backend/tests/pdf_comptable_fictif.py`.
+Pont valeur d'entreprise → titres (phase 15) : `retraitements/normalisation.tresorerie_minimale()` et
+`propositions_pont()` → `SyntheseNormative.tresorerie_minimale|propositions_pont`, dette nette ajustée =
+DFN + trésorerie minimale + dettes assimilées ; `Dossier.pont_titres` (`ParametresPont`, colonne JSON),
+API `PUT /dossiers/{id}/pont-titres`, carte `components/retraitements/PontTitres.tsx`.
+Sensibilité : `synthese/sensibilite.sensibilite()` (un paramètre à la fois), API
+`GET /dossiers/{id}/sensibilite`, carte `components/SensibiliteValeur.tsx`, rapport PDF section 7.
+Test des méthodes : `tests/unit/test_methodes.ctx_de(jours_tresorerie=0)` neutralise la trésorerie minimale.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -322,6 +331,9 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   73 → 74 ; année seule → exercice civil ou rattachement ; un dépôt BNB l'emporte toujours ;
   seuils 3 exercices / 12 mois. Bilan PDF vérifié sur des bilans réels ; validé : reclassements
   sur solde net (40, 44, 54/58), 48 débiteur → 41, compte d'attente 499 non importé.
+- Phase 15, hypothèses à valider (docs/PHASE15_DECISIONS.md §3) : trésorerie minimale 18 jours de
+  charges décaissées (≈ 5 %) ; impôts dus = min(450/3 ; 67/77) ; montants à saisir pour pécules, comptes
+  courants, fiscalité latente ; pas de sensibilité.
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute

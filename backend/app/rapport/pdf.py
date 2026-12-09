@@ -21,6 +21,7 @@ from app.models.dossier import Dossier
 from app.rapport.format import date_be, montant, nombre, selon_unite, taux
 from app.rapport.graphique import football_field
 from app.synthese.dossier import EvaluationComplete
+from app.synthese.sensibilite import Sensibilite
 
 AGREGATS_CLES = [
     ("chiffre_affaires", "Chiffre d'affaires (70)"),
@@ -118,6 +119,7 @@ def contexte_rapport(
     fichiers: list[DocumentSource],
     version_parametres: str,
     date_secteurs: str | None,
+    sensibilite: Sensibilite | None = None,
 ) -> dict[str, Any]:
     a = c.analyse
     ratios_par_famille: dict[str, list[Any]] = {}
@@ -233,6 +235,7 @@ def contexte_rapport(
         "pont_montant": pont_montant,
         "questions_ouvertes": [q for q in (a.qoe.questions if a.qoe else []) if not q.repondue],
         "questions_repondues": [q for q in (a.qoe.questions if a.qoe else []) if q.repondue],
+        "sensibilite": sensibilite,
     }
 
 
@@ -251,6 +254,7 @@ def generer_pdf(
     fichiers: list[DocumentSource],
     version_parametres: str,
     date_secteurs: str | None,
+    sensibilite: Sensibilite | None = None,
 ) -> bytes:
     import weasyprint  # noqa: PLC0415 — dépendance lourde, chargée à la demande
 
@@ -260,6 +264,7 @@ def generer_pdf(
         fichiers=fichiers,
         version_parametres=version_parametres,
         date_secteurs=date_secteurs,
+        sensibilite=sensibilite,
     )
     return bytes(weasyprint.HTML(string=html).write_pdf())
 
