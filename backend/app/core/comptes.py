@@ -7,7 +7,12 @@ pas publiée) :
   schéma abrégé / micro), qui restent **inconnues** (`None`) ;
 - une rubrique d'annexe absente vaut 0 si l'exercice provient d'un dépôt complet, et reste
   inconnue s'il a été reconstitué depuis une colonne « exercice précédent » (pas d'annexe) ;
-- toute valeur supposée nulle est signalée dans les notes du calcul.
+- toute valeur supposée nulle est signalée dans les notes du calcul ;
+- **état absent** : un exercice qui n'a aucune rubrique du bilan (par exemple reconstitué depuis
+  un compte de résultats de logiciel comptable, sans dépôt BNB) a ses rubriques du bilan, de
+  l'affectation et de l'annexe **inconnues** ; de même, sans aucune rubrique du compte de
+  résultats, celles du compte de résultats sont inconnues. Un état non fourni n'est jamais lu
+  comme « tout à zéro ».
 
 Annualisation : les montants du compte de résultats (section 4) et les flux d'annexe
 (acquisitions…) d'un exercice qui ne dure pas 12 mois sont ramenés à 12 mois (× 12 / durée) ;
@@ -29,6 +34,7 @@ from app.models.dossier import Exercice, Schema
 
 FACULTATIFS_ABREGE = frozenset({"70", "60/61", "60", "61"})
 SECTIONS_PRINCIPALES = frozenset({"3.1", "3.2", "4", "5"})
+SECTIONS_BILAN = frozenset({"3.1", "3.2"})
 #: Codes d'annexe qui sont des flux de l'exercice (annualisés comme le compte de résultats)
 FLUX_ANNEXE = frozenset(
     {
@@ -69,6 +75,23 @@ class ComptesExercice:
         self.facteur = (
             Decimal(12) / Decimal(exercice.duree_mois) if exercice.duree_mois != 12 else Decimal(1)
         )
+        # section propre de chaque rubrique présente (« 14P » = affectation, pas le bilan)
+        ref = referentiel()
+        sections = {
+            info.section if (info := ref.get(code)) else self._section(code)
+            for code, ligne in exercice.lignes.items()
+            if ligne.valeur is not None
+        }
+        self.a_bilan = bool(sections & SECTIONS_BILAN)
+        self.a_resultats = "4" in sections
+
+    def etat_absent(self, section: str | None) -> bool:
+        """Vrai si l'état auquel appartient la section n'a pas été fourni pour cet exercice."""
+        if section is None:
+            return False
+        if section == "4":
+            return not self.a_resultats
+        return not self.a_bilan
 
     @property
     def date(self) -> date:
@@ -82,7 +105,7 @@ class ComptesExercice:
         ligne = self.exercice.lignes.get(code)
         return ligne is not None and ligne.valeur is not None
 
-    def valeur(self, code: str, notes: list[str] | None = None) -> Decimal | None:
+    def valeur(self, code: str, notes: list[str] | None = None) -> Decimal | None:  # noqa: PLR0911
         """Montant (annualisé si flux), 0 si non publié selon la règle, sinon None."""
         ligne = self.exercice.lignes.get(code)
         section = self._section(code)
@@ -91,6 +114,10 @@ class ComptesExercice:
         elif ligne is not None:
             return None  # présente mais illisible : inconnue
         elif self.schema in (Schema.ABREGE, Schema.MICRO) and code in FACULTATIFS_ABREGE:
+            return None
+        elif self.etat_absent(section):
+            if notes is not None:
+                notes.append(f"{code} inconnu : état non fourni pour cet exercice")
             return None
         elif section in SECTIONS_PRINCIPALES or (
             section is not None and not self.exercice.comparatif

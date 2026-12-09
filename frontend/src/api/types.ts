@@ -83,7 +83,7 @@ export interface Alerte {
   message: string;
 }
 
-export type TypeSource = "xbrl" | "csv" | "excel" | "pdf" | "ocr" | "llm" | "balance" | "saisie" | "hypothese" | "calcul";
+export type TypeSource = "xbrl" | "csv" | "excel" | "pdf" | "ocr" | "llm" | "balance" | "document_comptable" | "saisie" | "hypothese" | "calcul";
 
 export interface Source {
   type: TypeSource;
@@ -128,7 +128,7 @@ export interface EcartComparatif {
 export interface RapportImport {
   fichier_id: number;
   nom: string;
-  format: "xbrl" | "csv" | "excel" | "pdf" | "balance" | "inconnu";
+  format: "xbrl" | "csv" | "excel" | "pdf" | "pdf_comptable" | "balance" | "inconnu";
   deja_importe: boolean;
   metadonnees: MetadonneesDepot;
   exercices: ActionExercice[];
@@ -371,6 +371,21 @@ export interface ReponseQuestion {
   document_recu: boolean;
 }
 
+/** Information comptable absente des documents importés (phase 14). */
+export interface DonneeManquante {
+  id: string;
+  categorie: "exercices" | "etats" | "rubriques" | "actualite";
+  exercices: string[];
+  libelle: string;
+  impact: string;
+  document: string;
+  question: string;
+  priorite: "eleve" | "moyen" | "faible";
+  localisations: Localisation[];
+  incluse: boolean;
+  repondue: boolean;
+}
+
 export interface Questionnaire {
   dirigeants: Dirigeant[];
   dirigeants_piece: boolean;
@@ -387,6 +402,8 @@ export interface Questionnaire {
   subsides: "recurrents" | "ponctuels" | "mixtes" | null;
   part_cinq_clients: MontantStr | null;
   reponses: Record<string, ReponseQuestion>;
+  /** informations comptables manquantes ajoutées aux questions (écran Import) */
+  demandes_comptables?: string[];
   contact_email: string | null;
   mis_a_jour_le?: string | null;
 }
@@ -678,6 +695,7 @@ export interface Analyse {
   normalisation?: NormalisationRetenue | null;
   pistes?: PisteNormalisation[];
   qoe?: AnalyseQoE | null;
+  donnees_manquantes?: DonneeManquante[];
   ratios: SerieRatio[];
   hypotheses: Record<string, HypotheseEffective>;
   alertes: Alerte[];

@@ -132,10 +132,10 @@ prefixe,code,sens,statut,reference
 6621,66B,D,A_VERIFIER,"PCMN 6621 (libellé « Utilisations (-) » dans la référence, rattaché au financier par symétrie avec 7621)"
 6630,66A,D,VERIFIE,PCMN 6630 Moins-values sur réalisation d'immobilisations incorporelles et corporelles
 6631,66B,D,VERIFIE,PCMN 6631 Moins-values sur réalisation d'immobilisations financières
-664,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
-665,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
-666,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
-667,66A,D,A_VERIFIER,Autres charges d'exploitation non récurrentes (664/7 absent de la référence)
+664,66A,D,VERIFIE,"PCMN 664-667 Autres charges d'exploitation non récurrentes : rubrique BNB 664/7 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
+665,66A,D,VERIFIE,"PCMN 664-667 Autres charges d'exploitation non récurrentes : rubrique BNB 664/7 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
+666,66A,D,VERIFIE,"PCMN 664-667 Autres charges d'exploitation non récurrentes : rubrique BNB 664/7 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
+667,66A,D,VERIFIE,"PCMN 664-667 Autres charges d'exploitation non récurrentes : rubrique BNB 664/7 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
 668,66B,D,VERIFIE,PCMN 668 Autres charges financières non récurrentes
 6690,66A,D,VERIFIE,PCMN 6690 Charges d'exploitation non récurrentes portées à l'actif (-)
 6691,66B,D,VERIFIE,PCMN 6691 Charges financières non récurrentes portées à l'actif (-)
@@ -154,11 +154,11 @@ prefixe,code,sens,statut,reference
 7621,76B,C,VERIFIE,PCMN 7621 Reprises de provisions financières non récurrentes
 7630,76A,C,VERIFIE,PCMN 7630 Plus-values sur réalisation d'immobilisations incorporelles et corporelles
 7631,76B,C,VERIFIE,PCMN 7631 Plus-values sur réalisation d'immobilisations financières
-764,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
-765,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
-766,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
-767,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
-768,76A,C,A_VERIFIER,Autres produits d'exploitation non récurrents (764/8 absent de la référence)
+764,76A,C,VERIFIE,"PCMN 764-768 Autres produits d'exploitation non récurrents : rubrique BNB 764/8 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
+765,76A,C,VERIFIE,"PCMN 764-768 Autres produits d'exploitation non récurrents : rubrique BNB 764/8 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
+766,76A,C,VERIFIE,"PCMN 764-768 Autres produits d'exploitation non récurrents : rubrique BNB 764/8 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
+767,76A,C,VERIFIE,"PCMN 764-768 Autres produits d'exploitation non récurrents : rubrique BNB 764/8 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
+768,76A,C,VERIFIE,"PCMN 764-768 Autres produits d'exploitation non récurrents : rubrique BNB 764/8 (modèles officiels) ; liste PCMN du processus OPTIVY §3.2"
 769,76B,C,VERIFIE,PCMN 769 Autres produits financiers non récurrents
 780,780,C,VERIFIE,PCMN 780 Prélèvements sur les impôts différés
 789,789,C,VERIFIE,PCMN 789 Prélèvements sur les réserves immunisées

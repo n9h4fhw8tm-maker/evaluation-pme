@@ -438,7 +438,10 @@ def questions_client(
     pistes: Sequence[PisteNormalisation],
     revue: Sequence[RevueFamille],
     questionnaire: Questionnaire | None = None,
+    comptables: Sequence[QuestionClient] = (),
 ) -> list[QuestionClient]:
+    """Questions au client : informations comptables manquantes retenues par l'analyste (en
+    tête), puis questions du moteur de retraitement, par impact et par famille."""
     questions = [q for p in pistes if p.statut == "a_traiter" for q in p.questions]
     for r in revue:
         if r.resultat == "non_verifiable" and r.famille in QUESTIONS_NON_VERIFIABLES:
@@ -458,6 +461,8 @@ def questions_client(
                 )
             )
     questions.sort(key=lambda q: (RANG_IMPACT[q.impact], ORDRE.find(q.code[:1]) if q.code else 99))
+    q_ = questionnaire or Questionnaire()
+    questions = [marquer_reponse(q, q_) for q in comptables] + questions
     return [q.model_copy(update={"priorite": i + 1}) for i, q in enumerate(questions)]
 
 
@@ -489,6 +494,7 @@ def analyser_qoe(  # noqa: PLR0913, PLR0917 — assemble les sorties du moteur
     seuils: Seuils,
     references: Sequence[date],
     questionnaire: Questionnaire | None = None,
+    comptables: Sequence[QuestionClient] = (),
 ) -> AnalyseQoE:
     controles = controles_donnees(comptes)
     complet = bool(comptes) and comptes[-1].schema == Schema.COMPLET
@@ -514,6 +520,6 @@ def analyser_qoe(  # noqa: PLR0913, PLR0917 — assemble les sorties du moteur
         points_mineurs=list(mineurs),
         pont=pont,
         alertes=alertes_globales(pont, refs, controles, comptes, seuils),
-        questions=questions_client(pistes, revue, questionnaire),
+        questions=questions_client(pistes, revue, questionnaire, comptables),
         recommandations_en_attente=len(attente),
     )

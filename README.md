@@ -15,7 +15,7 @@ calcul. Référence fonctionnelle : [`SPEC.md`](SPEC.md).
 | Étape | Ce qu'on y fait |
 |---|---|
 | 1. Dossier | Société, date d'évaluation, objet, profil, quote-part, nombre d'actions, secteur de référence |
-| 2. Import | Dépôts XBRL / CSV CBSO (les plus fiables), PDF BNB (OCR si scanné), export Excel multi-exercices, balance PCMN ; tableau de bord dès l'import |
+| 2. Import | Dépôts XBRL / CSV CBSO (les plus fiables), PDF BNB (OCR si scanné), export Excel multi-exercices, balance PCMN, compte de résultats / bilan en PDF d'un logiciel comptable ; tableau de bord et informations manquantes (à ajouter aux questions au client) dès l'import |
 | 3. Validation | Valeurs par code BNB avec leur source (surlignage dans le PDF), contrôles d'identités, corrections tracées, verrouillage par exercice |
 | 4. Questionnaire client | Questions issues de l'analyse, toutes facultatives (dirigeants, locaux, frais de groupe, dépenses privées et non admises, subsides, clients, réponses libres, pièces reçues) ; les réponses alimentent les retraitements ; brouillon d'e-mail pour ce qui manque |
 | 5. Retraitements | Normalisation pluriannuelle : années de référence pondérées (20/30/50 % par défaut), compte de résultats normalisé avec moyenne et valeurs retenues, bibliothèque de normalisations (dirigeant au prix du marché, non récurrents, parties liées, amortissements…), **moteur de retraitement de l'EBITDA** (règles codées, familles A à N : anomalies détectées dans les comptes publiés, au moins deux options par anomalie avec leur défendabilité, recommandation, localisation des rubriques, acceptation une à une ou en masse, pont « EBITDA publié → normalisé » par famille, questions au client), BFR normatif, dette nette ajustée |

@@ -200,3 +200,65 @@ def test_balance_puis_depot_publie(client: TestClient) -> None:
     assert rap["exercices"][0]["action"] != "ignore_moins_fiable"
     ex = _exercices(client, did)["2025-12-31"]
     assert _ligne(ex, "9904")["valeur"] == "80" and _ligne(ex, "9904")["source"]["type"] == "csv"
+
+
+def test_pdf_comptable_complete_un_depot(client: TestClient) -> None:
+    """Le compte de résultats d'un logiciel comptable complète le dépôt BNB du même exercice
+    (rubriques absentes) sans remplacer ses montants ; les écarts sont signalés."""
+    from tests.pdf_comptable_fictif import DETAILLE, entete, pdf
+
+    did = _dossier(client)
+    _importer(client, did, ("depot.csv", CSV))
+    contenu = pdf(DETAILLE, entete(2025, tva="0123.456.749"))
+    rap = _importer(client, did, ("cr_2025.pdf", contenu))["rapports"][0]
+    assert rap["format"] == "pdf_comptable"
+    codes = {a["code"] for a in rap["alertes"]}
+    assert "ecart_sources" in codes
+    ex = _exercices(client, did)["2025-12-31"]
+    assert _ligne(ex, "9901")["valeur"] == "100"  # dépôt BNB conservé
+    assert _ligne(ex, "9901")["source"]["type"] == "csv"
+    assert _ligne(ex, "630")["valeur"] == "30000.00"  # rubrique absente du dépôt : complétée
+    assert _ligne(ex, "630")["source"]["type"] == "document_comptable"
+
+
+def test_donnees_manquantes_et_questions_client(client: TestClient) -> None:
+    """Compte de résultats seul : bilan inconnu (jamais nul), informations manquantes listées,
+    ajoutées aux questions au client et au brouillon d'e-mail sur demande."""
+    from tests.pdf_comptable_fictif import DETAILLE, pdf
+
+    did = _dossier(client, bce=None)
+    _importer(client, did, ("cr_2024.pdf", pdf(DETAILLE)))
+    analyse = client.get(f"/api/dossiers/{did}/analyse").json()
+    manquants = {d["id"]: d for d in analyse["donnees_manquantes"]}
+    assert {
+        "comptes_exercices_anterieurs",
+        "comptes_bilan_2024-12-31",
+        "comptes_effectif",
+    } <= set(manquants)
+    assert "comptes_chiffre_affaires" not in manquants  # 70 lu dans le document
+    assert not any(d["incluse"] for d in manquants.values())
+    agregats = analyse["agregats"]["2024-12-31"]
+    assert agregats["ebitda"]["valeur"] == "131000.00"
+    assert agregats["capitaux_propres"]["valeur"] is None  # bilan non fourni : inconnu
+
+    r = client.put(
+        f"/api/dossiers/{did}/questionnaire/demandes-comptables",
+        json={"ids": ["comptes_bilan_2024-12-31", "comptes_bilan_2024-12-31", "autre"]},
+    )
+    assert r.status_code == 200 and r.json()["demandes_comptables"] == ["comptes_bilan_2024-12-31"]
+    analyse = client.get(f"/api/dossiers/{did}/analyse").json()
+    premiere = analyse["qoe"]["questions"][0]
+    assert premiere["piste"] == "comptes_bilan_2024-12-31" and premiere["priorite"] == 1
+    assert "bilan détaillé au 31/12/2024" in premiere["question"]
+    courriel = client.get(f"/api/dossiers/{did}/questionnaire/courriel").json()
+    assert "bilan détaillé au 31/12/2024" in courriel["corps"]
+
+    q = client.get(f"/api/dossiers/{did}/questionnaire").json()
+    q["reponses"]["comptes_bilan_2024-12-31"] = {
+        "texte": "Envoyé par courrier",
+        "document_recu": True,
+    }
+    client.put(f"/api/dossiers/{did}/questionnaire", json=q)
+    analyse = client.get(f"/api/dossiers/{did}/analyse").json()
+    bilan = next(d for d in analyse["donnees_manquantes"] if d["id"] == "comptes_bilan_2024-12-31")
+    assert bilan["incluse"] and bilan["repondue"]

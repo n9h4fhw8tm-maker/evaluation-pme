@@ -3384,6 +3384,55 @@
   ],
   "recommandations_en_attente": 0
  },
+ "donnees_manquantes": [
+  {
+   "id": "comptes_exercices_anterieurs",
+   "categorie": "exercices",
+   "exercices": [
+    "2024-12-31",
+    "2025-12-31"
+   ],
+   "libelle": "2 exercice(s) disponible(s) : il en manque 1 pour atteindre le minimum de 3.",
+   "impact": "Moyenne pondérée des années de référence, test de récurrence des éléments non récurrents (P3) et tendances peu fiables.",
+   "document": "Comptes annuels des 1 exercice(s) clôturé(s) avant le 31/12/2024 (bilan et compte de résultats).",
+   "question": "Pouvez-vous nous transmettre les comptes annuels (bilan et compte de résultats) des 1 exercice(s) précédant celui clôturé le 31/12/2024 ?",
+   "priorite": "eleve",
+   "localisations": [],
+   "incluse": false,
+   "repondue": false
+  },
+  {
+   "id": "comptes_chiffre_affaires",
+   "categorie": "rubriques",
+   "exercices": [
+    "2024-12-31",
+    "2025-12-31"
+   ],
+   "libelle": "Chiffre d'affaires (70) non publié (schéma abrégé ou micro : seule la marge brute 9900 l'est) — exercice(s) clôturé(s) le 31/12/2024, 31/12/2025.",
+   "impact": "Seuil de matérialité en % du chiffre d'affaires, marges sur ventes, repères sectoriels et multiples de chiffre d'affaires indisponibles.",
+   "document": "Compte de résultats détaillé ou balance (comptes 70 et 60/61).",
+   "question": "Pouvez-vous nous communiquer le chiffre d'affaires et les achats (approvisionnements et marchandises) des exercices clôturés le 31/12/2024, 31/12/2025 ?",
+   "priorite": "moyen",
+   "localisations": [
+    {
+     "exercice": "2024-12-31",
+     "code": "9900",
+     "libelle": "Marge brute (+)/(-)",
+     "emplacement": "Compte de résultats",
+     "montant": "450"
+    },
+    {
+     "exercice": "2025-12-31",
+     "code": "9900",
+     "libelle": "Marge brute (+)/(-)",
+     "emplacement": "Compte de résultats",
+     "montant": "500"
+    }
+   ],
+   "incluse": false,
+   "repondue": false
+  }
+ ],
  "ratios": [
   {
    "id": "ooghe_verbaere",

@@ -47,6 +47,7 @@ RANG_FORMAT = {
     FormatDepot.EXCEL_MULTI: 40,
     FormatDepot.PDF: 30,
     FormatDepot.BALANCE: 20,  # comptes internes : un dépôt publié l'emporte toujours
+    FormatDepot.PDF_COMPTABLE: 20,  # rapport d'un logiciel comptable : idem
 }
 MALUS_OCR = 10
 MALUS_COMPARATIF = 25
@@ -56,6 +57,7 @@ EXTENSIONS = {
     FormatDepot.CSV_CBSO: "csv",
     FormatDepot.PDF: "pdf",
     FormatDepot.EXCEL_MULTI: "xlsx",
+    FormatDepot.PDF_COMPTABLE: "pdf",
 }
 
 
@@ -193,6 +195,9 @@ def importer(
         metadonnees=md,
         alertes=list(resultat.alertes),
     )
+    for ex in resultat.exercices:
+        if ex.cloture_supposee:
+            _rattacher_annee(session, dossier_id, ex, rapport)
     # Principaux d'abord (ils priment sur les comparatifs du même fichier)
     for ex in sorted(resultat.exercices, key=lambda e: (e.comparatif, -e.date_cloture.toordinal())):
         rapport.exercices.append(
@@ -212,6 +217,57 @@ def importer(
     session.add(dossier)
     session.commit()
     return rapport
+
+
+def _rattacher_annee(
+    session: Session, dossier_id: int, ex: ExerciceExtrait, rapport: RapportImport
+) -> None:
+    """Document daté par sa seule année : exercice du dossier clôturé la même année."""
+    candidats = [
+        e
+        for e in session.exec(select(ExerciceDB).where(ExerciceDB.dossier_id == dossier_id))
+        if e.date_cloture.year == ex.date_cloture.year
+    ]
+    if len(candidats) != 1:
+        return
+    cible = candidats[0]
+    if cible.date_cloture != ex.date_cloture:
+        rapport.alertes.append(
+            Alerte(
+                code="rattachement_annee",
+                niveau=NiveauAlerte.INFO,
+                message=f"Document de l'année {ex.date_cloture.year} rattaché à l'exercice clôturé "
+                f"le {cible.date_cloture:%d/%m/%Y} (dates du dépôt déjà importé).",
+            )
+        )
+    ex.date_cloture, ex.date_debut = cible.date_cloture, cible.date_debut
+    ex.duree_mois = cible.duree_mois
+
+
+def _ecarts_sources(
+    ex: ExerciceExtrait, existantes: dict[str, LigneBnbDB], rapport: RapportImport
+) -> None:
+    """Montants différents entre le document importé et la source retenue (même rubrique)."""
+    ecarts = [
+        f"{code} : {v.valeur} € / retenu {existantes[code].valeur} €"
+        for code, v in ex.lignes.items()
+        if code in existantes
+        and v.valeur is not None
+        and existantes[code].valeur is not None
+        and abs(v.valeur - (existantes[code].valeur or Decimal(0))) > Decimal(1)
+    ]
+    if ecarts:
+        rapport.alertes.append(
+            Alerte(
+                code="ecart_sources",
+                niveau=NiveauAlerte.ATTENTION,
+                message=f"Exercice {ex.date_cloture:%d/%m/%Y} : {len(ecarts)} montant(s) du "
+                "document différent(s) de la source retenue (plus fiable, conservée) : "
+                + " ; ".join(ecarts[:6])
+                + (" …" if len(ecarts) > 6 else "")  # noqa: PLR2004
+                + ". Écritures postérieures, reclassements ou document provisoire ?",
+            )
+        )
 
 
 def _fusionner(  # noqa: PLR0912 — règles de fusion énumérées dans la docstring du module
@@ -287,6 +343,8 @@ def _fusionner(  # noqa: PLR0912 — règles de fusion énumérées dans la docs
         ex_db.code_modele = md.code_modele or ex_db.code_modele
         action.action = "remplace"
     else:
+        if fmt in (FormatDepot.PDF_COMPTABLE, FormatDepot.BALANCE) and not ex.comparatif:
+            _ecarts_sources(ex, existantes, rapport)
         nouveaux = [c for c in ex.lignes if c not in existantes]
         for code in nouveaux:
             _ecrire_ligne(session, ex_db.id, code, ex.lignes[code])

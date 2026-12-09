@@ -202,6 +202,8 @@ function FormulaireQuestionnaire({
         .map((x) => [x.cle ?? x.piste, x]),
     ).values(),
   ];
+  const comptables = libres.filter((x) => (x.cle ?? x.piste).startsWith("comptes_"));
+  const autres = libres.filter((x) => !(x.cle ?? x.piste).startsWith("comptes_"));
   const nonRepondues = questions.filter((x) => !x.repondue).length;
   const parCle = new Map(questions.map((x) => [x.cle ?? x.piste, x]));
   /** chiffres des comptes et constat qui motivent la question (section structurée) */
@@ -217,6 +219,40 @@ function FormulaireQuestionnaire({
         />
       ) : null;
     });
+  /** question à réponse libre (texte et pièce reçue) */
+  const questionLibre = (x: QuestionClient) => {
+              const cle = x.cle ?? x.piste;
+              const r = q.reponses[cle] ?? { texte: "", document_recu: false };
+              const majReponse = (m: Partial<typeof r>) =>
+                maj({ reponses: { ...q.reponses, [cle]: { ...r, ...m } } });
+              return (
+                <div key={cle} className="space-y-1">
+                  <p>
+                    {x.code && (
+                      <span className="mr-1 text-xs font-semibold text-primaire">{x.code}</span>
+                    )}
+                    {x.question}
+                  </p>
+                  <p className="text-xs text-attenue">Document demandé : {x.document}</p>
+                  <ChiffresComptes
+                    constat={x.constat}
+                    localisations={x.localisations}
+                    titre="Pourquoi cette question : ce que montrent les comptes annuels"
+                  />
+                  <textarea
+                    aria-label={`Réponse : ${x.question}`}
+                    className="min-h-16 w-full rounded-md border border-bordure p-2 text-sm"
+                    value={r.texte}
+                    onChange={(e) => majReponse({ texte: e.target.value })}
+                  />
+                  <Piece
+                    libelle="Document reçu"
+                    checked={r.document_recu}
+                    onChange={(v) => majReponse({ document_recu: v })}
+                  />
+                </div>
+              );
+  };
   return (
     <>
       <Card>
@@ -551,46 +587,27 @@ function FormulaireQuestionnaire({
         </Card>
       </div>
 
-      {libres.length > 0 && (
+      {comptables.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Informations comptables demandées</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <p className="text-xs text-attenue">
+              Ajoutées depuis l'écran Import : informations absentes des documents importés. Une
+              fois les documents reçus, importez-les à l'étape Import (ils complètent les exercices).
+            </p>
+            {comptables.map(questionLibre)}
+          </CardContent>
+        </Card>
+      )}
+
+      {autres.length > 0 && (
         <Card>
           <CardHeader>
             <CardTitle>Autres questions issues de l'analyse</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            {libres.map((x) => {
-              const cle = x.cle ?? x.piste;
-              const r = q.reponses[cle] ?? { texte: "", document_recu: false };
-              const majReponse = (m: Partial<typeof r>) =>
-                maj({ reponses: { ...q.reponses, [cle]: { ...r, ...m } } });
-              return (
-                <div key={cle} className="space-y-1">
-                  <p>
-                    {x.code && (
-                      <span className="mr-1 text-xs font-semibold text-primaire">{x.code}</span>
-                    )}
-                    {x.question}
-                  </p>
-                  <p className="text-xs text-attenue">Document demandé : {x.document}</p>
-                  <ChiffresComptes
-                    constat={x.constat}
-                    localisations={x.localisations}
-                    titre="Pourquoi cette question : ce que montrent les comptes annuels"
-                  />
-                  <textarea
-                    aria-label={`Réponse : ${x.question}`}
-                    className="min-h-16 w-full rounded-md border border-bordure p-2 text-sm"
-                    value={r.texte}
-                    onChange={(e) => majReponse({ texte: e.target.value })}
-                  />
-                  <Piece
-                    libelle="Document reçu"
-                    checked={r.document_recu}
-                    onChange={(v) => majReponse({ document_recu: v })}
-                  />
-                </div>
-              );
-            })}
-          </CardContent>
+          <CardContent className="space-y-3 text-sm">{autres.map(questionLibre)}</CardContent>
         </Card>
       )}
 

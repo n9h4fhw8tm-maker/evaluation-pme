@@ -31,3 +31,16 @@ export function useEnregistrerQuestionnaire(did: number) {
     },
   });
 }
+
+/** Informations comptables manquantes à inclure dans les questions au client (écran Import). */
+export function useDemandesComptables(did: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (ids: string[]) =>
+      api.put<Questionnaire>(`/dossiers/${did}/questionnaire/demandes-comptables`, { ids }),
+    onSuccess: (q) => {
+      qc.setQueryData(["questionnaire", did], q);
+      recalculerDossier(qc, did);
+    },
+  });
+}

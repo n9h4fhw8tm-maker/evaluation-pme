@@ -19,6 +19,7 @@ from app.models.dossier import Dossier, Schema
 from app.ratios.agregats import calculer_agregats
 from app.ratios.calcul import SerieRatio, calculer_ratios
 from app.retraitements.detection import PisteNormalisation, alerte_synthese, detecter
+from app.retraitements.donnees_manquantes import DonneeManquante, donnees_manquantes, en_question
 from app.retraitements.hypotheses import HypotheseEffective, hypotheses_effectives, valeur
 from app.retraitements.moyenne import NormalisationRetenue, normalisation_retenue
 from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
@@ -49,6 +50,8 @@ class Analyse(Modele):
     #: moteur de retraitement de l'EBITDA (phase 12) : revue des familles, pont par famille,
     #: contrôles de cohérence, alertes globales, questions au client
     qoe: AnalyseQoE | None = None
+    #: informations comptables manquantes (phase 14), affichées à l'écran Import
+    donnees_manquantes: list[DonneeManquante] = Field(default_factory=list)
     ratios: list[SerieRatio] = Field(default_factory=list)
     hypotheses: dict[str, HypotheseEffective] = Field(default_factory=dict)
     alertes: list[Alerte] = Field(default_factory=list)
@@ -83,9 +86,14 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
                 "recommandés (importez les dépôts antérieurs).",
             )
         )
+    comptes = [ComptesExercice(e) for e in retenus]
+    resultat.donnees_manquantes = donnees_manquantes(
+        comptes,
+        date_evaluation=dossier.contexte.date_evaluation,
+        questionnaire=dossier.questionnaire,
+    )
     if not retenus:
         return resultat
-    comptes = [ComptesExercice(e) for e in retenus]
     resultat.exercices = [
         ExerciceResume(
             date_cloture=e.date_cloture.isoformat(),
@@ -137,6 +145,7 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         seuils,
         [date.fromisoformat(d) for d, p in resultat.normalisation.poids.items() if p > 0],
         dossier.questionnaire,
+        [en_question(d) for d in resultat.donnees_manquantes if d.incluse],
     )
     synthese_pistes = alerte_synthese(resultat.pistes)
     if synthese_pistes is not None:

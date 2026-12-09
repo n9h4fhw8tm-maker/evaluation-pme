@@ -59,6 +59,7 @@ class TypeSource(StrEnum):
     OCR = "ocr"
     LLM = "llm"
     BALANCE = "balance"
+    DOCUMENT_COMPTABLE = "document_comptable"  # PDF d'un logiciel comptable
     SAISIE = "saisie"
     HYPOTHESE = "hypothese"
     CALCUL = "calcul"

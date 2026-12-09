@@ -71,7 +71,13 @@ strict = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["tests.synthetiques", "tests.reference.test_rapport_fixture", "app.api.routes_import"]
+module = [
+    "tests.synthetiques",
+    "tests.pdf_comptable_fictif",
+    "tests.unit.test_pdf_comptable",
+    "tests.reference.test_rapport_fixture",
+    "app.api.routes_import",
+]
 disallow_untyped_calls = false  # pymupdf n'est pas typé
 
 [[tool.mypy.overrides]]

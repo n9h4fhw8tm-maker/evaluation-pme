@@ -17,6 +17,7 @@ from app.extraction.excel_export import est_export_excel, extraire_export_excel
 from app.extraction.llm_fallback import ClientMessages, completer_par_llm
 from app.extraction.ocr import oceriser, ocr_disponible
 from app.extraction.pdf_bnb import PdfSansTexteError, extraire_pdf
+from app.extraction.pdf_comptable import est_pdf_comptable, extraire_pdf_comptable
 from app.extraction.resultat import ExtractionError, FormatDepot, ResultatExtraction
 from app.extraction.xbrl import est_xbrl, extraire_xbrl
 
@@ -26,7 +27,7 @@ CONFIANCE_ECART = Decimal("0.5")
 def detecter_format(contenu: bytes, nom_fichier: str) -> FormatDepot:
     nom = nom_fichier.lower()
     if contenu.startswith(b"%PDF"):
-        return FormatDepot.PDF
+        return FormatDepot.PDF_COMPTABLE if est_pdf_comptable(contenu) else FormatDepot.PDF
     if est_xbrl(contenu) or nom.endswith((".xbrl", ".xml")) and b"xbrl" in contenu[:4000]:
         return FormatDepot.XBRL
     if est_csv_cbso(contenu):
@@ -55,6 +56,8 @@ def extraire(
         resultat = extraire_export_excel(contenu, nom_fichier)
     elif fmt is FormatDepot.PDF:
         resultat, pages = _extraire_pdf(contenu, nom_fichier)
+    elif fmt is FormatDepot.PDF_COMPTABLE:
+        resultat = extraire_pdf_comptable(contenu, nom_fichier)
     elif fmt is FormatDepot.BALANCE:
         resultat = extraire_balance(contenu, nom_fichier)
     else:

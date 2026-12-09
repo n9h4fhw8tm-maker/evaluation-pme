@@ -215,7 +215,7 @@ def test_balance_anomalies_signalees() -> None:
         ("100000", "Capital", 0, 10000),
         ("550000", "Banque", 9000, 0),
         ("499000", "Compte d'attente", 500, 0),
-        ("664000", "Charge non récurrente", 1000, 0),
+        ("442000", "Dette fournisseur (sous-compte non détaillé)", 0, 1000),
         ("700000", "Ventes", 0, 1000),
         ("610000", "Services", 400, 0),
     ]
@@ -229,7 +229,7 @@ def test_balance_anomalies_signalees() -> None:
     } <= codes
     ex = r.exercice_principal()
     assert ex is not None
-    assert ex.lignes["66A"].confiance == D("0.7") and ex.lignes["70"].confiance == 1
+    assert ex.lignes["440/4"].confiance == D("0.7") and ex.lignes["70"].confiance == 1
 
 
 def test_balance_sans_date_ni_entete() -> None:

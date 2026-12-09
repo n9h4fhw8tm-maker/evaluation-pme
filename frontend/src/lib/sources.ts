@@ -10,11 +10,25 @@ export function libelleSource(s: Source): string {
     ocr: "OCR",
     llm: "IA",
     balance: "Balance",
+    document_comptable: "Document comptable",
     saisie: "Saisie",
     hypothese: "Hypothèse",
     calcul: "Calcul",
   };
   return s.page ? `${base[s.type]} p.${s.page}` : base[s.type];
+}
+
+/** Libellé du format d'un fichier importé. */
+export function libelleFormat(format: string): string {
+  const libelles: Record<string, string> = {
+    xbrl: "XBRL",
+    csv: "CSV BNB",
+    excel: "EXCEL",
+    pdf: "PDF BNB",
+    pdf_comptable: "PDF COMPTABLE",
+    balance: "BALANCE",
+  };
+  return libelles[format] ?? format.toUpperCase();
 }
 
 export const tonNiveau: Record<NiveauAlerte, "neutre" | "attention" | "critique"> = {

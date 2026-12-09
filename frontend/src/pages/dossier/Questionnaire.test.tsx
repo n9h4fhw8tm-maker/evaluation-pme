@@ -68,6 +68,40 @@ function rendre() {
 }
 
 describe("Écran Questionnaire client", () => {
+  it("informations comptables demandées depuis l'écran Import", async () => {
+    const comptable = {
+      priorite: 1,
+      piste: "comptes_bilan_2024-12-31",
+      code: "Comptes",
+      cle: "comptes_bilan_2024-12-31",
+      question: "Pouvez-vous nous transmettre le bilan détaillé au 31/12/2024 ?",
+      document: "Bilan détaillé au 31/12/2024.",
+      impact: "eleve" as const,
+      constat: "Bilan absent pour l'exercice clôturé le 31/12/2024.",
+      localisations: [],
+      repondue: false,
+      document_recu: false,
+    };
+    const analyse = {
+      ...ANALYSE,
+      qoe: { ...ANALYSE.qoe!, questions: [comptable, ...(ANALYSE.qoe?.questions ?? [])] },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string) => {
+        if (url.endsWith("/courriel")) return repondre(COURRIEL);
+        if (url.endsWith("/questionnaire")) return repondre(QUESTIONNAIRE);
+        if (url.endsWith("/analyse")) return repondre(analyse);
+        return repondre({});
+      }),
+    );
+    rendre();
+    expect(await screen.findByText("Informations comptables demandées")).toBeInTheDocument();
+    expect(
+      screen.getByLabelText("Réponse : Pouvez-vous nous transmettre le bilan détaillé au 31/12/2024 ?"),
+    ).toBeInTheDocument();
+  });
+
   it("saisie facultative d'un dirigeant et d'une réponse libre, montants en chaîne", async () => {
     rendre();
     expect(await screen.findByText("Questionnaire client")).toBeInTheDocument();

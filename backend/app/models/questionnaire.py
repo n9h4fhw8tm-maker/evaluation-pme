@@ -59,6 +59,9 @@ class Questionnaire(Modele):
     part_cinq_clients: TauxOpt = Field(default=None, ge=0, le=1)
     #: réponses libres, clé = identifiant de base de la question (« autres_charges_exploitation »)
     reponses: dict[str, ReponseQuestion] = Field(default_factory=dict)
+    #: informations comptables manquantes (phase 14) ajoutées aux questions au client depuis
+    #: l'écran Import (identifiants « comptes_… » de `retraitements/donnees_manquantes.py`)
+    demandes_comptables: list[str] = Field(default_factory=list, max_length=100)
     contact_email: str | None = Field(default=None, max_length=200)
     mis_a_jour_le: datetime | None = None
 

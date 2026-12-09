@@ -17,6 +17,7 @@ class FormatDepot(StrEnum):
     EXCEL_MULTI = "excel"
     PDF = "pdf"
     BALANCE = "balance"
+    PDF_COMPTABLE = "pdf_comptable"  # rapport d'un logiciel comptable (compte de résultats, bilan)
     INCONNU = "inconnu"
 
 
@@ -47,6 +48,9 @@ class ExerciceExtrait(Modele):
     duree_mois: int | None = None
     comparatif: bool = False
     ancien_schema: bool = False
+    #: dates déduites de la seule année (document comptable) : rattaché à l'import à l'exercice
+    #: du dossier clôturé la même année
+    cloture_supposee: bool = False
     lignes: dict[str, ValeurTracee] = Field(default_factory=dict)
 
 

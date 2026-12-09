@@ -9,7 +9,15 @@ import { Button } from "@/components/ui/button";
 import { TableauDeBord } from "@/components/TableauDeBord";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatBce, formatDate, formatMontant, VIDE } from "@/lib/format";
-import { CHIFFRES_CLES, libelleAction, libelleSchema, libelleSource, tonNiveau } from "@/lib/sources";
+import { DonneesManquantes } from "@/components/DonneesManquantes";
+import {
+  CHIFFRES_CLES,
+  libelleAction,
+  libelleFormat,
+  libelleSchema,
+  libelleSource,
+  tonNiveau,
+} from "@/lib/sources";
 import { cn } from "@/lib/utils";
 
 const FORMATS_ACCEPTES = ".pdf,.xbrl,.xml,.csv,.txt,.xlsx";
@@ -59,8 +67,10 @@ export function Import() {
             </p>
             <p className="text-xs text-attenue">
               XBRL ou CSV de consult.cbso.nbb.be (le plus fiable), PDF BNB, export Excel multi-exercices. Un dépôt
-              donne l'exercice et son comparatif : 3 dépôts couvrent 5 à 6 exercices. Exercice non encore déposé :
-              balance comptable PCMN (Excel ou CSV, période dans l'en-tête ou le nom du fichier).
+              donne l'exercice et son comparatif : 3 dépôts couvrent 5 à 6 exercices. Exercice non encore déposé
+              ou rubriques manquantes : balance comptable PCMN (Excel ou CSV, période dans l'en-tête ou le nom du
+              fichier), ou compte de résultats et bilan détaillés en PDF d'un logiciel comptable (comptes à 6
+              chiffres) ; ils complètent l'exercice sans remplacer les montants d'un dépôt BNB.
             </p>
             <input
               ref={champ}
@@ -80,6 +90,9 @@ export function Import() {
       </Card>
 
       {resultat && <ResultatDernierImport resultat={resultat} />}
+      {analyse.data?.donnees_manquantes && (
+        <DonneesManquantes did={did} elements={analyse.data.donnees_manquantes} />
+      )}
       {analyse.data && analyse.data.exercices.length > 0 && <TableauDeBord analyse={analyse.data} />}
       <ChiffresCles did={did} />
 
@@ -95,7 +108,7 @@ export function Import() {
                   <tr key={f.id} className="border-b border-bordure last:border-0">
                     <td className="px-5 py-2">{f.nom}</td>
                     <td className="px-3 py-2">
-                      <Badge>{f.format.toUpperCase()}</Badge>
+                      <Badge>{libelleFormat(f.format)}</Badge>
                     </td>
                     <td className="px-3 py-2 text-attenue">{f.rapport?.metadonnees.reference ?? VIDE}</td>
                     <td className="chiffres px-3 py-2 text-attenue">{formatDate(f.importe_le)}</td>
@@ -146,7 +159,7 @@ function RapportFichier({ rapport: r }: { rapport: RapportImport }) {
     <div className="rounded-md border border-bordure p-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium">{r.nom}</span>
-        <Badge>{r.format.toUpperCase()}</Badge>
+        <Badge>{libelleFormat(r.format)}</Badge>
         {r.deja_importe && <Badge ton="attention">déjà importé</Badge>}
         {md.schema_comptes && <Badge>schéma {libelleSchema[md.schema_comptes]}</Badge>}
         <span className="text-attenue">

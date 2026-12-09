@@ -21,6 +21,7 @@
 | 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | Validée |
 | 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | Validée |
 | 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | Validée |
+| 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | En attente de validation |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -37,6 +38,7 @@ Livrables de la phase 0 :
 - `docs/PHASE11_DECISIONS.md` — méthode M11 (art. 102 CIR 92), règle légale, avertissements, hypothèses
 - `docs/PHASE12_DECISIONS.md` — moteur de retraitement de l'EBITDA (processus OPTIVY), seuils, hypothèses
 - `docs/PHASE13_DECISIONS.md` — questionnaire client, effet des réponses sur les règles, brouillon d'e-mail
+- `docs/PHASE14_DECISIONS.md` — PDF de logiciel comptable, état non fourni = inconnu, informations manquantes
 - `README.md` — présentation, installation, utilisation, limites de la V1
 
 **Règle de phase** : une phase = un arrêt. À la fin de chaque phase : tests verts, commit, résumé
@@ -176,6 +178,13 @@ sans pièce = déclaration, défendabilité C au mieux ; `marquer_reponse`) ; br
 `services/courriel.py` ; API `GET|PUT /dossiers/{id}/questionnaire`,
 `GET /dossiers/{id}/questionnaire/courriel` ; étape « Questionnaire client »
 (`pages/dossier/Questionnaire.tsx`, `api/questionnaire.ts`).
+Comptes de logiciel comptable (phase 14) : `extraction/pdf_comptable.py` (format `pdf_comptable`,
+source `document_comptable` ; comptes PCMN → rubriques, ancien schéma 76/66 converti en 76A/66A,
+contrôles 9901/9903/9904/9905, rang 20 comme la balance) ; `import_depots._rattacher_annee` /
+`_ecarts_sources` ; `ComptesExercice.a_bilan|a_resultats` (état non fourni = rubriques inconnues) ;
+`retraitements/donnees_manquantes.py` → `Analyse.donnees_manquantes` ; `Questionnaire.demandes_comptables`
+(API `PUT /dossiers/{id}/questionnaire/demandes-comptables`) ; écran `components/DonneesManquantes.tsx`.
+PDF fictif de test : `backend/tests/pdf_comptable_fictif.py`.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par
@@ -299,6 +308,9 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   dirigeant = brut × temps × (1 + ONSS) quel que soit son statut ; actionnaire passif : coût nul ;
   frais de groupe sans service : prix nul ; concentration clients ≥ 50 % ; subsides mixtes =
   information requise (docs/PHASE13_DECISIONS.md §4).
+- Phase 14, hypothèses à valider (docs/PHASE14_DECISIONS.md §4) : sous-rubriques mixtes de
+  l'ancien schéma → exploitation ; 73 → 74 ; année seule → exercice civil ou rattachement ;
+  bilan PDF de logiciel non testé sur un exemplaire réel ; seuils 3 exercices / 12 mois.
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.
 - Phase 8 : texte d'avertissement de la présentation à faire valider juridiquement ; logo haute
