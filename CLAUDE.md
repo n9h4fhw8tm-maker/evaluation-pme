@@ -182,7 +182,9 @@ Comptes de logiciel comptable (phase 14) : `extraction/pdf_comptable.py` (format
 source `document_comptable` ; comptes PCMN → rubriques, ancien schéma 76/66 converti en 76A/66A,
 contrôles 9901/9903/9904/9905, rang 20 comme la balance) ; `import_depots._rattacher_annee` /
 `_ecarts_sources` ; `ComptesExercice.a_bilan|a_resultats` (état non fourni = rubriques inconnues) ;
-`retraitements/donnees_manquantes.py` → `Analyse.donnees_manquantes` ; `Questionnaire.demandes_comptables`
+`retraitements/donnees_manquantes.py` → `Analyse.donnees_manquantes` ; suppression d'un fichier
+importé `import_depots.supprimer_import` (exercices reconstitués par réimport des fichiers
+restants, lignes manuelles conservées ; API `DELETE /dossiers/{id}/imports/{fichier}`) ; `Questionnaire.demandes_comptables`
 (API `PUT /dossiers/{id}/questionnaire/demandes-comptables`) ; écran `components/DonneesManquantes.tsx`.
 PDF fictif de test : `backend/tests/pdf_comptable_fictif.py`.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données

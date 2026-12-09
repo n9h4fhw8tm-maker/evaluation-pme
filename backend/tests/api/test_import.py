@@ -280,3 +280,65 @@ def test_compte_de_resultats_et_bilan_pdf(client: TestClient) -> None:
     assert agregats["ebitda"]["valeur"] == "131000.00"
     ids = {d["id"] for d in analyse["donnees_manquantes"]}
     assert "comptes_bilan_2024-12-31" not in ids and "comptes_exercices_anterieurs" in ids
+
+
+def test_supprimer_un_fichier_importe(client: TestClient) -> None:
+    """Supprimer un fichier retire ses données ; les exercices sont reconstitués à partir des
+    fichiers restants ; corrections manuelles conservées ; exercice verrouillé protégé."""
+    from tests.pdf_comptable_fictif import DETAILLE, entete, pdf
+    from tests.unit.test_balance_pcmn import BALANCE_SRL, classeur
+
+    did = _dossier(client)
+    balance = classeur(BALANCE_SRL, ["Période du 01/01/2025 au 31/12/2025"])
+    _importer(client, did, ("balance.xlsx", balance))
+    _importer(client, did, ("depot.csv", CSV))
+    _importer(client, did, ("cr_2025.pdf", pdf(DETAILLE, entete(2025))))
+    fichiers = {f["nom"]: f["id"] for f in client.get(f"/api/dossiers/{did}/imports").json()}
+    ex = _exercices(client, did)["2025-12-31"]
+    assert _ligne(ex, "9904")["valeur"] == "80"  # dépôt BNB retenu
+    assert _ligne(ex, "630")["source"]["type"] == "document_comptable"
+    base = f"/api/dossiers/{did}/exercices/2025-12-31"
+    client.patch(f"{base}/lignes/20/58", json={"valeur": "1000.20", "commentaire": "PDF"})
+
+    # exercice verrouillé contenant des valeurs du fichier : refus
+    client.post(f"{base}/verrouiller")
+    r = client.delete(f"/api/dossiers/{did}/imports/{fichiers['depot.csv']}")
+    assert r.status_code == 409 and "verrouillé" in r.json()["detail"]
+    client.post(f"{base}/verrouiller", params={"etat": "false"})
+
+    # suppression du dépôt BNB : la balance reprend la main, le PDF complète toujours
+    r = client.delete(f"/api/dossiers/{did}/imports/{fichiers['depot.csv']}")
+    assert r.status_code == 200, r.text
+    assert r.json()["exercices_recalcules"] == ["2025-12-31"]
+    ex = _exercices(client, did)["2025-12-31"]
+    assert (
+        _ligne(ex, "9904")["valeur"] == "45500"
+        and _ligne(ex, "9904")["source"]["type"] == "balance"
+    )
+    assert _ligne(ex, "20/58")["valeur"] == "1000.20"  # correction manuelle conservée
+    noms = [f["nom"] for f in client.get(f"/api/dossiers/{did}/imports").json()]
+    assert sorted(noms) == ["balance.xlsx", "cr_2025.pdf"]
+
+    # suppression du PDF puis de la balance : seule la ligne corrigée subsiste
+    client.delete(f"/api/dossiers/{did}/imports/{fichiers['cr_2025.pdf']}")
+    ex = _exercices(client, did)["2025-12-31"]
+    assert not any(lg["code"] == "630" and lg["valeur"] == "30000.00" for lg in ex["lignes"])
+    r = client.delete(f"/api/dossiers/{did}/imports/{fichiers['balance.xlsx']}")
+    assert r.json()["exercices_recalcules"] == ["2025-12-31"]
+    ex = _exercices(client, did)["2025-12-31"]
+    assert [lg["code"] for lg in ex["lignes"] if lg["valeur"] is not None] == ["20/58"]
+    assert (
+        client.delete(f"/api/dossiers/{did}/imports/{fichiers['balance.xlsx']}").status_code == 404
+    )
+
+
+def test_supprimer_le_seul_fichier(client: TestClient) -> None:
+    did = _dossier(client)
+    _importer(client, did, ("depot.csv", CSV))
+    fid = client.get(f"/api/dossiers/{did}/imports").json()[0]["id"]
+    r = client.delete(f"/api/dossiers/{did}/imports/{fid}")
+    assert r.json()["exercices_supprimes"] == ["2025-12-31"]
+    assert _exercices(client, did) == {}
+    # le même fichier peut être réimporté
+    rap = _importer(client, did, ("depot.csv", CSV))["rapports"][0]
+    assert not rap.get("deja_importe") and rap["exercices"][0]["action"] == "cree"

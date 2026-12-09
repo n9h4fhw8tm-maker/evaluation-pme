@@ -456,6 +456,141 @@ def supprimer_exercice(session: Session, dossier_id: int, date_cloture: date) ->
     session.commit()
 
 
+class SuppressionImport(Modele):
+    """Résultat de la suppression d'un fichier importé."""
+
+    fichier: str
+    exercices_recalcules: list[date] = Field(default_factory=list)
+    exercices_supprimes: list[date] = Field(default_factory=list)
+    alertes: list[Alerte] = Field(default_factory=list)
+
+
+def supprimer_import(  # noqa: PLR0912 — étapes énumérées dans la docstring
+    session: Session,
+    dossier_id: int,
+    fichier_id: int,
+    *,
+    client_llm: ClientMessages | None = None,
+    modele_llm: str | None = None,
+) -> SuppressionImport:
+    """Retire un fichier importé de l'analyse : le fichier et ses données disparaissent.
+
+    Les exercices non verrouillés sont reconstitués à partir des fichiers restants, réimportés
+    dans leur ordre d'import (mêmes règles de fusion : une valeur remplacée par le fichier
+    supprimé retrouve celle de la source suivante). Les lignes corrigées ou saisies à la main
+    sont conservées ; un exercice qui n'a plus aucune donnée est supprimé. Refusé si un exercice
+    verrouillé contient des valeurs du fichier (le déverrouiller d'abord).
+    """
+    f = session.get(FichierImportDB, fichier_id)
+    if f is None or f.dossier_id != dossier_id:
+        raise LookupError(f"Fichier {fichier_id} introuvable.")
+    dossier = session.get(DossierDB, dossier_id)
+    assert dossier is not None  # noqa: S101
+    exercices = list(session.exec(select(ExerciceDB).where(ExerciceDB.dossier_id == dossier_id)))
+    for ex_db in exercices:
+        assert ex_db.id is not None  # noqa: S101
+        if not ex_db.verrouille:
+            continue
+        lignes = _lignes_exercice(session, ex_db.id).values()
+        if ex_db.fichier_id == f.id or any(lg.source.get("fichier") == f.nom for lg in lignes):
+            raise ImportRefuseError(
+                f"L'exercice clôturé le {ex_db.date_cloture:%d/%m/%Y} est verrouillé et contient "
+                "des valeurs de ce fichier : déverrouillez-le avant de supprimer le fichier."
+            )
+    resultat = SuppressionImport(fichier=f.nom)
+
+    # 1. Exercices non verrouillés : ne garder que les lignes manuelles, sources remises à zéro
+    for ex_db in exercices:
+        assert ex_db.id is not None  # noqa: S101
+        if ex_db.verrouille:
+            continue
+        for lg in _lignes_exercice(session, ex_db.id).values():
+            if lg.statut not in (StatutLigne.CORRIGE.value, StatutLigne.SAISI.value):
+                session.delete(lg)
+        ex_db.rang_source, ex_db.fichier_id, ex_db.reference_depot = 0, None, None
+        session.add(ex_db)
+    chemin = Path(f.chemin)
+    session.delete(f)
+    session.flush()
+    if chemin.is_file():
+        chemin.unlink()
+
+    # 2. Réimport des fichiers restants, dans leur ordre d'import
+    restants = sorted(
+        session.exec(select(FichierImportDB).where(FichierImportDB.dossier_id == dossier_id)),
+        key=lambda x: (x.importe_le, x.id or 0),
+    )
+    for autre in restants:
+        _reimporter(session, dossier_id, autre, resultat, client_llm, modele_llm)
+
+    # 3. Exercices sans aucune donnée : supprimés
+    for ex_db in exercices:
+        assert ex_db.id is not None  # noqa: S101
+        if ex_db.verrouille:
+            continue
+        if _lignes_exercice(session, ex_db.id):
+            resultat.exercices_recalcules.append(ex_db.date_cloture)
+        else:
+            session.delete(ex_db)
+            resultat.exercices_supprimes.append(ex_db.date_cloture)
+    dossier.modifie_le = datetime.now(UTC)
+    session.add(dossier)
+    session.commit()
+    resultat.exercices_recalcules.sort()
+    resultat.exercices_supprimes.sort()
+    return resultat
+
+
+def _reimporter(  # noqa: PLR0913, PLR0917
+    session: Session,
+    dossier_id: int,
+    autre: FichierImportDB,
+    resultat: SuppressionImport,
+    client_llm: ClientMessages | None,
+    modele_llm: str | None,
+) -> None:
+    """Relit un fichier déjà importé et le fusionne de nouveau (mêmes règles qu'à l'import)."""
+    assert autre.id is not None  # noqa: S101
+    try:
+        contenu = Path(autre.chemin).read_bytes()
+        extrait = extraire(contenu, autre.nom, client_llm=client_llm, modele_llm=modele_llm)
+    except (OSError, ExtractionError) as exc:
+        resultat.alertes.append(
+            Alerte(
+                code="reimport_impossible",
+                niveau=NiveauAlerte.CRITIQUE,
+                message=f"{autre.nom} : relecture impossible ({exc}) ; ses données ne sont "
+                "plus dans l'analyse. Réimportez-le.",
+            )
+        )
+        return
+    rapport = RapportImport(
+        fichier_id=autre.id,
+        nom=autre.nom,
+        format=extrait.format,
+        metadonnees=extrait.metadonnees,
+        alertes=list(extrait.alertes),
+    )
+    for ex in extrait.exercices:
+        if ex.cloture_supposee:
+            _rattacher_annee(session, dossier_id, ex, rapport)
+    for ex in sorted(extrait.exercices, key=lambda e: (e.comparatif, -e.date_cloture.toordinal())):
+        rapport.exercices.append(
+            _fusionner(
+                session,
+                dossier_id,
+                fichier_id=autre.id,
+                fmt=extrait.format,
+                md=extrait.metadonnees,
+                ex=ex,
+                rapport=rapport,
+            )
+        )
+    autre.rapport = rapport.model_dump(mode="json")
+    session.add(autre)
+    session.flush()
+
+
 def _exercice(session: Session, dossier_id: int, date_cloture: date) -> ExerciceDB:
     ex_db = session.exec(
         select(ExerciceDB).where(
@@ -467,4 +602,11 @@ def _exercice(session: Session, dossier_id: int, date_cloture: date) -> Exercice
     return ex_db
 
 
-__all__ = ["ExtractionError", "ImportRefuseError", "RapportImport", "importer"]
+__all__ = [
+    "ExtractionError",
+    "ImportRefuseError",
+    "RapportImport",
+    "SuppressionImport",
+    "importer",
+    "supprimer_import",
+]

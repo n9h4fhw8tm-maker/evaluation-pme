@@ -36,7 +36,7 @@ export const api = {
     requete<T>(chemin, { method: "PUT", body: JSON.stringify(corps) }),
   patch: <T>(chemin: string, corps: unknown) =>
     requete<T>(chemin, { method: "PATCH", body: JSON.stringify(corps) }),
-  delete: (chemin: string) => requete<void>(chemin, { method: "DELETE" }),
+  delete: <T = void>(chemin: string) => requete<T>(chemin, { method: "DELETE" }),
   envoyer: <T>(chemin: string, formulaire: FormData) =>
     requete<T>(chemin, { method: "POST", body: formulaire }),
 };

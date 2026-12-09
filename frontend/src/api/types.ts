@@ -371,6 +371,14 @@ export interface ReponseQuestion {
   document_recu: boolean;
 }
 
+/** Résultat de la suppression d'un fichier importé. */
+export interface SuppressionImport {
+  fichier: string;
+  exercices_recalcules: string[];
+  exercices_supprimes: string[];
+  alertes: Alerte[];
+}
+
 /** Information comptable absente des documents importés (phase 14). */
 export interface DonneeManquante {
   id: string;

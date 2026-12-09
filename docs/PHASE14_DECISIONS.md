@@ -109,7 +109,21 @@ règles de reclassement du bilan (§1, « Bilan ») et le non-import du compte d
    en abrégé BNB) et ne sont pas repris séparément.
 7. Seuils des informations manquantes : 3 exercices minimum, 12 mois d'ancienneté maximum.
 
-## 5. Sources
+## 5. Suppression d'un fichier importé (demande du 09/12/2026)
+
+Écran Import, liste « Fichiers importés » : bouton « Supprimer » (confirmation), API
+`DELETE /dossiers/{id}/imports/{fichier}` (`import_depots.supprimer_import`).
+- Le fichier stocké et son enregistrement sont supprimés ; il peut être réimporté ensuite.
+- Les exercices non verrouillés sont **reconstitués** à partir des fichiers restants, relus dans
+  leur ordre d'import avec les mêmes règles de fusion : une valeur que le fichier supprimé avait
+  remplacée retrouve celle de la source suivante (par exemple la balance après suppression du
+  dépôt BNB).
+- Les lignes corrigées ou saisies à la main sont conservées ; un exercice sans plus aucune donnée
+  est supprimé.
+- Refus si un exercice verrouillé contient des valeurs du fichier (le déverrouiller d'abord).
+- Les retraitements, décisions et réponses au questionnaire du dossier ne sont pas modifiés.
+
+## 6. Sources
 
 - AR du 18/12/2015 (transposition de la directive 2013/34/UE) et modèles BNB 2020+ (rubriques
   76A / 66A, 9900 en abrégé) — `reference/bnb/`.

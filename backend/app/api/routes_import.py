@@ -220,3 +220,27 @@ def supprimer(session: SessionDep, dossier_id: int, date_cloture: date) -> None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
     except ImportRefuseError as exc:
         raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from None
+
+
+@router.delete(
+    "/dossiers/{dossier_id}/imports/{fichier_id}", response_model=import_depots.SuppressionImport
+)
+def supprimer_fichier(
+    request: Request, session: SessionDep, dossier_id: int, fichier_id: int
+) -> import_depots.SuppressionImport:
+    """Retire un fichier importé de l'analyse ; les exercices sont reconstitués à partir des
+    fichiers restants (corrections et saisies manuelles conservées)."""
+    settings: Settings = request.app.state.settings
+    try:
+        return import_depots.supprimer_import(
+            session,
+            dossier_id,
+            fichier_id,
+            client_llm=_client_llm(settings),
+            modele_llm=settings.modele_llm,
+        )
+    except LookupError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+    except ImportRefuseError as exc:
+        session.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from None

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
 import { recalculerDossier } from "./recalcul";
-import type { ExerciceVue, FichierImport, PageInfo, ResultatImports } from "./types";
+import type { ExerciceVue, FichierImport, PageInfo, ResultatImports, SuppressionImport } from "./types";
 
 export const clesImport = {
   imports: (did: number) => ["imports", did] as const,
@@ -37,6 +37,21 @@ export function useImporter(did: number) {
       fichiers.forEach((x) => f.append("fichiers", x, x.name));
       return api.envoyer<ResultatImports>(`/dossiers/${did}/imports`, f);
     },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: clesImport.imports(did) });
+      void qc.invalidateQueries({ queryKey: clesImport.exercices(did) });
+      void qc.invalidateQueries({ queryKey: ["dossier", did] });
+      void qc.invalidateQueries({ queryKey: ["dossiers"] });
+      recalculerDossier(qc, did);
+    },
+  });
+}
+
+/** Retire un fichier importé de l'analyse (exercices reconstitués à partir des autres). */
+export function useSupprimerImport(did: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (fid: number) => api.delete<SuppressionImport>(`/dossiers/${did}/imports/${fid}`),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: clesImport.imports(did) });
       void qc.invalidateQueries({ queryKey: clesImport.exercices(did) });

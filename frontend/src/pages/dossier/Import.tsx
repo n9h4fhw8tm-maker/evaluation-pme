@@ -1,9 +1,9 @@
-import { FileUp, Loader2 } from "lucide-react";
+import { FileUp, Loader2, Trash2 } from "lucide-react";
 import { type DragEvent, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useAnalyse } from "@/api/analyse";
-import { useExercices, useImporter, useImports } from "@/api/imports";
-import type { RapportImport, ResultatImports } from "@/api/types";
+import { useExercices, useImporter, useImports, useSupprimerImport } from "@/api/imports";
+import type { RapportImport, ResultatImports, SuppressionImport } from "@/api/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TableauDeBord } from "@/components/TableauDeBord";
@@ -28,6 +28,22 @@ export function Import() {
   const imports = useImports(did);
   const analyse = useAnalyse(did);
   const [resultat, setResultat] = useState<ResultatImports | null>(null);
+  const supprimer = useSupprimerImport(did);
+  const [suppression, setSuppression] = useState<SuppressionImport | null>(null);
+  const retirer = (id: number, nom: string) => {
+    if (
+      window.confirm(
+        `Supprimer « ${nom} » de l'analyse ? Le fichier et ses données sont retirés ; les exercices sont ` +
+          "reconstitués à partir des autres fichiers (vos corrections manuelles sont conservées).",
+      )
+    )
+      supprimer.mutate(id, {
+        onSuccess: (r) => {
+          setSuppression(r);
+          setResultat(null);
+        },
+      });
+  };
   const [survol, setSurvol] = useState(false);
   const champ = useRef<HTMLInputElement>(null);
 
@@ -102,6 +118,23 @@ export function Import() {
             <CardTitle>Fichiers importés</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
+            {suppression && (
+              <div role="status" className="border-b border-bordure px-5 py-3 text-sm">
+                « {suppression.fichier} » supprimé de l'analyse.
+                {suppression.exercices_recalcules.length > 0 &&
+                  ` Exercice(s) reconstitué(s) : ${suppression.exercices_recalcules.map(formatDate).join(", ")}.`}
+                {suppression.exercices_supprimes.length > 0 &&
+                  ` Exercice(s) sans autre source, supprimé(s) : ${suppression.exercices_supprimes.map(formatDate).join(", ")}.`}
+                {suppression.alertes.map((a, i) => (
+                  <p key={i} className="text-critique">
+                    {a.message}
+                  </p>
+                ))}
+              </div>
+            )}
+            {supprimer.isError && (
+              <p className="border-b border-bordure px-5 py-3 text-sm text-critique">{supprimer.error.message}</p>
+            )}
             <table className="w-full text-sm">
               <tbody>
                 {imports.data.map((f) => (
@@ -112,10 +145,20 @@ export function Import() {
                     </td>
                     <td className="px-3 py-2 text-attenue">{f.rapport?.metadonnees.reference ?? VIDE}</td>
                     <td className="chiffres px-3 py-2 text-attenue">{formatDate(f.importe_le)}</td>
-                    <td className="px-5 py-2 text-right">
+                    <td className="px-5 py-2 text-right whitespace-nowrap">
                       <a className="text-primaire underline" href={`/api/imports/${f.id}/fichier`}>
                         Télécharger
                       </a>
+                      <Button
+                        variant="secondaire"
+                        taille="petit"
+                        className="ml-3"
+                        aria-label={`Supprimer ${f.nom} de l'analyse`}
+                        disabled={supprimer.isPending}
+                        onClick={() => retirer(f.id, f.nom)}
+                      >
+                        <Trash2 className="size-3.5" aria-hidden /> Supprimer
+                      </Button>
                     </td>
                   </tr>
                 ))}
