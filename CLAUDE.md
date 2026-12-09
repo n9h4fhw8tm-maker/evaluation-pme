@@ -21,7 +21,7 @@
 | 11 — Valeur fiscale forfaitaire art. 102 CIR 92 (M11) et ses avertissements | Validée |
 | 12 — Moteur de retraitement de l'EBITDA (familles A à N, options, décisions, pont) | Validée |
 | 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | Validée |
-| 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | Validée (complément bilan en attente) |
+| 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | Validée |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -310,7 +310,7 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
   information requise (docs/PHASE13_DECISIONS.md §4).
 - Phase 14, validé le 09/12/2026 : sous-rubriques mixtes de l'ancien schéma → exploitation ;
   73 → 74 ; année seule → exercice civil ou rattachement ; un dépôt BNB l'emporte toujours ;
-  seuils 3 exercices / 12 mois. Bilan PDF vérifié sur des bilans réels ; à valider : reclassements
+  seuils 3 exercices / 12 mois. Bilan PDF vérifié sur des bilans réels ; validé : reclassements
   sur solde net (40, 44, 54/58), 48 débiteur → 41, compte d'attente 499 non importé.
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.

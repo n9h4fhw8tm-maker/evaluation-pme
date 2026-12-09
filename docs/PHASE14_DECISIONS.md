@@ -94,8 +94,8 @@ reçue ». Rien n'est estimé à la place d'une donnée manquante.
 ## 4. Hypothèses
 
 Validées le 09/12/2026 (1 à 4, 6 et 7 ; un dépôt BNB l'emporte **toujours**) ; la lecture du
-bilan (5) a été vérifiée sur les bilans réels transmis. Restent à valider : les règles de
-reclassement du bilan (§1, « Bilan ») et le non-import du compte d'attente 499.
+bilan (5) a été vérifiée sur les bilans réels transmis. Validés le 09/12/2026 également : les
+règles de reclassement du bilan (§1, « Bilan ») et le non-import du compte d'attente 499.
 
 1. Sans détail des comptes, les sous-rubriques mixtes de l'ancien schéma (762, 763, 764/9, 662,
    663, 664/8, 669) sont rattachées à l'exploitation (76A / 66A) : signalé, confiance 0,7.
