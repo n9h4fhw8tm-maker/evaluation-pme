@@ -63,7 +63,7 @@ Contenu de chaque cahier :
 - Une liste établie par la direction n'est pas une expertise (niveau de preuve « estimation de
   la société » dans M2, phase 16).
 
-## 3. Hypothèses (à valider)
+## 3. Hypothèses (validées le 09/12/2026)
 
 0. Méthode patrimoniale « retenue » = M2 avec un poids > 0 (sélection enregistrée ou préréglage
    proposé) ; la saisie s'applique aussi à la variante liquidative (décotes en plus).

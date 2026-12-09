@@ -23,8 +23,8 @@
 | 13 — Questionnaire client (non contraignant) et brouillon d'e-mail | Validée |
 | 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | Validée |
 | 15 — Passage valeur d'entreprise → titres (trésorerie minimale, dettes assimilées), sensibilité | Validée |
-| 16 — Paramètres de marché en un clic, patrimoine important (détection, préréglage), preuve M2 | En attente de validation |
-| 17 — Valeur de marché de l'immobilier et du mobilier (M2), demande au client, cahiers de mission | En attente de validation |
+| 16 — Paramètres de marché en un clic, patrimoine important (détection, préréglage), preuve M2 | Validée |
+| 17 — Valeur de marché de l'immobilier et du mobilier (M2), demande au client, cahiers de mission | Validée |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -352,10 +352,10 @@ Voir `docs/QUESTIONS_PHASE0.md`. Principaux :
 - Phase 15, validé le 09/12/2026 (docs/PHASE15_DECISIONS.md §3) : trésorerie minimale 18 jours de
   charges décaissées (≈ 5 %) ; impôts dus = min(450/3 ; 67/77) ; montants à saisir pour pécules, comptes
   courants, fiscalité latente ; pas de sensibilité.
-- Phase 16, hypothèses à valider (docs/PHASE16_DECISIONS.md §5) : ERP = marché mature Damodaran
+- Phase 16, hypothèses validées le 09/12/2026 (docs/PHASE16_DECISIONS.md §5) : ERP = marché mature Damodaran
   (prime pays non ajoutée) ; OLO et crédit au mois de la date d'évaluation ; crédit BCE par défaut
   de M9 / Kd de M4 ; seuil d'amortissement 70 % ; préréglage patrimonial M2 100 %.
-- Phase 17, hypothèses à valider (docs/PHASE17_DECISIONS.md §3) : Word modifiable ; 3 derniers
+- Phase 17, hypothèses validées le 09/12/2026 (docs/PHASE17_DECISIONS.md §3) : M2 retenue = poids > 0 ; Word modifiable ; 3 derniers
   exercices ; qualifications attendues des experts.
 - Confidentialité : le dépôt GitHub est public ; ne jamais y citer un rapport ou un dossier client
   (noms, montants) — exemples génériques uniquement. Les valeurs des dossiers changent par rapport à la phase 8.

@@ -56,7 +56,7 @@ Chaque poste réévalué peut porter sa preuve : expertise indépendante, estima
 société, estimation de l'analyste. Le tableau ANC → ANCC l'affiche ; une alerte totalise les
 plus-values sans expertise indépendante (montant, part de l'ANCC) « à corroborer ».
 
-## 5. Hypothèses à valider
+## 5. Hypothèses (validées le 09/12/2026)
 
 1. Prime de risque : prime d'un marché mature de Damodaran (prime pays non ajoutée, l'OLO
    belge l'intégrant) ; avertissement si l'estimation date de plus de 6 mois.

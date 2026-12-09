@@ -120,9 +120,9 @@ parametres:
   seuil_patrimoine_amortissement:
     valeur: "0.70"
     unite: taux
-    source: "Phase 16 (09/12/2026) : immobilisations corporelles amorties à 70 % ou plus alors que la société détient un immeuble → plus-value latente probable, expertise recommandée (seuil de l'outil, à valider)"
+    source: "Phase 16 (09/12/2026) : immobilisations corporelles amorties à 70 % ou plus alors que la société détient un immeuble → plus-value latente probable, expertise recommandée (seuil de l'outil, validé le 09/12/2026)"
     date: "2026-12-09"
-    a_verifier: true
+    a_verifier: false
     description: "Part amortie des immobilisations corporelles (8329 ÷ 8199) au-delà de laquelle un immeuble détenu signale un patrimoine sous-évalué en comptabilité."
 
   seuil_stabilite_ebitda:
