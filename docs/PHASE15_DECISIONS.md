@@ -61,7 +61,7 @@ Essai sur un dossier réel (local, non versionné) : avec 30 jours, toute la tr�
 Sources : [New Constructs](https://www.newconstructs.com/?p=8064) ; [Valens Research](https://www.valens-research.com/uafrs-research-excess-cash-findings-any-cash-above-1x-un-incurred-opex-2x-rd-spend-and-5-of-revenue-is-non-operating) ;
 [Wall Street Prep](https://www.wallstreetprep.com/knowledge/working-capital-requirement-wcr/).
 
-## 3. Hypothèses à valider
+## 3. Hypothèses (validées le 09/12/2026)
 
 1. Trésorerie minimale : **18 jours** de charges décaissées (≈ 5 %) (activité − EBITDA), plafonnée à la
    trésorerie ; avec la marge brute comme activité, les achats ne sont pas compris.
