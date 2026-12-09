@@ -9,9 +9,9 @@ import pytest
 
 from app.core.types import TypeSource
 from app.extraction.pdf_comptable import est_pdf_comptable, extraire_pdf_comptable
-from app.extraction.pipeline import detecter_format
+from app.extraction.pipeline import detecter_format, extraire
 from app.extraction.resultat import ExtractionError, FormatDepot
-from tests.pdf_comptable_fictif import AGREGE, DETAILLE, entete, pdf
+from tests.pdf_comptable_fictif import AGREGE, BILAN, DETAILLE, ENTETE_BILAN, entete, pdf
 
 D = Decimal
 
@@ -82,3 +82,34 @@ def test_periode_explicite_et_document_non_reconnu() -> None:
     assert str(ex.date_cloture) == "2024-06-30" and ex.duree_mois == 12
     with pytest.raises(ExtractionError, match="non reconnu"):
         extraire_pdf_comptable(pdf(DETAILLE[:3]), "cr.pdf")
+
+
+def test_bilan_detaille_reclassements_et_controles() -> None:
+    r = extraire_pdf_comptable(pdf(BILAN, ENTETE_BILAN), "bilan.pdf")
+    ex = r.exercice_principal()
+    assert ex is not None
+    assert str(ex.date_cloture) == "2024-12-31" and str(ex.date_debut) == "2024-01-01"
+    v = {c: lg.valeur for c, lg in ex.lignes.items()}
+    assert v["22"] == D(200000)
+    assert v["40"] == D(100000)  # 409 (réductions de valeur) reste dans la rubrique
+    assert v["54/58"] == D(63500)  # paiement en circulation : solde net de la banque
+    assert "430/8" not in v or v["430/8"] == 0
+    assert v["41"] == D(6000)  # compte courant débiteur (48) → autres créances
+    assert v["47/48"] == D(20000)
+    assert v["14"] == D(160000)  # report sans numéro de compte : total du document
+    assert v["10/15"] == D(270000)
+    assert v["20/58"] == D(419500)  # 419.000 − 500 (compte d'attente) + 1.000 (reclassement)
+    assert v["10/49"] == D(420000)
+    codes = {a.code for a in r.alertes}
+    assert {"pdf_comptable_controle_ok", "pdf_comptable_reclassements",
+            "pdf_comptable_hors_rubrique", "pdf_comptable_debut_suppose"} <= codes  # fmt: skip
+    assert "pdf_comptable_controle" not in codes
+    # un bilan seul n'est pas signalé « sans compte de résultats » rubrique par rubrique
+    complet = extraire(pdf(BILAN, ENTETE_BILAN), "bilan.pdf")
+    assert "codes_essentiels_absents" not in {a.code for a in complet.alertes}
+
+
+def test_bilan_ecart_signale() -> None:
+    lignes = [(t, "500.000,00" if t == "TOTAL DE L'ACTIF" else m) for t, m in BILAN]
+    r = extraire_pdf_comptable(pdf(lignes, ENTETE_BILAN), "bilan.pdf")
+    assert "20/58" in next(a for a in r.alertes if a.code == "pdf_comptable_controle").message

@@ -15,6 +15,7 @@ from app.extraction.balance_pcmn import est_balance, extraire_balance
 from app.extraction.csv_bnb import est_csv_cbso, extraire_csv
 from app.extraction.excel_export import est_export_excel, extraire_export_excel
 from app.extraction.llm_fallback import ClientMessages, completer_par_llm
+from app.extraction.mapping_codes import referentiel
 from app.extraction.ocr import oceriser, ocr_disponible
 from app.extraction.pdf_bnb import PdfSansTexteError, extraire_pdf
 from app.extraction.pdf_comptable import est_pdf_comptable, extraire_pdf_comptable
@@ -122,6 +123,10 @@ def _controler(resultat: ResultatExtraction) -> None:
             manquants = [c for c in CODES_ESSENTIELS[schema] if ex.lignes.get(c) is None]
             if schema is not None and "70" in manquants and schema.value != "complet":
                 manquants.remove("70")
+            if resultat.format == FormatDepot.PDF_COMPTABLE:
+                # document d'un seul état (bilan ou compte de résultats) : l'autre état n'est
+                # pas « absent », il est fourni par un autre document (informations manquantes)
+                manquants = [c for c in manquants if _etat(c) in {_etat(x) for x in ex.lignes}]
             if manquants:
                 resultat.alerter(
                     "codes_essentiels_absents",
@@ -136,6 +141,12 @@ def _controler(resultat: ResultatExtraction) -> None:
                 f"Exercice clôturé le {ex.date_cloture:%d/%m/%Y} : {ex.duree_mois} mois. "
                 "Le compte de résultats sera annualisé pour l'analyse.",
             )
+
+
+def _etat(code: str) -> str:
+    info = referentiel().get(code)
+    section = info.section if info else ""
+    return "bilan" if section.startswith("3") else "resultats" if section == "4" else "autre"
 
 
 def _completer(

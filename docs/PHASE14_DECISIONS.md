@@ -36,6 +36,28 @@ les questions au client. Aucune IA (décision du 07/12/2026) : règles codées u
 - Rubriques 664-667 / 764-768 du PCMN : statut passé de A_VERIFIER à VERIFIE (rubriques BNB
   664/7 et 764/8 des modèles officiels, liste PCMN du processus OPTIVY §3.2).
 
+### Bilan (vérifié sur quatre bilans réels, 09/12/2026)
+
+- **Date** : « À la date du JJ/MM/AAAA » = date de clôture ; exercice de 12 mois supposé
+  (début non indiqué), signalé.
+- **Codes du document** : « 47/8 » = 47/48, « 490/1/6 » = 490/1. Un total du document sans
+  détail des comptes (report du résultat 14 présenté en lignes sans numéro, rubrique sans
+  comptes) est repris tel quel ; un agrégat n'est recalculé que si l'une de ses composantes est
+  présente.
+- **Reclassements** (compensation interdite entre créances et dettes, PCMN) :
+  - clients, fournisseurs et valeurs disponibles : sur le **solde net de la rubrique** ; le
+    compte de réductions de valeur 409 et les sous-comptes de paiements en circulation d'une
+    banque font partie de la rubrique (sinon ils seraient reclassés à tort au passif) ;
+  - dette diverse (48) de solde débiteur (compte courant d'administrateur débiteur) :
+    **compte par compte** vers les autres créances (41).
+- **Comptes sans rubrique** (compte d'attente 499) : non importés, montant signalé ; le bilan
+  importé est déséquilibré d'autant jusqu'au classement à l'étape Validation.
+- **Contrôles** : équilibre, total de l'actif et total du passif (après reclassements et hors
+  comptes sans rubrique), capitaux propres 10/15 = document. Les quatre bilans réels concordent
+  à 1 € près.
+- Un document d'un seul état n'est pas signalé « rubriques clés absentes » pour l'autre état :
+  celui-ci figure dans les informations manquantes.
+
 ## 2. État non fourni = inconnu (`core/comptes.py`)
 
 Un exercice sans aucune rubrique du bilan (par exemple issu d'un compte de résultats seul) a ses
@@ -69,7 +91,11 @@ premières questions au client : carte « Informations comptables demandées » 
 brouillon d'e-mail, liste de la page Retraitements. Une réponse saisie les marque « Réponse
 reçue ». Rien n'est estimé à la place d'une donnée manquante.
 
-## 4. Hypothèses à valider
+## 4. Hypothèses
+
+Validées le 09/12/2026 (1 à 4, 6 et 7 ; un dépôt BNB l'emporte **toujours**) ; la lecture du
+bilan (5) a été vérifiée sur les bilans réels transmis. Restent à valider : les règles de
+reclassement du bilan (§1, « Bilan ») et le non-import du compte d'attente 499.
 
 1. Sans détail des comptes, les sous-rubriques mixtes de l'ancien schéma (762, 763, 764/9, 662,
    663, 664/8, 669) sont rattachées à l'exploitation (76A / 66A) : signalé, confiance 0,7.
@@ -77,8 +103,8 @@ reçue ». Rien n'est estimé à la place d'une donnée manquante.
 3. Document daté d'une année seule → exercice civil, ou rattaché à l'exercice du dossier clôturé
    la même année.
 4. Rang de fiabilité égal à la balance : un dépôt BNB l'emporte toujours.
-5. Lecture d'un **bilan** PDF de logiciel comptable : prévue (sections actif / passif, mêmes
-   règles), mais **non testée sur un exemplaire réel** ; signalée « à valider » à l'import.
+5. Lecture d'un **bilan** PDF de logiciel comptable : vérifiée sur quatre bilans réels
+   (totaux de l'actif, du passif et capitaux propres identiques au document).
 6. Le schéma produit est l'abrégé 2020+ : 74 et 76A sont compris dans la marge brute 9900 (comme
    en abrégé BNB) et ne sont pas repris séparément.
 7. Seuils des informations manquantes : 3 exercices minimum, 12 mois d'ancienneté maximum.

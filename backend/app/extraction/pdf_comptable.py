@@ -33,7 +33,7 @@ import io
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pdfplumber
@@ -75,8 +75,22 @@ MIN_RUBRIQUES = 5  # lignes « code - libellé » pour reconnaître le document
 
 MOTIF_MONTANT = re.compile(r"^\(?-?[\d.]+,\d{2}\)?€?$")
 MOTIF_COMPTE = re.compile(r"^(\d{6,10})\s+(?!-)(.*)$")
-MOTIF_RUBRIQUE = re.compile(r"^(Total\s+)?(\d{2,4}(?:/\d{1,4})?[AB]?P?)\s+-\s+(.*)$")
+MOTIF_RUBRIQUE = re.compile(r"^(Total\s+)?(\d{2,4}(?:/\d{1,4}){0,2}[AB]?P?)\s+-\s+(.*)$")
+#: rubriques du bilan présentées sous un autre code que celui des modèles BNB 2020+
+ALIAS_BILAN = {"47/8": "47/48", "490/1/6": "490/1"}
+#: reclassements faits sur le solde net de la rubrique (et non compte par compte) : un compte de
+#: réductions de valeur (409) ou un sous-compte de paiements en circulation d'une banque fait
+#: partie de la rubrique ; seul le solde net de sens contraire est reclassé (PCMN, notes 14, 18,
+#: 21 ; compensation interdite entre créances et dettes)
+RECLASSEMENTS_NETS = (
+    ("40", "440/4", "créances commerciales de solde net créditeur → dettes commerciales"),
+    ("440/4", "40", "fournisseurs de solde net débiteur → créances commerciales"),
+    ("54/58", "430/8", "valeurs disponibles de solde net créditeur → dettes financières"),
+)
+MOTIF_TOTAL_GENERAL = re.compile(r"^TOTAL\s+(?:DE\s+L'|DU\s+)?(ACTIF|PASSIF)\b", re.I)
 MOTIF_ANNEE = re.compile(r"^(20\d{2})$")
+#: bilan « À la date du 31/12/2023 » : date de clôture explicite, début non indiqué
+MOTIF_A_LA_DATE = re.compile(r"(?:À|A) la date du\s+(\d{1,2}/\d{1,2}/\d{4})", re.I)
 MOTIF_TVA = re.compile(
     r"(?:VAT|TVA|BTW)\s*(?:n°|nr)?\s*:?\s*BE\s*0?(\d{3})\.?(\d{3})\.?(\d{3})", re.I
 )
@@ -147,6 +161,9 @@ class Lecture:
     annee: int | None
     periode: tuple[date, date] | None
     bce: str | None
+    cloture: date | None = None  # « À la date du … » (bilan)
+    #: « TOTAL DE L'ACTIF » / « TOTAL DU PASSIF » du document (contrôle du bilan)
+    totaux_generaux: dict[str, Decimal] = field(default_factory=dict)
     lignes: list[Ligne] = field(default_factory=list)
 
 
@@ -187,7 +204,7 @@ def _lignes_page(
     return resultat
 
 
-def lire(contenu: bytes) -> Lecture:  # noqa: PLR0912 — une règle de lecture par cas de ligne
+def lire(contenu: bytes) -> Lecture:  # noqa: PLR0912, PLR0915 — une règle par cas de ligne
     with pdfplumber.open(io.BytesIO(contenu)) as pdf:
         pages = list(pdf.pages)
         if not pages:
@@ -207,12 +224,18 @@ def lire(contenu: bytes) -> Lecture:  # noqa: PLR0912 — une règle de lecture 
         t = MOTIF_TVA.search(tete)
         bce = f"0{t.group(1)}{t.group(2)}{t.group(3)}"[-10:] if t else None
         lecture = Lecture(type_document, annee, periode, bce)
+        a = MOTIF_A_LA_DATE.search(tete)
+        if a is not None:
+            lecture.cloture = lire_date(a.group(1))
         section = "actif" if type_document == "bilan" else "resultats"
         en_attente: Ligne | None = None
         rubrique: str | None = None
         for i, page in enumerate(pages, start=1):
             for texte, montant, bbox, brut in _lignes_page(page):
                 bas = texte.lower()
+                t_gen = MOTIF_TOTAL_GENERAL.match(texte)
+                if t_gen is not None and montant is not None:
+                    lecture.totaux_generaux[t_gen.group(1).lower()] = montant
                 if bas.startswith("affectations et prélèvements"):
                     section = "affectations"
                 elif type_document == "bilan" and bas.startswith(("passif", "total passif")):
@@ -287,6 +310,69 @@ def _solde(ligne: Ligne, montant: Decimal) -> Decimal:
     return montant if charge else -montant
 
 
+def _controler_bilan(  # noqa: PLR0913, PLR0917
+    resultat: ResultatExtraction,
+    valeurs: dict[str, Decimal],
+    lecture: Lecture,
+    totaux_doc: dict[str, Decimal],
+    montant_reclasse: Decimal,
+    reclasses: list[str],
+    hors_rubrique: dict[str, Decimal],
+) -> None:
+    """Équilibre, totaux généraux et capitaux propres recalculés contre le document.
+
+    Les comptes sans rubrique BNB (compte d'attente 499…) ne sont pas importés : les totaux
+    attendus en sont diminués, et l'écart est signalé pour qu'ils soient classés à la main.
+    """
+    if reclasses:
+        resultat.alerter(
+            "pdf_comptable_reclassements",
+            NiveauAlerte.INFO,
+            "Reclassements du schéma légal (compensation interdite entre créances et dettes, "
+            f"PCMN) : {'; '.join(reclasses[:8])}. Les totaux de l'actif et du passif augmentent "
+            f"de {montant_reclasse} € par rapport au document.",
+        )
+    ecarts = []
+    actif, passif = valeurs.get("20/58"), valeurs.get("10/49")
+    hors = hors_rubrique["actif"] - hors_rubrique["passif"]
+    if actif is not None and passif is not None and abs(actif - passif + hors) > TOLERANCE:
+        ecarts.append(f"actif {actif} € / passif {passif} €")
+    for cle, code in (("actif", "20/58"), ("passif", "10/49")):
+        attendu = lecture.totaux_generaux.get(cle)
+        if attendu is not None and code in valeurs:
+            attendu = attendu - hors_rubrique[cle]
+            if abs(valeurs[code] - (attendu + montant_reclasse)) > TOLERANCE:
+                ecarts.append(f"{code} recalculé {valeurs[code]} € / total du document {attendu} €")
+    if "10/15" in totaux_doc and "10/15" in valeurs:
+        if abs(valeurs["10/15"] - totaux_doc["10/15"]) > TOLERANCE:
+            ecarts.append(
+                f"10/15 recalculé {valeurs['10/15']} € / document {totaux_doc['10/15']} €"
+            )
+    if ecarts:
+        resultat.alerter(
+            "pdf_comptable_controle",
+            NiveauAlerte.CRITIQUE,
+            "Bilan recalculé différent du document : "
+            + " ; ".join(ecarts)
+            + ". Vérifiez l'extraction à l'étape Validation.",
+        )
+    else:
+        resultat.alerter(
+            "pdf_comptable_controle_ok",
+            NiveauAlerte.INFO,
+            "Contrôles conformes : bilan équilibré ; total de l'actif, total du passif et capitaux "
+            "propres recalculés égaux au document (à 1 € près, après reclassements).",
+        )
+    if any(hors_rubrique.values()):
+        resultat.alerter(
+            "pdf_comptable_hors_rubrique",
+            NiveauAlerte.ATTENTION,
+            "Comptes sans rubrique du schéma légal non importés (compte d'attente…) : "
+            f"{hors_rubrique['actif']} € à l'actif, {hors_rubrique['passif']} € au passif. Le "
+            "bilan importé est déséquilibré d'autant : classez-les à l'étape Validation.",
+        )
+
+
 def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtraction:  # noqa: PLR0912, PLR0914, PLR0915
     lecture = lire(contenu)
     resultat = ResultatExtraction(
@@ -294,6 +380,15 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
     )
     if lecture.periode is not None:
         debut, cloture = lecture.periode
+    elif lecture.cloture is not None:
+        cloture = lecture.cloture
+        debut = date(cloture.year - 1, cloture.month, cloture.day) + timedelta(days=1)
+        resultat.alerter(
+            "pdf_comptable_debut_suppose",
+            NiveauAlerte.INFO,
+            f"Bilan au {cloture:%d/%m/%Y} : exercice de 12 mois supposé (début non indiqué). À "
+            "l'import, il complète l'exercice du dossier clôturé à cette date.",
+        )
     elif lecture.annee is not None:
         debut, cloture = date(lecture.annee, 1, 1), date(lecture.annee, 12, 31)
         resultat.alerter(
@@ -313,6 +408,8 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
         m = MOTIF_RUBRIQUE.match(ligne.texte)
         if m is not None:
             code = m.group(2)
+            if lecture.type_document == "bilan":
+                code = ALIAS_BILAN.get(code, code)
             if ligne.montant is None:
                 continue
             if ligne.section == "affectations" and code in ("9905", "9906"):
@@ -330,16 +427,35 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
 
     rubriques: dict[str, Rubrique] = {}
     non_rattaches: list[str] = []
-    avec_capital = any(x.numero.startswith("100") and x.solde for x, _ in comptes)
+    avec_capital = any(x.numero.startswith("100") and x.solde for x, _ in comptes) or any(
+        doc[c].montant for c in ("100", "10") if c in doc
+    )
     rubriques_detaillees: set[str] = set()
+    reclasses: list[str] = []
+    montant_reclasse = ZERO
+    #: comptes du bilan sans rubrique (499 compte d'attente…) : montant par section
+    hors_rubrique = {"actif": ZERO, "passif": ZERO}
     for compte, ligne in comptes:
         corr = correspondance(compte.numero)
         if corr is None:
             non_rattaches.append(f"{compte.numero} {compte.libelle}")
+            if ligne.section in hors_rubrique:
+                hors_rubrique[ligne.section] += ligne.montant or ZERO
             continue
-        code, _motif = _code_compte(compte, corr, avec_capital)
+        if corr.code is not None:
+            rubriques_detaillees.add(corr.code)  # détaillée même si le compte est reclassé
+        if compte.numero.startswith(("40", "44", "55", "57", "58")):
+            code, motif = corr.code, None  # reclassement sur le solde net de la rubrique
+        elif compte.numero.startswith("48") and compte.solde > 0:
+            code, motif = "41", "dette diverse débitrice → autres créances (41)"
+        else:
+            code, motif = _code_compte(compte, corr, avec_capital)
         if code is None:
             continue
+        if motif is not None and lecture.type_document == "bilan":
+            reclasses.append(f"{compte.numero} ({motif})")
+            if code == "41":
+                montant_reclasse += compte.solde
         debit = correspondance_code(code)
         debit = corr.debit if debit is None else debit
         r = rubriques.setdefault(code, Rubrique(page=ligne.page, bbox=ligne.bbox))
@@ -347,6 +463,20 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
         r.origines.append(compte.numero)
         r.hypothese |= corr.a_verifier
         rubriques_detaillees.add(code)
+
+    if lecture.type_document == "bilan":
+        for depuis, vers, motif in RECLASSEMENTS_NETS:
+            r_depuis = rubriques.get(depuis)
+            if r_depuis is not None and r_depuis.valeur < 0:
+                r_vers = rubriques.setdefault(
+                    vers, Rubrique(page=r_depuis.page, bbox=r_depuis.bbox)
+                )
+                r_vers.valeur += -r_depuis.valeur
+                r_vers.origines.append(f"solde net de {depuis}")
+                rubriques_detaillees.add(vers)
+                reclasses.append(f"{depuis} ({motif} : {-r_depuis.valeur} €)")
+                montant_reclasse += -r_depuis.valeur
+                r_depuis.valeur = ZERO
 
     # Rubriques sans détail des comptes : montant du document (ancien schéma converti)
     def ajouter_doc(code_doc: str, cible: str, hypothese: bool) -> None:
@@ -413,6 +543,8 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
     if lecture.type_document == "resultats" and RUBRIQUES_AFFECTATION & set(valeurs):
         etapes = etapes + AGREGATS_AFFECTATION
     for code, termes in etapes:
+        if code in valeurs and not any(t in valeurs for _, t in termes):
+            continue  # total du document sans détail : repris tel quel
         valeurs[code] = sum((s * valeurs.get(t, ZERO) for s, t in termes), ZERO)
         calculs[code] = " ".join(f"{'+' if s > 0 else '−'} {t}" for s, t in termes).removeprefix(
             "+ "
@@ -457,6 +589,10 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
                 "18/12/2015). Le 9901 importé inclut donc les non-récurrents d'exploitation, que "
                 "le pont normatif exclut de l'EBITDA.",
             )
+    if lecture.type_document == "bilan":
+        _controler_bilan(
+            resultat, valeurs, lecture, totaux_doc, montant_reclasse, reclasses, hors_rubrique
+        )
     hypotheses = sorted(k for k, r in rubriques.items() if r.hypothese)
     if hypotheses:
         resultat.alerter(
@@ -477,13 +613,6 @@ def extraire_pdf_comptable(contenu: bytes, nom_fichier: str) -> ResultatExtracti
             NiveauAlerte.INFO,
             "Compte de résultats seul : le bilan de cet exercice doit venir d'un dépôt BNB ou "
             "d'un bilan détaillé (sinon les rubriques du bilan restent inconnues, jamais nulles).",
-        )
-    else:
-        resultat.alerter(
-            "pdf_comptable_bilan_a_valider",
-            NiveauAlerte.ATTENTION,
-            "Bilan lu dans un document comptable : signes déduits des sections actif / passif. "
-            "Contrôlez l'équilibre et les totaux à l'étape Validation.",
         )
 
     exercice = ExerciceExtrait(

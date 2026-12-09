@@ -262,3 +262,21 @@ def test_donnees_manquantes_et_questions_client(client: TestClient) -> None:
     analyse = client.get(f"/api/dossiers/{did}/analyse").json()
     bilan = next(d for d in analyse["donnees_manquantes"] if d["id"] == "comptes_bilan_2024-12-31")
     assert bilan["incluse"] and bilan["repondue"]
+
+
+def test_compte_de_resultats_et_bilan_pdf(client: TestClient) -> None:
+    """Compte de résultats et bilan du même exercice : un seul exercice complet, sans
+    information manquante sur le bilan."""
+    from tests.pdf_comptable_fictif import BILAN, DETAILLE, ENTETE_BILAN, pdf
+
+    did = _dossier(client, bce=None)
+    _importer(
+        client, did, ("cr_2024.pdf", pdf(DETAILLE)), ("bilan_2024.pdf", pdf(BILAN, ENTETE_BILAN))
+    )
+    analyse = client.get(f"/api/dossiers/{did}/analyse").json()
+    assert [e["date_cloture"] for e in analyse["exercices"]] == ["2024-12-31"]
+    agregats = analyse["agregats"]["2024-12-31"]
+    assert agregats["capitaux_propres"]["valeur"] == "270000.00"
+    assert agregats["ebitda"]["valeur"] == "131000.00"
+    ids = {d["id"] for d in analyse["donnees_manquantes"]}
+    assert "comptes_bilan_2024-12-31" not in ids and "comptes_exercices_anterieurs" in ids
