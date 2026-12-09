@@ -24,7 +24,7 @@
 | 14 — Comptes de logiciel comptable en PDF, informations manquantes à l'import | Validée |
 | 15 — Passage valeur d'entreprise → titres (trésorerie minimale, dettes assimilées), sensibilité | Validée |
 | 16 — Paramètres de marché en un clic, patrimoine important (détection, préréglage), preuve M2 | En attente de validation |
-| 17 — Cahiers de mission d'expertise préremplis (immobilier, matériel et mobilier) | En attente de validation |
+| 17 — Valeur de marché de l'immobilier et du mobilier (M2), demande au client, cahiers de mission | En attente de validation |
 
 Livrables de la phase 0 :
 - `docs/PLAN_ARCHITECTURE.md` — plan d'architecture détaillé
@@ -213,9 +213,12 @@ dossier sourcées) ; taux légaux « à vérifier » avec lien officiel ; carte
 `Analyse.patrimoine`, préréglage `patrimonial`, bandeau `components/ProfilPatrimonial.tsx` ;
 8199 / 8329 reconstitués des comptes 22 à 27 (bilan PDF) ; annexe inconnue sans dépôt BNB
 (`ComptesExercice.depot_publie`). M2 : `PosteActif.preuve`, alerte `preuve_reevaluations`.
-Cahiers de mission d'expertise (phase 17) : `rapport/mission_expertise.py` (`construire_mission` pur,
+Valeur de marché (phase 17) : `methodes/valeurs_marche.py` (lignes 22 à 27, `appliquer` → postes de
+toutes les instances M2), API `GET|PUT /dossiers/{id}/valeurs-marche`, carte
+`components/methodes/ValeursMarche.tsx` ; `ProfilPatrimonial.methode_patrimoniale_retenue` ; demandes
+`comptes_expertise_{immobiliere,mobilier}` ; alerte M2 `valeurs_marche`. Cahiers de mission : `rapport/mission_expertise.py` (`construire_mission` pur,
 `generer_docx` avec python-docx), API `GET /dossiers/{id}/mission-expertise-{immobilier|mobilier}.docx`,
-boutons `components/MissionExpertise.tsx` (Import, éditeur M2).
+liens `components/MissionExpertise.tsx`.
 Test de bout en bout : `frontend/e2e/parcours.spec.ts`, `frontend/playwright.config.ts` ; données
 fictives `frontend/e2e/donnees/` régénérées par `backend/.venv/bin/python tools/generer_donnees_e2e.py`.
 Fixtures d'interface : `frontend/src/test-fixtures/{analyse,evaluation,synthese}.json`, régénérées par

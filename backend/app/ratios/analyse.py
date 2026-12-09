@@ -27,7 +27,11 @@ from app.retraitements.moyenne import (
     normalisation_retenue,
 )
 from app.retraitements.normalisation import SyntheseNormative, TauxImpot, synthese_normative
-from app.retraitements.patrimoine import ProfilPatrimonial, profil_patrimonial
+from app.retraitements.patrimoine import (
+    ProfilPatrimonial,
+    methode_patrimoniale_retenue,
+    profil_patrimonial,
+)
 from app.retraitements.qoe_modele import AnalyseQoE, Seuils
 from app.retraitements.qoe_synthese import analyser_qoe
 
@@ -70,6 +74,25 @@ def fenetre(dossier: Dossier) -> list[ComptesExercice]:
     return [ComptesExercice(e) for e in tous[-FENETRE:]]
 
 
+def _expertises(
+    d: ComptesExercice | None, m2_retenue: bool, seuil_amortissement: Decimal
+) -> tuple[bool, bool]:
+    """Méthode patrimoniale retenue : valeurs de marché à obtenir pour l'immobilier (22) et pour
+    le matériel et le mobilier (23 à 27, ou biens largement amortis encore à l'actif)."""
+    if d is None or not m2_retenue or not d.a_bilan:
+        return False, False
+    zero = Decimal(0)
+    immeuble = d.valeur("22") or zero
+    corporel = d.valeur("22/27") or zero
+    acquisition, amorti = d.valeur("8199") or zero, d.valeur("8329") or zero
+    materiel = (
+        corporel > immeuble
+        or any(d.valeur(c) for c in ("23", "24", "25", "26", "27"))
+        or (acquisition > 0 and amorti / acquisition >= seuil_amortissement)
+    )
+    return immeuble > 0, materiel
+
+
 def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
     hyp = hypotheses_effectives(parametres, dossier)
     tous = sorted(dossier.exercices, key=lambda e: e.date_cloture)
@@ -101,11 +124,16 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         seuil_amortissement=valeur(hyp, "seuil_patrimoine_amortissement", Decimal("0.7"))
         or Decimal("0.7"),
     )
+    seuil_amort = valeur(hyp, "seuil_patrimoine_amortissement", Decimal("0.7")) or Decimal("0.7")
+    m2 = methode_patrimoniale_retenue(dossier, resultat.patrimoine.detecte)
+    resultat.patrimoine.methode_patrimoniale_retenue = m2
+    immo, mobilier = _expertises(comptes[-1] if comptes else None, m2, seuil_amort)
     resultat.donnees_manquantes = donnees_manquantes(
         comptes,
         date_evaluation=dossier.contexte.date_evaluation,
         questionnaire=dossier.questionnaire,
-        expertise_immobiliere=resultat.patrimoine.expertise_recommandee,
+        expertise_immobiliere=resultat.patrimoine.expertise_recommandee or immo,
+        expertise_mobilier=mobilier,
     )
     if not retenus:
         return resultat

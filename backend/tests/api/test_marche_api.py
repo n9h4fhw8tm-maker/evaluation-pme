@@ -54,3 +54,34 @@ def test_telecharger_mission_expertise(client: TestClient) -> None:
         assert f"mission_expertise_{type_}_" in r.headers["content-disposition"]
         assert r.content[:2] == b"PK"
     assert client.get(f"/api/dossiers/{did}/mission-expertise-autre.docx").status_code == 422
+
+
+def test_valeurs_marche_saisie_par_l_api(client: TestClient) -> None:
+    did = _dossier(client)
+    vm = client.get(f"/api/dossiers/{did}/valeurs-marche").json()
+    assert vm["instances"] and vm["lignes"] == []
+    r = client.put(
+        f"/api/dossiers/{did}/valeurs-marche",
+        json={
+            "saisies": [
+                {
+                    "code": "22",
+                    "valeur_marche": "250000",
+                    "source": "Expertise du 31/12/2025",
+                    "preuve": "expertise_independante",
+                }
+            ]
+        },
+    )
+    assert r.status_code == 200
+    ligne = r.json()["lignes"][0]
+    assert ligne["code"] == "22" and ligne["valeur_marche"] == "250000"
+    assert ligne["source"] == "Expertise du 31/12/2025"
+    # la sélection proposée est enregistrée avec la valeur saisie
+    ev = client.get(f"/api/dossiers/{did}/evaluation").json()
+    assert ev["configs_enregistrees"] is True
+    nombre = client.put(
+        f"/api/dossiers/{did}/valeurs-marche",
+        json={"saisies": [{"code": "22", "valeur_marche": 1.5}]},
+    )
+    assert nombre.status_code == 422

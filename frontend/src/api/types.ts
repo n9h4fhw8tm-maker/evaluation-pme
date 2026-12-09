@@ -457,8 +457,42 @@ export interface PropositionsMarche {
 }
 
 /** Société à patrimoine important (phase 16). */
+/** Valeur de marché de l'immobilier et du mobilier dans l'actif net corrigé (M2). */
+export type PreuveValeur =
+  | "expertise_independante"
+  | "estimation_societe"
+  | "estimation_analyste";
+
+export interface LigneValeurMarche {
+  code: string;
+  libelle: string;
+  categorie: "immobilier" | "mobilier" | "mixte";
+  valeur_comptable: string;
+  taux_amortissement: string | null;
+  valeur_marche: string | null;
+  source: string | null;
+  preuve: PreuveValeur | null;
+  demande: string;
+}
+
+export interface ValeursMarche {
+  methode_patrimoniale_retenue: boolean;
+  instances: string[];
+  lignes: LigneValeurMarche[];
+  plus_value: string;
+  manquantes: number;
+}
+
+export interface SaisieValeurMarche {
+  code: string;
+  valeur_marche: string | null;
+  source: string | null;
+  preuve: PreuveValeur | null;
+}
+
 export interface ProfilPatrimonial {
   detecte: boolean;
+  methode_patrimoniale_retenue?: boolean;
   signaux: { code: string; constat: string }[];
   expertise_recommandee: boolean;
   recommandation: string | null;

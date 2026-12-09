@@ -19,6 +19,7 @@ import type {
 import { DetailCalcul, Infobulle } from "@/components/Infobulle";
 import { EditeurM2 } from "@/components/methodes/EditeurM2";
 import { MiseAJourMarche } from "@/components/methodes/MiseAJourMarche";
+import { ValeursMarche } from "@/components/methodes/ValeursMarche";
 import { EditeurM3 } from "@/components/methodes/EditeurM3";
 import { EditeurM4 } from "@/components/methodes/EditeurM4";
 import {
@@ -74,6 +75,7 @@ export function Methodes() {
   const intermediaires = ev.resultats.filter((r) => r.intermediaire);
   return (
     <div className="space-y-4">
+      <ValeursMarche did={did} />
       <ParametresMarche did={did} />
       <MiseAJourMarche did={did} />
       {actives.length === 0 ? (

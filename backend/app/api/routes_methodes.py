@@ -10,9 +10,10 @@ from app.api.deps import ParametresDep, SessionDep
 from app.core.types import Modele
 from app.methodes.import_csv import ResultatImportCsv, importer_comparables, importer_transactions
 from app.methodes.marche_wallon import ReperesMarcheWallon, reperes_marche_wallon
-from app.methodes.moteur import Evaluation, evaluation_dossier
+from app.methodes.moteur import Evaluation, contexte, evaluation_dossier
 from app.methodes.presets import LIBELLES, Prereglage
 from app.methodes.secteurs import Referentiel, referentiel_secteurs
+from app.methodes.valeurs_marche import SaisieValeurMarche, ValeursMarche, appliquer, valeurs_marche
 from app.models.dossier import MethodeConfig
 from app.ratios.analyse import analyser
 from app.services import depot_dossiers
@@ -43,6 +44,53 @@ def _evaluation(session: SessionDep, parametres: ParametresDep, dossier_id: int)
     except DossierIntrouvableError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
     return evaluation_dossier(dossier, analyser(dossier, parametres))
+
+
+class SaisiesValeursMarche(Modele):
+    saisies: list[SaisieValeurMarche]
+
+
+def _valeurs_marche(
+    session: SessionDep, parametres: ParametresDep, dossier_id: int
+) -> tuple[ValeursMarche, Evaluation]:
+    try:
+        dossier = depot_dossiers.lire(session, dossier_id)
+    except DossierIntrouvableError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+    analyse = analyser(dossier, parametres)
+    ev = evaluation_dossier(dossier, analyse)
+    vm = valeurs_marche(
+        contexte(dossier, analyse), ev.configs, analyse.patrimoine.methode_patrimoniale_retenue
+    )
+    return vm, ev
+
+
+@router.get("/dossiers/{dossier_id}/valeurs-marche", response_model=ValeursMarche)
+def lire_valeurs_marche(
+    session: SessionDep, parametres: ParametresDep, dossier_id: int
+) -> ValeursMarche:
+    """Immobilier, matériel et mobilier : valeur comptable et valeur de marché retenue (M2)."""
+    return _valeurs_marche(session, parametres, dossier_id)[0]
+
+
+@router.put("/dossiers/{dossier_id}/valeurs-marche", response_model=ValeursMarche)
+def enregistrer_valeurs_marche(
+    session: SessionDep, parametres: ParametresDep, dossier_id: int, corps: SaisiesValeursMarche
+) -> ValeursMarche:
+    """Valeurs de marché saisies : valeur corrigée des postes de l'actif net corrigé (M2). Une
+    sélection seulement proposée est enregistrée telle quelle avec ces valeurs."""
+    try:
+        d = depot_dossiers.lire(session, dossier_id)
+    except DossierIntrouvableError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, str(exc)) from None
+    analyse = analyser(d, parametres)
+    ev = evaluation_dossier(d, analyse)
+    configs = appliquer(contexte(d, analyse), ev.configs, corps.saisies)
+    try:
+        service.enregistrer(session, dossier_id, configs, ev.prereglage)
+    except SelectionInvalideError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from None
+    return _valeurs_marche(session, parametres, dossier_id)[0]
 
 
 @router.get("/dossiers/{dossier_id}/evaluation", response_model=Evaluation)

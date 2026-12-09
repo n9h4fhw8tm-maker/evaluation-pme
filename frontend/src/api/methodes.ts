@@ -3,6 +3,8 @@ import { api } from "./client";
 import { recalculerDossier } from "./recalcul";
 import { cles } from "./dossiers";
 import type {
+  SaisieValeurMarche,
+  ValeursMarche,
   Dossier,
   Evaluation,
   HypotheseEffective,
@@ -118,6 +120,25 @@ export function useAppliquerParametresMarche(did: number) {
       ),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ["parametres-marche", did] });
+      recalculerDossier(qc, did);
+    },
+  });
+}
+
+export function useValeursMarche(did: number) {
+  return useQuery({
+    queryKey: ["valeurs-marche", did],
+    queryFn: () => api.get<ValeursMarche>(`/dossiers/${did}/valeurs-marche`),
+  });
+}
+
+export function useEnregistrerValeursMarche(did: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (saisies: SaisieValeurMarche[]) =>
+      api.put<ValeursMarche>(`/dossiers/${did}/valeurs-marche`, { saisies }),
+    onSuccess: (vm) => {
+      qc.setQueryData(["valeurs-marche", did], vm);
       recalculerDossier(qc, did);
     },
   });

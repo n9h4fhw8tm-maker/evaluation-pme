@@ -3481,6 +3481,7 @@
  ],
  "patrimoine": {
   "detecte": false,
+  "methode_patrimoniale_retenue": false,
   "signaux": [],
   "expertise_recommandee": false,
   "recommandation": null

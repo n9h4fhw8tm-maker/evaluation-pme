@@ -24,6 +24,8 @@ from pydantic import Field
 from app.core.comptes import ComptesExercice
 from app.core.decimal_utils import ZERO, texte_entier, texte_pourcentage
 from app.core.types import Modele
+from app.methodes.presets import PREREGLAGES, prereglage_propose
+from app.models.dossier import Dossier
 
 
 class SignalPatrimoine(Modele):
@@ -33,6 +35,8 @@ class SignalPatrimoine(Modele):
 
 class ProfilPatrimonial(Modele):
     detecte: bool = False
+    #: actif net corrigé (M2) retenu avec un poids : sélection enregistrée, ou préréglage proposé
+    methode_patrimoniale_retenue: bool = False
     signaux: list[SignalPatrimoine] = Field(default_factory=list)
     expertise_recommandee: bool = False
     recommandation: str | None = None
@@ -103,3 +107,13 @@ def profil_patrimonial(
             )
         )
     return p
+
+
+def methode_patrimoniale_retenue(dossier: Dossier, patrimonial: bool) -> bool:
+    """L'actif net corrigé (M2) entre dans la valeur : poids > 0 dans la sélection enregistrée
+    ou, à défaut de sélection, dans le préréglage proposé."""
+    if dossier.methodes:
+        return any(c.methode_id == "M2" and c.active and c.poids > 0 for c in dossier.methodes)
+    ctx = dossier.contexte
+    propose = prereglage_propose(ctx.profil, ctx.objet, patrimonial)
+    return any(mid == "M2" and poids > 0 for mid, poids in PREREGLAGES[propose].values())

@@ -13,6 +13,7 @@ const DERIVEES = [
   "synthese",
   "courriel",
   "sensibilite",
+  "valeurs-marche",
 ] as const;
 
 export function recalculerDossier(qc: QueryClient, did: number): void {

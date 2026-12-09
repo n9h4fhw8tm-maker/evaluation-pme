@@ -1,18 +1,39 @@
-# Phase 17 — Cahiers de mission d'expertise (immobilier, matériel et mobilier)
+# Phase 17 — Valeur de marché de l'immobilier et du mobilier (méthode patrimoniale), cahiers de mission
+
+## 0. Saisie de la valeur de marché (demande du 09/12/2026, objectif principal)
+
+Quand l'actif net corrigé (M2) est retenu, l'outil repère l'immobilier (22) et le matériel et le
+mobilier (23 à 27 ; 22/27 si le bilan ne les détaille pas) et demande leur valeur de marché :
+- carte « Valeur de marché de l'immobilier et du mobilier » (écran Méthodes, `#valeurs-marche`) :
+  valeur comptable, valeur de marché, source, niveau de preuve ; l'enregistrement met à jour la
+  valeur corrigée des postes de toutes les instances de M2 (`methodes/valeurs_marche.py`, API
+  `GET|PUT /dossiers/{id}/valeurs-marche`) ; une sélection seulement proposée est alors
+  enregistrée ; la fiscalité latente est calculée par M2 ;
+- un bien totalement amorti (valeur comptable nulle) peut recevoir une valeur de marché ;
+- « Demander au client » : demandes `comptes_expertise_immobiliere` et
+  `comptes_expertise_mobilier` (questionnaire et brouillon d'e-mail), proposées quand la méthode
+  patrimoniale est retenue (`retraitements/patrimoine.methode_patrimoniale_retenue` : poids de
+  M2 > 0 dans la sélection enregistrée ou le préréglage proposé) ;
+- alerte M2 `valeurs_marche` tant qu'un poste corporel non nul reste à sa valeur comptable ;
+- bandeau « Patrimoine important » de l'écran Import : lien vers la carte.
+
+Comme dans un rapport de réviseur, l'ANCC additionne alors la valeur d'expertise de l'immobilier
+et la valeur de marché du matériel, chacune nette de la fiscalité latente sur sa plus-value.
+
 
 Demande du 09/12/2026 : à partir d'expertises reçues, proposer un document téléchargeable qui
 présélectionne les informations nécessaires pour valoriser l'immobilier et le matériel / mobilier
 de la société (actif net comptable corrigé, méthode patrimoniale), sur la base des meilleures
 pratiques d'expertise.
 
-## 1. Ce qui est produit
+## 1. Cahiers de mission (complément facultatif)
 
 - `backend/app/rapport/mission_expertise.py` : `construire_mission(dossier, "immobilier" |
   "mobilier")` (fonction pure, modèle `Mission`) et `generer_docx()` (Word modifiable,
   python-docx).
 - API `GET /dossiers/{id}/mission-expertise-{immobilier|mobilier}.docx`.
-- Boutons de téléchargement : bandeau « Patrimoine important détecté » et demande
-  « expertise immobilière » de l'écran Import ; éditeur de l'actif net corrigé (M2).
+- Liens de téléchargement : carte de saisie (avec la demande au client) et demande
+  « expertise immobilière » de l'écran Import.
 
 Contenu de chaque cahier :
 1. Données du dossier préremplies : société, forme, BCE, siège, objet de l'évaluation, **date de
@@ -43,6 +64,9 @@ Contenu de chaque cahier :
   la société » dans M2, phase 16).
 
 ## 3. Hypothèses (à valider)
+
+0. Méthode patrimoniale « retenue » = M2 avec un poids > 0 (sélection enregistrée ou préréglage
+   proposé) ; la saisie s'applique aussi à la variante liquidative (décotes en plus).
 
 1. Format Word modifiable (l'analyste complète l'adresse et les parcelles, puis l'envoie).
 2. Les trois derniers exercices importés sont repris ; un exercice reconstitué d'un comparatif

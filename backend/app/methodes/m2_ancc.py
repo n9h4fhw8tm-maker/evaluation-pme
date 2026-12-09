@@ -64,6 +64,8 @@ ENFANTS = {
     "29/58": ("29", "3", "40/41", "50/53", "54/58", "490/1"),
     "40/41": ("40", "41"),
 }
+#: immobilisations corporelles : immobilier (22), matériel et mobilier (23 à 27)
+CORPORELS = {"22/27", "22", "23", "24", "25", "26", "27"}
 CIRCULANTS = {"29/58", "29", "3", "40/41", "40", "41", "50/53", "54/58", "490/1"}
 SEUIL_CAPITALISTIQUE = Decimal("0.25")  # (21/28 + 3) ÷ 20/58 : en dessous, peu capitalistique
 
@@ -338,6 +340,21 @@ class ActifNetCorrige:
                 NiveauAlerte.ATTENTION,
                 f"Les postes repris totalisent {total_postes} € pour un total de l'actif de "
                 f"{total_actif} € : ajoutez les postes manquants.",
+            )
+        corporels = [
+            p
+            for p in prm.postes
+            if p.code in CORPORELS and p.valeur_corrigee is None and (d.valeur(p.code) or ZERO) > 0
+        ]
+        if corporels:
+            total = sum((d.valeur(p.code) or ZERO for p in corporels), ZERO)
+            resultat.alerter(
+                "valeurs_marche",
+                NiveauAlerte.ATTENTION,
+                f"Immobilisations corporelles reprises à leur valeur comptable "
+                f"({', '.join(p.code for p in corporels)} : {texte_entier(total)} €) : saisissez "
+                "leur valeur de marché (expertise) ou demandez un rapport au client — carte "
+                "« Valeur de marché de l'immobilier et du mobilier ».",
             )
 
         c = calc.scenario("centrale")

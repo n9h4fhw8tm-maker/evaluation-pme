@@ -313,12 +313,38 @@ def _expertise(comptes: Sequence[ComptesExercice]) -> list[DonneeManquante]:
     ]
 
 
+def _expertise_mobilier(comptes: Sequence[ComptesExercice]) -> list[DonneeManquante]:
+    """Actif net corrigé retenu : valeur de marché du matériel et du mobilier à obtenir."""
+    dernier = comptes[-1]
+    codes = [c for c in ("23", "24", "25", "26", "27") if dernier.publie(c)] or ["22/27"]
+    return [
+        DonneeManquante(
+            id=f"{PREFIXE}expertise_mobilier",
+            categorie="documents",
+            exercices=[dernier.date.isoformat()],
+            libelle="Valeur de marché du matériel et du mobilier : installations, machines, "
+            "matériel roulant et mobilier sont repris à leur valeur comptable, souvent très "
+            "éloignée de leur valeur de revente (biens amortis encore utilisés).",
+            impact="Actif net corrigé (méthode patrimoniale) : valeur du matériel et fiscalité "
+            "latente sur la plus-value.",
+            document="Expertise du matériel ou, à défaut, inventaire valorisé (désignation, "
+            "marque, année, état, kilométrage, valeur de revente estimée et sa source).",
+            question="Disposez-vous d'une expertise ou d'un inventaire valorisé du matériel, des "
+            "véhicules et du mobilier de la société (valeur de revente) ? Si oui, pouvez-vous "
+            "nous le transmettre ?",
+            priorite="eleve",
+            localisations=[loc for c in codes for loc in _localiser(dernier, c)],
+        )
+    ]
+
+
 def donnees_manquantes(
     comptes: Sequence[ComptesExercice],
     *,
     date_evaluation: date | None = None,
     questionnaire: Questionnaire | None = None,
     expertise_immobiliere: bool = False,
+    expertise_mobilier: bool = False,
 ) -> list[DonneeManquante]:
     """Informations comptables manquantes, de la plus à la moins importante."""
     q = questionnaire or Questionnaire()
@@ -328,6 +354,7 @@ def donnees_manquantes(
         + _actualite(comptes, date_evaluation)
         + _rubriques(comptes)
         + (_expertise(comptes) if expertise_immobiliere else [])
+        + (_expertise_mobilier(comptes) if expertise_mobilier else [])
     )
     rang = {"eleve": 0, "moyen": 1, "faible": 2}
     elements.sort(key=lambda e: rang[e.priorite])

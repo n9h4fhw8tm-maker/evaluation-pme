@@ -146,19 +146,9 @@ describe("Patrimoine important", () => {
       screen.getByText("Patrimoine important détecté"),
     ).toBeInTheDocument();
     expect(screen.getByText(/amorties à 90 %/)).toBeInTheDocument();
-    // cahiers de mission d'expertise préremplis (phase 17)
     expect(
-      screen.getByRole("link", { name: /Cahier de mission — immobilier/ }),
-    ).toHaveAttribute(
-      "href",
-      "/api/dossiers/5/mission-expertise-immobilier.docx",
-    );
-    expect(
-      screen.getByRole("link", { name: /matériel et mobilier/ }),
-    ).toHaveAttribute(
-      "href",
-      "/api/dossiers/5/mission-expertise-mobilier.docx",
-    );
+      screen.getByRole("link", { name: /saisir la valeur d'expertise/ }),
+    ).toHaveAttribute("href", "/dossiers/5/methodes#valeurs-marche");
     await userEvent.click(
       screen.getByRole("button", { name: /Appliquer le préréglage/ }),
     );
