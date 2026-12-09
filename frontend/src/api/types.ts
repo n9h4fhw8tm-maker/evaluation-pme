@@ -883,8 +883,42 @@ export interface ResultatSynthese {
   alertes: Alerte[];
 }
 
+/** Immeuble utilisé par la société, propriété du dirigeant (valorisé à part). */
+export interface ImmeubleDirigeant {
+  present: boolean;
+  proprietaire: "dirigeant" | "societe_liee";
+  description: string | null;
+  cede_avec_la_societe: boolean;
+  surface_m2: MontantStr | null;
+  loyer_marche_annuel: MontantStr | null;
+  source_loyer: string | null;
+  valeur_expertise: MontantStr | null;
+  source_expertise: string | null;
+  date_expertise: string | null;
+  taux_rendement: MontantStr | null;
+  source_taux: string | null;
+}
+
+export interface ValeurImmeuble {
+  methode: "expertise" | "capitalisation" | "expertise_et_capitalisation" | null;
+  valeur: FourchetteValeur;
+  loyer_marche: Calcul | null;
+  etapes: Calcul[];
+  cede: boolean;
+  description: string | null;
+  alertes: Alerte[];
+}
+
+export interface EnsembleCede {
+  titres: FourchetteValeur;
+  immeuble: FourchetteValeur;
+  total: FourchetteValeur;
+}
+
 export interface SyntheseSortie {
   synthese: ResultatSynthese;
+  immeuble?: ValeurImmeuble | null;
+  ensemble?: EnsembleCede | null;
   justification_ponderation: string | null;
   commentaire: string | null;
   contexte_retenu: ContexteSynthese | null;

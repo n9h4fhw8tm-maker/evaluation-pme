@@ -1,3 +1,4 @@
+import { ImmeubleDirigeant } from "@/components/ImmeubleDirigeant";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -187,6 +188,12 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
             titre={`Quote-part évaluée (${formatTaux(s.quote_part, 0)})`}
             f={s.valeur_quote_part}
           />
+          {sortie.ensemble && (
+            <Valeur
+              titre="Ensemble cédé (titres + immeuble)"
+              f={sortie.ensemble.total}
+            />
+          )}
           {s.nombre_actions ? (
             <Valeur
               titre={`Par action (${formatNombre(String(s.nombre_actions), 0)} actions)`}
@@ -218,6 +225,12 @@ function Contenu({ did, s: sortie }: { did: number; s: SyntheseSortie }) {
           </div>
         </CardContent>
       </Card>
+
+      <ImmeubleDirigeant
+        did={did}
+        valeur={sortie.immeuble}
+        ensemble={sortie.ensemble}
+      />
 
       {s.alertes.length > 0 && (
         <Card>

@@ -15,6 +15,7 @@ from pydantic import Field, field_validator, model_validator
 
 from app.core.decimal_utils import to_decimal
 from app.core.types import Modele, Montant, MontantOpt, Taux, ValeurTracee
+from app.models.immeuble import ImmeubleDirigeant
 from app.models.questionnaire import Questionnaire
 
 
@@ -339,6 +340,8 @@ class Dossier(Modele):
     decisions_pistes: dict[str, DecisionPiste] = Field(default_factory=dict)
     #: questionnaire client (phase 13, non contraignant)
     questionnaire: Questionnaire = Field(default_factory=Questionnaire)
+    #: immeuble utilisé par la société, propriété du dirigeant (valorisé à part)
+    immeuble_dirigeant: ImmeubleDirigeant = Field(default_factory=ImmeubleDirigeant)
     cree_le: datetime | None = None
     modifie_le: datetime | None = None
 

@@ -133,3 +133,25 @@ des rubriques) ; 1003, 1013, 1023 (bilan social, `TODO-VERIFIER`) → l'effectif
   répétitions sur plusieurs années, cinq ans recommandés) ; Windes, « Non-recurring expenses »
   (charges « non récurrentes » contestées par les acheteurs) ; Crowe, « Assess the Earnings a
   Buyer Can Reasonably Rely On ».
+
+## Complément du 09/12/2026 — immeuble appartenant au dirigeant (décision de l'utilisateur)
+
+Constat : un immeuble utilisé par la société mais appartenant au dirigeant (à titre personnel ou
+via une société liée) n'est pas un actif de la société ; l'outil ne faisait que ramener le loyer
+payé au prix du marché (famille C). Décision : **valoriser l'immeuble à part**.
+
+- Saisie à l'écran Synthèse (carte « Immeuble du dirigeant (hors société) »), API
+  `GET|PUT /dossiers/{id}/immeuble-dirigeant`, `Dossier.immeuble_dirigeant`
+  (`models/immeuble.py`), sauvegarde JSON et versions comprises.
+- Valeur (`synthese/immeuble.py`, décision « les deux ») : valeur d'expertise saisie (centrale)
+  et/ou capitalisation du loyer de marché (loyer annuel ÷ taux de rendement locatif brut, à
+  saisir avec sa source) ; fourchette = min / max des deux. Loyer de marché = loyer saisi pour
+  l'immeuble, sinon loyer par m² × surface. Valeur vénale hors frais d'acquisition et hors
+  fiscalité du vendeur.
+- Valeur des titres inchangée : l'EBITDA supporte un loyer de marché ; le retraitement de la
+  famille C utilise le même loyer que l'immeuble (cohérence P6). Alertes : loyer au dirigeant
+  non déclaré au questionnaire (indiquer « locaux loués à une partie liée », loyer 0 si mise à
+  disposition gratuite) ; retraitement du loyer encore à valider ; immeuble non valorisé.
+- Immeuble cédé avec la société : **valeur de l'ensemble cédé** = valeur des titres évalués +
+  valeur de l'immeuble, borne par borne, affichée à l'écran Synthèse et dans le rapport PDF
+  (section 7), sans modifier la valeur des titres.

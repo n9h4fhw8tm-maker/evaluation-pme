@@ -16,6 +16,7 @@ from app.ratios.analyse import Analyse, analyser
 from app.retraitements.hypotheses import valeur
 from app.synthese.calcul import ResultatSynthese, synthetiser
 from app.synthese.commentaire import trame
+from app.synthese.immeuble import EnsembleCede, ValeurImmeuble, ensemble_cede, valoriser_immeuble
 
 
 class EvaluationComplete(Modele):
@@ -23,6 +24,9 @@ class EvaluationComplete(Modele):
     evaluation: Evaluation
     synthese: ResultatSynthese
     trame_commentaire: str
+    #: immeuble du dirigeant valorisé à part et valeur de l'ensemble cédé (titres + immeuble)
+    immeuble: ValeurImmeuble | None = None
+    ensemble: EnsembleCede | None = None
 
 
 def evaluer_dossier(dossier: Dossier, parametres: JeuParametres) -> EvaluationComplete:
@@ -38,9 +42,14 @@ def evaluer_dossier(dossier: Dossier, parametres: JeuParametres) -> EvaluationCo
         contexte_retenu=dossier.synthese.contexte_retenu,
         facteurs_appliques=dossier.synthese.facteurs_appliques,
     )
+    immeuble = valoriser_immeuble(
+        dossier.immeuble_dirigeant, dossier.questionnaire, hyp, analyse.pistes
+    )
     return EvaluationComplete(
         analyse=analyse,
         evaluation=evaluation,
         synthese=synthese,
         trame_commentaire=trame(analyse, evaluation.resultats, synthese, hyp),
+        immeuble=immeuble,
+        ensemble=ensemble_cede(synthese.valeur_quote_part, immeuble),
     )

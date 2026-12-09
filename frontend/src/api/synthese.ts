@@ -1,6 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./client";
-import type { ContexteSynthese, SyntheseSortie } from "./types";
+import { recalculerDossier } from "./recalcul";
+import type {
+  ContexteSynthese,
+  ImmeubleDirigeant,
+  SyntheseSortie,
+} from "./types";
 
 export const cleSynthese = (did: number) => ["synthese", did] as const;
 
@@ -29,4 +34,25 @@ export function useMutationsSynthese(did: number) {
       ),
   });
   return { enregistrer, proposer };
+}
+
+/** Immeuble du dirigeant (valorisé à part, ajouté à la valeur de l'ensemble cédé). */
+export function useImmeuble(did: number) {
+  return useQuery({
+    queryKey: ["immeuble", did],
+    queryFn: () =>
+      api.get<ImmeubleDirigeant>(`/dossiers/${did}/immeuble-dirigeant`),
+  });
+}
+
+export function useEnregistrerImmeuble(did: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (corps: ImmeubleDirigeant) =>
+      api.put<ImmeubleDirigeant>(`/dossiers/${did}/immeuble-dirigeant`, corps),
+    onSuccess: (r) => {
+      qc.setQueryData(["immeuble", did], r);
+      recalculerDossier(qc, did);
+    },
+  });
 }

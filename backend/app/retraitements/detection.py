@@ -49,6 +49,7 @@ from app.models.dossier import (
     Retraitement,
     Schema,
 )
+from app.models.immeuble import ImmeubleDirigeant
 from app.models.questionnaire import Questionnaire, piece_structuree, repondue_structuree
 from app.ratios.agregats import calculer_agregats
 from app.retraitements.bibliotheque import bibliotheque
@@ -187,6 +188,7 @@ class _Contexte:
     ) -> None:
         self.comptes = list(comptes)
         self.questionnaire = questionnaire or Questionnaire()
+        self.immeuble = ImmeubleDirigeant()
         self.dates = [ce.date.isoformat() for ce in self.comptes]
         self.par_date = dict(zip(self.dates, self.comptes, strict=True))
         refs = [d for d in self.dates if poids.get(d, ZERO) > 0]
@@ -1057,6 +1059,32 @@ def _activite(ctx: _Contexte) -> list[PisteNormalisation]:
 # --- C. Immobilier et loyers ---------------------------------------------------------------------
 
 
+def _loyer_normatif(ctx: _Contexte) -> tuple[Decimal | None, list[str]]:
+    """Loyer de marché annuel (famille C) et sa source : loyer saisi pour l'immeuble du
+    dirigeant, sinon loyer de marché par m² × surface exploitée."""
+    q, im = ctx.questionnaire, ctx.immeuble
+    if im.present and im.loyer_marche_annuel is not None:
+        # même loyer de marché que celui qui sert à valoriser l'immeuble du dirigeant (P6)
+        return im.loyer_marche_annuel, [
+            "Loyer normatif = loyer annuel de marché saisi pour l'immeuble du dirigeant "
+            f"[{im.source_loyer or 'source non précisée'}]"
+        ]
+    loyer_m2 = ctx.hypothese("benchmark_loyer_m2")
+    surface: Decimal | None
+    if q.surface_m2 is not None:
+        surface, source_surface = q.surface_m2, "surface : questionnaire client"
+    elif im.present and im.surface_m2 is not None:
+        surface, source_surface = im.surface_m2, "surface : immeuble du dirigeant (Synthèse)"
+    else:
+        surface = ctx.hypothese("surface_exploitee_m2")
+        source_surface = ctx.source("surface_exploitee_m2")
+    loyer = loyer_m2 * surface if loyer_m2 is not None and surface is not None else None
+    return loyer, [
+        f"Loyer normatif = loyer de marché par m² × surface exploitée "
+        f"[{ctx.source('benchmark_loyer_m2')} ; {source_surface}]"
+    ]
+
+
 def _famille_c(ctx: _Contexte) -> list[PisteNormalisation]:
     if ctx.dernier is None:
         return []
@@ -1066,18 +1094,7 @@ def _famille_c(ctx: _Contexte) -> list[PisteNormalisation]:
     total = ctx.agregat("total_bilan").get(d)
     hors = ctx.contexte.traitement_immobilier == "hors_exploitation"
     q = ctx.questionnaire
-    loyer_m2 = ctx.hypothese("benchmark_loyer_m2")
-    surface = q.surface_m2 if q.surface_m2 is not None else ctx.hypothese("surface_exploitee_m2")
-    loyer = loyer_m2 * surface if loyer_m2 is not None and surface is not None else None
-    source_surface = (
-        "surface : questionnaire client"
-        if q.surface_m2 is not None
-        else ctx.source("surface_exploitee_m2")
-    )
-    hyp_loyer = [
-        f"Loyer normatif = loyer de marché par m² × surface exploitée "
-        f"[{ctx.source('benchmark_loyer_m2')} ; {source_surface}]"
-    ]
+    loyer, hyp_loyer = _loyer_normatif(ctx)
     recherche = RECHERCHE_LOYER if loyer is None else None
     immobilier_specifique = ctx.profil in (ProfilSociete.IMMOBILIERE, ProfilSociete.HOLDING)
     significatif = bool(terrains and total and terrains / total > ctx.seuils.immeuble)
@@ -2673,6 +2690,7 @@ def detecter(
     retraitements: Sequence[Retraitement] = (),
     decisions: dict[str, DecisionPiste] | None = None,
     questionnaire: Questionnaire | None = None,
+    immeuble: ImmeubleDirigeant | None = None,
 ) -> tuple[list[PisteNormalisation], list[PointMineur]]:
     """Anomalies et points de contrôle (familles A à M et hors EBITDA), points mineurs."""
     if not comptes:
@@ -2686,6 +2704,7 @@ def detecter(
         hypotheses=hypotheses or {},
         questionnaire=questionnaire,
     )
+    ctx.immeuble = immeuble or ImmeubleDirigeant()
     pistes = [p for regle in REGLES for p in regle(ctx)]
     pistes, mineurs = _materialite(ctx, pistes)
     for p in pistes:
@@ -2746,6 +2765,7 @@ def detecter_pistes(
     retraitements: Sequence[Retraitement] = (),
     decisions: dict[str, DecisionPiste] | None = None,
     questionnaire: Questionnaire | None = None,
+    immeuble: ImmeubleDirigeant | None = None,
 ) -> list[PisteNormalisation]:
     """Pistes seules (sans points mineurs) ; `profil` complète le contexte s'il est fourni."""
     ctx = contexte or Contexte()
@@ -2761,6 +2781,7 @@ def detecter_pistes(
         retraitements=retraitements,
         decisions=decisions,
         questionnaire=questionnaire,
+        immeuble=immeuble,
     )[0]
 
 

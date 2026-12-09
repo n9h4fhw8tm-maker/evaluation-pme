@@ -211,7 +211,20 @@
     <div><p class="attenue petit">Valeur de 100 % des fonds propres</p><p class="grand">{{ s.valeur_100.centrale | montant }}</p><p class="petit">{{ s.valeur_100.basse | montant }} – {{ s.valeur_100.haute | montant }}</p></div>
     <div><p class="attenue petit">Quote-part évaluée ({{ s.quote_part | taux(0) }})</p><p class="grand">{{ s.valeur_quote_part.centrale | montant }}</p><p class="petit">{{ s.valeur_quote_part.basse | montant }} – {{ s.valeur_quote_part.haute | montant }}</p></div>
     {% if s.nombre_actions %}<div><p class="attenue petit">Par action ({{ s.nombre_actions }})</p><p class="grand">{{ s.valeur_par_action.centrale | montant(2) }}</p><p class="petit">{{ s.valeur_par_action.basse | montant(2) }} – {{ s.valeur_par_action.haute | montant(2) }}</p></div>{% endif %}
+    {% if c.ensemble %}<div><p class="attenue petit">Ensemble cédé (titres + immeuble du dirigeant)</p><p class="grand">{{ c.ensemble.total.centrale | montant }}</p><p class="petit">{{ c.ensemble.total.basse | montant }} – {{ c.ensemble.total.haute | montant }}</p></div>{% endif %}
   </div>
+  {% if c.immeuble %}{% set im = c.immeuble %}
+  <h3>Immeuble utilisé par la société, propriété du dirigeant (valorisé à part)</h3>
+  <p class="petit">L'immeuble n'appartient pas à la société : il n'entre pas dans la valeur des titres, calculée sur un EBITDA qui supporte un loyer de marché (famille C). {{ "Il est cédé avec la société : la valeur de l'ensemble cédé additionne les deux." if im.cede else "Il n'est pas cédé avec la société." }}{% if im.description %} {{ im.description }}.{% endif %}</p>
+  <table>
+    <thead><tr><th>Élément</th><th class="n">Montant</th><th>Calcul et source</th></tr></thead>
+    <tbody>
+    {% for e in im.etapes %}<tr><td>{{ e.formule }}</td><td class="n">{{ e.valeur | montant }}</td><td class="petit">{% for k, v in e.entrees.items() %}{{ k }} {{ v | nombre(4) }} ; {% endfor %}{{ e.notes | join(" ; ") }}</td></tr>{% endfor %}
+    <tr class="total"><td>Valeur de l'immeuble retenue (hors frais d'acquisition)</td><td class="n">{{ im.valeur.centrale | montant }}</td><td class="petit">fourchette {{ im.valeur.basse | montant }} – {{ im.valeur.haute | montant }}</td></tr>
+    </tbody>
+  </table>
+  {% for a in im.alertes %}<p class="petit attenue">⚠ {{ a.message }}</p>{% endfor %}
+  {% endif %}
   {{ graphique | safe }}
   <p class="petit attenue">Barres : valeurs basse à haute de chaque méthode (pastille : valeur centrale). Bande : fourchette finale pondérée ; trait : valeur centrale retenue.</p>
   <table>

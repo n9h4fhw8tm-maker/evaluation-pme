@@ -72,6 +72,10 @@ class DossierDB(SQLModel, table=True):
     questionnaire: dict[str, Any] = Field(
         default_factory=dict, sa_column=Column(JSON, nullable=False)
     )
+    #: immeuble du dirigeant valorisé à part, JSON validé par Pydantic
+    immeuble_dirigeant: dict[str, Any] = Field(
+        default_factory=dict, sa_column=Column(JSON, nullable=False)
+    )
     commentaire_synthese: str | None = None
     justification_ponderation: str | None = None
     contexte_synthese: str | None = None  # « controle » | « minoritaire » | None (proposé)

@@ -142,6 +142,7 @@ def analyser(dossier: Dossier, parametres: JeuParametres) -> Analyse:
         retraitements=dossier.retraitements,
         decisions=dossier.decisions_pistes,
         questionnaire=dossier.questionnaire,
+        immeuble=dossier.immeuble_dirigeant,
     )
     resultat.qoe = analyser_qoe(
         comptes,

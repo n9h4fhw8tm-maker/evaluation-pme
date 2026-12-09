@@ -9,18 +9,22 @@ from fastapi import APIRouter, HTTPException, Request, status
 from app.api.deps import ParametresDep, SessionDep
 from app.core.types import Modele
 from app.models.dossier import Dossier
+from app.models.immeuble import ImmeubleDirigeant
 from app.services import depot_dossiers
 from app.services.depot_dossiers import DossierIntrouvableError
 from app.settings import Settings
 from app.synthese.calcul import ResultatSynthese
 from app.synthese.commentaire import rediger_llm
 from app.synthese.dossier import evaluer_dossier
+from app.synthese.immeuble import EnsembleCede, ValeurImmeuble
 
 router = APIRouter(tags=["synthese"])
 
 
 class SyntheseSortie(Modele):
     synthese: ResultatSynthese
+    immeuble: ValeurImmeuble | None = None
+    ensemble: EnsembleCede | None = None
     justification_ponderation: str | None
     commentaire: str | None
     contexte_retenu: Literal["controle", "minoritaire"] | None
@@ -59,6 +63,8 @@ def synthese(
     settings: Settings = request.app.state.settings
     return SyntheseSortie(
         synthese=complete.synthese,
+        immeuble=complete.immeuble,
+        ensemble=complete.ensemble,
         justification_ponderation=dossier.synthese.justification_ponderation,
         commentaire=dossier.synthese.commentaire,
         contexte_retenu=dossier.synthese.contexte_retenu,
@@ -124,3 +130,17 @@ def proposer_commentaire(
             status.HTTP_502_BAD_GATEWAY, f"Rédaction par l'IA impossible : {exc}"
         ) from None
     return PropositionCommentaire(texte=texte, origine="llm")
+
+
+@router.get("/dossiers/{dossier_id}/immeuble-dirigeant", response_model=ImmeubleDirigeant)
+def lire_immeuble(session: SessionDep, dossier_id: int) -> ImmeubleDirigeant:
+    return _lire(session, dossier_id).immeuble_dirigeant
+
+
+@router.put("/dossiers/{dossier_id}/immeuble-dirigeant", response_model=ImmeubleDirigeant)
+def enregistrer_immeuble(
+    session: SessionDep, dossier_id: int, corps: ImmeubleDirigeant
+) -> ImmeubleDirigeant:
+    """Immeuble utilisé par la société, propriété du dirigeant : valorisé à part."""
+    _lire(session, dossier_id)
+    return depot_dossiers.enregistrer_immeuble(session, dossier_id, corps)

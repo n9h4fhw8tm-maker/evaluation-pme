@@ -38,6 +38,7 @@ from app.models.dossier import (
     Societe,
     Synthese,
 )
+from app.models.immeuble import ImmeubleDirigeant
 from app.models.questionnaire import Questionnaire
 
 
@@ -219,6 +220,7 @@ def enregistrer_contenu(session: Session, dossier_id: int, dossier: Dossier) -> 
             k: d.model_dump(mode="json") for k, d in dossier.decisions_pistes.items()
         }
         db_dossier.questionnaire = dossier.questionnaire.model_dump(mode="json")
+        db_dossier.immeuble_dirigeant = dossier.immeuble_dirigeant.model_dump(mode="json")
     for h in dossier.hypotheses.values():
         if h.surchargee:
             session.add(
@@ -356,6 +358,7 @@ def lire(session: Session, dossier_id: int) -> Dossier:
             k: DecisionPiste.model_validate(v) for k, v in (db.decisions_pistes or {}).items()
         },
         questionnaire=Questionnaire.model_validate(db.questionnaire or {}),
+        immeuble_dirigeant=ImmeubleDirigeant.model_validate(db.immeuble_dirigeant or {}),
         hypotheses=hypotheses,
         methodes=methodes,
         synthese=Synthese(
@@ -410,6 +413,17 @@ def enregistrer_questionnaire(session: Session, dossier_id: int, q: Questionnair
     db.modifie_le = datetime.now(UTC)
     session.commit()
     return enregistre
+
+
+def enregistrer_immeuble(
+    session: Session, dossier_id: int, immeuble: ImmeubleDirigeant
+) -> ImmeubleDirigeant:
+    """Enregistre l'immeuble du dirigeant (remplace les valeurs précédentes)."""
+    db = _obtenir(session, dossier_id)
+    db.immeuble_dirigeant = immeuble.model_dump(mode="json")
+    db.modifie_le = datetime.now(UTC)
+    session.commit()
+    return immeuble
 
 
 def enregistrer_synthese(

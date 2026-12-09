@@ -74,7 +74,7 @@ describe("Écran Synthèse", () => {
     expect(screen.getAllByText("à confirmer").length).toBeGreaterThan(1);
     await userEvent.selectOptions(choix, "minoritaire");
     const instance = SYNTHESE.synthese.lignes[0]?.instance ?? "";
-    const caseM = screen.getAllByRole("checkbox")[0] as HTMLInputElement;
+    const caseM = document.getElementById(`facteur-${instance}`) as HTMLInputElement;
     await userEvent.click(caseM);
     await waitFor(() => {
       const corps = vi
@@ -151,9 +151,89 @@ describe("Écran Synthèse", () => {
     expect(
       screen.getByText(/: Grand livre revu, aucune dépense privée/),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Voir les retraitements" })).toHaveAttribute(
-      "href",
-      "/dossiers/1/retraitements",
+    expect(
+      screen.getByRole("link", { name: "Voir les retraitements" }),
+    ).toHaveAttribute("href", "/dossiers/1/retraitements");
+  });
+});
+
+describe("Écran Synthèse — immeuble du dirigeant", () => {
+  it("affiche la valeur de l'immeuble et l'ensemble cédé, enregistre la saisie en chaînes", async () => {
+    const immeuble = {
+      present: true,
+      proprietaire: "dirigeant",
+      description: "Atelier",
+      cede_avec_la_societe: true,
+      surface_m2: null,
+      loyer_marche_annuel: "30000",
+      source_loyer: "agent immobilier",
+      valeur_expertise: null,
+      source_expertise: null,
+      date_expertise: null,
+      taux_rendement: "0.05",
+      source_taux: "baromètre",
+    };
+    const sortie = {
+      ...SYNTHESE,
+      immeuble: {
+        methode: "capitalisation",
+        valeur: { basse: "600000", centrale: "600000", haute: "600000" },
+        loyer_marche: null,
+        etapes: [
+          {
+            valeur: "600000",
+            formule: "loyer de marché annuel ÷ taux de rendement locatif brut",
+            entrees: {},
+            notes: ["taux : baromètre"],
+          },
+        ],
+        cede: true,
+        description: "Atelier",
+        alertes: [],
+      },
+      ensemble: {
+        titres: SYNTHESE.synthese.valeur_quote_part,
+        immeuble: { basse: "600000", centrale: "600000", haute: "600000" },
+        total: { basse: "1500000", centrale: "1600000", haute: "1700000" },
+      },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) => {
+        if (url.endsWith("/immeuble-dirigeant"))
+          return repondre(
+            init?.method === "PUT" ? JSON.parse(String(init.body)) : immeuble,
+          );
+        return repondre(sortie);
+      }),
     );
+    rendre();
+    expect(
+      await screen.findByText("Ensemble cédé (titres + immeuble)"),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("1.600.000 €").length).toBeGreaterThan(0);
+    expect(
+      await screen.findByLabelText("Valeur de l'immeuble"),
+    ).toHaveTextContent("capitalisation du loyer de marché");
+    await userEvent.type(
+      screen.getByLabelText("Valeur d'expertise"),
+      "550.000",
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Enregistrer l'immeuble" }),
+    );
+    await waitFor(() => {
+      const appel = vi
+        .mocked(fetch)
+        .mock.calls.find(
+          ([u, i]) =>
+            i?.method === "PUT" && String(u).endsWith("/immeuble-dirigeant"),
+        );
+      expect(JSON.parse(String(appel?.[1]?.body))).toMatchObject({
+        valeur_expertise: "550000",
+        taux_rendement: "0.05",
+        loyer_marche_annuel: "30000",
+      });
+    });
   });
 });

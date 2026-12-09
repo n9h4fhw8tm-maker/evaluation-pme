@@ -172,6 +172,11 @@ recommandation, localisation des rubriques, questions, recherches suggérées),
 `Retraitement.option`, `DecisionPiste.option` ; `Contexte.base_valeur|convention_multiples|
 traitement_immobilier`. Écran : `components/retraitements/{AlertesNormalisation,MoteurQoE,
 ResumeRetraitements}.tsx`, libellés `lib/qoe.ts`.
+Immeuble du dirigeant (complément du 09/12/2026) : `models/immeuble.py` → `Dossier.immeuble_dirigeant`
+(colonne JSON) ; `synthese/immeuble.py` (expertise et/ou capitalisation du loyer de marché,
+ensemble cédé = titres + immeuble) → `EvaluationComplete.immeuble|ensemble` ; famille C utilise le
+loyer de marché de l'immeuble ; API `GET|PUT /dossiers/{id}/immeuble-dirigeant` ; carte
+`components/ImmeubleDirigeant.tsx` (écran Synthèse) ; rapport PDF section 7.
 Questionnaire client (phase 13, non contraignant) : `models/questionnaire.py` → `Dossier.questionnaire`
 (colonne JSON) ; réponses utilisées par `detection.py` (familles A, C, E, F, H, L ; une réponse
 sans pièce = déclaration, défendabilité C au mieux ; `marquer_reponse`) ; brouillon d'e-mail
